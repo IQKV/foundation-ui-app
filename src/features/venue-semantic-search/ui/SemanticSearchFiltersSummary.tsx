@@ -4,6 +4,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import type { ReactNode } from "react";
 import type { SemanticSearchFilters } from "@/shared/api";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./semantic-search-filters-summary.module.css";
 
 interface SemanticSearchFiltersSummaryProps {
   filters: SemanticSearchFilters | null | undefined;
@@ -116,7 +117,7 @@ export function SemanticSearchFiltersSummary({
           size="compact-xs"
           leftSection={<IconX size={12} />}
           onClick={onClear}
-          style={{ marginLeft: "auto" }}
+          className={classes.clearButton}
           aria-label={t`Clear AI search`}
         >
           <Trans>Clear AI search</Trans>

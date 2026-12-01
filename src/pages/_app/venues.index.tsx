@@ -67,16 +67,13 @@ import {
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import { useAiContextActions } from "@/features/ask-ai";
 import type { ChatEndpoints } from "@/features/ask-ai";
+import classes from "./venues.index.module.css";
 
 export const Route = createFileRoute("/_app/venues/")({
   component: VenuesPage,
 });
 
 const PAGE_SIZE = 20;
-
-/** Blue→cyan accent shared by the card and toolbar borders. */
-const ACCENT_GRADIENT =
-  "linear-gradient(135deg, var(--mantine-color-blue-4) 0%, var(--mantine-color-cyan-4) 100%)";
 
 /**
  * Narrows the list-vs-semantic union: only the semantic-search response carries the
@@ -110,7 +107,8 @@ function VenueThumbnail({
     <Group
       justify="center"
       align="center"
-      style={{ height, background: "var(--mantine-color-gray-1)" }}
+      className={classes.thumbnailPlaceholder}
+      style={{ height }}
     >
       <ThemeIcon size={40} radius="xl" variant="light" color="gray">
         <IconBuildingStore size={22} />
@@ -150,37 +148,7 @@ function VenueCard({
       withBorder
       data-selected={selected || undefined}
       onClick={onView}
-      style={{ position: "relative", cursor: "pointer" }}
-      styles={{
-        root: {
-          overflow: "hidden",
-          transition: "box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease",
-          "&::after": {
-            content: '""',
-            position: "absolute",
-            inset: 0,
-            borderRadius: "inherit",
-            padding: 1,
-            background: ACCENT_GRADIENT,
-            WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-            WebkitMaskComposite: "xor",
-            maskComposite: "exclude",
-            opacity: 0,
-            transition: "opacity 180ms ease",
-            pointerEvents: "none",
-          },
-          "&:hover": {
-            transform: "translateY(-4px)",
-            boxShadow: "0 16px 32px -16px rgba(34,139,230,0.55)",
-          },
-          "&:hover::after": { opacity: 1 },
-          "&[data-selected]": {
-            borderColor: "var(--mantine-color-blue-5)",
-            boxShadow: "0 0 0 2px rgba(34,139,230,0.3)",
-          },
-          "&[data-selected]::after": { opacity: 1 },
-        },
-      }}
+      classNames={{ root: classes.card }}
     >
       <Card.Section style={{ cursor: "pointer" }}>
         <VenueThumbnail url={venue.primaryPhotoUrl} name={venue.name} height={148} />
@@ -281,14 +249,6 @@ function VenueCard({
           </Group>
         )}
         <Text size="xs" c="dimmed" style={{ marginLeft: "auto" }}>
-          {dayjs(venue.updatedAt).format("MMM D, YYYY")}
-        </Text>
-      </Stack>
-    </Card>
-  );
-}
-
-// ── List row ──────────────────────────────────────────────────────────────────
 
 function VenueRow({
   venue,
@@ -316,23 +276,9 @@ function VenueRow({
       data-selected={selected || undefined}
       onClick={onView}
       style={{ display: "flex", flexDirection: "row", cursor: "pointer" }}
-      styles={{
-        root: {
-          overflow: "hidden",
-          transition: "box-shadow 180ms ease, transform 180ms ease, border-color 180ms ease",
-          "&:hover": {
-            transform: "translateX(2px)",
-            borderColor: "var(--mantine-color-blue-3)",
-            boxShadow: "0 12px 28px -18px rgba(34,139,230,0.6)",
-          },
-          "&[data-selected]": {
-            borderColor: "var(--mantine-color-blue-5)",
-            boxShadow: "0 0 0 2px rgba(34,139,230,0.3)",
-          },
-        },
-      }}
+      classNames={{ root: classes.row }}
     >
-      <Box style={{ flexShrink: 0, width: 140, overflow: "hidden" }}>
+      <Box className={classes.rowPhoto}>
         <VenueThumbnail url={venue.primaryPhotoUrl} name={venue.name} height={110} />
       </Box>
 
@@ -352,9 +298,7 @@ function VenueRow({
               size="md"
               lineClamp={1}
               style={{ minWidth: 0 }}
-              styles={{
-                root: { cursor: "pointer", "&:hover": { color: "var(--mantine-color-blue-6)" } },
-              }}
+              className={classes.nameLink}
             >
               {venue.name}
             </Text>

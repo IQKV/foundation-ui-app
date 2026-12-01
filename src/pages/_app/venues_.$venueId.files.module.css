@@ -1,0 +1,248 @@
+/* ── Page container ──────────────────────────────────────────────────────── */
+
+.pageContainer {
+  max-width: 1600px;
+}
+
+.toolbarGroup {
+  width: 100%;
+}
+
+.toolbarLeft {
+  flex: 1;
+  min-width: 0;
+}
+
+.searchInput {
+  max-width: 320px;
+  flex: 1;
+}
+
+.stickyNav {
+  position: sticky;
+  top: 16px;
+}
+
+/* ── VenueBrief ──────────────────────────────────────────────────────────── */
+
+.briefPaper {
+  overflow: hidden;
+}
+
+.briefImageBox {
+  position: relative;
+  height: 140px;
+}
+
+.briefPlaceholder {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+}
+
+.briefGradientOverlay {
+  position: absolute;
+  inset: 0;
+}
+
+.briefTitleBlock {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px;
+}
+
+.briefTitle {
+  color: #fff;
+  line-height: 1.2;
+}
+
+.briefCity {
+  color: rgb(255, 255, 255, 0.85);
+}
+
+.briefDescription {
+  white-space: pre-line;
+}
+
+/* ── FileTypeNav ─────────────────────────────────────────────────────────── */
+
+.navLabel {
+  letter-spacing: 0.05em;
+}
+
+/* ── Empty states ────────────────────────────────────────────────────────── */
+
+.emptyState {
+  text-align: center;
+  background: var(--mantine-color-gray-0);
+}
+
+/* ── PhotoCard ───────────────────────────────────────────────────────────── */
+
+.photoPaper {
+  overflow: hidden;
+}
+
+.photoBox {
+  position: relative;
+}
+
+.photoImg {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.photoPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photoBadgeOverlay {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  opacity: 0.85;
+}
+
+.photoMasterBadge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  opacity: 0.75;
+}
+
+/* ── DocumentsSection list row ───────────────────────────────────────────── */
+
+.docRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.docRowInner {
+  min-width: 0;
+}
+
+.docIcon {
+  flex-shrink: 0;
+}
+
+.docInfo {
+  min-width: 0;
+}
+
+.docActions {
+  margin-top: auto;
+}
+
+/* ── SourcesSection list row ─────────────────────────────────────────────── */
+
+.sourceRowInner {
+  min-width: 0;
+}
+
+.sourceIcon {
+  flex-shrink: 0;
+}
+
+.sourceInfo {
+  min-width: 0;
+}
+
+.sourceActions {
+  flex-shrink: 0;
+}
+
+/* ── Preview modal chrome ────────────────────────────────────────────────── */
+
+.previewModalContent {
+  border-radius: 10px;
+  border: 1px solid var(--mantine-color-gray-3);
+  box-shadow: 0 16px 40px rgb(17, 28, 43, 0.18), 0 2px 8px rgb(17, 28, 43, 0.08);
+  overflow: hidden;
+}
+
+.previewModalHeader {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+  background: var(--app-surface-bg);
+}
+
+.previewModalTitle {
+  font-weight: 700;
+  font-size: var(--mantine-font-size-md);
+}
+
+.previewModalBody {
+  padding: 0;
+}
+
+/* ── Preview surface ─────────────────────────────────────────────────────── */
+
+.previewSurface {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  overflow: hidden;
+  border: 1px solid var(--mantine-color-gray-3);
+  border-radius: 7px;
+  background: var(--app-surface-bg);
+}
+
+.previewTextSurface {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 320px;
+  overflow: hidden;
+  border: 1px solid var(--mantine-color-gray-3);
+  border-radius: 7px;
+  background: var(--app-surface-bg);
+  padding: var(--mantine-spacing-md);
+}
+
+.previewIconTile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 7px;
+  /* background uses color-mix — set inline */
+}
+
+.previewIframe {
+  width: 100%;
+  height: 72vh;
+  border: 0;
+  display: block;
+}
+
+.previewImg {
+  max-width: 100%;
+  max-height: 72vh;
+  display: block;
+}
+
+.previewMetaStrip {
+  /* border-bottom uses PREVIEW_TOKENS.borderSubtle (color-mix) — set inline */
+}
+
+.previewMetaLeft {
+  min-width: 0;
+}
+
+.previewScrollArea {
+  width: 100%;
+}
+
+.previewSourceText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}

@@ -56,6 +56,8 @@ import type {
 import type { Venue, VenueEnrichmentSuggestion, VenueTextContent } from "@/entities/venue";
 import type { FieldExtractResult, UseVenueEnrichmentResult } from "../model";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./venue-metadata-sections.module.css";
+import accentClasses from "./section-accent.module.css";
 
 // ── AI suggestion chip (inline, per-field, from chat flow) ───────────────────
 
@@ -75,14 +77,10 @@ function SuggestionChip({
       mt={2}
       px={8}
       py={4}
-      style={{
-        borderRadius: "var(--mantine-radius-sm)",
-        background: "var(--mantine-color-violet-0)",
-        border: "1px solid var(--mantine-color-violet-3)",
-      }}
+      className={classes.suggestionChip}
     >
       <IconSparkles size={11} color="var(--mantine-color-violet-6)" style={{ flexShrink: 0 }} />
-      <Text size="xs" c="violet" fw={500} style={{ flex: 1, minWidth: 0, wordBreak: "break-word" }}>
+      <Text size="xs" c="violet" fw={500} className={classes.suggestionText}>
         {suggestion.value}
       </Text>
       <ActionIcon size="xs" variant="subtle" color="teal" aria-label="Accept" onClick={onAccept}>
@@ -124,30 +122,22 @@ function ExtractResultChip({
     >
       <Stack gap={4}>
         <Group justify="space-between" wrap="nowrap" gap="xs">
-          <Stack gap={0} style={{ minWidth: 0, flex: 1 }}>
+          <Stack gap={0} className={classes.extractChipBody}>
             <Group gap={5} wrap="nowrap">
               <IconSparkles
                 size={11}
                 color="var(--mantine-color-violet-6)"
-                style={{ flexShrink: 0 }}
+                className={classes.extractChipLabel}
               />
-              <Text size="xs" c="dimmed" style={{ flexShrink: 0 }}>
+              <Text size="xs" c="dimmed" className={classes.extractChipLabel}>
                 {label}
               </Text>
             </Group>
-            <Text size="sm" fw={600} c="violet.8" style={{ wordBreak: "break-word" }}>
+            <Text size="sm" fw={600} c="violet.8" className={classes.extractChipValue}>
               {result.value}
             </Text>
           </Stack>
-          <Group gap={4} style={{ flexShrink: 0 }}>
-            <ActionIcon
-              size="xs"
-              variant="light"
-              color="teal"
-              aria-label="Accept"
-              onClick={onAccept}
-            >
-              <IconCheck size={11} />
+          <Group gap={4} className={classes.extractChipActions}>
             </ActionIcon>
             <ActionIcon size="xs" variant="light" color="gray" aria-label="Skip" onClick={onSkip}>
               <IconX size={11} />
@@ -159,11 +149,7 @@ function ExtractResultChip({
             size="xs"
             c="dimmed"
             fs="italic"
-            style={{
-              borderLeft: "2px solid var(--mantine-color-violet-3)",
-              paddingLeft: 6,
-              wordBreak: "break-word",
-            }}
+            className={classes.extractEvidence}
           >
             "{result.evidence}"
           </Text>
@@ -218,13 +204,13 @@ function formatFieldValue(definition: MetadataFieldDefinition, value: unknown): 
 function ValueChip({ definition, value }: { definition: MetadataFieldDefinition; value: unknown }) {
   const text = formatFieldValue(definition, value);
   return (
-    <Stack gap={3} style={{ minWidth: 0 }}>
+    <Stack gap={3} className={classes.chipStack}>
       <Text
         size="xs"
         c="var(--mantine-color-text)"
         fw={500}
         tt="uppercase"
-        style={{ letterSpacing: "0.07em" }}
+        className={classes.chipLabel}
       >
         {definition.label}
       </Text>
@@ -237,7 +223,7 @@ function ValueChip({ definition, value }: { definition: MetadataFieldDefinition;
           size="sm"
           c="var(--mantine-color-text)"
           fw={600}
-          style={{ wordBreak: "break-word", whiteSpace: "pre-line" }}
+          className={classes.chipValue}
         >
           {text}
         </Text>
@@ -265,7 +251,7 @@ function RecordArrayValue({
         c="var(--mantine-color-text)"
         fw={500}
         tt="uppercase"
-        style={{ letterSpacing: "0.07em" }}
+        className={classes.chipLabel}
       >
         {definition.label}
       </Text>
@@ -279,7 +265,7 @@ function RecordArrayValue({
             <Paper key={index} withBorder radius="sm" p="xs">
               <SimpleGrid cols={{ base: 1, sm: Math.min(fields.length, 4) }} spacing="xs">
                 {fields.map((field) => (
-                  <Stack key={field.key} gap={2} style={{ minWidth: 0 }}>
+                  <Stack key={field.key} gap={2} className={classes.chipStack}>
                     <Text size="xs" c="var(--mantine-color-text)" fw={500}>
                       {field.label}
                     </Text>
@@ -287,7 +273,7 @@ function RecordArrayValue({
                       size="sm"
                       c="var(--mantine-color-text)"
                       fw={600}
-                      style={{ wordBreak: "break-word" }}
+                      className={classes.chipValue}
                     >
                       {row[field.key] == null || row[field.key] === ""
                         ? "—"
@@ -325,7 +311,7 @@ function CoreVenueValue({
         c="var(--mantine-color-text)"
         fw={500}
         tt="uppercase"
-        style={{ letterSpacing: "0.07em" }}
+        className={classes.chipLabel}
       >
         {label}
       </Text>
@@ -334,7 +320,7 @@ function CoreVenueValue({
         c="var(--mantine-color-text)"
         fw={600}
         data-testid={testId}
-        style={{ wordBreak: "break-word", whiteSpace: "pre-line" }}
+        className={classes.chipValue}
       >
         {value?.trim() || "—"}
       </Text>
@@ -436,13 +422,13 @@ function ContactsEditor({
       {rows.map((row, index) => (
         <Group key={index} gap="xs" wrap="nowrap" align="flex-end">
           <TextInput
-            style={{ flex: 1 }}
+            className={classes.flexInput}
             placeholder={t`Name`}
             value={row.name}
             onChange={(event) => updateRow(index, { name: event.currentTarget.value })}
           />
           <TextInput
-            style={{ flex: 1 }}
+            className={classes.flexInput}
             placeholder={t`Role`}
             value={row.role}
             onChange={(event) => updateRow(index, { role: event.currentTarget.value })}
@@ -460,7 +446,7 @@ function ContactsEditor({
       <Button
         variant="light"
         size="xs"
-        style={{ alignSelf: "flex-start" }}
+        className={classes.addRowButton}
         leftSection={<IconPlus size={14} />}
         onClick={() => setRows((prev) => [...prev, { name: "", role: "" }])}
       >
@@ -535,7 +521,7 @@ function RecordArrayEditor({
       </Stack>
       {rows.map((row, index) => (
         <Group key={index} gap="xs" wrap="nowrap" align="flex-end">
-          <SimpleGrid cols={{ base: 1, sm: fields.length }} spacing="xs" style={{ flex: 1 }}>
+          <SimpleGrid cols={{ base: 1, sm: fields.length }} spacing="xs" className={classes.flexInput}>
             {fields.map((field) =>
               field.type === "integer" || field.type === "decimal" ? (
                 <NumberInput
@@ -573,7 +559,7 @@ function RecordArrayEditor({
       <Button
         variant="light"
         size="xs"
-        style={{ alignSelf: "flex-start" }}
+        className={classes.addRowButton}
         leftSection={<IconPlus size={14} />}
         onClick={() =>
           setRows((previous) => [
@@ -610,7 +596,7 @@ function FieldInput({
   if (type === "boolean") {
     return (
       <Group justify="space-between" py={4} wrap="nowrap">
-        <Stack gap={0} style={{ minWidth: 0, flex: 1 }}>
+        <Stack gap={0} className={classes.booleanStack}>
           <Text size="sm" fw={500}>
             {label}
           </Text>
@@ -769,8 +755,8 @@ function SectionFieldsForm({
   }
 
   return (
-    <Stack gap="md" style={{ height: "100%", display: "flex", flexDirection: "column" }}>
-      <Stack gap="sm" style={{ flex: 1, overflowY: "auto" }}>
+    <Stack gap="md" className={classes.formRoot}>
+      <Stack gap="sm" className={classes.fieldList}>
         {fields.map((field, index) => {
           const previous = fields[index - 1];
           const showDivider = index > 0 && field.type === "boolean" && previous?.type !== "boolean";
@@ -872,7 +858,7 @@ function ExtractPopover({
             variant="subtle"
             color="violet"
             size="sm"
-            style={{ flexShrink: 0 }}
+            className={classes.extractButton}
             onClick={() => setOpened((o) => !o)}
             aria-label={t`Fill section with AI`}
           >
@@ -996,7 +982,7 @@ function MetadataSectionCard({
       <Box>
         {(!isFirst || section.cardGroup === "venue") && <Divider my="sm" />}
         <Group justify="space-between" align="flex-start" wrap="nowrap" gap="md">
-          <Stack gap={6} style={{ flex: 1, minWidth: 0 }}>
+          <Stack gap={6} className={classes.sectionBody}>
             <Group gap={8} align="center">
               <Text size="sm" c="dimmed" fw={500}>
                 {section.subgroup ?? section.label}
@@ -1089,8 +1075,7 @@ function MetadataSectionCard({
             </Stack>
           </Stack>
 
-          <Group gap={4} style={{ flexShrink: 0 }}>
-            {/* AI extract button — only shown when sources exist and the section has empty, auto-fillable fields */}
+          <Group gap={4} className={classes.sectionActions}>
             {sources.length > 0 && hasAutoFillGap && (
               <ExtractPopover
                 section={section}
@@ -1106,7 +1091,7 @@ function MetadataSectionCard({
                   variant="subtle"
                   color="gray"
                   size="sm"
-                  style={{ flexShrink: 0 }}
+                  className={classes.editButton}
                   onClick={() => setDrawerOpened(true)}
                 >
                   <IconPencil size={14} />
@@ -1128,14 +1113,7 @@ function MetadataSectionCard({
           </Text>
         }
         padding="lg"
-        styles={{
-          body: {
-            display: "flex",
-            flexDirection: "column",
-            height: "calc(100% - 60px)",
-            overflow: "hidden",
-          },
-        }}
+        classNames={{ body: classes.drawerBody }}
       >
         <SectionFieldsForm
           venueId={venueId}
@@ -1237,7 +1215,7 @@ export function VenueMetadataSections({
                       variant="subtle"
                       color="gray"
                       size="sm"
-                      style={{ flexShrink: 0 }}
+                      className={classes.editButton}
                       onClick={onEdit}
                     >
                       <IconPencil size={14} />

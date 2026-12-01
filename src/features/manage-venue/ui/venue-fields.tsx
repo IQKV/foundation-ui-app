@@ -15,7 +15,8 @@ import { IconBuildingStore, IconMapPin } from "@tabler/icons-react";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import { useSession } from "@/processes/session";
 import type { VenueFormValues } from "../model";
-import { SECTION_CARD_STYLES } from "./section-accent";
+import accentClasses from "./section-accent.module.css";
+import classes from "./venue-fields.module.css";
 
 interface VenueFieldsProps {
   form: UseFormReturnType<VenueFormValues>;
@@ -30,21 +31,10 @@ interface SectionCardProps {
 
 function SectionCard({ icon, title, hint, children }: SectionCardProps) {
   return (
-    <Paper shadow="sm" radius="md" p="lg" withBorder styles={SECTION_CARD_STYLES}>
+    <Paper shadow="sm" radius="md" p="lg" withBorder classNames={{ root: accentClasses.sectionCard }}>
       <Stack gap="lg">
         <Group gap="sm" align="flex-start">
-          <div
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: "var(--mantine-radius-sm)",
-              background: "var(--mantine-color-blue-0)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexShrink: 0,
-            }}
-          >
+          <div className={classes.iconTile}>
             {icon}
           </div>
           <Stack gap={2}>

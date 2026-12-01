@@ -1,0 +1,95 @@
+.sectionLabel {
+  letter-spacing: 0.07em;
+}
+
+/* Outer two-panel flex wrapper */
+.panelRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  row-gap: var(--mantine-spacing-lg);
+}
+
+/* Upload card motion wrapper */
+.uploadCard {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 320px;
+  min-width: 0;
+  border-radius: var(--mantine-radius-lg);
+}
+
+/* Accent bar — Framer controls backgroundPosition */
+.accentBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  z-index: 1;
+  background-image: linear-gradient(
+    180deg,
+    var(--mantine-color-blue-filled) 0%,
+    var(--mantine-color-cyan-filled) 50%,
+    var(--mantine-color-blue-filled) 100%
+  );
+  background-size: 100% 200%;
+}
+
+/* Light sweep — Framer controls x */
+.sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 35%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(34, 139, 230, 0.12), transparent);
+}
+
+/* Content stack above the overlays */
+.dropzoneContent {
+  position: relative;
+  z-index: 1;
+}
+
+/* Badge wrapper — Framer controls rotate/scale */
+.badgeWrapper {
+  display: inline-flex;
+}
+
+/* File identity chip */
+.fileChip {
+  border-radius: var(--mantine-radius-sm);
+  padding: 6px 12px;
+}
+
+.fileIcon {
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.fileSize {
+  flex-shrink: 0;
+}
+
+/* Tabular nums for elapsed timer */
+.tabularNums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exit placeholder keeps row stable */
+.exitPlaceholder {
+  flex: 1 1 320px;
+  min-height: 320px;
+}
+
+/* Manual entry card */
+.manualCard {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+}

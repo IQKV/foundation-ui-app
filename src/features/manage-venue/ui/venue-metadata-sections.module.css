@@ -1,0 +1,113 @@
+/* SuggestionChip */
+.suggestionChip {
+  border-radius: var(--mantine-radius-sm);
+  background: var(--mantine-color-violet-0);
+  border: 1px solid var(--mantine-color-violet-3);
+}
+
+.suggestionText {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ExtractResultChip */
+.extractChipBody {
+  min-width: 0;
+  flex: 1;
+}
+
+.extractChipLabel {
+  flex-shrink: 0;
+}
+
+.extractChipValue {
+  overflow-wrap: anywhere;
+}
+
+.extractChipActions {
+  flex-shrink: 0;
+}
+
+.extractEvidence {
+  border-left: 2px solid var(--mantine-color-violet-3);
+  padding-left: 6px;
+  overflow-wrap: anywhere;
+}
+
+/* ValueChip / CoreVenueValue / RecordArrayValue */
+.chipStack {
+  min-width: 0;
+}
+
+.chipLabel {
+  letter-spacing: 0.07em;
+}
+
+.chipValue {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.recordFieldStack {
+  min-width: 0;
+}
+
+/* CoreVenueValue full-width span */
+.coreValueFullWidth {
+  grid-column: 1 / -1;
+}
+
+/* ContactsEditor / RecordArrayEditor add-row button */
+.addRowButton {
+  align-self: flex-start;
+}
+
+/* ContactsEditor / RecordArrayEditor flex inputs */
+.flexInput {
+  flex: 1;
+}
+
+/* SectionFieldsForm */
+.formRoot {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.fieldList {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.booleanStack {
+  min-width: 0;
+  flex: 1;
+}
+
+/* ExtractPopover ActionIcon */
+.extractButton {
+  flex-shrink: 0;
+}
+
+/* MetadataSectionCard */
+.sectionBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.sectionActions {
+  flex-shrink: 0;
+}
+
+.editButton {
+  flex-shrink: 0;
+}
+
+/* Drawer body */
+.drawerBody {
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 60px);
+  overflow: hidden;
+}

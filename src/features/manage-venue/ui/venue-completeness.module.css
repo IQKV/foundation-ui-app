@@ -1,0 +1,16 @@
+.icon {
+  flex-shrink: 0;
+}
+
+.label {
+  flex-shrink: 0;
+}
+
+.bar {
+  flex: 1;
+  min-width: 40px;
+}
+
+.count {
+  flex-shrink: 0;
+}

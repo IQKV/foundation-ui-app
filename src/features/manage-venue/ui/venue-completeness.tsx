@@ -16,6 +16,7 @@ import {
 import { IconClipboardCheck } from "@tabler/icons-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { MetadataCompleteness } from "../model";
+import classes from "./venue-completeness.module.css";
 
 /** Green ≥ 80%, orange ≥ 50%, red below — same thresholds as the admin confidence ring. */
 export function completenessColor(percent: number): string {
@@ -72,10 +73,10 @@ export function VenueCompletenessCard({
         <Skeleton height={22} radius="sm" />
       ) : (
         <Group gap="sm" wrap="nowrap">
-          <ThemeIcon size={22} radius="sm" variant="light" color="gray" style={{ flexShrink: 0 }}>
+          <ThemeIcon size={22} radius="sm" variant="light" color="gray" className={classes.icon}>
             <IconClipboardCheck size={12} />
           </ThemeIcon>
-          <Text size="sm" c="dimmed" style={{ flexShrink: 0 }}>
+          <Text size="sm" c="dimmed" className={classes.label}>
             <Trans>Profile completeness</Trans>
           </Text>
           <Progress
@@ -83,10 +84,10 @@ export function VenueCompletenessCard({
             size="xs"
             radius="xl"
             color="gray"
-            style={{ flex: 1, minWidth: 40 }}
+            className={classes.bar}
             aria-label={`${filled}/${total}`}
           />
-          <Text size="xs" c="dimmed" ff="monospace" style={{ flexShrink: 0 }}>
+          <Text size="xs" c="dimmed" ff="monospace" className={classes.count}>
             {filled}/{total}
           </Text>
         </Group>

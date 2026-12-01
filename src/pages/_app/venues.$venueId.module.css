@@ -1,0 +1,175 @@
+/* ── Page wrapper (maxWidth container) ───────────────────────────────────── */
+
+.pageContainer {
+  max-width: 1600px;
+}
+
+/* ── Toolbar width ───────────────────────────────────────────────────────── */
+
+.toolbarGroup {
+  width: 100%;
+}
+
+/* ── Hero paper ──────────────────────────────────────────────────────────── */
+
+.heroPaper {
+  overflow: hidden;
+}
+
+.heroFlex {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Image pane */
+.heroImagePane {
+  position: relative;
+  flex: 1 1 320px;
+  min-width: 0;
+  min-height: 280px;
+}
+
+.heroPlaceholderIcon {
+  position: absolute;
+  inset: 0;
+  opacity: 0.25;
+}
+
+.heroMasterBadge {
+  position: absolute;
+  top: var(--mantine-spacing-sm);
+  right: var(--mantine-spacing-sm);
+}
+
+/* Info pane */
+.heroInfoPane {
+  flex: 2 1 420px;
+  min-width: 0;
+}
+
+.heroLocationLink {
+  flex-shrink: 0;
+}
+
+.heroDescription {
+  white-space: pre-line;
+}
+
+/* Expandable metadata toggle */
+.metaToggle {
+  width: 100%;
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-md);
+}
+
+.metaChevron {
+  transition: transform 200ms ease;
+}
+
+.metaChevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Action button group border */
+.actionButtonGroup {
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-sm);
+  overflow: hidden;
+}
+
+/* ── Dashboard grid ──────────────────────────────────────────────────────── */
+
+.dashGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--mantine-spacing-md);
+}
+
+/* ── VenueMetadataReadOnly ───────────────────────────────────────────────── */
+
+.metaSectionLabel {
+  letter-spacing: 0.07em;
+}
+
+.metaRowLabel {
+  flex-shrink: 0;
+  min-width: 140px;
+}
+
+.metaRowValue {
+  overflow-wrap: anywhere;
+}
+
+/* ── FocusListPlaceholder row ────────────────────────────────────────────── */
+
+.focusRow {
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-sm);
+}
+
+.focusRowBody {
+  flex: 1;
+}
+
+/* ── ColorSwatchPicker ───────────────────────────────────────────────────── */
+
+.swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── NoteEditor ──────────────────────────────────────────────────────────── */
+
+.noteEditorHeader {
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.noteEditorLabel {
+  letter-spacing: 0.08em;
+}
+
+.noteTitleInput {
+  margin-bottom: 4px;
+}
+
+/* ── VenueSmartNotesCard ─────────────────────────────────────────────────── */
+
+.noteLoadingRow {
+  /* conditional border set inline — border-bottom depends on index */
+}
+
+.sortButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mantine-color-dimmed);
+}
+
+.noteRow {
+  /* background and border-radius are dynamic (note color + position) — set inline */
+  padding-left: var(--mantine-spacing-sm);
+  padding-right: var(--mantine-spacing-sm);
+  transition: opacity 150ms;
+}
+
+.noteBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.noteActions {
+  flex-shrink: 0;
+}
+
+.noteAuthorAvatar {
+  cursor: default;
+}
+
+.newNoteButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--mantine-spacing-xs) 0;
+  color: var(--mantine-color-dimmed);
+}
