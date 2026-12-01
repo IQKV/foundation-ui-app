@@ -1,0 +1,13 @@
+.tenantButton {
+  width: 100%;
+}
+
+.tenantCard {
+  cursor: pointer;
+}
+
+.tenantRow {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}

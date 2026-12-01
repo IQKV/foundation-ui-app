@@ -9,6 +9,7 @@ import { TextStyle } from "@tiptap/extension-text-style";
 import { Image } from "@tiptap/extension-image";
 import { useEffect, useRef } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
+import classes from "./rich-content-editor.module.css";
 
 interface RichContentEditorProps {
   value: string | null | undefined;
@@ -76,13 +77,9 @@ export function RichContentEditor({
 
       <RichTextEditor
         editor={editor}
-        style={{
-          border: error
-            ? "1px solid var(--mantine-color-red-6)"
-            : "1px solid var(--mantine-color-gray-3)",
-          borderRadius: "var(--mantine-radius-sm)",
-          opacity: disabled ? 0.6 : 1,
-        }}
+        className={`${classes.editor} ${error ? classes.editorError : ""} ${
+          disabled ? classes.editorDisabled : ""
+        }`}
       >
         <RichTextEditor.Toolbar sticky stickyOffset={60}>
           <RichTextEditor.ControlsGroup>
@@ -121,9 +118,7 @@ export function RichContentEditor({
           </RichTextEditor.ControlsGroup>
         </RichTextEditor.Toolbar>
 
-        <RichTextEditor.Content
-          style={{ minHeight: 280, fontSize: "var(--mantine-font-size-sm)" }}
-        />
+        <RichTextEditor.Content className={classes.content} />
       </RichTextEditor>
 
       {error && (

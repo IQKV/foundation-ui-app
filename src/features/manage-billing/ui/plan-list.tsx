@@ -6,6 +6,7 @@ import { usePlans } from "../model/use-plans";
 import { PlanCard } from "./plan-card";
 import type { Plan } from "@/shared/api";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./plan-list.module.css";
 
 interface PlanListProps {
   currentPlanId?: string;
@@ -38,7 +39,7 @@ export function PlanList({ currentPlanId, onSelect, selectingPlanId, personal }:
           cols={{ base: 1, sm: 2, lg: 3 }}
           spacing="lg"
           data-testid={TestSelectors.PLAN_LIST_LOADING}
-          style={{ width: "100%" }}
+          className={classes.grid}
         >
           {[1, 2, 3].map((i) => (
             <Skeleton key={i} height={400} radius="md" />
@@ -88,7 +89,7 @@ export function PlanList({ currentPlanId, onSelect, selectingPlanId, personal }:
         cols={{ base: 1, sm: 2, lg: 3 }}
         spacing="lg"
         data-testid={TestSelectors.PLAN_LIST}
-        style={{ width: "100%" }}
+        className={classes.grid}
       >
         {displayPlans.map((plan) => (
           <PlanCard

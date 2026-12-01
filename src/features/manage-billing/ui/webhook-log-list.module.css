@@ -1,0 +1,16 @@
+.searchInput {
+  width: 200px;
+}
+
+.statusSelect {
+  width: 140px;
+}
+
+.errorCode {
+  display: inline-block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: help;
+}

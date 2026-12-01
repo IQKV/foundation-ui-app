@@ -22,6 +22,7 @@ import { dayjs } from "@/shared/lib/date-utils";
 import { getWebhookLogStatusColor } from "@/shared/lib/color-utils";
 import { useWebhookLogs } from "../model/use-webhook-logs";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./webhook-log-list.module.css";
 
 const PAGE_SIZE = 10;
 
@@ -103,14 +104,14 @@ export function WebhookLogList() {
               value={search}
               onChange={(e) => handleSearchChange(e.currentTarget.value)}
               size="xs"
-              style={{ width: 200 }}
+              className={classes.searchInput}
             />
             <Select
               data={STATUS_OPTIONS}
               value={status}
               onChange={handleStatusChange}
               size="xs"
-              style={{ width: 140 }}
+              className={classes.statusSelect}
               clearable={false}
             />
           </Group>
@@ -162,17 +163,7 @@ export function WebhookLogList() {
                     <Table.Td data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_ERROR(log.id)}>
                       {log.errorMessage ? (
                         <Tooltip label={log.errorMessage} multiline maw={320} withArrow>
-                          <Code
-                            color="red"
-                            style={{
-                              cursor: "help",
-                              maxWidth: 200,
-                              display: "inline-block",
-                              overflow: "hidden",
-                              textOverflow: "ellipsis",
-                              whiteSpace: "nowrap",
-                            }}
-                          >
+                          <Code color="red" className={classes.errorCode}>
                             {log.errorMessage}
                           </Code>
                         </Tooltip>

@@ -4,6 +4,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { useResetPassword } from "../model/use-reset-password";
 import type { ResetPasswordFormValues } from "../model/use-reset-password";
+import classes from "./reset-password-form.module.css";
 
 interface ResetPasswordFormProps {
   /** The single-use reset token from the URL query parameter. */
@@ -109,7 +110,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
                   to="/forgot-password"
                   size="sm"
                   c="blue.6"
-                  style={{ display: "inline" }}
+                  className={classes.linkInline}
                   data-testid="reset-password-error-new-link"
                 >
                   <Trans>Request a new reset link</Trans>

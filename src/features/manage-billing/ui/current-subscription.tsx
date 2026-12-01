@@ -5,6 +5,7 @@ import { dayjs } from "@/shared/lib/date-utils";
 import { getSubscriptionStatusColor } from "@/shared/lib/color-utils";
 import { useActiveSubscription } from "../model/use-subscription";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./current-subscription.module.css";
 
 interface CurrentSubscriptionProps {
   tenantKey?: string;
@@ -33,7 +34,7 @@ export function CurrentSubscription({ tenantKey, personal }: CurrentSubscription
             <IconCreditCard size={28} />
           </ThemeIcon>
 
-          <Stack gap="xs" style={{ flex: 1 }}>
+          <Stack gap="xs" className={classes.headerStack}>
             <Group justify="space-between">
               <Title order={3}>
                 <Trans>Current Subscription</Trans>
@@ -84,7 +85,7 @@ export function CurrentSubscription({ tenantKey, personal }: CurrentSubscription
           <IconCreditCard size={28} />
         </ThemeIcon>
 
-        <Stack gap="xs" style={{ flex: 1 }}>
+        <Stack gap="xs" className={classes.headerStack}>
           <Group justify="space-between">
             <Title order={3}>
               <Trans>Current Subscription</Trans>

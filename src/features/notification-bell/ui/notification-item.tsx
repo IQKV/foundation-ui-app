@@ -1,7 +1,9 @@
 import { ActionIcon, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { IconTrash } from "@tabler/icons-react";
+import type { CSSProperties } from "react";
 import type { UserNotification } from "@/shared/api";
 import { getNotificationSeverityColor } from "@/shared/lib/color-utils";
+import classes from "./notification-item.module.css";
 
 interface NotificationItemProps {
   notification: UserNotification;
@@ -20,29 +22,17 @@ export function NotificationItem({ notification, onMarkAsRead, onDelete }: Notif
       align="flex-start"
       px="sm"
       py="xs"
-      style={{
-        borderRadius: "var(--mantine-radius-sm)",
-        background: isRead ? "transparent" : "var(--mantine-color-blue-light)",
-        cursor: isRead ? "default" : "pointer",
-      }}
+      className={`${classes.root} ${isRead ? "" : classes.rootUnread}`}
+      style={{ "--dot-color": `var(--mantine-color-${color}-6)` } as CSSProperties}
       onClick={() => {
         if (!isRead) onMarkAsRead(id);
       }}
       data-testid={`notification-item-${id}`}
     >
       {/* Unread dot */}
-      <div
-        style={{
-          width: 8,
-          height: 8,
-          borderRadius: "50%",
-          background: isRead ? "transparent" : `var(--mantine-color-${color}-6)`,
-          flexShrink: 0,
-          marginTop: 6,
-        }}
-      />
+      <div className={`${classes.dot} ${isRead ? "" : classes.dotUnread}`} />
 
-      <Stack gap={2} style={{ flex: 1, minWidth: 0 }}>
+      <Stack gap={2} className={classes.content}>
         <Text size="sm" fw={isRead ? 400 : 600} truncate="end">
           {title}
         </Text>

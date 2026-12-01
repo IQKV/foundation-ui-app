@@ -1,0 +1,28 @@
+.root {
+  border-radius: var(--mantine-radius-sm);
+  background: transparent;
+  cursor: default;
+}
+
+.rootUnread {
+  background: var(--mantine-color-blue-light);
+  cursor: pointer;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.dotUnread {
+  background: var(--dot-color);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}

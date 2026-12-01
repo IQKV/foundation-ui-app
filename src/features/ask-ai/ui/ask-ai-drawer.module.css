@@ -1,0 +1,112 @@
+.suggestionCard {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--mantine-radius-md);
+  border: 1px solid var(--mantine-color-gray-2);
+  background: var(--app-surface-bg);
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    background 120ms ease;
+}
+
+.suggestionCard:hover {
+  border-color: var(--mantine-color-orange-5, #f76707);
+  background: var(--mantine-color-orange-0, #fff4e6);
+}
+
+.suggestionLabel {
+  line-height: 1.4;
+}
+
+.sectionLabel {
+  letter-spacing: 0.06em;
+}
+
+.drawerBody {
+  height: 100%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawerContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+  flex-shrink: 0;
+}
+
+.icon {
+  background: linear-gradient(135deg, #c44b0a 0%, #e8541a 100%);
+  border: 1px solid rgb(255 255 255 / 15%);
+}
+
+.headerTitle {
+  line-height: 1.3;
+}
+
+.welcomeText {
+  line-height: 1.6;
+}
+
+.pendingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  gap: 10px;
+}
+
+.pendingDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e8541a;
+}
+
+.typingDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e8541a;
+}
+
+.sendDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  display: inline-block;
+  margin: 0 1px;
+}
+
+.inputArea {
+  border-top: 1px solid var(--mantine-color-gray-2);
+  flex-shrink: 0;
+  background: var(--app-surface-bg);
+}
+
+.alertMessage {
+  font-size: var(--mantine-font-size-xs);
+}
+
+.textareaInput {
+  border-radius: var(--mantine-radius-md);
+  padding-right: 8px;
+}
+
+.sendButton {
+  border: none;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.sendButtonActive {
+  background: linear-gradient(135deg, #c44b0a 0%, #e8541a 100%);
+}

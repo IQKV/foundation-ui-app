@@ -20,6 +20,7 @@ import { useSession } from "@/processes/session/use-session";
 import { isMultiTenantMode } from "@/app/config";
 import { PlanEntitlement } from "./plan-entitlement";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./entitlements-card.module.css";
 
 export function EntitlementsCard() {
   const { data: entitlements, isLoading, isError, error } = useEntitlements();
@@ -44,7 +45,7 @@ export function EntitlementsCard() {
               <IconUser size={28} />
             </ThemeIcon>
 
-            <Stack gap="xs" style={{ flex: 1 }}>
+            <Stack gap="xs" className={classes.headerStack}>
               <Group justify="space-between">
                 <Title order={3}>
                   <Trans>Personal Workspace</Trans>
@@ -130,7 +131,7 @@ export function EntitlementsCard() {
             <IconUser size={28} />
           </ThemeIcon>
 
-          <Stack gap="xs" style={{ flex: 1 }}>
+          <Stack gap="xs" className={classes.headerStack}>
             <Group justify="space-between">
               <Title order={3}>
                 <Trans>Current Plan</Trans>

@@ -1,0 +1,41 @@
+.icon {
+  flex-shrink: 0;
+}
+
+.iconRed {
+  color: var(--mantine-color-red-6);
+}
+
+.iconGreen {
+  color: var(--mantine-color-green-6);
+}
+
+.iconBlue {
+  color: var(--mantine-color-blue-6);
+}
+
+.trigger {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--mantine-radius-sm);
+  border: 1px solid var(--mantine-color-default-border);
+  background: var(--mantine-color-default);
+}
+
+.triggerInner {
+  min-width: 0;
+}
+
+.triggerLabel {
+  line-height: 1.4;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--mantine-color-dimmed);
+}
+
+.currentItem {
+  opacity: 1;
+  font-weight: 600;
+}

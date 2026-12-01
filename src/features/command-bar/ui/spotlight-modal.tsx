@@ -9,6 +9,7 @@ import { useSession } from "@/processes/session";
 import { isMultiTenantMode } from "@/app/config";
 import { buildNavSections } from "@/shared/ui/app-layout/nav-config";
 import { useCommandBarStore, type CommandBarAction } from "../model/command-bar.store";
+import classes from "./spotlight-modal.module.css";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -37,20 +38,14 @@ function SpotlightRow({ item, isActive, index, onSelect, onHover, itemRef }: Spo
       initial={{ opacity: 0, x: -6 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: index * 0.03, duration: 0.15 }}
-      style={{ position: "relative" }}
+      className={classes.rowWrapper}
     >
       {/* Sliding active highlight — shared layoutId so it animates between rows */}
       {isActive && (
         <motion.div
           layoutId="spotlight-active"
           transition={{ type: "spring", stiffness: 400, damping: 32 }}
-          style={{
-            position: "absolute",
-            inset: 0,
-            borderRadius: "var(--mantine-radius-sm)",
-            background: "var(--mantine-color-gray-1)",
-            zIndex: 0,
-          }}
+          className={classes.activeHighlight}
         />
       )}
       <UnstyledButton
@@ -58,24 +53,10 @@ function SpotlightRow({ item, isActive, index, onSelect, onHover, itemRef }: Spo
         onClick={onSelect}
         onMouseEnter={onHover}
         data-testid="spotlight-row"
-        style={{
-          position: "relative",
-          zIndex: 1,
-          display: "flex",
-          alignItems: "center",
-          gap: 10,
-          width: "100%",
-          padding: "8px 16px",
-          borderRadius: "var(--mantine-radius-sm)",
-          cursor: "pointer",
-        }}
+        className={classes.row}
       >
-        {item.icon && (
-          <Box style={{ width: 20, flexShrink: 0, color: "var(--mantine-color-gray-6)" }}>
-            {item.icon}
-          </Box>
-        )}
-        <Box style={{ flex: 1, minWidth: 0 }}>
+        {item.icon && <Box className={classes.rowIcon}>{item.icon}</Box>}
+        <Box className={classes.rowContent}>
           <Text size="sm" fw={isActive ? 500 : 400} truncate>
             {item.label}
           </Text>
@@ -102,7 +83,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
       px="md"
       pt="sm"
       pb={4}
-      style={{ letterSpacing: "0.06em" }}
+      className={classes.sectionLabel}
     >
       {children}
     </Text>
@@ -211,10 +192,7 @@ export function SpotlightModal() {
       size={520}
       overlayProps={{ backgroundOpacity: 0.25, blur: 2 }}
       transitionProps={{ transition: "fade", duration: 120 }}
-      styles={{
-        content: { overflow: "hidden" },
-        body: { padding: 0 },
-      }}
+      classNames={{ content: classes.modalContent, body: classes.modalBody }}
       data-testid="spotlight-modal"
     >
       <motion.div
@@ -223,9 +201,13 @@ export function SpotlightModal() {
         transition={{ type: "spring", stiffness: 420, damping: 30 }}
       >
         {/* Search input */}
-        <Box px="md" py="sm" style={{ borderBottom: "1px solid var(--mantine-color-gray-2)" }}>
+        <Box px="md" py="sm" className={classes.searchBar}>
           <Group gap="xs">
-            <IconSearch size={16} color="var(--mantine-color-gray-5)" style={{ flexShrink: 0 }} />
+            <IconSearch
+              size={16}
+              color="var(--mantine-color-gray-5)"
+              className={classes.searchIcon}
+            />
             <TextInput
               ref={inputRef}
               variant="unstyled"
@@ -234,7 +216,7 @@ export function SpotlightModal() {
               value={query}
               onChange={(e) => setQuery(e.currentTarget.value)}
               onKeyDown={handleKeyDown}
-              styles={{ input: { fontSize: "var(--mantine-font-size-sm)", padding: 0 } }}
+              classNames={{ input: classes.searchInput }}
               data-testid="spotlight-input"
             />
             <Text size="xs" c="dimmed">
@@ -244,7 +226,7 @@ export function SpotlightModal() {
         </Box>
 
         {/* Results */}
-        <Box style={{ maxHeight: 400, overflowY: "auto" }} py="xs">
+        <Box className={classes.results} py="xs">
           {allItems.length === 0 && (
             <motion.div
               initial={{ opacity: 0 }}
@@ -307,7 +289,7 @@ export function SpotlightModal() {
         </Box>
 
         {/* Footer */}
-        <Box px="md" py="xs" style={{ borderTop: "1px solid var(--mantine-color-gray-2)" }}>
+        <Box px="md" py="xs" className={classes.footer}>
           <Group gap="lg">
             <Group gap={4}>
               <IconCornerDownLeft size={12} color="var(--mantine-color-gray-5)" />

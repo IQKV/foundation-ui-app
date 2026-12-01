@@ -1,6 +1,7 @@
 import { ActionIcon, Box, Code, CopyButton, Group, Stack, Text, Tooltip } from "@mantine/core";
 import { IconCheck, IconCopy, IconFlask } from "@tabler/icons-react";
 import { Trans } from "@lingui/react/macro";
+import classes from "./demo-credentials-hint.module.css";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -18,19 +19,11 @@ interface CopyRowProps {
 function CopyRow({ label, value, testId }: CopyRowProps) {
   return (
     <Group justify="space-between" gap="xs" wrap="nowrap">
-      <Box style={{ minWidth: 0 }}>
+      <Box className={classes.copyValueBox}>
         <Text size="xs" c="dimmed" mb={2}>
           {label}
         </Text>
-        <Code
-          style={{
-            fontSize: "0.75rem",
-            wordBreak: "break-all",
-            background: "transparent",
-            padding: 0,
-          }}
-          data-testid={testId}
-        >
+        <Code className={classes.code} data-testid={testId}>
           {value}
         </Code>
       </Box>
@@ -45,7 +38,7 @@ function CopyRow({ label, value, testId }: CopyRowProps) {
               onClick={copy}
               aria-label={copied ? String("Copied") : String("Copy " + label)}
               data-testid={`${testId}-copy-btn`}
-              style={{ flexShrink: 0 }}
+              className={classes.copyButton}
             >
               {copied ? <IconCheck size={13} /> : <IconCopy size={13} />}
             </ActionIcon>
@@ -68,11 +61,7 @@ export function DemoCredentialsHint() {
   return (
     <Box
       p="sm"
-      style={(theme) => ({
-        borderRadius: theme.radius.md,
-        border: `1px solid ${theme.colors.violet[4]}`,
-        background: `color-mix(in srgb, ${theme.colors.violet[6]} 8%, transparent)`,
-      })}
+      className={classes.hint}
       data-testid="demo-credentials-hint"
       role="note"
       aria-label="Demo credentials"
@@ -81,7 +70,7 @@ export function DemoCredentialsHint() {
         {/* Header */}
         <Group gap={6}>
           <IconFlask size={14} color="var(--mantine-color-violet-5)" aria-hidden="true" />
-          <Text size="xs" fw={600} c="violet.4" style={{ letterSpacing: "0.04em" }}>
+          <Text size="xs" fw={600} c="violet.4" className={classes.hintTitle}>
             <Trans>Demo environment</Trans>
           </Text>
         </Group>

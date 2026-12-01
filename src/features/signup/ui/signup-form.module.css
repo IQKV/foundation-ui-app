@@ -1,0 +1,7 @@
+.nameRow {
+  flex-direction: row;
+}
+
+.nameField {
+  flex: 1;
+}

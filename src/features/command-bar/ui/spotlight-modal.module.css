@@ -1,0 +1,68 @@
+.rowWrapper {
+  position: relative;
+}
+
+.activeHighlight {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--mantine-radius-sm);
+  background: var(--mantine-color-gray-1);
+  z-index: 0;
+}
+
+.row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 16px;
+  border-radius: var(--mantine-radius-sm);
+  cursor: pointer;
+}
+
+.rowIcon {
+  width: 20px;
+  flex-shrink: 0;
+  color: var(--mantine-color-gray-6);
+}
+
+.rowContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.sectionLabel {
+  letter-spacing: 0.06em;
+}
+
+.modalContent {
+  overflow: hidden;
+}
+
+.modalBody {
+  padding: 0;
+}
+
+.searchBar {
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+}
+
+.searchIcon {
+  flex-shrink: 0;
+}
+
+.searchInput {
+  font-size: var(--mantine-font-size-sm);
+  padding: 0;
+}
+
+.results {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.footer {
+  border-top: 1px solid var(--mantine-color-gray-2);
+}

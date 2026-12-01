@@ -18,6 +18,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { EMPTY_TRANSLATION } from "../model";
 import type { PageFormValues } from "../model";
 import { RichContentEditor } from "./rich-content-editor";
+import classes from "./page-translation-fields.module.css";
 
 interface LocaleOption {
   value: string;
@@ -45,10 +46,7 @@ function SeoSection({
 
   return (
     <Box>
-      <UnstyledButton
-        onClick={toggle}
-        style={{ display: "flex", alignItems: "center", gap: 4, marginBottom: 4 }}
-      >
+      <UnstyledButton onClick={toggle} className={classes.seoToggle}>
         <Text size="xs" c="dimmed" fw={500}>
           <Trans>SEO fields</Trans>
         </Text>
@@ -159,17 +157,13 @@ export function PageTranslationFields({
           <Box
             key={index}
             p="md"
-            style={{
-              border: `1px solid ${isDefault ? "var(--mantine-color-blue-3)" : "var(--mantine-color-gray-2)"}`,
-              borderRadius: "var(--mantine-radius-sm)",
-              background: isDefault ? "var(--mantine-color-blue-0)" : undefined,
-            }}
+            className={`${classes.localeBox} ${isDefault ? classes.localeBoxDefault : ""}`}
           >
             <Stack gap="sm">
               <Group justify="space-between" align="flex-start">
                 <Select
                   size="xs"
-                  style={{ width: 260 }}
+                  className={classes.localeSelect}
                   data={localeOptions}
                   disabled={isDefault || disabled}
                   description={isDefault ? t`Default locale — required` : t`Optional translation`}
