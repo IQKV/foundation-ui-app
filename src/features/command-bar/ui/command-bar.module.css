@@ -10,7 +10,7 @@
 }
 
 .group {
-  height: 44px;
+  height: 48px;
   border-radius: var(--mantine-radius-md);
   background: var(--app-surface-bg);
   border: 1px solid var(--app-card-border);
@@ -24,9 +24,9 @@
 .searchZone {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding-inline: 16px;
+  gap: 10px;
+  height: 48px;
+  padding-inline: 22px;
   cursor: pointer;
   border-right: 1px solid var(--mantine-color-default-border);
   transition: background 100ms ease;
@@ -40,9 +40,9 @@
 .askAiZone {
   display: flex;
   align-items: center;
-  gap: 6px;
-  height: 44px;
-  padding-inline: 14px;
+  gap: 8px;
+  height: 48px;
+  padding-inline: 20px;
   cursor: pointer;
   transition: background 100ms ease;
   background: transparent;

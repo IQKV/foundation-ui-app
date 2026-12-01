@@ -80,9 +80,9 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
       fw={600}
       c="dimmed"
       tt="uppercase"
-      px="md"
-      pt="sm"
-      pb={4}
+      px="lg"
+      pt="md"
+      pb={6}
       className={classes.sectionLabel}
     >
       {children}
@@ -201,8 +201,8 @@ export function SpotlightModal() {
         transition={{ type: "spring", stiffness: 420, damping: 30 }}
       >
         {/* Search input */}
-        <Box px="md" py="sm" className={classes.searchBar}>
-          <Group gap="xs">
+        <Box px="lg" py="md" className={classes.searchBar}>
+          <Group gap="sm">
             <IconSearch
               size={16}
               color="var(--mantine-color-gray-5)"
@@ -226,7 +226,7 @@ export function SpotlightModal() {
         </Box>
 
         {/* Results */}
-        <Box className={classes.results} py="xs">
+        <Box className={classes.results} py="sm">
           {allItems.length === 0 && (
             <motion.div
               initial={{ opacity: 0 }}
@@ -289,7 +289,7 @@ export function SpotlightModal() {
         </Box>
 
         {/* Footer */}
-        <Box px="md" py="xs" className={classes.footer}>
+        <Box px="lg" py="sm" className={classes.footer}>
           <Group gap="lg">
             <Group gap={4}>
               <IconCornerDownLeft size={12} color="var(--mantine-color-gray-5)" />
