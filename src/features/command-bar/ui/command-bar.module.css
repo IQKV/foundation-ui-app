@@ -11,14 +11,23 @@
 
 .group {
   height: 48px;
-  border-radius: var(--mantine-radius-md);
-  background: var(--app-surface-bg);
+  padding-inline: 8px;
+  border-radius: var(--mantine-radius-xl);
+  background: color-mix(in srgb, var(--app-surface-bg) 84%, transparent);
   border: 1px solid var(--app-card-border);
   box-shadow:
-    0 4px 16px rgb(17 28 43 / 12%),
-    0 1px 3px rgb(17 28 43 / 8%);
+    0 16px 40px rgb(17 28 43 / 16%),
+    0 4px 12px rgb(17 28 43 / 9%),
+    0 1px 3px rgb(17 28 43 / 6%);
+  backdrop-filter: blur(18px) saturate(1.25);
   overflow: hidden;
   user-select: none;
+}
+
+@media (width <= 480px) {
+  .group {
+    padding-inline: 4px;
+  }
 }
 
 .searchZone {
@@ -29,7 +38,7 @@
   padding-inline: 22px;
   cursor: pointer;
   border-right: 1px solid var(--mantine-color-default-border);
-  transition: background 100ms ease;
+  transition: background 140ms ease;
   background: transparent;
 }
 
@@ -44,7 +53,7 @@
   height: 48px;
   padding-inline: 20px;
   cursor: pointer;
-  transition: background 100ms ease;
+  transition: background 140ms ease;
   background: transparent;
 }
 
@@ -62,6 +71,9 @@
 
 .kbd {
   line-height: 1.6;
+  background: var(--mantine-color-default);
+  border-color: var(--mantine-color-default-border);
+  box-shadow: 0 1px 2px rgb(17 28 43 / 10%);
 }
 
 .aiIcon {
