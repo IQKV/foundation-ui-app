@@ -1,0 +1,38 @@
+.newChatButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 16px;
+  border-radius: var(--mantine-radius-md);
+  border: 1.5px solid #3d4f63;
+  background: #f1f3f6;
+  color: #243345;
+  font-weight: 600;
+  font-size: var(--mantine-font-size-sm);
+  box-shadow: 3px 3px 0 #3d4f63;
+  cursor: pointer;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease;
+  user-select: none;
+}
+
+.newChatButton:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #3d4f63;
+}
+
+.sessionCard {
+  overflow: hidden;
+}
+
+.sessionButton {
+  display: block;
+}
+
+.sessionBody {
+  flex: 1;
+  min-width: 0;
+}

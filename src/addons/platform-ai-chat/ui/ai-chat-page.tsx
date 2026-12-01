@@ -3,6 +3,7 @@ import { Group, Paper, Text, Stack } from "@mantine/core";
 import { Trans } from "@lingui/react/macro";
 import { SessionsPanel } from "./sessions-panel";
 import { ChatWindow } from "./chat-window";
+import classes from "./ai-chat-page.module.css";
 
 export function AiChatPage() {
   const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
@@ -12,23 +13,9 @@ export function AiChatPage() {
       <Text fw={700} size="xl">
         <Trans>AI Chat</Trans>
       </Text>
-      <Group align="flex-start" gap="md" style={{ minHeight: "calc(100vh - 300px)" }}>
+      <Group align="flex-start" gap="md" className={classes.chatRow}>
         <SessionsPanel selectedSessionId={selectedSessionId} onSelect={setSelectedSessionId} />
-        <Paper
-          withBorder
-          radius="lg"
-          style={{
-            flex: 1,
-            minWidth: 0,
-            display: "flex",
-            flexDirection: "column",
-            height: "calc(100vh - 300px)",
-            overflow: "hidden",
-            background:
-              "radial-gradient(ellipse 120% 100% at 50% 50%, #f1f3f6 0%, #e4e8ef 60%, #d0d6e2 100%)",
-            boxShadow: "4px 4px 0px #8896aa",
-          }}
-        >
+        <Paper withBorder radius="lg" className={classes.chatPanel}>
           <ChatWindow
             sessionId={selectedSessionId}
             onSessionCreated={(id) => setSelectedSessionId(id)}

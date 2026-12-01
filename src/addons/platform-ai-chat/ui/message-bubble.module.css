@@ -1,0 +1,91 @@
+.markdown {
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.6;
+}
+
+.mdParagraph {
+  margin: 0 0 0.5em;
+}
+
+.mdPre {
+  background: rgb(0 0 0 / 8%);
+  border-radius: 6px;
+  padding: 0.6em 0.8em;
+  overflow-x: auto;
+  font-size: 0.85em;
+  margin: 0.5em 0;
+}
+
+.mdCodeInline {
+  background: rgb(0 0 0 / 8%);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+  font-size: 0.88em;
+  font-family: var(--mantine-font-family-monospace);
+}
+
+.mdStrong {
+  font-weight: 600;
+}
+
+.mdList {
+  margin: 0.25em 0;
+  padding-left: 1.4em;
+}
+
+.mdListItem {
+  margin-bottom: 0.2em;
+}
+
+.mdH1 {
+  font-weight: 700;
+  font-size: 1.05em;
+  margin: 0.4em 0 0.2em;
+}
+
+.mdH2 {
+  font-weight: 600;
+  font-size: 1em;
+  margin: 0.4em 0 0.2em;
+}
+
+.mdH3 {
+  font-weight: 600;
+  margin: 0.3em 0 0.1em;
+}
+
+.mdBlockquote {
+  border-left: 3px solid rgb(0 0 0 / 20%);
+  padding-left: 0.8em;
+  margin: 0.4em 0;
+  opacity: 0.8;
+}
+
+.mdHr {
+  border: none;
+  border-top: 1px solid rgb(0 0 0 / 15%);
+  margin: 0.6em 0;
+}
+
+.userBubble {
+  border-bottom-right-radius: 4px;
+}
+
+.userText {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.assistantAvatar {
+  margin-top: 8px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.assistantBubble {
+  border-bottom-left-radius: 4px;
+}
