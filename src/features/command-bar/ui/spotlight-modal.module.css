@@ -2,6 +2,10 @@
   position: relative;
 }
 
+.rowWrapper + .rowWrapper {
+  margin-top: 2px;
+}
+
 .activeHighlight {
   position: absolute;
   inset: 0;
@@ -15,9 +19,9 @@
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
-  padding: 8px 16px;
+  padding: 10px 20px;
   border-radius: var(--mantine-radius-md);
   cursor: pointer;
 }
