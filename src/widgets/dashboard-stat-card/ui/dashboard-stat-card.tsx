@@ -9,7 +9,7 @@ export interface DashboardStatCardProps {
 
 export function DashboardStatCard({ icon, color, value, label }: DashboardStatCardProps) {
   return (
-    <Card withBorder radius="md" p="lg">
+    <Card p="lg">
       <Group justify="space-between" mb="md">
         <ThemeIcon size="lg" radius="md" variant="light" color={color}>
           {icon}
