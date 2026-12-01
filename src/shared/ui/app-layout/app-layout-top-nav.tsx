@@ -15,6 +15,7 @@ import { AppTopNavBar } from "./app-top-nav-bar";
 import { AppSubNavBar } from "./app-sub-nav-bar";
 import { AskAiDrawer } from "@/features/ask-ai";
 import { CommandBar } from "@/features/command-bar";
+import classes from "./app-layout-top-nav.module.css";
 
 interface AppLayoutTopNavProps {
   children: React.ReactNode;
@@ -22,17 +23,7 @@ interface AppLayoutTopNavProps {
 
 export function AppLayoutTopNav({ children }: AppLayoutTopNavProps) {
   return (
-    <AppShell
-      header={{ height: 52 }}
-      styles={{
-        main: {
-          paddingTop: "calc(var(--app-shell-header-height, 0px) + 0px)",
-          paddingLeft: 0,
-          paddingRight: 0,
-          paddingBottom: 0,
-        },
-      }}
-    >
+    <AppShell header={{ height: 52 }} classNames={{ main: classes.main }}>
       <AppShell.Header>
         <AppTopNavBar />
       </AppShell.Header>

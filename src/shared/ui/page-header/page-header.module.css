@@ -1,0 +1,25 @@
+/* Title row — bottom border removed when a toolbar row is present */
+.titleRow {
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+}
+
+.titleRowWithToolbar {
+  border-bottom: none;
+}
+
+.breadcrumbSeparator {
+  color: var(--mantine-color-gray-4);
+  font-size: 13px;
+}
+
+.crumbLink {
+  text-decoration: none;
+}
+
+.crumbLink:hover {
+  color: var(--mantine-color-blue-6);
+}
+
+.toolbarRow {
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+}

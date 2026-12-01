@@ -44,64 +44,31 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   return (
     <>
-      <Group align="stretch" gap={0} style={{ minHeight: "100vh" }} data-testid="app-layout">
+      <Group align="stretch" gap={0} className={classes.root} data-testid="app-layout">
         {/* ── Left column: full-height dark sidebar ──────────────────────── */}
         <Box
           component="nav"
           data-testid="app-nav"
           className={`${classes.sidebar} ${opened ? classes.sidebarOpen : ""}`}
-          style={{
-            width: 220,
-            flexShrink: 0,
-            display: "flex",
-            flexDirection: "column",
-            background: "var(--app-sidebar-bg)",
-            boxShadow: "var(--app-sidebar-shadow)",
-            minHeight: "100vh",
-            position: "sticky",
-            top: 0,
-            zIndex: 200,
-            alignSelf: "flex-start",
-          }}
         >
           {/* Logo zone — pinned at the top, non-scrolling */}
           <AppNavLogo opened={opened} onToggle={toggle} />
 
           {/* Nav items — scrollable */}
-          <ScrollArea style={{ flex: 1 }} type="scroll">
+          <ScrollArea className={classes.navScroll} type="scroll">
             <AppNav />
           </ScrollArea>
         </Box>
 
         {/* ── Right column: toolbar + page content ───────────────────────── */}
-        <Box
-          style={{
-            flex: 1,
-            minWidth: 0,
-            display: "flex",
-            flexDirection: "column",
-            background: "var(--app-shell-bg)",
-          }}
-        >
+        <Box className={classes.contentColumn}>
           {/* Toolbar — sticks to the top of the right column only */}
-          <Box
-            component="header"
-            data-testid="app-header-bar"
-            style={{
-              height: 52,
-              flexShrink: 0,
-              background: "var(--app-header-bg)",
-              boxShadow: "var(--app-header-shadow)",
-              position: "sticky",
-              top: 0,
-              zIndex: 100,
-            }}
-          >
+          <Box component="header" data-testid="app-header-bar" className={classes.headerBar}>
             <AppHeader opened={opened} onToggle={toggle} />
           </Box>
 
           {/* Page content */}
-          <Box component="main" p="md" style={{ flex: 1 }}>
+          <Box component="main" p="md" className={classes.mainContent}>
             {children}
           </Box>
         </Box>

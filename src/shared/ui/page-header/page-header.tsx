@@ -1,6 +1,7 @@
 import { Group, Title, Breadcrumbs, Anchor, Text, Stack } from "@mantine/core";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import classes from "./page-header.module.css";
 
 export interface BreadcrumbItem {
   label: ReactNode;
@@ -25,9 +26,7 @@ export function PageHeader({ title, breadcrumbs, toolbar, rightSection }: PageHe
         justify="space-between"
         align="center"
         py="md"
-        style={{
-          borderBottom: toolbar ? "none" : "1px solid var(--mantine-color-gray-2)",
-        }}
+        className={toolbar ? classes.titleRowWithToolbar : classes.titleRow}
       >
         <Group align="center" gap="md">
           <Title order={2} fw={700} size="h3">
@@ -40,9 +39,7 @@ export function PageHeader({ title, breadcrumbs, toolbar, rightSection }: PageHe
           <Breadcrumbs
             separator="/"
             separatorMargin={6}
-            styles={{
-              separator: { color: "var(--mantine-color-gray-4)", fontSize: 13 },
-            }}
+            classNames={{ separator: classes.breadcrumbSeparator }}
           >
             {breadcrumbs.map((crumb, i) =>
               crumb.to ? (
@@ -52,8 +49,7 @@ export function PageHeader({ title, breadcrumbs, toolbar, rightSection }: PageHe
                   to={crumb.to}
                   size="sm"
                   c="dimmed"
-                  style={{ textDecoration: "none" }}
-                  styles={{ root: { "&:hover": { color: "var(--mantine-color-blue-6)" } } }}
+                  className={classes.crumbLink}
                 >
                   {crumb.label}
                 </Anchor>
@@ -69,7 +65,7 @@ export function PageHeader({ title, breadcrumbs, toolbar, rightSection }: PageHe
 
       {/* Optional toolbar row */}
       {toolbar && (
-        <Group py="sm" style={{ borderBottom: "1px solid var(--mantine-color-gray-2)" }}>
+        <Group py="sm" className={classes.toolbarRow}>
           {toolbar}
         </Group>
       )}

@@ -1,0 +1,28 @@
+/* ── Level-2 horizontal bar (active section items only) ──────────────────── */
+
+.root {
+  height: 44px;
+  position: sticky;
+  top: 52px;
+  z-index: 100;
+  background: var(--app-subnav-bg);
+  border-bottom: 1px solid var(--app-subnav-border);
+
+  /* Override nav-item CSS vars so they flip to dark text in light mode
+     while keeping white text in dark mode. light-dark() resolves based
+     on the Mantine-set color-scheme on the root element. */
+  --app-nav-text: light-dark(rgb(30 36 51 / 70%), rgb(255 255 255 / 65%));
+  --app-nav-text-active: light-dark(#1e2433, #fff);
+  --app-nav-icon: light-dark(rgb(30 36 51 / 50%), rgb(255 255 255 / 45%));
+  --app-nav-icon-active: light-dark(#1e2433, #fff);
+  --app-nav-hover-bg: light-dark(rgb(30 36 51 / 7%), rgb(255 255 255 / 7%));
+  --app-nav-active-bg: light-dark(rgb(59 78 240 / 12%), rgb(59 78 240 / 75%));
+}
+
+.items {
+  overflow-x: auto;
+}
+
+.item {
+  flex-shrink: 0;
+}

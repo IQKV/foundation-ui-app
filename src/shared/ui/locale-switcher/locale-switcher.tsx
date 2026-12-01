@@ -9,6 +9,7 @@ import {
   localeToNameMap,
   type SupportedLocales,
 } from "@/shared/locales";
+import classes from "./locale-switcher.module.css";
 
 /**
  * Language switcher menu.
@@ -50,7 +51,7 @@ export function LocaleSwitcher() {
             aria-label={t`Select language`}
             data-testid="locale-switcher"
           >
-            <Text size="sm" lh={1} style={{ lineHeight: 1 }}>
+            <Text size="sm" lh={1} className={classes.flag}>
               {activeFlag}
             </Text>
           </ActionIcon>

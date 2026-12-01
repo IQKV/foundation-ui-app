@@ -1,0 +1,34 @@
+/* Logo icon box + name + tagline (always white text; caller owns background) */
+.root {
+  cursor: default;
+}
+
+.mark {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--mantine-radius-sm);
+  background: var(--mantine-color-blue-6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgb(59 78 240 / 45%);
+}
+
+.textStack {
+  line-height: 1;
+}
+
+.name {
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.tagline {
+  color: rgb(255 255 255 / 40%);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.6rem;
+  line-height: 1.4;
+}

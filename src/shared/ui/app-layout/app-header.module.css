@@ -1,0 +1,6 @@
+/* Circular avatar trigger inside the header user menu */
+.userMenuButton {
+  cursor: pointer;
+  border-radius: 50%;
+  line-height: 0;
+}

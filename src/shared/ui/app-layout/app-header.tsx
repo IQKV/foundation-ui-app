@@ -14,6 +14,7 @@ import { useQuery } from "@tanstack/react-query";
 import { iamApi } from "@/shared/api";
 import { Button } from "@mantine/core";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./app-header.module.css";
 
 interface AppHeaderProps {
   opened: boolean;
@@ -43,7 +44,7 @@ function AppHeaderUserMenu() {
     <Menu shadow="md" width={200} position="bottom-end">
       <Menu.Target>
         <UnstyledButton
-          style={{ cursor: "pointer", borderRadius: "50%", lineHeight: 0 }}
+          className={classes.userMenuButton}
           data-testid="header-user-menu-button"
           aria-label={displayName ? displayName : t`User menu`}
         >

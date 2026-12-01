@@ -1,0 +1,4 @@
+/* Top-nav layout main content area */
+.main {
+  padding: calc(var(--app-shell-header-height, 0px) + 0px) 0 0;
+}

@@ -1,0 +1,24 @@
+/* Uppercase section label styled for the dark sidebar */
+.sectionLabel {
+  color: var(--app-nav-section-label);
+  user-select: none;
+  font-size: 0.625rem;
+}
+
+.searchInput {
+  background: var(--app-nav-search-bg);
+  border: 1px solid var(--app-nav-search-border);
+  color: var(--app-nav-search-text);
+}
+
+.searchInput::placeholder {
+  color: var(--app-nav-search-placeholder);
+}
+
+.noResults {
+  color: var(--app-nav-section-label);
+}
+
+.divider {
+  border-color: var(--app-nav-divider);
+}

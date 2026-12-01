@@ -1,5 +1,6 @@
 import { Group, Text, Box, Burger } from "@mantine/core";
 import { NavBrandMark } from "./nav-brand-mark";
+import classes from "./app-nav-logo.module.css";
 
 interface AppNavLogoProps {
   opened: boolean;
@@ -15,17 +16,7 @@ interface AppNavLogoProps {
  */
 export function AppNavLogo({ opened, onToggle }: AppNavLogoProps) {
   return (
-    <Group
-      h={52}
-      px="md"
-      gap="xs"
-      style={{
-        background: "var(--app-sidebar-logo-bg)",
-        borderBottom: "1px solid var(--app-sidebar-border)",
-        flexShrink: 0,
-      }}
-      data-testid="app-nav-logo"
-    >
+    <Group h={52} px="md" gap="xs" className={classes.root} data-testid="app-nav-logo">
       {/* Mobile hamburger — only visible below sm breakpoint */}
       <Burger
         opened={opened}

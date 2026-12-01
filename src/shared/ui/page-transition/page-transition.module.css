@@ -1,0 +1,6 @@
+/* Never collapse and don't create an unwanted scroll container — the parent
+   Box controls layout. */
+.root {
+  width: 100%;
+  will-change: opacity, transform;
+}

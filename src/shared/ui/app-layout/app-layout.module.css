@@ -5,13 +5,29 @@
  * Mobile (< 768px): sidebar becomes a fixed overlay that slides in from the left.
  */
 
+/* ── Layout root ─────────────────────────────────────────────────────────── */
+
+.root {
+  min-height: 100vh;
+}
+
 /* ── Sidebar ─────────────────────────────────────────────────────────────── */
 
 .sidebar {
-  /* desktop: handled by inline styles */
+  width: 220px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--app-sidebar-bg);
+  box-shadow: var(--app-sidebar-shadow);
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  align-self: flex-start;
 }
 
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .sidebar {
     position: fixed !important;
     top: 0;
@@ -26,13 +42,43 @@
   }
 }
 
+/* ── Sidebar scroll region ───────────────────────────────────────────────── */
+
+.navScroll {
+  flex: 1;
+}
+
+/* ── Right column: toolbar + page content ────────────────────────────────── */
+
+.contentColumn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--app-shell-bg);
+}
+
+.headerBar {
+  height: 52px;
+  flex-shrink: 0;
+  background: var(--app-header-bg);
+  box-shadow: var(--app-header-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.mainContent {
+  flex: 1;
+}
+
 /* ── Mobile backdrop ─────────────────────────────────────────────────────── */
 
 .backdrop {
   display: none;
 }
 
-@media (max-width: 767px) {
+@media (width <= 767px) {
   .backdrop {
     display: block;
     position: fixed;
