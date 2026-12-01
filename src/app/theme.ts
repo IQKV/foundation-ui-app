@@ -68,12 +68,13 @@ export const theme = createTheme({
     xl: "1.25rem",
   },
 
+  // Tailwind-like scale — one notch softer than before so surfaces read rounded.
   radius: {
-    xs: "2px",
-    sm: "4px",
-    md: "6px",
-    lg: "8px",
-    xl: "12px",
+    xs: "4px",
+    sm: "6px",
+    md: "8px",
+    lg: "12px",
+    xl: "16px",
   },
   defaultRadius: "sm",
 
@@ -83,6 +84,15 @@ export const theme = createTheme({
     md: "1rem",
     lg: "1.5rem",
     xl: "2rem",
+  },
+
+  // Soft, layered shadows (tailwind-style) — diffuse and low-opacity.
+  shadows: {
+    xs: "0 1px 2px 0 rgb(17 28 43 / 0.04)",
+    sm: "0 1px 3px 0 rgb(17 28 43 / 0.06), 0 1px 2px -1px rgb(17 28 43 / 0.04)",
+    md: "0 4px 6px -1px rgb(17 28 43 / 0.06), 0 2px 4px -2px rgb(17 28 43 / 0.05)",
+    lg: "0 10px 15px -3px rgb(17 28 43 / 0.07), 0 4px 6px -4px rgb(17 28 43 / 0.05)",
+    xl: "0 20px 25px -5px rgb(17 28 43 / 0.08), 0 8px 10px -6px rgb(17 28 43 / 0.05)",
   },
 
   components: {
@@ -98,7 +108,7 @@ export const theme = createTheme({
     },
     ActionIcon: { defaultProps: { radius: "sm" } },
     Modal: {
-      defaultProps: { radius: "md", shadow: "lg" },
+      defaultProps: { radius: "lg", shadow: "lg" },
       styles: { header: { fontWeight: 600 } },
     },
     Menu: {
@@ -119,7 +129,7 @@ export const theme = createTheme({
       },
     },
     Paper: {
-      defaultProps: { radius: "md" },
+      defaultProps: { radius: "lg" },
       styles: {
         root: {
           boxShadow: "var(--mantine-shadow-xs)",
@@ -128,11 +138,12 @@ export const theme = createTheme({
       },
     },
     Card: {
-      defaultProps: { radius: "md" },
+      defaultProps: { radius: "lg" },
       styles: {
         root: {
-          boxShadow: "var(--mantine-shadow-xs)",
+          boxShadow: "var(--mantine-shadow-sm)",
           backgroundColor: "var(--app-surface-bg)",
+          border: "1px solid var(--app-card-border)",
         },
       },
     },
@@ -196,6 +207,7 @@ export const cssVariablesResolver: CSSVariablesResolver = () => ({
     "--app-shell-bg": "#f4f6f9",
     "--app-header-bg": "#ffffff",
     "--app-surface-bg": "#ffffff",
+    "--app-card-border": "#e4e8ef",
     "--app-header-shadow": "0 1px 0 #e4e8ef, 0 2px 8px rgba(17,28,43,0.06)",
     // Subnav — light gray bar (inverse of dark topbar)
     "--app-subnav-bg": "#e9ecf0",
@@ -205,6 +217,7 @@ export const cssVariablesResolver: CSSVariablesResolver = () => ({
     "--app-shell-bg": "#0f1621",
     "--app-header-bg": "#151d2b",
     "--app-surface-bg": "#1a2436",
+    "--app-card-border": "rgba(255,255,255,0.08)",
     "--app-header-shadow": "0 1px 0 rgba(255,255,255,0.06), 0 2px 8px rgba(0,0,0,0.3)",
     // Subnav — dark tone slightly lighter than topbar
     "--app-subnav-bg": "#151e30",
