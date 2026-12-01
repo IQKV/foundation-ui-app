@@ -293,7 +293,12 @@ export function AskAiDrawer() {
                       key={i}
                       style={{ width: 7, height: 7, borderRadius: "50%", background: "#e8541a" }}
                       animate={{ opacity: [0.25, 1, 0.25], y: [0, -5, 0] }}
-                      transition={{ duration: 1, repeat: Infinity, delay: i * 0.2, ease: "easeInOut" }}
+                      transition={{
+                        duration: 1,
+                        repeat: Infinity,
+                        delay: i * 0.2,
+                        ease: "easeInOut",
+                      }}
                     />
                   ))}
                 </Group>
