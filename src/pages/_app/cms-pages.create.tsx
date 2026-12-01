@@ -33,6 +33,7 @@ import {
 } from "@/features/page-admin";
 import type { PageFormValues } from "@/features/page-admin";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./cms-pages.create.module.css";
 
 export const Route = createFileRoute("/_app/cms-pages/create")({
   component: CreateCmsPagePage,
@@ -138,9 +139,9 @@ function CreateCmsPagePage() {
       />
 
       <form onSubmit={handleSubmit} data-testid={TestSelectors.CMS_PAGE_CREATE_FORM}>
-        <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md" style={{ alignItems: "start" }}>
+        <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md" className={classes.formGrid}>
           {/* ─── Main: translations ─────────────────────────────────────── */}
-          <Box style={{ gridColumn: "span 2" }}>
+          <Box className={classes.spanTwo}>
             <Paper p="lg" withBorder={false} shadow="xs">
               {mutation.isError && (
                 <Alert

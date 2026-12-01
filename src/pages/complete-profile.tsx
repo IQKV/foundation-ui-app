@@ -4,7 +4,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 
 import { useEffect } from "react";
 import { PageTitle } from "@/shared/lib/page-title";
-import { AuthLayout } from "@/shared/ui";
+import { AuthLayout, authGradientTextClass } from "@/shared/ui";
 import { CompleteProfileForm } from "@/features/complete-profile";
 import { decodeJwt, isTenantSession } from "@/shared/lib/jwt";
 import { getAccessToken, useSession } from "@/processes/session";
@@ -53,15 +53,7 @@ function CompleteProfilePage() {
         <>
           <Trans>One last</Trans>
           <br />
-          <Text
-            component="span"
-            inherit
-            style={{
-              background: "linear-gradient(90deg, #60a5fa, #818cf8)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
+          <Text component="span" inherit className={authGradientTextClass}>
             <Trans>quick step.</Trans>
           </Text>
         </>

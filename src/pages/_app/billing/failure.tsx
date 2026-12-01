@@ -4,6 +4,7 @@ import { IconAlertCircle } from "@tabler/icons-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
+import classes from "./failure.module.css";
 
 export const Route = createFileRoute("/_app/billing/failure")({
   component: BillingFailurePage,
@@ -17,7 +18,7 @@ function BillingFailurePage() {
     <Container size="md" py="xl">
       <PageTitle segments={[t`Payment Failed`]} />
       <Stack align="center" justify="center" py="xl">
-        <Paper withBorder p="xl" radius="md" style={{ width: "100%" }}>
+        <Paper withBorder p="xl" radius="md" className={classes.card}>
           <Stack align="center" gap="lg">
             <ThemeIcon size={80} radius="xl" color="red" variant="light">
               <IconAlertCircle size={40} />

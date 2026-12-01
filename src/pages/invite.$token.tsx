@@ -26,11 +26,12 @@ import { Trans, useLingui } from "@lingui/react/macro";
 
 import { Link } from "@tanstack/react-router";
 import { PageTitle } from "@/shared/lib/page-title";
-import { AuthLayout } from "@/shared/ui";
+import { AuthLayout, authGradientTextClass } from "@/shared/ui";
 import { useAcceptInvitation } from "@/features/accept-invitation";
 import { decodeJwt, isTenantSession } from "@/shared/lib/jwt";
 import { getAccessToken } from "@/processes/session";
 import { dayjs } from "@/shared/lib/date-utils";
+import classes from "./invite.$token.module.css";
 
 // ─── Route ────────────────────────────────────────────────────────────────────
 
@@ -64,15 +65,7 @@ function InvitePage() {
         <>
           <Trans>You've been</Trans>
           <br />
-          <Text
-            component="span"
-            inherit
-            style={{
-              background: "linear-gradient(90deg, #60a5fa, #818cf8)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
+          <Text component="span" inherit className={authGradientTextClass}>
             <Trans>invited.</Trans>
           </Text>
         </>
@@ -230,13 +223,7 @@ function InvitePage() {
                 label={t`Email`}
                 value={preview.email}
                 readOnly
-                styles={{
-                  input: {
-                    cursor: "default",
-                    color: "var(--mantine-color-gray-6)",
-                    background: "var(--mantine-color-gray-0)",
-                  },
-                }}
+                classNames={{ input: classes.readonlyInput }}
                 rightSection={
                   <Text size="xs" c="dimmed" pr={4}>
                     <Trans>read-only</Trans>

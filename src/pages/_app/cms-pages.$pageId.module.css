@@ -1,0 +1,12 @@
+.formGrid {
+  align-items: start;
+}
+
+.spanTwo {
+  grid-column: span 2;
+}
+
+.codeBlock {
+  font-size: var(--mantine-font-size-xs);
+  word-break: break-all;
+}

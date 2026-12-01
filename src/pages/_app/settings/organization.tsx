@@ -32,6 +32,7 @@ import { setTokens } from "@/processes/session";
 import { PageHeader } from "@/shared/ui";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import { guardMultiTenantRoute } from "@/app/config";
+import classes from "./organization.module.css";
 
 export const Route = createFileRoute("/_app/settings/organization")({
   beforeLoad: () => {
@@ -140,7 +141,7 @@ function OrganizationsPage() {
               leftSection={<IconSearch size={14} />}
               value={search}
               onChange={(e) => setSearch(e.currentTarget.value)}
-              style={{ width: 320 }}
+              className={classes.searchInput}
               data-testid={TestSelectors.ORGANIZATION_SETTINGS_PAGE_SEARCH_INPUT}
             />
 

@@ -1,0 +1,11 @@
+.dividerLabel {
+  color: var(--mantine-color-dimmed);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.ssoToggle {
+  cursor: pointer;
+}

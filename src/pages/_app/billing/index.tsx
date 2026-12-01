@@ -31,6 +31,7 @@ import {
 } from "@/features/manage-billing";
 import type { Plan } from "@/shared/api";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./index.module.css";
 
 // ─── Route ────────────────────────────────────────────────────────────────────
 
@@ -119,7 +120,7 @@ function BillingPage() {
                     <IconCreditCard size={28} />
                   </ThemeIcon>
 
-                  <Stack gap="xs" style={{ flex: 1 }}>
+                  <Stack gap="xs" className={classes.flexOne}>
                     <Title order={3}>
                       <Trans>Billing Portal</Trans>
                     </Title>
