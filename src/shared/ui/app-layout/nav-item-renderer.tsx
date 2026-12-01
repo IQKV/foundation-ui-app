@@ -12,6 +12,7 @@ import { NavLink } from "@mantine/core";
 import { Link } from "@tanstack/react-router";
 import type { NavItem } from "./nav-config";
 import { isNavItemActive, navSlug } from "./nav-config";
+import classes from "./nav-item-renderer.module.css";
 
 export interface NavItemRendererProps {
   item: NavItem;
@@ -40,27 +41,10 @@ export function NavItemRenderer({ item, currentPath, iconSize = 16 }: NavItemRen
       component={Link}
       to={item.to}
       data-testid={`nav-item-${slug}`}
-      styles={{
-        root: {
-          borderRadius: "var(--mantine-radius-xs)",
-          marginInline: "8px",
-          paddingBlock: "7px",
-          paddingInline: "10px",
-          background: isActive ? "var(--app-nav-active-bg)" : "transparent",
-          "&:hover": {
-            background: isActive ? "var(--app-nav-active-bg)" : "var(--app-nav-hover-bg)",
-          },
-        },
-        label: {
-          fontSize: "var(--mantine-font-size-sm)",
-          fontWeight: isActive ? 600 : 400,
-          color: isActive ? "var(--app-nav-text-active)" : "var(--app-nav-text)",
-        },
-        section: {
-          width: 20,
-          marginRight: 8,
-          color: isActive ? "var(--app-nav-icon-active)" : "var(--app-nav-icon)",
-        },
+      classNames={{
+        root: `${classes.root} ${isActive ? classes.rootActive : ""}`,
+        label: `${classes.label} ${isActive ? classes.labelActive : ""}`,
+        section: `${classes.section} ${isActive ? classes.sectionActive : ""}`,
       }}
     />
   );

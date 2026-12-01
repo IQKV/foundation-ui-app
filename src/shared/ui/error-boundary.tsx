@@ -4,6 +4,7 @@ import { IconAlertTriangle, IconRefresh } from "@tabler/icons-react";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./error-boundary.module.css";
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -67,13 +68,13 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               <Trans>Try Again</Trans>
             </Button>
             {showErrorDetails && errorInfo && (
-              <Alert variant="light" color="gray" style={{ width: "100%" }}>
+              <Alert variant="light" color="gray" className={classes.detailsAlert}>
                 <Stack gap="xs">
                   <Text size="sm" fw={500}>
                     <Trans>Error Details (Development)</Trans>
                   </Text>
                   <Code block>{error.message}</Code>
-                  <Code block style={{ fontSize: "0.75rem" }}>
+                  <Code block className={classes.componentStack}>
                     {errorInfo.componentStack}
                   </Code>
                 </Stack>

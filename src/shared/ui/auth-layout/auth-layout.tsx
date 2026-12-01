@@ -16,6 +16,7 @@ import {
   privacyUrl,
   termsUrl,
 } from "@/app/config/runtime-env";
+import classes from "./auth-layout.module.css";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -44,116 +45,40 @@ interface BrandPanelProps {
 
 function BrandPanel({ headline, tagline }: BrandPanelProps) {
   return (
-    <Box
-      visibleFrom="md"
-      style={{
-        flex: "0 0 50%",
-        minHeight: "100vh",
-        background: "linear-gradient(145deg, #1a1f2e 0%, #0f172a 55%, #1e3a5f 100%)",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        padding: "48px 56px",
-        position: "relative",
-        overflow: "hidden",
-      }}
-    >
+    <Box visibleFrom="md" className={classes.brandPanel}>
       {/* Decorative background circles */}
-      <Box style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }}>
-        <Box
-          style={{
-            position: "absolute",
-            width: 480,
-            height: 480,
-            borderRadius: "50%",
-            background: "rgba(59,130,246,0.08)",
-            top: -120,
-            right: -120,
-          }}
-        />
-        <Box
-          style={{
-            position: "absolute",
-            width: 320,
-            height: 320,
-            borderRadius: "50%",
-            background: "rgba(99,102,241,0.07)",
-            bottom: 80,
-            left: -80,
-          }}
-        />
-        <Box
-          style={{
-            position: "absolute",
-            width: 180,
-            height: 180,
-            borderRadius: "50%",
-            background: "rgba(59,130,246,0.05)",
-            bottom: 240,
-            right: 80,
-          }}
-        />
+      <Box className={classes.decorations}>
+        <Box className={classes.circleTopRight} />
+        <Box className={classes.circleBottomLeft} />
+        <Box className={classes.circleBottomRight} />
       </Box>
 
       {/* Logo mark */}
-      <Box style={{ position: "relative", zIndex: 1 }}>
+      <Box className={classes.relative}>
         <Flex align="center" gap={10}>
-          <Box
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: 8,
-              background: "rgba(59,130,246,0.25)",
-              border: "1px solid rgba(59,130,246,0.4)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexShrink: 0,
-            }}
-          >
+          <Box className={classes.logoMark}>
             <IconShieldHalf size={20} color="#93c5fd" />
           </Box>
-          <Text fw={700} size="lg" c="white" style={{ letterSpacing: "-0.02em" }}>
+          <Text fw={700} size="lg" c="white" className={classes.logoTitle}>
             {APP_TITLE}
           </Text>
         </Flex>
       </Box>
 
       {/* Central headline + tagline */}
-      <Box style={{ position: "relative", zIndex: 1 }}>
-        <Title
-          order={1}
-          c="white"
-          style={{
-            fontSize: "clamp(2rem, 3.5vw, 2.75rem)",
-            fontWeight: 800,
-            lineHeight: 1.15,
-            letterSpacing: "-0.03em",
-            marginBottom: 20,
-          }}
-        >
+      <Box className={classes.relative}>
+        <Title order={1} c="white" className={classes.headline}>
           {headline}
         </Title>
-        <Text c="rgba(255,255,255,0.55)" size="md" maw={420} style={{ lineHeight: 1.65 }}>
+        <Text c="rgba(255,255,255,0.55)" size="md" maw={420} className={classes.tagline}>
           {tagline}
         </Text>
       </Box>
 
       {/* Trust badges */}
-      <Box
-        style={{
-          position: "relative",
-          zIndex: 1,
-          borderTop: "1px solid rgba(255,255,255,0.08)",
-          paddingTop: 28,
-        }}
-      >
+      <Box className={classes.badges}>
         {authSectionLabel && (
-          <Text
-            c="rgba(255,255,255,0.35)"
-            size="xs"
-            style={{ letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}
-          >
+          <Text c="rgba(255,255,255,0.35)" size="xs" className={classes.sectionLabel}>
             {authSectionLabel}
           </Text>
         )}
@@ -169,55 +94,23 @@ function BrandPanel({ headline, tagline }: BrandPanelProps) {
       </Box>
 
       {/* Footer — copyright + legal/support links */}
-      <Box
-        style={{
-          position: "relative",
-          zIndex: 1,
-          borderTop: "1px solid rgba(255,255,255,0.08)",
-          paddingTop: 20,
-          marginTop: 24,
-        }}
-      >
+      <Box className={classes.footer}>
         <Text c="rgba(255,255,255,0.30)" size="xs" mb={12}>
           {footerCopyright}
         </Text>
         <Flex gap="lg" wrap="wrap">
           {privacyUrl && (
-            <Text
-              component="a"
-              href={privacyUrl}
-              c="rgba(255,255,255,0.40)"
-              size="xs"
-              style={{ textDecoration: "none" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.70)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.40)")}
-            >
+            <Text component="a" href={privacyUrl} size="xs" className={classes.footerLink}>
               Privacy
             </Text>
           )}
           {termsUrl && (
-            <Text
-              component="a"
-              href={termsUrl}
-              c="rgba(255,255,255,0.40)"
-              size="xs"
-              style={{ textDecoration: "none" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.70)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.40)")}
-            >
+            <Text component="a" href={termsUrl} size="xs" className={classes.footerLink}>
               Terms
             </Text>
           )}
           {supportUrl && (
-            <Text
-              component="a"
-              href={supportUrl}
-              c="rgba(255,255,255,0.40)"
-              size="xs"
-              style={{ textDecoration: "none" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.70)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.40)")}
-            >
+            <Text component="a" href={supportUrl} size="xs" className={classes.footerLink}>
               Support
             </Text>
           )}
@@ -225,11 +118,8 @@ function BrandPanel({ headline, tagline }: BrandPanelProps) {
             <Text
               component="a"
               href={`mailto:${supportEmail}`}
-              c="rgba(255,255,255,0.40)"
               size="xs"
-              style={{ textDecoration: "none" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.70)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.40)")}
+              className={classes.footerLink}
             >
               {supportEmail}
             </Text>
@@ -247,19 +137,9 @@ function FormPanel({ children }: { children: ReactNode }) {
   const isDark = colorScheme === "dark";
 
   return (
-    <Flex
-      style={{
-        flex: 1,
-        minHeight: "100vh",
-        background: isDark ? "var(--mantine-color-dark-7)" : "#ffffff",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "48px 32px",
-        position: "relative",
-      }}
-    >
+    <Flex className={classes.formPanel}>
       {/* Top-right utility bar — language + color scheme */}
-      <Group gap={4} style={{ position: "absolute", top: 16, right: 16, zIndex: 1 }}>
+      <Group gap={4} className={classes.utilityBar}>
         <LocaleSwitcher />
         <ColorSchemeToggle />
       </Group>
@@ -267,18 +147,7 @@ function FormPanel({ children }: { children: ReactNode }) {
       <Box w="100%" maw={380}>
         {/* Mobile-only logo */}
         <Flex align="center" gap={10} hiddenFrom="md" mb="xl">
-          <Box
-            style={{
-              width: 32,
-              height: 32,
-              borderRadius: 8,
-              background: isDark ? "rgba(59,130,246,0.15)" : "var(--mantine-color-blue-1)",
-              border: isDark ? "1px solid rgba(59,130,246,0.3)" : "none",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
+          <Box className={classes.mobileLogoMark}>
             <IconShieldHalf size={18} color={isDark ? "#93c5fd" : "var(--mantine-color-blue-6)"} />
           </Box>
           <Text fw={700} size="md" c={isDark ? "white" : "dark.8"}>
@@ -299,15 +168,7 @@ function DefaultHeadline() {
     <>
       {authHeadline1}
       <br />
-      <Text
-        component="span"
-        inherit
-        style={{
-          background: "linear-gradient(90deg, #60a5fa, #818cf8)",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-        }}
-      >
+      <Text component="span" inherit className={classes.gradientText}>
         {authHeadline2}
       </Text>
     </>
@@ -341,7 +202,7 @@ function DefaultTagline() {
  */
 export function AuthLayout({ children, headline, tagline }: AuthLayoutProps) {
   return (
-    <Box data-testid="auth-layout" style={{ minHeight: "100vh", display: "flex" }}>
+    <Box data-testid="auth-layout" className={classes.root}>
       <FormPanel>{children}</FormPanel>
       <BrandPanel
         headline={headline ?? <DefaultHeadline />}

@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useRouterState } from "@tanstack/react-router";
 import { slideInRight, tweenTransition } from "@/shared/lib/motion";
 import type { Variants } from "framer-motion";
+import classes from "./page-transition.module.css";
 
 export interface PageTransitionProps {
   children: React.ReactNode;
@@ -61,7 +62,7 @@ export function PageTransition({
         transition={transition}
         // Ensure the wrapper never collapses and doesn't create an unwanted
         // scroll container — let the parent Box control layout.
-        style={{ width: "100%", willChange: "opacity, transform" }}
+        className={classes.root}
       >
         {children}
       </motion.div>

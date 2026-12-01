@@ -9,6 +9,7 @@ import { TenantSwitcher } from "@/features/tenant-switcher";
 import { navigationExtension } from "@/app/addons";
 import { buildNavSections } from "./nav-config";
 import { NavItemRenderer } from "./nav-item-renderer";
+import classes from "./app-nav.module.css";
 
 /** Uppercase section label styled for the dark sidebar */
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -21,11 +22,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
       px={14}
       pt={12}
       pb={4}
-      style={{
-        color: "var(--app-nav-section-label)",
-        userSelect: "none",
-        fontSize: "0.625rem",
-      }}
+      className={classes.sectionLabel}
     >
       {children}
     </Text>
@@ -71,14 +68,7 @@ export function AppNav() {
           leftSection={<IconSearch size={13} color="var(--app-nav-search-placeholder)" />}
           value={search}
           onChange={(e) => setSearch(e.currentTarget.value)}
-          styles={{
-            input: {
-              background: "var(--app-nav-search-bg)",
-              border: "1px solid var(--app-nav-search-border)",
-              color: "var(--app-nav-search-text)",
-              "&::placeholder": { color: "var(--app-nav-search-placeholder)" },
-            },
-          }}
+          classNames={{ input: classes.searchInput }}
         />
       </Box>
 
@@ -92,7 +82,7 @@ export function AppNav() {
             <NavItemRenderer key={item.to} item={item} currentPath={currentPath} />
           ))
         ) : (
-          <Text size="xs" px="md" py="xs" style={{ color: "var(--app-nav-section-label)" }}>
+          <Text size="xs" px="md" py="xs" className={classes.noResults}>
             <Trans>No results</Trans>
           </Text>
         )
@@ -100,9 +90,7 @@ export function AppNav() {
         <>
           {sections.map((section, idx) => (
             <Box key={section.id}>
-              {idx > 0 && (
-                <Divider mx={10} my={6} style={{ borderColor: "var(--app-nav-divider)" }} />
-              )}
+              {idx > 0 && <Divider mx={10} my={6} className={classes.divider} />}
               <SectionLabel>{section.label}</SectionLabel>
               {section.items.map((item) => (
                 <NavItemRenderer key={item.to} item={item} currentPath={currentPath} />

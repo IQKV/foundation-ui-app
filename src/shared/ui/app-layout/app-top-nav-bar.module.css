@@ -1,0 +1,81 @@
+/* ── Level-1 horizontal bar ──────────────────────────────────────────────── */
+
+.root {
+  height: 52px;
+  background: var(--app-topbar-bg);
+  border-bottom: 1px solid var(--app-topbar-border);
+  display: flex;
+  align-items: center;
+  padding-inline: var(--mantine-spacing-md);
+}
+
+.brand {
+  margin-right: 24px;
+}
+
+.brandLink {
+  text-decoration: none;
+}
+
+.tabs {
+  height: 100%;
+}
+
+/* Section tab — base state (inactive) */
+.tab {
+  height: 100%;
+  padding-inline: 20px;
+  display: flex;
+  align-items: center;
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 500;
+  color: rgb(255 255 255 / 75%);
+  border-bottom: 2px solid transparent;
+  transition: all 120ms ease;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--mantine-color-white);
+  background: rgb(255 255 255 / 6%);
+}
+
+.tabActive {
+  font-weight: 600;
+  color: var(--mantine-color-white);
+  border-bottom: 2px solid var(--mantine-color-blue-4);
+}
+
+/* Right utility strip — force light-on-dark icon colours since the topbar
+   background is always dark regardless of the colour scheme. */
+.utilityStrip {
+  --ai-color: rgb(255 255 255 / 75%);
+  --ai-hover: rgb(255 255 255 / 8%);
+  --ai-color-hover: #fff;
+}
+
+/* ── Mobile drawer ───────────────────────────────────────────────────────── */
+
+.drawerHeader {
+  background: var(--app-sidebar-bg);
+  border-bottom: 1px solid var(--app-sidebar-border);
+}
+
+.drawerBody {
+  background: var(--app-sidebar-bg);
+  padding: 0;
+}
+
+.drawerDivider {
+  height: 1px;
+  background: var(--app-nav-divider);
+}
+
+.drawerSectionLabel {
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--app-nav-section-label);
+  user-select: none;
+}

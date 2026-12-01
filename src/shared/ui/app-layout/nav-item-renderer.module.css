@@ -1,0 +1,45 @@
+/*
+ * Shared NavLink styling — CSS variables let the dark sidebar and the light
+ * sub-nav bar render the same component with their own variable values.
+ */
+
+.root {
+  border-radius: var(--mantine-radius-xs);
+  margin-inline: 8px;
+  padding-block: 7px;
+  padding-inline: 10px;
+  background: transparent;
+}
+
+.root:hover {
+  background: var(--app-nav-hover-bg);
+}
+
+.rootActive {
+  background: var(--app-nav-active-bg);
+}
+
+.rootActive:hover {
+  background: var(--app-nav-active-bg);
+}
+
+.label {
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 400;
+  color: var(--app-nav-text);
+}
+
+.labelActive {
+  font-weight: 600;
+  color: var(--app-nav-text-active);
+}
+
+.section {
+  width: 20px;
+  margin-right: 8px;
+  color: var(--app-nav-icon);
+}
+
+.sectionActive {
+  color: var(--app-nav-icon-active);
+}
