@@ -37,8 +37,8 @@ export function InvitationDetailsModal({
   const readOnly = {
     input: {
       cursor: "default",
-      color: "var(--mantine-color-gray-6)",
-      background: "var(--mantine-color-gray-0)",
+      color: "var(--mantine-color-dimmed)",
+      background: "var(--mantine-color-default-hover)",
     },
   } as const;
 

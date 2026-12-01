@@ -12,7 +12,7 @@ export const Route = createFileRoute("/unauthorized")({
 function UnauthorizedPage() {
   const { t } = useLingui();
   return (
-    <Center mih="100vh" bg="gray.0" data-testid="page-unauthorized">
+    <Center mih="100vh" bg="var(--app-shell-bg)" data-testid="page-unauthorized">
       <PageTitle segments={[t`Access Denied`]} />
       <Container size="sm">
         <Stack align="center" gap="md">

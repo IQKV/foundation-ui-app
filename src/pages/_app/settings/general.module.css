@@ -5,8 +5,8 @@
 
 .readonlyInput {
   cursor: default;
-  color: var(--mantine-color-gray-6);
-  background: var(--mantine-color-gray-0);
+  color: var(--mantine-color-dimmed);
+  background: var(--mantine-color-default-hover);
 }
 
 .panel {
@@ -14,11 +14,11 @@
 }
 
 .panelHeader {
-  border-bottom: 1px solid var(--mantine-color-gray-2);
+  border-bottom: 1px solid var(--app-card-border);
 }
 
 .row {
-  border-bottom: 1px solid var(--mantine-color-gray-1);
+  border-bottom: 1px solid var(--app-card-border);
 }
 
 .orgIcon {

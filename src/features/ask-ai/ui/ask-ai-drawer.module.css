@@ -3,7 +3,7 @@
   width: 100%;
   padding: 10px 14px;
   border-radius: var(--mantine-radius-md);
-  border: 1px solid var(--mantine-color-gray-2);
+  border: 1px solid var(--app-card-border);
   background: var(--app-surface-bg);
   cursor: pointer;
   transition:
@@ -13,7 +13,7 @@
 
 .suggestionCard:hover {
   border-color: var(--mantine-color-orange-5, #f76707);
-  background: var(--mantine-color-orange-0, #fff4e6);
+  background: var(--mantine-color-orange-light);
 }
 
 .suggestionLabel {
@@ -37,7 +37,7 @@
 }
 
 .header {
-  border-bottom: 1px solid var(--mantine-color-gray-2);
+  border-bottom: 1px solid var(--app-card-border);
   flex-shrink: 0;
 }
 
@@ -87,7 +87,7 @@
 }
 
 .inputArea {
-  border-top: 1px solid var(--mantine-color-gray-2);
+  border-top: 1px solid var(--app-card-border);
   flex-shrink: 0;
   background: var(--app-surface-bg);
 }
