@@ -3,7 +3,7 @@
 }
 
 .row {
-  border-bottom: 1px solid var(--mantine-color-gray-1);
+  border-bottom: 1px solid var(--app-card-border);
 }
 
 .statusSelect {
@@ -15,10 +15,10 @@
 }
 
 .tableHeader {
-  background: var(--mantine-color-gray-0);
+  background: var(--mantine-color-default-hover);
   font-size: var(--mantine-font-size-xs);
   font-weight: 600;
-  color: var(--mantine-color-gray-6);
+  color: var(--mantine-color-dimmed);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }

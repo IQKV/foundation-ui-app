@@ -1,6 +1,6 @@
 /* Title row — bottom border removed when a toolbar row is present */
 .titleRow {
-  border-bottom: 1px solid var(--mantine-color-gray-2);
+  border-bottom: 1px solid var(--app-card-border);
 }
 
 .titleRowWithToolbar {
@@ -8,7 +8,7 @@
 }
 
 .breadcrumbSeparator {
-  color: var(--mantine-color-gray-4);
+  color: var(--mantine-color-dimmed);
   font-size: 13px;
 }
 
@@ -21,5 +21,5 @@
 }
 
 .toolbarRow {
-  border-bottom: 1px solid var(--mantine-color-gray-2);
+  border-bottom: 1px solid var(--app-card-border);
 }

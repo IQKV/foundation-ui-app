@@ -9,6 +9,11 @@
   flex-direction: column;
   height: calc(100vh - 300px);
   overflow: hidden;
-  background: radial-gradient(ellipse 120% 100% at 50% 50%, #f1f3f6 0%, #e4e8ef 60%, #d0d6e2 100%);
+  background: radial-gradient(
+    ellipse 120% 100% at 50% 50%,
+    light-dark(#f1f3f6, #16202f) 0%,
+    light-dark(#e4e8ef, #131c2a) 60%,
+    light-dark(#d0d6e2, #0f1621) 100%
+  );
   box-shadow: 4px 4px 0 #8896aa;
 }

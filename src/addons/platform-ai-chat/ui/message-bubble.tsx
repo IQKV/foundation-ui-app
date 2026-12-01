@@ -101,10 +101,21 @@ export function MessageBubble({ message }: MessageBubbleProps) {
   return (
     <motion.div variants={bubbleVariants} initial="hidden" animate="visible">
       <Group justify="flex-start" align="flex-start" data-testid="message-bubble">
-        <Paper bg="gray.0" p="xs" radius="xl" className={classes.assistantAvatar}>
+        <Paper
+          bg="var(--mantine-color-default-hover)"
+          p="xs"
+          radius="xl"
+          className={classes.assistantAvatar}
+        >
           <IconRobot size={16} />
         </Paper>
-        <Paper bg="gray.1" p="md" radius="md" maw="75%" className={classes.assistantBubble}>
+        <Paper
+          bg="var(--mantine-color-default-hover)"
+          p="md"
+          radius="md"
+          maw="75%"
+          className={classes.assistantBubble}
+        >
           <MarkdownContent content={message.content} />
           <Text size="xs" c="dimmed" mt={6}>
             {timeStr}

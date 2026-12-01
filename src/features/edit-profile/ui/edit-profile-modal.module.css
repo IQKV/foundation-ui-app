@@ -1,11 +1,11 @@
 .emailBox {
-  background: var(--mantine-color-gray-0);
+  background: var(--mantine-color-default-hover);
   border-radius: var(--mantine-radius-sm);
-  border: 1px solid var(--mantine-color-gray-2);
+  border: 1px solid var(--app-card-border);
 }
 
 .readonlyInput {
   cursor: default;
-  color: var(--mantine-color-gray-6);
-  background: var(--mantine-color-gray-0);
+  color: var(--mantine-color-dimmed);
+  background: var(--mantine-color-default-hover);
 }

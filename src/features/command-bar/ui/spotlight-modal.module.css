@@ -5,8 +5,8 @@
 .activeHighlight {
   position: absolute;
   inset: 0;
-  border-radius: var(--mantine-radius-sm);
-  background: var(--mantine-color-gray-1);
+  border-radius: var(--mantine-radius-md);
+  background: var(--mantine-color-default-hover);
   z-index: 0;
 }
 
@@ -18,14 +18,14 @@
   gap: 10px;
   width: 100%;
   padding: 8px 16px;
-  border-radius: var(--mantine-radius-sm);
+  border-radius: var(--mantine-radius-md);
   cursor: pointer;
 }
 
 .rowIcon {
   width: 20px;
   flex-shrink: 0;
-  color: var(--mantine-color-gray-6);
+  color: var(--mantine-color-dimmed);
 }
 
 .rowContent {
@@ -46,7 +46,7 @@
 }
 
 .searchBar {
-  border-bottom: 1px solid var(--mantine-color-gray-2);
+  border-bottom: 1px solid var(--mantine-color-default-border);
 }
 
 .searchIcon {
@@ -64,5 +64,5 @@
 }
 
 .footer {
-  border-top: 1px solid var(--mantine-color-gray-2);
+  border-top: 1px solid var(--mantine-color-default-border);
 }

@@ -3,7 +3,7 @@
 }
 
 .panelHeader {
-  border-bottom: 1px solid var(--mantine-color-gray-2);
+  border-bottom: 1px solid var(--app-card-border);
 }
 
 .searchInput {
@@ -16,7 +16,7 @@
 }
 
 .row {
-  border-bottom: 1px solid var(--mantine-color-gray-1);
+  border-bottom: 1px solid var(--app-card-border);
 }
 
 .flexOne {

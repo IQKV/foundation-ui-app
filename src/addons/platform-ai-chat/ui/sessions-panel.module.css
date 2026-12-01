@@ -7,8 +7,8 @@
   padding: 8px 16px;
   border-radius: var(--mantine-radius-md);
   border: 1.5px solid #3d4f63;
-  background: #f1f3f6;
-  color: #243345;
+  background: var(--mantine-color-default-hover);
+  color: var(--mantine-color-text);
   font-weight: 600;
   font-size: var(--mantine-font-size-sm);
   box-shadow: 3px 3px 0 #3d4f63;

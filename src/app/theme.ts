@@ -161,7 +161,8 @@ export const theme = createTheme({
       styles: { root: { letterSpacing: "-0.02em" } },
     },
     Divider: {
-      styles: { root: { borderColor: "var(--mantine-color-gray-2)" } },
+      // Scheme-aware hairline — gray-2 is near-white and disappears in dark mode.
+      styles: { root: { borderColor: "var(--mantine-color-default-border)" } },
     },
   },
 });
