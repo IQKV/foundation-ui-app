@@ -228,9 +228,7 @@ function VenueCard({
             lineClamp={2}
             lh={1.3}
             style={{ flex: 1, minWidth: 0 }}
-            styles={{
-              root: { cursor: "pointer", "&:hover": { color: "var(--mantine-color-blue-6)" } },
-            }}
+            className={classes.nameLink}
           >
             {venue.name}
           </Text>
@@ -249,6 +247,12 @@ function VenueCard({
           </Group>
         )}
         <Text size="xs" c="dimmed" style={{ marginLeft: "auto" }}>
+          {dayjs(venue.updatedAt).format("MMM D, YYYY")}
+        </Text>
+      </Stack>
+    </Card>
+  );
+}
 
 function VenueRow({
   venue,
@@ -510,41 +514,10 @@ function FilterSidebar({
 }: FilterSidebarProps) {
   const { t } = useLingui();
   return (
-    <Paper
-      withBorder
-      radius="md"
-      p="md"
-      style={{
-        width: 220,
-        flexShrink: 0,
-        position: "sticky",
-        top: 16,
-        alignSelf: "flex-start",
-      }}
-      styles={{
-        root: {
-          overflow: "hidden",
-          transition: "border-color 180ms ease, box-shadow 180ms ease",
-          "&::before": {
-            content: '""',
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 3,
-            background: ACCENT_GRADIENT,
-            pointerEvents: "none",
-          },
-          "&:focus-within": {
-            borderColor: "var(--mantine-color-blue-4)",
-            boxShadow: "0 10px 26px -20px rgba(34,139,230,0.65)",
-          },
-        },
-      }}
-    >
+    <Paper withBorder radius="md" p="md" className={classes.sidebar}>
       <Stack gap="xs">
         <Group justify="space-between" mb={2}>
-          <Text size="xs" fw={700} tt="uppercase" c="dimmed" style={{ letterSpacing: "0.06em" }}>
+          <Text size="xs" fw={700} tt="uppercase" c="dimmed" className={classes.filtersLabel}>
             <Trans>Filters</Trans>
           </Text>
           {hasActiveFilters && (

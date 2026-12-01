@@ -138,6 +138,8 @@ function ExtractResultChip({
             </Text>
           </Stack>
           <Group gap={4} className={classes.extractChipActions}>
+            <ActionIcon size="xs" variant="light" color="teal" aria-label="Accept" onClick={onAccept}>
+              <IconCheck size={11} />
             </ActionIcon>
             <ActionIcon size="xs" variant="light" color="gray" aria-label="Skip" onClick={onSkip}>
               <IconX size={11} />

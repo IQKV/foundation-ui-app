@@ -63,8 +63,6 @@ import { useSession } from "@/processes/session";
 import { catalogApi, venueAssetApi, uploadFileToPresignedUrl } from "@/shared/api";
 import {
   useVenue,
-  SECTION_CARD_STYLES,
-  ASSET_ROW_STYLES,
   EditVenueModal,
   DeleteVenueModal,
   VenueCompletenessCard,
@@ -78,6 +76,8 @@ import { dayjs } from "@/shared/lib/date-utils";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import { useAiContextActions } from "@/features/ask-ai";
 import type { ChatEndpoints } from "@/features/ask-ai";
+import classes from "./venues_.$venueId.research.module.css";
+import accentClasses from "@/features/manage-venue/ui/section-accent.module.css";
 
 export const Route = createFileRoute("/_app/venues_/$venueId/research")({
   // `source` is set when an AI citation links here from the ask-ai drawer.
@@ -107,7 +107,7 @@ function InfoSectionCard({
 }: InfoSectionCardProps) {
   const allFilled = filled != null && total != null && filled === total && total > 0;
   return (
-    <Paper withBorder radius="md" p="lg" shadow="sm" styles={SECTION_CARD_STYLES}>
+    <Paper withBorder radius="md" p="lg" shadow="sm" classNames={{ root: accentClasses.sectionCard }}>
       <Group justify="space-between" align="flex-start" mb="sm">
         <Group gap={8}>
           <ThemeIcon size={28} radius="sm" variant="light" color="blue">
@@ -299,7 +299,7 @@ function PhotosTab({
         onClose={() => setPreview(null)}
         size="xl"
         centered
-        styles={PREVIEW_MODAL_STYLES}
+        classNames={{ content: classes.previewModalContent, header: classes.previewModalHeader, title: classes.previewModalTitle, body: classes.previewModalBody }}
         title={
           preview && (
             <Text fw={700} size="sm" lineClamp={1}>
@@ -310,7 +310,7 @@ function PhotosTab({
       >
         {preview?.sourceUrl && (
           <Box p="md" style={{ background: PREVIEW_TOKENS.canvas }}>
-            <Box style={PREVIEW_SURFACE_STYLES}>
+            <Box className={classes.previewSurface}>
               <img
                 src={preview.sourceUrl}
                 alt={preview.label ?? preview.fileName ?? ""}
@@ -348,47 +348,6 @@ const PREVIEW_TOKENS = {
   canvas: "color-mix(in oklab, var(--mantine-color-gray-1) 55%, var(--app-surface-bg))",
   radius: 7,
   radiusL: 10,
-} as const;
-
-/** Dialog chrome: hairline frame, rounded corners and a header rule. */
-const PREVIEW_MODAL_STYLES = {
-  content: {
-    borderRadius: PREVIEW_TOKENS.radiusL,
-    border: `1px solid ${PREVIEW_TOKENS.border}`,
-    boxShadow: "0 16px 40px rgba(17,28,43,0.18), 0 2px 8px rgba(17,28,43,0.08)",
-    overflow: "hidden",
-  },
-  header: {
-    padding: "10px 16px",
-    borderBottom: `1px solid ${PREVIEW_TOKENS.borderSubtle}`,
-    background: "var(--app-surface-bg)",
-  },
-  title: { fontWeight: 700, fontSize: "var(--mantine-font-size-md)" },
-  body: { padding: 0 },
-} as const;
-
-/** The panel that holds the rendered object. */
-const PREVIEW_SURFACE_STYLES = {
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  minHeight: 320,
-  overflow: "hidden",
-  border: `1px solid ${PREVIEW_TOKENS.border}`,
-  borderRadius: PREVIEW_TOKENS.radius,
-  background: "var(--app-surface-bg)",
-} as const;
-
-/** The 56px accent tile of the loading / empty state. */
-const PREVIEW_ICON_TILE_STYLES = {
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  width: 56,
-  height: 56,
-  borderRadius: PREVIEW_TOKENS.radius,
-  background: PREVIEW_TOKENS.accentTile,
-  color: PREVIEW_TOKENS.accentText,
 } as const;
 
 function AssetsTab({
@@ -475,7 +434,7 @@ function AssetsTab({
           {assets.map((asset) => {
             const name = asset.label ?? asset.fileName ?? asset.id;
             return (
-              <Paper key={asset.id} withBorder p="sm" radius="md" styles={ASSET_ROW_STYLES}>
+              <Paper key={asset.id} withBorder p="sm" radius="md" classNames={{ root: accentClasses.assetRow }}>
                 <Group justify="space-between" wrap="nowrap">
                   <Group gap="sm" wrap="nowrap" style={{ minWidth: 0 }}>
                     <ThemeIcon
@@ -588,7 +547,7 @@ function AssetsTab({
         onClose={() => setPreview(null)}
         size="xl"
         centered
-        styles={PREVIEW_MODAL_STYLES}
+        classNames={{ content: classes.previewModalContent, header: classes.previewModalHeader, title: classes.previewModalTitle, body: classes.previewModalBody }}
         title={
           preview && (
             <Stack gap={0}>
@@ -645,10 +604,10 @@ function AssetsTab({
 
             {/* The sunken canvas that holds the rendered object. */}
             <Box p="md" style={{ background: PREVIEW_TOKENS.canvas }}>
-              <Box style={PREVIEW_SURFACE_STYLES}>
+              <Box className={classes.previewSurface}>
                 {!preview.url ? (
                   <Stack align="center" gap="sm" py="xl">
-                    <Box style={PREVIEW_ICON_TILE_STYLES}>
+                    <Box className={classes.previewIconTile} style={{ background: PREVIEW_TOKENS.accentTile, color: PREVIEW_TOKENS.accentText }}>
                       <IconPhoto size={26} />
                     </Box>
                     <Loader size="sm" />
@@ -690,14 +649,6 @@ function sourceLabel(content: string): string {
   return content.trim().replace(/\s+/g, " ");
 }
 
-/** Text variant of the preview surface — full width and top-aligned instead of centred. */
-const PREVIEW_TEXT_SURFACE_STYLES = {
-  ...PREVIEW_SURFACE_STYLES,
-  alignItems: "stretch",
-  justifyContent: "flex-start",
-  padding: "var(--mantine-spacing-md)",
-} as const;
-
 function SourcesTab({
   sources,
   isLoading,
@@ -734,7 +685,7 @@ function SourcesTab({
       ) : (
         <Stack gap={6}>
           {extractingFileName && (
-            <Paper withBorder p="sm" radius="md" styles={ASSET_ROW_STYLES}>
+            <Paper withBorder p="sm" radius="md" classNames={{ root: accentClasses.assetRow }}>
               <Group gap="sm" wrap="nowrap">
                 <Loader size={18} />
                 <Stack gap={0} style={{ minWidth: 0 }}>
@@ -749,7 +700,7 @@ function SourcesTab({
             </Paper>
           )}
           {sources.map((source) => (
-            <Paper key={source.id} withBorder p="sm" radius="md" styles={ASSET_ROW_STYLES}>
+            <Paper key={source.id} withBorder p="sm" radius="md" classNames={{ root: accentClasses.assetRow }}>
               <Group justify="space-between" wrap="nowrap">
                 <Group gap="sm" wrap="nowrap" style={{ minWidth: 0 }}>
                   <ThemeIcon
@@ -792,7 +743,7 @@ function SourcesTab({
         onClose={() => onPreview(null)}
         size="xl"
         centered
-        styles={PREVIEW_MODAL_STYLES}
+        classNames={{ content: classes.previewModalContent, header: classes.previewModalHeader, title: classes.previewModalTitle, body: classes.previewModalBody }}
         title={
           preview && (
             <Stack gap={0}>
@@ -829,7 +780,7 @@ function SourcesTab({
 
             {/* The sunken canvas that holds the rendered chunk. */}
             <Box p="md" style={{ background: PREVIEW_TOKENS.canvas }}>
-              <Box style={PREVIEW_TEXT_SURFACE_STYLES}>
+              <Box className={classes.previewTextSurface}>
                 <ScrollArea.Autosize mah="72vh" style={{ width: "100%" }}>
                   <Text size="sm" style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
                     {preview.content}
@@ -843,16 +794,6 @@ function SourcesTab({
     </>
   );
 }
-
-// ─── Tab label styles — mirrors bigTabStyles in admin ────────────────────────
-
-const bigTabStyles = {
-  tab: {
-    fontSize: "var(--mantine-font-size-sm)",
-    fontWeight: 600,
-    padding: "var(--mantine-spacing-xs) var(--mantine-spacing-md)",
-  },
-};
 
 // ─── Quality control bar — slim banner at the top of the right column ─────────
 
@@ -1418,18 +1359,11 @@ function VenueResearchPage() {
             <Stack gap="md">
               {/* ── Tabs — mirrors admin VenueProfileWidget tab structure ─────── */}
               <Tabs value={activeTab} onChange={setActiveTab} keepMounted={false}>
-                <Tabs.List
-                  styles={{
-                    list: {
-                      gap: 8,
-                      borderBottomWidth: 2,
-                    },
-                  }}
-                >
+                <Tabs.List classNames={{ list: classes.tabsList }}>
                   <Tabs.Tab
                     value="details"
                     leftSection={<IconAdjustments size={15} />}
-                    styles={bigTabStyles}
+                    classNames={{ tab: classes.tab }}
                   >
                     <Trans>Details</Trans>
                   </Tabs.Tab>
@@ -1437,7 +1371,7 @@ function VenueResearchPage() {
                     <Tabs.Tab
                       value="photos"
                       leftSection={<IconPhoto size={15} />}
-                      styles={bigTabStyles}
+                      classNames={{ tab: classes.tab }}
                       rightSection={
                         !photosLoading && photoCount > 0 ? (
                           <Badge size="sm" variant="filled" color="blue" circle>
@@ -1453,7 +1387,7 @@ function VenueResearchPage() {
                     <Tabs.Tab
                       value="assets"
                       leftSection={<IconPaperclip size={15} />}
-                      styles={bigTabStyles}
+                      classNames={{ tab: classes.tab }}
                       rightSection={
                         !assetsLoading && assets.length > 0 ? (
                           <Badge size="sm" variant="filled" color="blue" circle>
@@ -1469,7 +1403,7 @@ function VenueResearchPage() {
                     <Tabs.Tab
                       value="sources"
                       leftSection={<IconFileText size={15} />}
-                      styles={bigTabStyles}
+                      classNames={{ tab: classes.tab }}
                       rightSection={
                         !sourcesLoading && sources.length > 0 ? (
                           <Badge size="sm" variant="filled" color="blue" circle>
@@ -1496,8 +1430,7 @@ function VenueResearchPage() {
                               fw={700}
                               tt="uppercase"
                               c="dimmed"
-                              style={{ letterSpacing: "0.07em" }}
-                            >
+                              className={classes.sectionLabel}                            >
                               <Trans>Metadata</Trans>
                             </Text>
                           }
@@ -1527,7 +1460,7 @@ function VenueResearchPage() {
                             radius="md"
                             p="lg"
                             shadow="sm"
-                            styles={SECTION_CARD_STYLES}
+                            classNames={{ root: accentClasses.sectionCard }}
                           >
                             <Group
                               justify="space-between"
