@@ -12,6 +12,7 @@ import { IconPlus, IconTrash } from "@tabler/icons-react";
 import { Trans } from "@lingui/react/macro";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSessions, useDeleteSession } from "../model";
+import classes from "./sessions-panel.module.css";
 
 interface SessionsPanelProps {
   selectedSessionId: string | null;
@@ -37,36 +38,7 @@ export function SessionsPanel({ selectedSessionId, onSelect }: SessionsPanelProp
       <UnstyledButton
         onClick={() => onSelect(null)}
         data-testid="new-chat-btn"
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          gap: 6,
-          width: "100%",
-          padding: "8px 16px",
-          borderRadius: "var(--mantine-radius-md)",
-          border: "1.5px solid #3d4f63",
-          background: "#f1f3f6",
-          color: "#243345",
-          fontWeight: 600,
-          fontSize: "var(--mantine-font-size-sm)",
-          boxShadow: "3px 3px 0px #3d4f63",
-          cursor: "pointer",
-          transition: "transform 0.08s ease, box-shadow 0.08s ease",
-          userSelect: "none",
-        }}
-        onMouseDown={(e) => {
-          (e.currentTarget as HTMLButtonElement).style.transform = "translate(2px, 2px)";
-          (e.currentTarget as HTMLButtonElement).style.boxShadow = "1px 1px 0px #3d4f63";
-        }}
-        onMouseUp={(e) => {
-          (e.currentTarget as HTMLButtonElement).style.transform = "";
-          (e.currentTarget as HTMLButtonElement).style.boxShadow = "3px 3px 0px #3d4f63";
-        }}
-        onMouseLeave={(e) => {
-          (e.currentTarget as HTMLButtonElement).style.transform = "";
-          (e.currentTarget as HTMLButtonElement).style.boxShadow = "3px 3px 0px #3d4f63";
-        }}
+        className={classes.newChatButton}
       >
         <IconPlus size={14} />
         <Trans>New Chat</Trans>
@@ -99,7 +71,7 @@ export function SessionsPanel({ selectedSessionId, onSelect }: SessionsPanelProp
             >
               <Paper
                 radius="md"
-                style={{ overflow: "hidden" }}
+                className={classes.sessionCard}
                 bg={session.id === selectedSessionId ? "blue.0" : undefined}
                 withBorder={session.id === selectedSessionId}
               >
@@ -107,10 +79,10 @@ export function SessionsPanel({ selectedSessionId, onSelect }: SessionsPanelProp
                   w="100%"
                   p="sm"
                   onClick={() => onSelect(session.id)}
-                  style={{ display: "block" }}
+                  className={classes.sessionButton}
                 >
                   <Group justify="space-between" wrap="nowrap" align="flex-start">
-                    <Stack gap={4} style={{ flex: 1, minWidth: 0 }}>
+                    <Stack gap={4} className={classes.sessionBody}>
                       <Text size="sm" fw={500} truncate>
                         {session.title ?? "New chat"}
                       </Text>

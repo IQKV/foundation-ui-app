@@ -15,6 +15,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { MoodBlob } from "mood-blobs";
 import { useMessages, useSendMessage, useChatInputHistory } from "../model";
 import { MessageBubble } from "./message-bubble";
+import classes from "./chat-window.module.css";
 
 type BlobMood = "excited" | "happy" | "surprised" | "cool" | "sad";
 
@@ -108,17 +109,7 @@ export function ChatWindow({ sessionId, onSessionCreated }: ChatWindowProps) {
         </Stack>
       </ScrollArea>
 
-      <Paper
-        p="md"
-        radius="xl"
-        style={{
-          borderTop: "1px solid rgba(176,186,201,0.5)",
-          borderTopLeftRadius: 0,
-          borderTopRightRadius: 0,
-          background: "rgba(255,255,255,0.55)",
-          backdropFilter: "blur(8px)",
-        }}
-      >
+      <Paper p="md" radius="xl" className={classes.composer}>
         {sendMutation.error && (
           <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" mb="sm">
             <Trans>Failed to send message. Please try again.</Trans>
@@ -129,7 +120,7 @@ export function ChatWindow({ sessionId, onSessionCreated }: ChatWindowProps) {
             mood={blobMood}
             color={BLOB_COLORS[blobMood]}
             size="xs"
-            style={{ flexShrink: 0 }}
+            className={classes.blob}
           />
           <Stack flex={1} gap={4}>
             <Textarea

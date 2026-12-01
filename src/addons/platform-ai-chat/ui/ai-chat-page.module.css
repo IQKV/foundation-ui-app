@@ -1,0 +1,14 @@
+.chatRow {
+  min-height: calc(100vh - 300px);
+}
+
+.chatPanel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 300px);
+  overflow: hidden;
+  background: radial-gradient(ellipse 120% 100% at 50% 50%, #f1f3f6 0%, #e4e8ef 60%, #d0d6e2 100%);
+  box-shadow: 4px 4px 0 #8896aa;
+}
