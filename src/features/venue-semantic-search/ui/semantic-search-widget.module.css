@@ -6,7 +6,11 @@
 
 /* Paper inner surface */
 .paper {
-  background: linear-gradient(to right, #f8f9fa, #fff);
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--app-surface-bg) 96%, var(--mantine-color-text)),
+    var(--app-surface-bg)
+  );
   position: relative;
   overflow: hidden;
 }
