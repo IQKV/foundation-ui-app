@@ -15,11 +15,19 @@
   background: var(--app-nav-hover-bg);
 }
 
-.rootActive {
+.root:hover .label {
+  color: var(--app-nav-text-hover);
+}
+
+.root:hover .section {
+  color: var(--app-nav-icon-hover);
+}
+
+.root.rootActive[data-active] {
   background: var(--app-nav-active-bg);
 }
 
-.rootActive:hover {
+.root.rootActive[data-active]:hover {
   background: var(--app-nav-active-bg);
 }
 
