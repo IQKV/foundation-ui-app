@@ -1,0 +1,75 @@
+.bar {
+  position: fixed;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  z-index: 300;
+}
+
+.group {
+  height: 44px;
+  border-radius: 999px;
+  background: var(--mantine-color-white);
+  border: 1px solid var(--mantine-color-gray-3);
+  box-shadow:
+    0 4px 16px rgb(17 28 43 / 12%),
+    0 1px 3px rgb(17 28 43 / 8%);
+  overflow: hidden;
+  user-select: none;
+}
+
+.searchZone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding-inline: 16px;
+  cursor: pointer;
+  border-right: 1px solid var(--mantine-color-gray-2);
+  transition: background 100ms ease;
+  background: transparent;
+}
+
+.searchZone:hover {
+  background: var(--mantine-color-gray-0);
+}
+
+.askAiZone {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding-inline: 14px;
+  cursor: pointer;
+  transition: background 100ms ease;
+  background: transparent;
+}
+
+.askAiZone:hover {
+  background: var(--mantine-color-gray-0);
+}
+
+.askAiZoneActive {
+  background: var(--mantine-color-orange-0, #fff4e6);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.kbd {
+  line-height: 1.6;
+}
+
+.aiIcon {
+  color: #e8541a;
+  flex-shrink: 0;
+}
+
+.aiLabel {
+  color: #e8541a;
+  white-space: nowrap;
+}

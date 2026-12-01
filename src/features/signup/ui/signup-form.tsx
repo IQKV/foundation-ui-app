@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 import type { UseFormReturnType } from "@mantine/form";
 import type { SignupFormValues } from "../model/use-signup";
 import { PasswordStrength } from "./password-strength";
+import classes from "./signup-form.module.css";
 
 interface SignupFormProps {
   form: UseFormReturnType<SignupFormValues>;
@@ -43,7 +44,7 @@ export function SignupForm({ form, isLoading, errorMessage, onSubmit }: SignupFo
         </div>
 
         {/* Name row */}
-        <Stack gap="md" style={{ flexDirection: "row" }}>
+        <Stack gap="md" className={classes.nameRow}>
           <TextInput
             id="signup-first-name"
             data-testid="sign-up-first-name-input"
@@ -51,7 +52,7 @@ export function SignupForm({ form, isLoading, errorMessage, onSubmit }: SignupFo
             placeholder={t`Jane`}
             autoComplete="given-name"
             disabled={isLoading}
-            style={{ flex: 1 }}
+            className={classes.nameField}
             inputWrapperOrder={["label", "input", "error"]}
             {...form.getInputProps("firstName")}
           />
@@ -62,7 +63,7 @@ export function SignupForm({ form, isLoading, errorMessage, onSubmit }: SignupFo
             placeholder={t`Smith`}
             autoComplete="family-name"
             disabled={isLoading}
-            style={{ flex: 1 }}
+            className={classes.nameField}
             inputWrapperOrder={["label", "input", "error"]}
             {...form.getInputProps("lastName")}
           />

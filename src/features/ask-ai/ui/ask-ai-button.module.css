@@ -1,0 +1,13 @@
+.root {
+  background: linear-gradient(135deg, #c44b0a 0%, #e8541a 100%);
+  border: 1px solid rgb(255 255 255 / 15%);
+  color: #fff;
+}
+
+.root:hover {
+  background: linear-gradient(135deg, #d4530f 0%, #f06030 100%);
+}
+
+.root:active {
+  background: linear-gradient(135deg, #a83d08 0%, #c44b0a 100%);
+}

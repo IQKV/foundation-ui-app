@@ -23,6 +23,7 @@ import { useAskAiPanelStore } from "../model/ask-ai-panel.store";
 import type { AiContextAction } from "../model/ask-ai-panel.store";
 import { useSendCatalogMessage, useCatalogChatMessages } from "../model/use-catalog-chat";
 import { CitationChips } from "./citation-chips";
+import classes from "./ask-ai-drawer.module.css";
 
 const MAX_INPUT_CHARS = 4000;
 
@@ -44,28 +45,9 @@ function SuggestionCard({ action, index, onSelect }: SuggestionCardProps) {
       <UnstyledButton
         onClick={() => onSelect(action.message)}
         data-testid="ai-suggestion-card"
-        style={{
-          display: "block",
-          width: "100%",
-          padding: "10px 14px",
-          borderRadius: "var(--mantine-radius-md)",
-          border: "1px solid var(--mantine-color-gray-2)",
-          background: "var(--app-surface-bg)",
-          cursor: "pointer",
-          transition: "border-color 120ms ease, background 120ms ease",
-        }}
-        onMouseEnter={(e) => {
-          (e.currentTarget as HTMLButtonElement).style.borderColor =
-            "var(--mantine-color-orange-5, #f76707)";
-          (e.currentTarget as HTMLButtonElement).style.background =
-            "var(--mantine-color-orange-0, #fff4e6)";
-        }}
-        onMouseLeave={(e) => {
-          (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--mantine-color-gray-2)";
-          (e.currentTarget as HTMLButtonElement).style.background = "var(--app-surface-bg)";
-        }}
+        className={classes.suggestionCard}
       >
-        <Text size="sm" fw={500} style={{ lineHeight: 1.4 }}>
+        <Text size="sm" fw={500} className={classes.suggestionLabel}>
           {action.label}
         </Text>
         {action.subtitle && (
@@ -90,14 +72,7 @@ function SuggestionsSection({ actions, onSelect }: SuggestionsSectionProps) {
 
   return (
     <Box px="md" pb="sm">
-      <Text
-        size="xs"
-        fw={600}
-        c="dimmed"
-        tt="uppercase"
-        style={{ letterSpacing: "0.06em" }}
-        mb="xs"
-      >
+      <Text size="xs" fw={600} c="dimmed" tt="uppercase" className={classes.sectionLabel} mb="xs">
         <Trans>Suggested</Trans>
       </Text>
       <Stack gap="xs">
@@ -177,6 +152,7 @@ export function AskAiDrawer() {
 
   const charsLeft = MAX_INPUT_CHARS - content.length;
   const isOverLimit = charsLeft < 0;
+  const canSend = Boolean(content.trim()) && !isOverLimit && !isPending;
 
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
@@ -241,35 +217,18 @@ export function AskAiDrawer() {
       size={440}
       withCloseButton={false}
       padding={0}
-      styles={{
-        body: { height: "100%", padding: 0, display: "flex", flexDirection: "column" },
-        content: { display: "flex", flexDirection: "column" },
-      }}
+      classNames={{ body: classes.drawerBody, content: classes.drawerContent }}
       data-testid="ask-ai-drawer"
     >
       {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <Box
-        px="md"
-        py="sm"
-        style={{
-          borderBottom: "1px solid var(--mantine-color-gray-2)",
-          flexShrink: 0,
-        }}
-      >
+      <Box px="md" py="sm" className={classes.header}>
         <Group justify="space-between" align="flex-start">
           <Group gap="xs" align="center">
-            <ThemeIcon
-              size={32}
-              radius="md"
-              style={{
-                background: "linear-gradient(135deg, #c44b0a 0%, #e8541a 100%)",
-                border: "1px solid rgba(255,255,255,0.15)",
-              }}
-            >
+            <ThemeIcon size={32} radius="md" className={classes.icon}>
               <IconSparkles size={16} color="white" />
             </ThemeIcon>
             <Box>
-              <Text size="sm" fw={600} style={{ lineHeight: 1.3 }}>
+              <Text size="sm" fw={600} className={classes.headerTitle}>
                 <Trans>AI Assistant</Trans>
               </Text>
               <Text size="xs" c="dimmed" lineClamp={1}>
@@ -320,12 +279,12 @@ export function AskAiDrawer() {
                 fw={600}
                 c="orange.7"
                 tt="uppercase"
-                style={{ letterSpacing: "0.06em" }}
+                className={classes.sectionLabel}
                 mb="xs"
               >
                 <Trans>+ Ask AI</Trans>
               </Text>
-              <Text size="sm" c="dimmed" style={{ lineHeight: 1.6 }}>
+              <Text size="sm" c="dimmed" className={classes.welcomeText}>
                 <Trans>
                   Ask a question or pick a suggestion. The AI works from records in this workspace
                   and links every answer to its source.
@@ -348,20 +307,13 @@ export function AskAiDrawer() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.15 }}
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  minHeight: 160,
-                  gap: 10,
-                }}
+                className={classes.pendingState}
               >
                 <Group gap={6}>
                   {[0, 1, 2].map((i) => (
                     <motion.div
                       key={i}
-                      style={{ width: 7, height: 7, borderRadius: "50%", background: "#e8541a" }}
+                      className={classes.pendingDot}
                       animate={{ opacity: [0.25, 1, 0.25], y: [0, -5, 0] }}
                       transition={{
                         duration: 1,
@@ -397,12 +349,7 @@ export function AskAiDrawer() {
                   {[0, 1, 2].map((i) => (
                     <motion.div
                       key={i}
-                      style={{
-                        width: 6,
-                        height: 6,
-                        borderRadius: "50%",
-                        background: "#e8541a",
-                      }}
+                      className={classes.typingDot}
                       animate={{ opacity: [0.3, 1, 0.3], y: [0, -4, 0] }}
                       transition={{
                         duration: 0.9,
@@ -420,16 +367,7 @@ export function AskAiDrawer() {
       </ScrollArea>
 
       {/* ── Input area ─────────────────────────────────────────────────────── */}
-      <Box
-        px="md"
-        pt="sm"
-        pb="md"
-        style={{
-          borderTop: "1px solid var(--mantine-color-gray-2)",
-          flexShrink: 0,
-          background: "var(--app-surface-bg)",
-        }}
-      >
+      <Box px="md" pt="sm" pb="md" className={classes.inputArea}>
         {sendError && (
           <Alert
             icon={<IconAlertCircle size={14} />}
@@ -437,7 +375,7 @@ export function AskAiDrawer() {
             variant="light"
             mb="xs"
             py="xs"
-            styles={{ message: { fontSize: "var(--mantine-font-size-xs)" } }}
+            classNames={{ message: classes.alertMessage }}
           >
             <Trans>Failed to send. Please try again.</Trans>
           </Alert>
@@ -464,30 +402,17 @@ export function AskAiDrawer() {
             }}
             disabled={isPending && hasMessages}
             error={isOverLimit ? t`Message too long` : undefined}
-            styles={{
-              input: {
-                borderRadius: "var(--mantine-radius-md)",
-                paddingRight: 8,
-              },
-            }}
+            classNames={{ input: classes.textareaInput }}
             data-testid="ask-ai-input"
           />
           <ActionIcon
             size={36}
             radius="md"
-            disabled={!content.trim() || isOverLimit || isPending}
+            disabled={!canSend}
             onClick={handleSubmit}
             aria-label={t`Send message`}
             data-testid="ask-ai-send"
-            style={{
-              background:
-                content.trim() && !isOverLimit && !isPending
-                  ? "linear-gradient(135deg, #c44b0a 0%, #e8541a 100%)"
-                  : undefined,
-              border: "none",
-              color: "white",
-              flexShrink: 0,
-            }}
+            className={`${classes.sendButton} ${canSend ? classes.sendButtonActive : ""}`}
           >
             <AnimatePresence mode="wait" initial={false}>
               {isPending ? (
@@ -501,14 +426,7 @@ export function AskAiDrawer() {
                   {[0, 1, 2].map((i) => (
                     <motion.div
                       key={i}
-                      style={{
-                        width: 4,
-                        height: 4,
-                        borderRadius: "50%",
-                        background: "white",
-                        display: "inline-block",
-                        margin: "0 1px",
-                      }}
+                      className={classes.sendDot}
                       animate={{ opacity: [0.3, 1, 0.3] }}
                       transition={{ duration: 0.8, repeat: Infinity, delay: i * 0.15 }}
                     />

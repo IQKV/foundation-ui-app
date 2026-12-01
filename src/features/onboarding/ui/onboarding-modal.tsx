@@ -6,6 +6,7 @@ import { iamApi, authApi } from "@/shared/api";
 import { setTokens, getIsPersonalWorkspace, useSession } from "@/processes/session";
 import { isSingleTenantMode } from "@/app/config";
 import { onboardingWelcome } from "@/app/config/runtime-env";
+import classes from "./onboarding-modal.module.css";
 
 interface OnboardingModalProps {
   opened: boolean;
@@ -166,15 +167,7 @@ export function OnboardingModal({ opened, onClose }: OnboardingModalProps) {
           <img
             src="/teamwork-innovation.png"
             alt={t`Welcome illustration`}
-            style={{
-              width: "100%",
-              maxWidth: "350px",
-              height: "auto",
-              objectFit: "contain",
-              borderRadius: "16px",
-              margin: "0 auto",
-              display: "block",
-            }}
+            className={classes.illustration}
           />
         </Grid.Col>
         <Grid.Col span={{ base: 12, md: 8 }}>

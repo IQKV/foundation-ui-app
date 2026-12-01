@@ -4,6 +4,7 @@ import { Trans } from "@lingui/react/macro";
 import type { Plan, PlanEntitlement as PlanEntitlementType } from "@/shared/api";
 import { BILLING_FEATURES } from "@/app/config";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./plan-card.module.css";
 
 interface PlanCardProps {
   plan: Plan;
@@ -43,10 +44,10 @@ export function PlanCard({ plan, isCurrent, onSelect, loading }: PlanCardProps) 
       withBorder
       p="xl"
       radius="md"
-      style={{ display: "flex", flexDirection: "column", height: "100%" }}
+      className={classes.card}
       data-testid={TestSelectors.PLAN_CARD(plan.planCode)}
     >
-      <Stack justify="space-between" style={{ flex: 1 }}>
+      <Stack justify="space-between" className={classes.body}>
         <Stack gap="xs">
           <Group justify="space-between" align="flex-start">
             <Stack gap="xs">

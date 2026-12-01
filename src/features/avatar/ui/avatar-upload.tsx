@@ -5,6 +5,7 @@ import { Trans } from "@lingui/react/macro";
 import { useAvatarUpload } from "../model/use-avatar-upload";
 import type { UserProfile } from "@/shared/api";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./avatar-upload.module.css";
 
 interface AvatarUploadProps {
   profile: UserProfile;
@@ -38,7 +39,7 @@ export function AvatarUpload({ profile }: AvatarUploadProps) {
         type="file"
         ref={fileInputRef}
         accept="image/*"
-        style={{ display: "none" }}
+        className={classes.fileInput}
         onChange={handleFileChange}
         data-testid={TestSelectors.AVATAR_UPLOAD_FILE_INPUT}
       />

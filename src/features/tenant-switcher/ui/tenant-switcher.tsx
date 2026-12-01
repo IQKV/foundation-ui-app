@@ -12,6 +12,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useTenantSwitcher } from "../model/use-tenant-switcher";
 import { isMultiTenantMode } from "@/app/config";
 import type { UserMembership } from "@/shared/api/iam";
+import classes from "./tenant-switcher.module.css";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -27,16 +28,10 @@ function WorkspaceIcon({
   size?: number;
 }) {
   if (membership.isInternal)
-    return (
-      <IconShieldHalf size={size} style={{ flexShrink: 0, color: "var(--mantine-color-red-6)" }} />
-    );
+    return <IconShieldHalf size={size} className={`${classes.icon} ${classes.iconRed}`} />;
   if (membership.isPersonal)
-    return (
-      <IconUser size={size} style={{ flexShrink: 0, color: "var(--mantine-color-green-6)" }} />
-    );
-  return (
-    <IconBuilding size={size} style={{ flexShrink: 0, color: "var(--mantine-color-blue-6)" }} />
-  );
+    return <IconUser size={size} className={`${classes.icon} ${classes.iconGreen}`} />;
+  return <IconBuilding size={size} className={`${classes.icon} ${classes.iconBlue}`} />;
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -68,26 +63,20 @@ export function TenantSwitcher() {
                 ? t`Switch workspace (current: ${activeMembership.tenantName})`
                 : t`Switch workspace`
             }
-            style={{
-              width: "100%",
-              padding: "6px 8px",
-              borderRadius: "var(--mantine-radius-sm)",
-              border: "1px solid var(--mantine-color-default-border)",
-              background: "var(--mantine-color-default)",
-            }}
+            className={classes.trigger}
             data-testid="tenant-switcher-trigger"
           >
             <Group justify="space-between" gap="xs" wrap="nowrap">
-              <Group gap="xs" wrap="nowrap" style={{ minWidth: 0 }}>
+              <Group gap="xs" wrap="nowrap" className={classes.triggerInner}>
                 {isLoading ? (
-                  <Skeleton height={14} width={14} radius="sm" style={{ flexShrink: 0 }} />
+                  <Skeleton height={14} width={14} radius="sm" className={classes.icon} />
                 ) : (
                   activeMembership && <WorkspaceIcon membership={activeMembership} size={14} />
                 )}
                 {isLoading ? (
                   <Skeleton height={12} width={100} radius="sm" />
                 ) : (
-                  <Text size="xs" fw={500} truncate style={{ lineHeight: 1.4 }}>
+                  <Text size="xs" fw={500} truncate className={classes.triggerLabel}>
                     {activeMembership?.tenantName ?? "—"}
                   </Text>
                 )}
@@ -95,10 +84,7 @@ export function TenantSwitcher() {
               {isSwitching ? (
                 <Loader size={12} />
               ) : (
-                <IconChevronDown
-                  size={12}
-                  style={{ flexShrink: 0, color: "var(--mantine-color-dimmed)" }}
-                />
+                <IconChevronDown size={12} className={classes.chevron} />
               )}
             </Group>
           </UnstyledButton>
@@ -114,7 +100,7 @@ export function TenantSwitcher() {
               <Menu.Item
                 leftSection={<IconCheck size={13} />}
                 disabled
-                styles={{ item: { opacity: 1, fontWeight: 600 } }}
+                classNames={{ item: classes.currentItem }}
               >
                 {activeMembership.tenantName}
               </Menu.Item>

@@ -1,6 +1,7 @@
 import { Box, Loader, Stack, Text, ThemeIcon } from "@mantine/core";
 import { IconAlertTriangle } from "@tabler/icons-react";
 import { Trans } from "@lingui/react/macro";
+import classes from "./provisioning-wait.module.css";
 
 interface ProvisioningWaitProps {
   isTimeout: boolean;
@@ -22,15 +23,7 @@ export function ProvisioningWait({ isTimeout }: ProvisioningWaitProps) {
           <IconAlertTriangle size={28} />
         </ThemeIcon>
       ) : (
-        <Box
-          style={{
-            width: 56,
-            height: 56,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
+        <Box className={classes.spinnerBox}>
           <Loader size="lg" color="blue" type="dots" />
         </Box>
       )}
@@ -52,30 +45,14 @@ export function ProvisioningWait({ isTimeout }: ProvisioningWaitProps) {
 
       {/* Animated step indicators */}
       {!isTimeout && (
-        <Stack gap={6} style={{ width: "100%", maxWidth: 260 }}>
+        <Stack gap={6} className={classes.steps}>
           {[
             <Trans key="1">Creating your account</Trans>,
             <Trans key="2">Provisioning workspace</Trans>,
             <Trans key="3">Configuring settings</Trans>,
           ].map((label, i) => (
-            <Box
-              key={i}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                opacity: 0.7,
-              }}
-            >
-              <Box
-                style={{
-                  width: 6,
-                  height: 6,
-                  borderRadius: "50%",
-                  background: "var(--mantine-color-blue-5)",
-                  flexShrink: 0,
-                }}
-              />
+            <Box key={i} className={classes.stepRow}>
+              <Box className={classes.stepDot} />
               <Text size="xs" c="dimmed">
                 {label}
               </Text>

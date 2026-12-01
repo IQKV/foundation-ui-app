@@ -1,5 +1,6 @@
 import { Box, Progress, Text } from "@mantine/core";
 import { Trans } from "@lingui/react/macro";
+import classes from "./password-strength.module.css";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -62,28 +63,28 @@ export function PasswordStrength({
   return (
     <Box mt={4} data-testid={testId}>
       {/* Strength bar */}
-      <Box style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
+      <Box className={classes.barRow}>
         <Progress
           value={strength}
           color={color}
           size="xs"
-          style={{ flex: 1 }}
+          className={classes.progress}
           aria-label="Password strength"
           data-testid={testId ? `${testId}-progress` : undefined}
         />
-        <Text size="xs" c={color} fw={500} style={{ minWidth: 36, textAlign: "right" }}>
+        <Text size="xs" c={color} fw={500} className={classes.strengthLabel}>
           {getLabel(strength)}
         </Text>
       </Box>
 
       {/* Requirements checklist */}
-      <Box style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px" }}>
+      <Box className={classes.requirements}>
         {requirements.map((req, i) => (
           <Text
             key={i}
             size="xs"
             c={req.met ? "green.6" : "dimmed"}
-            style={{ display: "flex", alignItems: "center", gap: 4 }}
+            className={classes.requirement}
             data-testid={testId ? `${testId}-req-${i}` : undefined}
           >
             <span aria-hidden="true">{req.met ? "✓" : "○"}</span>

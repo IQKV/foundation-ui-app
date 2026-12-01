@@ -16,6 +16,7 @@ import { isDemoMode, isMagicLinkEnabled } from "@/app/config/runtime-env";
 import { useSignIn } from "../model/use-sign-in";
 import type { SignInFormValues } from "../model/use-sign-in";
 import { DemoCredentialsHint } from "./demo-credentials-hint";
+import classes from "./sign-in-form.module.css";
 
 interface SignInFormProps {
   /** Path to redirect to after successful sign-in. Defaults to "/dashboard". */
@@ -66,10 +67,10 @@ export function SignInForm({ redirectTo }: SignInFormProps) {
                 onClick={() => void onSelectTenant(tenant.tenantKey)}
                 disabled={isLoading}
                 data-testid={`tenant-picker-${tenant.tenantKey}`}
-                style={{ width: "100%" }}
+                className={classes.tenantButton}
               >
-                <Card withBorder radius="md" p="md" style={{ cursor: "pointer" }}>
-                  <Stack gap={4} style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                <Card withBorder radius="md" p="md" className={classes.tenantCard}>
+                  <Stack className={classes.tenantRow}>
                     {icon}
                     <Stack gap={2}>
                       <Text size="sm" fw={500}>

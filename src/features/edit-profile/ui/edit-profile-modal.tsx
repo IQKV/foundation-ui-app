@@ -20,6 +20,7 @@ import { localesApi } from "@/shared/api";
 import { useEditProfile, buildEditProfileSchema } from "../model";
 import type { EditProfileFormValues } from "../model";
 import { validateWithZod } from "@/shared/lib/zod-form-validation";
+import classes from "./edit-profile-modal.module.css";
 
 interface EditProfileModalProps {
   profile: UserProfile | null;
@@ -97,14 +98,7 @@ export function EditProfileModal({ profile, opened, onClose }: EditProfileModalP
       <form onSubmit={handleSubmit}>
         <Stack gap="md">
           {profile && (
-            <Box
-              p="sm"
-              style={{
-                background: "var(--mantine-color-gray-0)",
-                borderRadius: "var(--mantine-radius-sm)",
-                border: "1px solid var(--mantine-color-gray-2)",
-              }}
-            >
+            <Box p="sm" className={classes.emailBox}>
               <Group gap="xs">
                 <Text size="sm" c="dimmed">
                   <Trans>Email verified:</Trans>
@@ -133,13 +127,7 @@ export function EditProfileModal({ profile, opened, onClose }: EditProfileModalP
             label={t`Email`}
             value={profile?.email ?? ""}
             readOnly
-            styles={{
-              input: {
-                cursor: "default",
-                color: "var(--mantine-color-gray-6)",
-                background: "var(--mantine-color-gray-0)",
-              },
-            }}
+            classNames={{ input: classes.readonlyInput }}
             rightSection={
               <Text size="xs" c="dimmed" pr={4}>
                 <Trans>read-only</Trans>
