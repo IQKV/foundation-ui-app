@@ -11,8 +11,8 @@
   background: transparent;
 }
 
-.root:hover {
-  background: var(--app-nav-hover-bg);
+.root.root:hover:not([data-active]) {
+  background-color: var(--app-nav-hover-bg);
 }
 
 .root:hover .label {
