@@ -18,21 +18,27 @@
   width: 100%;
   padding: 6px 8px;
   border-radius: var(--mantine-radius-sm);
-  border: 1px solid var(--mantine-color-default-border);
-  background: var(--mantine-color-default);
+  border: 1px solid rgb(255 255 255 / 14%);
+  background: rgb(255 255 255 / 8%);
+  color: var(--app-nav-text-hover);
+}
+
+.trigger:hover {
+  background: rgb(255 255 255 / 14%);
 }
 
 .triggerInner {
   min-width: 0;
 }
 
-.triggerLabel {
+.trigger .triggerLabel {
   line-height: 1.4;
+  color: var(--app-nav-text-hover);
 }
 
 .chevron {
   flex-shrink: 0;
-  color: var(--mantine-color-dimmed);
+  color: var(--app-nav-text);
 }
 
 .currentItem {

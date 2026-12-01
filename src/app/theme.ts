@@ -194,7 +194,9 @@ export const cssVariablesResolver: CSSVariablesResolver = () => ({
     "--app-nav-text-active": "#ffffff",
     "--app-nav-icon": "rgba(255,255,255,0.45)",
     "--app-nav-icon-active": "#ffffff",
-    "--app-nav-hover-bg": "rgba(255,255,255,0.07)",
+    "--app-nav-text-hover": "rgba(255,255,255,0.92)",
+    "--app-nav-icon-hover": "rgba(255,255,255,0.82)",
+    "--app-nav-hover-bg": "rgba(255,255,255,0.12)",
     "--app-nav-active-bg": "rgba(59,78,240,0.75)",
 
     "--app-nav-section-label": "rgba(255,255,255,0.55)",
