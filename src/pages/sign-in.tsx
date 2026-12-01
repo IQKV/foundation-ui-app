@@ -32,6 +32,7 @@ import { decodeJwt, isTenantSession } from "@/shared/lib/jwt";
 import { getAccessToken } from "@/processes/session";
 import { buildOAuth2AuthorizeUrl, oauth2Api } from "@/shared/api";
 import { storePostAuthRedirect } from "@/shared/lib/oauth2-post-auth";
+import classes from "./sign-in.module.css";
 
 // ─── Search params schema ─────────────────────────────────────────────────────
 
@@ -168,10 +169,10 @@ function SignInPage() {
           <Divider
             label={t`or`}
             labelPosition="center"
-            styles={{ label: { color: "var(--mantine-color-dimmed)" } }}
+            classNames={{ label: classes.dividerLabel }}
           />
           <Group grow>
-            <Stack gap="sm" style={{ width: "100%" }}>
+            <Stack gap="sm" className={classes.fullWidth}>
               {oauth2Providers.map(providerButton)}
             </Stack>
           </Group>
@@ -188,7 +189,7 @@ function SignInPage() {
               size="xs"
               c="dimmed"
               td="underline"
-              style={{ cursor: "pointer" }}
+              className={classes.ssoToggle}
               onClick={() => setSsoOpen((o) => !o)}
               data-testid="sign-in-sso-toggle"
             >

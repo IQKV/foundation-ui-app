@@ -9,6 +9,7 @@ import {
   useQuota,
 } from "@/features/manage-billing";
 import { BILLING_FEATURES } from "@/app/config";
+import classes from "./_billing-example.module.css";
 
 // Example component showing how to use feature checks
 function ExampleFeatureUsage() {
@@ -56,7 +57,7 @@ function ExampleFeatureGates() {
         feature={BILLING_FEATURES.PRIORITY_SUPPORT}
         showUpgradePrompt
         fallback={
-          <Card withBorder p="md" style={{ opacity: 0.6 }}>
+          <Card withBorder p="md" className={classes.fallbackCard}>
             <Group>
               <IconHeadset size={20} />
               <Text c="dimmed">
@@ -66,7 +67,7 @@ function ExampleFeatureGates() {
           </Card>
         }
       >
-        <Card withBorder p="md" style={{ borderColor: "var(--mantine-color-green-6)" }}>
+        <Card withBorder p="md" className={classes.availableCard}>
           <Group>
             <IconHeadset size={20} />
             <Text fw={500}>

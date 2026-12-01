@@ -41,6 +41,7 @@ import { useSession } from "@/processes/session";
 import { DeletePageModal } from "@/features/page-admin";
 import { useCommandBarActions } from "@/features/command-bar";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import classes from "./cms-pages.index.module.css";
 
 export const Route = createFileRoute("/_app/cms-pages/")({
   component: CmsPagesPage,
@@ -171,15 +172,9 @@ function CmsPagesPage() {
           </Alert>
         )}
 
-        <Paper style={{ overflow: "hidden" }}>
+        <Paper className={classes.panel}>
           {/* ─── Table toolbar ────────────────────────────────────────── */}
-          <Group
-            justify="space-between"
-            align="center"
-            px="md"
-            py="sm"
-            style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-          >
+          <Group justify="space-between" align="center" px="md" py="sm" className={classes.row}>
             <Group gap="xs">
               <Text fw={600} size="sm">
                 <Trans>Pages</Trans>
@@ -211,7 +206,7 @@ function CmsPagesPage() {
                 onChange={handleStatusChange}
                 clearable
                 size="xs"
-                style={{ width: 150 }}
+                className={classes.statusSelect}
                 data-testid={TestSelectors.CMS_PAGES_STATUS_FILTER_SELECT}
               />
               <Tooltip label={t`Refresh`} withArrow>
@@ -233,15 +228,10 @@ function CmsPagesPage() {
           {isLoading ? (
             <Stack gap={0}>
               {Array.from({ length: 6 }).map((_, i) => (
-                <Box
-                  key={i}
-                  px="md"
-                  py="sm"
-                  style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-                >
+                <Box key={i} px="md" py="sm" className={classes.row}>
                   <Group gap="sm">
                     <Skeleton circle height={32} width={32} />
-                    <Stack gap={4} style={{ flex: 1 }}>
+                    <Stack gap={4} className={classes.flexOne}>
                       <Skeleton height={12} width="35%" radius="sm" />
                       <Skeleton height={10} width="20%" radius="sm" />
                     </Stack>
@@ -266,38 +256,18 @@ function CmsPagesPage() {
               noRecordsText={
                 statusFilter ? t`No pages match the current filter` : t`No pages found`
               }
-              styles={{
-                header: {
-                  background: "var(--mantine-color-gray-0)",
-                  fontSize: "var(--mantine-font-size-xs)",
-                  fontWeight: 600,
-                  color: "var(--mantine-color-gray-6)",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.04em",
-                },
-              }}
+              classNames={{ header: classes.tableHeader }}
               columns={[
                 {
                   accessor: "title",
                   title: t`Page`,
                   render: (p) => (
                     <Group gap="sm" wrap="nowrap">
-                      <Box
-                        style={{
-                          width: 32,
-                          height: 32,
-                          borderRadius: "50%",
-                          background: "var(--mantine-color-indigo-1)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          flexShrink: 0,
-                        }}
-                      >
+                      <Box className={classes.pageIcon}>
                         <IconFileText size={16} color="var(--mantine-color-indigo-6)" />
                       </Box>
                       <Stack gap={1}>
-                        <Text size="sm" fw={500} style={{ lineHeight: 1.3 }}>
+                        <Text size="sm" fw={500} className={classes.lineTight}>
                           {p.title ?? t`(no title)`}
                         </Text>
                         <Text size="xs" c="dimmed" ff="monospace">

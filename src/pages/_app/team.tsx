@@ -41,6 +41,7 @@ import { OrganizationSettings, MemberActions } from "@/features/manage-organizat
 import { useQuota } from "@/features/manage-billing";
 import { isMultiTenantMode } from "@/app/config";
 import { guardMultiTenantRoute } from "@/app/config";
+import classes from "./team.module.css";
 
 // ─── Route ────────────────────────────────────────────────────────────────────
 
@@ -92,14 +93,8 @@ function MembersPanel({ tenantKey }: MembersPanelProps) {
   const members = data?.content ?? [];
 
   return (
-    <Paper withBorder radius="md" style={{ overflow: "hidden" }}>
-      <Group
-        justify="space-between"
-        align="center"
-        px="md"
-        py="sm"
-        style={{ borderBottom: "1px solid var(--mantine-color-gray-2)" }}
-      >
+    <Paper withBorder radius="md" className={classes.panel}>
+      <Group justify="space-between" align="center" px="md" py="sm" className={classes.panelHeader}>
         <Group gap="xs">
           <Text fw={600} size="sm">
             <Trans>Members</Trans>
@@ -117,7 +112,7 @@ function MembersPanel({ tenantKey }: MembersPanelProps) {
             value={search}
             onChange={(e) => setSearch(e.currentTarget.value)}
             size="xs"
-            style={{ width: 220 }}
+            className={classes.searchInput}
             rightSection={search ? <CloseButton size="xs" onClick={() => setSearch("")} /> : null}
           />
           <Tooltip label={t`Refresh`} withArrow>
@@ -141,7 +136,7 @@ function MembersPanel({ tenantKey }: MembersPanelProps) {
             component="span"
             size="sm"
             c="red"
-            style={{ cursor: "pointer", textDecoration: "underline" }}
+            className={classes.retryLink}
             onClick={() => void refetch()}
           >
             <Trans>Retry</Trans>
@@ -152,15 +147,10 @@ function MembersPanel({ tenantKey }: MembersPanelProps) {
       {isLoading ? (
         <Stack gap={0}>
           {Array.from({ length: 5 }).map((_, i) => (
-            <Box
-              key={i}
-              px="md"
-              py="sm"
-              style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-            >
+            <Box key={i} px="md" py="sm" className={classes.row}>
               <Group gap="sm">
                 <Skeleton circle height={36} width={36} />
-                <Stack gap={4} style={{ flex: 1 }}>
+                <Stack gap={4} className={classes.flexOne}>
                   <Skeleton height={12} width="30%" radius="sm" />
                   <Skeleton height={10} width="20%" radius="sm" />
                 </Stack>
@@ -180,22 +170,17 @@ function MembersPanel({ tenantKey }: MembersPanelProps) {
       ) : (
         <Stack gap={0}>
           {members.map((member: TenantMember) => (
-            <Box
-              key={member.id}
-              px="md"
-              py="sm"
-              style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-            >
+            <Box key={member.id} px="md" py="sm" className={classes.row}>
               <Group justify="space-between" wrap="nowrap">
                 <Group gap="sm" wrap="nowrap">
                   <Avatar size={36} radius="xl" color={avatarColor(member.email)} variant="filled">
                     {initials(member.firstName, member.lastName)}
                   </Avatar>
                   <Stack gap={1}>
-                    <Text size="sm" fw={500} style={{ lineHeight: 1.3 }}>
+                    <Text size="sm" fw={500} className={classes.lineTight}>
                       {member.firstName} {member.lastName}
                     </Text>
-                    <Text size="xs" c="dimmed" style={{ lineHeight: 1.3 }}>
+                    <Text size="xs" c="dimmed" className={classes.lineTight}>
                       {member.email}
                     </Text>
                   </Stack>
@@ -261,13 +246,13 @@ function InvitationsPanel({ tenantKey }: InvitationsPanelProps) {
 
   return (
     <>
-      <Paper withBorder radius="md" style={{ overflow: "hidden" }}>
+      <Paper withBorder radius="md" className={classes.panel}>
         <Group
           justify="space-between"
           align="center"
           px="md"
           py="sm"
-          style={{ borderBottom: "1px solid var(--mantine-color-gray-2)" }}
+          className={classes.panelHeader}
         >
           <Group gap="xs">
             <Text fw={600} size="sm">
@@ -299,7 +284,7 @@ function InvitationsPanel({ tenantKey }: InvitationsPanelProps) {
               component="span"
               size="sm"
               c="red"
-              style={{ cursor: "pointer", textDecoration: "underline" }}
+              className={classes.retryLink}
               onClick={() => void refetch()}
             >
               <Trans>Retry</Trans>
@@ -310,12 +295,7 @@ function InvitationsPanel({ tenantKey }: InvitationsPanelProps) {
         {isLoading ? (
           <Stack gap={0}>
             {Array.from({ length: 3 }).map((_, i) => (
-              <Box
-                key={i}
-                px="md"
-                py="sm"
-                style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-              >
+              <Box key={i} px="md" py="sm" className={classes.row}>
                 <Group gap="sm">
                   <Skeleton circle height={32} width={32} />
                   <Skeleton height={12} width="40%" radius="sm" />
@@ -331,33 +311,17 @@ function InvitationsPanel({ tenantKey }: InvitationsPanelProps) {
         ) : (
           <Stack gap={0}>
             {invitations.map((inv: Invitation) => (
-              <Box
-                key={inv.invitationId}
-                px="md"
-                py="sm"
-                style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-              >
+              <Box key={inv.invitationId} px="md" py="sm" className={classes.row}>
                 <Group justify="space-between" wrap="nowrap">
                   <Group gap="sm" wrap="nowrap">
-                    <Box
-                      style={{
-                        width: 32,
-                        height: 32,
-                        borderRadius: "50%",
-                        background: "var(--mantine-color-violet-1)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
-                      }}
-                    >
+                    <Box className={classes.mailCircle}>
                       <IconMail size={15} color="var(--mantine-color-violet-6)" />
                     </Box>
                     <Stack gap={1}>
-                      <Text size="sm" fw={500} style={{ lineHeight: 1.3 }}>
+                      <Text size="sm" fw={500} className={classes.lineTight}>
                         {inv.email}
                       </Text>
-                      <Text size="xs" c="dimmed" style={{ lineHeight: 1.3 }}>
+                      <Text size="xs" c="dimmed" className={classes.lineTight}>
                         <Trans>Expires</Trans> {dayjs(inv.expiresAt).format("MMM D, YYYY")}
                       </Text>
                     </Stack>

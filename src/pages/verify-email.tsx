@@ -8,7 +8,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { isAxiosError } from "axios";
 import { PageTitle } from "@/shared/lib/page-title";
-import { AuthLayout } from "@/shared/ui";
+import { AuthLayout, authGradientTextClass } from "@/shared/ui";
 import { httpClient } from "@/shared/api/http-client";
 
 // ─── Search params schema ─────────────────────────────────────────────────────
@@ -63,15 +63,7 @@ function VerifyEmailPage() {
         <>
           <Trans>Confirm your</Trans>
           <br />
-          <Text
-            component="span"
-            inherit
-            style={{
-              background: "linear-gradient(90deg, #60a5fa, #818cf8)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
+          <Text component="span" inherit className={authGradientTextClass}>
             <Trans>email address.</Trans>
           </Text>
         </>

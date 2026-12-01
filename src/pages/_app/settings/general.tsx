@@ -29,6 +29,7 @@ import { AvatarUpload } from "@/features/avatar";
 import { useSession } from "@/processes/session";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import { isMultiTenantMode, isSingleTenantMode } from "@/app/config";
+import classes from "./general.module.css";
 
 export const Route = createFileRoute("/_app/settings/general")({
   component: GeneralSettingsPage,
@@ -128,7 +129,7 @@ function GeneralSettingsPage() {
             component="span"
             size="sm"
             c="red"
-            style={{ cursor: "pointer", textDecoration: "underline" }}
+            className={classes.retryLink}
             onClick={() => void refetch()}
           >
             <Trans>Retry</Trans>
@@ -208,13 +209,7 @@ function GeneralSettingsPage() {
                 label={t`Email`}
                 value={profile?.email ?? ""}
                 readOnly
-                styles={{
-                  input: {
-                    cursor: "default",
-                    color: "var(--mantine-color-gray-6)",
-                    background: "var(--mantine-color-gray-0)",
-                  },
-                }}
+                classNames={{ input: classes.readonlyInput }}
                 rightSection={
                   <Text size="xs" c="dimmed" pr={4}>
                     <Trans>read-only</Trans>
@@ -258,14 +253,10 @@ function GeneralSettingsPage() {
           <Paper
             withBorder
             radius="md"
-            style={{ overflow: "hidden" }}
+            className={classes.panel}
             data-testid={TestSelectors.GENERAL_SETTINGS_ORGANIZATIONS_SECTION}
           >
-            <Group
-              px="md"
-              py="sm"
-              style={{ borderBottom: "1px solid var(--mantine-color-gray-2)" }}
-            >
+            <Group px="md" py="sm" className={classes.panelHeader}>
               <IconBuilding size={15} color="var(--mantine-color-gray-6)" />
               <Text fw={600} size="sm">
                 <Trans>Organizations</Trans>
@@ -280,12 +271,7 @@ function GeneralSettingsPage() {
             {orgsLoading ? (
               <Stack gap={0}>
                 {Array.from({ length: 2 }).map((_, i) => (
-                  <Box
-                    key={i}
-                    px="md"
-                    py="sm"
-                    style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-                  >
+                  <Box key={i} px="md" py="sm" className={classes.row}>
                     <Group gap="sm">
                       <Skeleton circle height={32} width={32} />
                       <Skeleton height={12} width="40%" radius="sm" />
@@ -304,22 +290,11 @@ function GeneralSettingsPage() {
                     key={orgName}
                     px="md"
                     py="sm"
-                    style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
+                    className={classes.row}
                     data-testid={TestSelectors.GENERAL_SETTINGS_ORGANIZATION_ITEM(orgName)}
                   >
                     <Group gap="sm">
-                      <Box
-                        style={{
-                          width: 32,
-                          height: 32,
-                          borderRadius: "50%",
-                          background: "var(--mantine-color-blue-1)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          flexShrink: 0,
-                        }}
-                      >
+                      <Box className={classes.orgIcon}>
                         <IconBuilding size={16} color="var(--mantine-color-blue-6)" />
                       </Box>
                       <Text size="sm" fw={500}>

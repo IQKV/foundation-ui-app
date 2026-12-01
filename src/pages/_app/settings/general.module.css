@@ -1,0 +1,33 @@
+.retryLink {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.readonlyInput {
+  cursor: default;
+  color: var(--mantine-color-gray-6);
+  background: var(--mantine-color-gray-0);
+}
+
+.panel {
+  overflow: hidden;
+}
+
+.panelHeader {
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+}
+
+.row {
+  border-bottom: 1px solid var(--mantine-color-gray-1);
+}
+
+.orgIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--mantine-color-blue-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}

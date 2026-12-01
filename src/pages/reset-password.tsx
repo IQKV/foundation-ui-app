@@ -4,7 +4,7 @@ import { z } from "zod";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
-import { AuthLayout } from "@/shared/ui";
+import { AuthLayout, authGradientTextClass } from "@/shared/ui";
 import { ResetPasswordForm } from "@/features/reset-password";
 import { decodeJwt, isTenantSession } from "@/shared/lib/jwt";
 import { getAccessToken } from "@/processes/session";
@@ -50,15 +50,7 @@ function ResetPasswordPage() {
         <>
           <Trans>Set a new</Trans>
           <br />
-          <Text
-            component="span"
-            inherit
-            style={{
-              background: "linear-gradient(90deg, #60a5fa, #818cf8)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
+          <Text component="span" inherit className={authGradientTextClass}>
             <Trans>password.</Trans>
           </Text>
         </>

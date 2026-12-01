@@ -5,7 +5,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 
 import { PageTitle } from "@/shared/lib/page-title";
-import { AuthLayout } from "@/shared/ui";
+import { AuthLayout, authGradientTextClass } from "@/shared/ui";
 import { CreateOrganizationForm, useCreateOrganization } from "@/features/create-organization";
 import { decodeJwt } from "@/shared/lib/jwt";
 import { getAccessToken, useSessionStore } from "@/processes/session";
@@ -92,15 +92,7 @@ function CreateOrganizationPage() {
         <>
           <Trans>Create your</Trans>
           <br />
-          <Text
-            component="span"
-            inherit
-            style={{
-              background: "linear-gradient(90deg, #60a5fa, #818cf8)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
+          <Text component="span" inherit className={authGradientTextClass}>
             <Trans>organization</Trans>
           </Text>
         </>

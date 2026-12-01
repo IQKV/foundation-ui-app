@@ -45,6 +45,7 @@ import { useChangePassword } from "@/features/change-password";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import { storePostAuthRedirect } from "@/shared/lib/oauth2-post-auth";
 import { useSession } from "@/processes/session";
+import classes from "./security.module.css";
 
 export const Route = createFileRoute("/_app/settings/security")({
   component: SecuritySettingsPage,
@@ -264,7 +265,7 @@ function SecuritySettingsPage() {
             component="span"
             size="sm"
             c="red"
-            style={{ cursor: "pointer", textDecoration: "underline" }}
+            className={classes.retryLink}
             onClick={() => void refetch()}
           >
             <Trans>Retry</Trans>
@@ -379,12 +380,12 @@ function SecuritySettingsPage() {
         <Paper
           withBorder
           radius="md"
-          style={{ overflow: "hidden" }}
+          className={classes.panel}
           data-testid={TestSelectors.SECURITY_SETTINGS_ROLES_SECTION}
         >
-          <Group px="md" py="sm" style={{ borderBottom: "1px solid var(--mantine-color-gray-2)" }}>
+          <Group px="md" py="sm" className={classes.panelHeader}>
             <IconShieldHalf size={18} color="var(--mantine-color-gray-6)" />
-            <div style={{ flex: 1 }}>
+            <div className={classes.flexOne}>
               <Text fw={600} size="sm">
                 <Trans>Your Roles</Trans>
               </Text>
@@ -402,12 +403,7 @@ function SecuritySettingsPage() {
           {profileLoading ? (
             <Stack gap={0}>
               {Array.from({ length: 2 }).map((_, i) => (
-                <Box
-                  key={i}
-                  px="md"
-                  py="sm"
-                  style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
-                >
+                <Box key={i} px="md" py="sm" className={classes.row}>
                   <Skeleton height={12} width="25%" radius="sm" />
                 </Box>
               ))}
@@ -423,22 +419,11 @@ function SecuritySettingsPage() {
                   key={authority}
                   px="md"
                   py="sm"
-                  style={{ borderBottom: "1px solid var(--mantine-color-gray-1)" }}
+                  className={classes.row}
                   data-testid={TestSelectors.SECURITY_SETTINGS_ROLE_ITEM(authority)}
                 >
                   <Group gap="sm">
-                    <Box
-                      style={{
-                        width: 32,
-                        height: 32,
-                        borderRadius: "50%",
-                        background: "var(--mantine-color-violet-1)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
-                      }}
-                    >
+                    <Box className={classes.roleIcon}>
                       <IconShieldHalf size={16} color="var(--mantine-color-violet-6)" />
                     </Box>
                     <Text size="sm" fw={500} ff="monospace">
@@ -519,20 +504,7 @@ function SecuritySettingsPage() {
                             {identity?.avatarUrl ? (
                               <Avatar src={identity.avatarUrl} radius="xl" size={40} />
                             ) : (
-                              <Box
-                                style={{
-                                  width: 40,
-                                  height: 40,
-                                  borderRadius: "50%",
-                                  background: "var(--mantine-color-gray-1)",
-                                  display: "flex",
-                                  alignItems: "center",
-                                  justifyContent: "center",
-                                  flexShrink: 0,
-                                }}
-                              >
-                                {icon}
-                              </Box>
+                              <Box className={classes.oauthIcon}>{icon}</Box>
                             )}
 
                             <Stack gap={2}>
