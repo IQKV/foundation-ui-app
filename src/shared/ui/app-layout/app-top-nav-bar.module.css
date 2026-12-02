@@ -52,6 +52,12 @@
   --ai-color: rgb(255 255 255 / 75%);
   --ai-hover: rgb(255 255 255 / 8%);
   --ai-color-hover: #fff;
+
+  /* Force light-on-dark text for the inline user menu trigger */
+  --app-user-menu-name: #fff;
+  --app-user-menu-role: rgb(255 255 255 / 55%);
+  --app-user-menu-chevron: rgb(255 255 255 / 55%);
+  --app-user-menu-trigger-hover: rgb(255 255 255 / 8%);
 }
 
 /* ── Mobile drawer ───────────────────────────────────────────────────────── */

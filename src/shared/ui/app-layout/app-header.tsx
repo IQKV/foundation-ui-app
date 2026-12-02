@@ -1,6 +1,6 @@
-import { Group, Burger, Avatar, Menu, Text, UnstyledButton } from "@mantine/core";
-import { IconLogout, IconUser, IconBuilding, IconPlus } from "@tabler/icons-react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Group, Burger, Avatar, Menu, Text, UnstyledButton, Stack } from "@mantine/core";
+import { IconLogout, IconUser, IconBuilding, IconChevronDown } from "@tabler/icons-react";
+import { useNavigate } from "@tanstack/react-router";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useSignOut } from "@/features/sign-out";
 import { NotificationBell } from "@/features/notification-bell";
@@ -12,7 +12,6 @@ import { ColorSchemeToggle } from "@/shared/ui/color-scheme-toggle/color-scheme-
 import { LocaleSwitcher } from "@/shared/ui/locale-switcher/locale-switcher";
 import { useQuery } from "@tanstack/react-query";
 import { iamApi } from "@/shared/api";
-import { Button } from "@mantine/core";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import classes from "./app-header.module.css";
 
@@ -34,11 +33,19 @@ function AppHeaderUserMenu() {
     enabled: !!accessToken,
   });
 
-  const initials = payload
+  const userInitials = payload
     ? `${payload.first_name.charAt(0)}${payload.last_name.charAt(0)}`.toUpperCase()
     : "?";
 
   const displayName = payload ? `${payload.first_name} ${payload.last_name}` : "";
+
+  // Format the primary authority as a human-readable role label
+  const roleLabel = payload?.authorities[0]
+    ? payload.authorities[0]
+        .toLowerCase()
+        .replace(/_/g, " ")
+        .replace(/\b\w/g, (c) => c.toUpperCase())
+    : null;
 
   return (
     <Menu shadow="md" width={200} position="bottom-end">
@@ -48,9 +55,24 @@ function AppHeaderUserMenu() {
           data-testid="header-user-menu-button"
           aria-label={displayName ? displayName : t`User menu`}
         >
-          <Avatar src={profile?.avatarUrl} size={32} radius="xl" color="blue" variant="filled">
-            {initials}
-          </Avatar>
+          <Group gap={8} wrap="nowrap">
+            <Avatar src={profile?.avatarUrl} size={32} radius="xl" color="blue" variant="filled">
+              {userInitials}
+            </Avatar>
+            {displayName && (
+              <Stack gap={0} visibleFrom="sm">
+                <Text size="sm" fw={600} lh={1.3} className={classes.userMenuName}>
+                  {displayName}
+                </Text>
+                {roleLabel && (
+                  <Text size="xs" lh={1.3} className={classes.userMenuRole}>
+                    {roleLabel}
+                  </Text>
+                )}
+              </Stack>
+            )}
+            <IconChevronDown size={14} className={classes.userMenuChevron} />
+          </Group>
         </UnstyledButton>
       </Menu.Target>
 
@@ -100,8 +122,6 @@ function AppHeaderUserMenu() {
  * utility controls and, on mobile, the hamburger toggle.
  */
 export function AppHeader({ opened, onToggle }: AppHeaderProps) {
-  const navigate = useNavigate();
-
   return (
     <Group h="100%" px="md" justify="space-between" gap={0} data-testid="app-header">
       {/* Mobile-only hamburger */}
@@ -117,16 +137,6 @@ export function AppHeader({ opened, onToggle }: AppHeaderProps) {
       {/* Right-side utility strip */}
       <Group gap="xs" ml="auto">
         <AskAiButton />
-        {isMultiTenantMode && (
-          <Button
-            variant="filled"
-            size="sm"
-            leftSection={<IconPlus size={14} />}
-            onClick={() => void navigate({ to: "/create-organization" })}
-          >
-            <Trans>New Organization</Trans>
-          </Button>
-        )}
         <LocaleSwitcher />
         <ColorSchemeToggle />
         <NotificationBell />
