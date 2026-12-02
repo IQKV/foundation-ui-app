@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Avatar, Button, Group, ActionIcon } from "@mantine/core";
+import { Avatar, Button, Group, Stack, ActionIcon } from "@mantine/core";
 import { IconUpload, IconTrash } from "@tabler/icons-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useAvatarUpload } from "../model/use-avatar-upload";
@@ -35,7 +35,7 @@ export function AvatarUpload({ profile }: AvatarUploadProps) {
   const initials = `${profile.firstName.charAt(0)}${profile.lastName.charAt(0)}`.toUpperCase();
 
   return (
-    <Group align="center" gap="md" data-testid={TestSelectors.AVATAR_UPLOAD}>
+    <Stack align="center" gap="xs" data-testid={TestSelectors.AVATAR_UPLOAD}>
       <input
         type="file"
         ref={fileInputRef}
@@ -46,7 +46,7 @@ export function AvatarUpload({ profile }: AvatarUploadProps) {
       />
       <Avatar
         src={profile.avatarUrl}
-        size={112}
+        size={88}
         radius="xl"
         color="blue"
         className={classes.avatar}
@@ -54,11 +54,12 @@ export function AvatarUpload({ profile }: AvatarUploadProps) {
       >
         {initials}
       </Avatar>
-      <Group gap="sm">
+      <Group gap="xs">
         <Button
           variant="outline"
           color="violet"
-          leftSection={<IconUpload size={16} />}
+          size="sm"
+          leftSection={<IconUpload size={14} />}
           loading={isUploading}
           onClick={() => fileInputRef.current?.click()}
           data-testid={TestSelectors.AVATAR_UPLOAD_UPLOAD_BUTTON}
@@ -78,6 +79,6 @@ export function AvatarUpload({ profile }: AvatarUploadProps) {
           </ActionIcon>
         )}
       </Group>
-    </Group>
+    </Stack>
   );
 }
