@@ -52,7 +52,7 @@ test.describe("General Settings Page", () => {
   test("navigating directly to /settings/general works when authenticated", async ({
     tenantPage,
   }) => {
-    await tenantPage.goto(ROUTES.SETTINGS_GENERAL);
+    await tenantPage.goto(ROUTES.ACCOUNT_SETTINGS_GENERAL);
     await expect(settings.pageRoot).toBeVisible({ timeout: TIMEOUTS.NAVIGATION });
   });
 });

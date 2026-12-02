@@ -52,7 +52,7 @@ test.describe("Organisation Settings Page", () => {
   test("navigating directly to /settings/organization works when authenticated", async ({
     tenantPage,
   }) => {
-    await tenantPage.goto(ROUTES.SETTINGS_ORGANIZATION);
+    await tenantPage.goto(ROUTES.ACCOUNT_SETTINGS_ORGANIZATION);
     await expect(orgSettings.pageRoot).toBeVisible({ timeout: TIMEOUTS.NAVIGATION });
   });
 });

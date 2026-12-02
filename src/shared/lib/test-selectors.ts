@@ -286,16 +286,16 @@ export const TestSelectors = {
   NOTIFICATION_PAGE_PAGINATION: "notification-page-pagination",
 
   // General Settings
-  GENERAL_SETTINGS_PAGE: "general-settings-page",
-  GENERAL_SETTINGS_AVATAR_SECTION: "general-settings-avatar-section",
-  GENERAL_SETTINGS_PROFILE_SECTION: "general-settings-profile-section",
-  GENERAL_SETTINGS_FIRST_NAME_INPUT: "general-settings-first-name-input",
-  GENERAL_SETTINGS_LAST_NAME_INPUT: "general-settings-last-name-input",
-  GENERAL_SETTINGS_EMAIL_INPUT: "general-settings-email-input",
-  GENERAL_SETTINGS_LOCALE_SELECT: "general-settings-locale-select",
-  GENERAL_SETTINGS_SAVE_BUTTON: "general-settings-save-button",
-  GENERAL_SETTINGS_ORGANIZATIONS_SECTION: "general-settings-organizations-section",
-  GENERAL_SETTINGS_ORGANIZATION_ITEM: (orgName: string) =>
+  ACCOUNT_GENERAL_SETTINGS_PAGE: "general-settings-page",
+  ACCOUNT_GENERAL_SETTINGS_AVATAR_SECTION: "general-settings-avatar-section",
+  ACCOUNT_GENERAL_SETTINGS_PROFILE_SECTION: "general-settings-profile-section",
+  ACCOUNT_GENERAL_SETTINGS_FIRST_NAME_INPUT: "general-settings-first-name-input",
+  ACCOUNT_GENERAL_SETTINGS_LAST_NAME_INPUT: "general-settings-last-name-input",
+  ACCOUNT_GENERAL_SETTINGS_EMAIL_INPUT: "general-settings-email-input",
+  ACCOUNT_GENERAL_SETTINGS_LOCALE_SELECT: "general-settings-locale-select",
+  ACCOUNT_GENERAL_SETTINGS_SAVE_BUTTON: "general-settings-save-button",
+  ACCOUNT_GENERAL_ACCOUNT_SETTINGS_ORGANIZATIONS_SECTION: "general-settings-organizations-section",
+  ACCOUNT_GENERAL_ACCOUNT_SETTINGS_ORGANIZATION_ITEM: (orgName: string) =>
     `general-settings-organization-item-${orgName}`,
 
   // Security Settings

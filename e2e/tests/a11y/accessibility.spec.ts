@@ -89,9 +89,9 @@ authTest.describe("A11y — Authenticated pages", () => {
   });
 
   authTest("general settings page has no violations", async ({ tenantPage }) => {
-    await tenantPage.goto(ROUTES.SETTINGS_GENERAL);
+    await tenantPage.goto(ROUTES.ACCOUNT_SETTINGS_GENERAL);
     await tenantPage
-      .locator(byTestId(TestSelectors.GENERAL_SETTINGS_PAGE))
+      .locator(byTestId(TestSelectors.ACCOUNT_GENERAL_SETTINGS_PAGE))
       .waitFor({ state: "visible", timeout: TIMEOUTS.NAVIGATION });
     await checkA11y(tenantPage);
   });
@@ -105,7 +105,7 @@ authTest.describe("A11y — Authenticated pages", () => {
   });
 
   authTest("organisation settings page has no violations", async ({ tenantPage }) => {
-    await tenantPage.goto(ROUTES.SETTINGS_ORGANIZATION);
+    await tenantPage.goto(ROUTES.ACCOUNT_SETTINGS_ORGANIZATION);
     await tenantPage
       .locator(byTestId(TestSelectors.ORGANIZATION_SETTINGS_PAGE))
       .waitFor({ state: "visible", timeout: TIMEOUTS.NAVIGATION });

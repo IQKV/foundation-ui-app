@@ -4,7 +4,7 @@ import { ROUTES } from "../config/routes.js";
 import { TIMEOUTS } from "../config/timeouts.js";
 
 /**
- * Page Object for the Security Settings page (/settings/security).
+ * Page Object for the Security Settings page (/account/settings/security).
  *
  * The page renders:
  *   - Connected Accounts section (OAuth2 providers)

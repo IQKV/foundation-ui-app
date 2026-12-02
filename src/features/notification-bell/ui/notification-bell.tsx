@@ -150,7 +150,7 @@ export function NotificationBell() {
             <Stack gap={0} p="xs">
               <Anchor
                 component={Link}
-                to="/settings/notifications"
+                to="/account/settings/notifications"
                 size="xs"
                 ta="center"
                 py="xs"

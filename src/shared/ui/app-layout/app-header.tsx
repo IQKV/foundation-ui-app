@@ -85,7 +85,7 @@ function AppHeaderUserMenu() {
         )}
         <Menu.Item
           leftSection={<IconUser size={14} />}
-          onClick={() => void navigate({ to: "/settings/general" })}
+          onClick={() => void navigate({ to: "/account/settings/general" })}
           data-testid={TestSelectors.HEADER_USER_MENU_PROFILE_BUTTON}
         >
           <Trans>My Account</Trans>
@@ -93,7 +93,7 @@ function AppHeaderUserMenu() {
         {isMultiTenantMode && (
           <Menu.Item
             leftSection={<IconBuilding size={14} />}
-            onClick={() => void navigate({ to: "/settings/organization" })}
+            onClick={() => void navigate({ to: "/account/settings/organization" })}
             data-testid={TestSelectors.HEADER_USER_MENU_ORGANIZATIONS_BUTTON}
           >
             <Trans>Organizations</Trans>

@@ -89,11 +89,17 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
   ];
 
   const accountItems: NavItem[] = [
-    { label: <Trans>General</Trans>, icon: IconUserCircle, to: "/settings/general" },
-    { label: <Trans>Security</Trans>, icon: IconLock, to: "/settings/security" },
-    { label: <Trans>Notifications</Trans>, icon: IconBell, to: "/settings/notifications" },
+    { label: <Trans>General</Trans>, icon: IconUserCircle, to: "/account/settings/general" },
+    { label: <Trans>Security</Trans>, icon: IconLock, to: "/account/settings/security" },
+    { label: <Trans>Notifications</Trans>, icon: IconBell, to: "/account/settings/notifications" },
     ...(isMultiTenantMode
-      ? [{ label: <Trans>Organizations</Trans>, icon: IconBuilding, to: "/settings/organization" }]
+      ? [
+          {
+            label: <Trans>Organizations</Trans>,
+            icon: IconBuilding,
+            to: "/account/settings/organization",
+          },
+        ]
       : []),
   ];
 
@@ -107,7 +113,7 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     {
       id: "account",
       label: <Trans>Account Settings</Trans>,
-      prefixes: ["/settings"],
+      prefixes: ["/account/settings"],
       items: accountItems,
     },
   ];

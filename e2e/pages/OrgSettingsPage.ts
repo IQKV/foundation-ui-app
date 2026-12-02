@@ -23,7 +23,7 @@ export class OrgSettingsPage {
   // ─── Navigation ───────────────────────────────────────────────────────────
 
   async goto() {
-    await this.page.goto(ROUTES.SETTINGS_ORGANIZATION);
+    await this.page.goto(ROUTES.ACCOUNT_SETTINGS_ORGANIZATION);
     await this.pageRoot.waitFor({ state: "visible", timeout: TIMEOUTS.NAVIGATION });
   }
 

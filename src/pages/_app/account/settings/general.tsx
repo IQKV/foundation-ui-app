@@ -144,7 +144,7 @@ function GeneralSettingsPage() {
   const orgsLoading = isMultiTenantMode ? membershipsLoading : profileLoading;
 
   return (
-    <Container size="md" data-testid={TestSelectors.GENERAL_SETTINGS_PAGE}>
+    <Container size="md" data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_PAGE}>
       <PageTitle segments={[t`General Settings`]} />
       <PageHeader
         title={t`General Settings`}
@@ -161,7 +161,7 @@ function GeneralSettingsPage() {
           withBorder
           p="xl"
           radius="md"
-          data-testid={TestSelectors.GENERAL_SETTINGS_AVATAR_SECTION}
+          data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_AVATAR_SECTION}
         >
           <Group gap="md" mb="xl">
             <IconUser size={20} color="var(--mantine-color-blue-6)" />
@@ -177,7 +177,7 @@ function GeneralSettingsPage() {
           withBorder
           p="xl"
           radius="md"
-          data-testid={TestSelectors.GENERAL_SETTINGS_PROFILE_SECTION}
+          data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_PROFILE_SECTION}
         >
           <Group gap="md" mb="xl">
             <IconUser size={20} color="var(--mantine-color-blue-6)" />
@@ -193,14 +193,14 @@ function GeneralSettingsPage() {
                   label={t`First name`}
                   placeholder={t`First name`}
                   disabled={profileLoading}
-                  data-testid={TestSelectors.GENERAL_SETTINGS_FIRST_NAME_INPUT}
+                  data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_FIRST_NAME_INPUT}
                   {...form.getInputProps("firstName")}
                 />
                 <TextInput
                   label={t`Last name`}
                   placeholder={t`Last name`}
                   disabled={profileLoading}
-                  data-testid={TestSelectors.GENERAL_SETTINGS_LAST_NAME_INPUT}
+                  data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_LAST_NAME_INPUT}
                   {...form.getInputProps("lastName")}
                 />
               </Group>
@@ -216,7 +216,7 @@ function GeneralSettingsPage() {
                   </Text>
                 }
                 rightSectionWidth={72}
-                data-testid={TestSelectors.GENERAL_SETTINGS_EMAIL_INPUT}
+                data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_EMAIL_INPUT}
               />
 
               <Select
@@ -228,7 +228,7 @@ function GeneralSettingsPage() {
                 disabled={localesLoading || profileLoading}
                 clearable
                 searchable
-                data-testid={TestSelectors.GENERAL_SETTINGS_LOCALE_SELECT}
+                data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_LOCALE_SELECT}
                 {...form.getInputProps("locale")}
               />
 
@@ -239,7 +239,7 @@ function GeneralSettingsPage() {
                   type="submit"
                   loading={mutation.isPending}
                   disabled={profileLoading || !form.isDirty()}
-                  data-testid={TestSelectors.GENERAL_SETTINGS_SAVE_BUTTON}
+                  data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_SAVE_BUTTON}
                 >
                   <Trans>Save changes</Trans>
                 </Button>
@@ -254,7 +254,7 @@ function GeneralSettingsPage() {
             withBorder
             radius="md"
             className={classes.panel}
-            data-testid={TestSelectors.GENERAL_SETTINGS_ORGANIZATIONS_SECTION}
+            data-testid={TestSelectors.ACCOUNT_GENERAL_ACCOUNT_SETTINGS_ORGANIZATIONS_SECTION}
           >
             <Group px="md" py="sm" className={classes.panelHeader}>
               <IconBuilding size={15} color="var(--mantine-color-gray-6)" />
@@ -291,7 +291,9 @@ function GeneralSettingsPage() {
                     px="md"
                     py="sm"
                     className={classes.row}
-                    data-testid={TestSelectors.GENERAL_SETTINGS_ORGANIZATION_ITEM(orgName)}
+                    data-testid={TestSelectors.ACCOUNT_GENERAL_ACCOUNT_SETTINGS_ORGANIZATION_ITEM(
+                      orgName,
+                    )}
                   >
                     <Group gap="sm">
                       <Box className={classes.orgIcon}>
