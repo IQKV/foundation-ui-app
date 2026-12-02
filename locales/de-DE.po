@@ -1723,6 +1723,10 @@ msgstr "Noch ein letzter"
 msgid "open"
 msgstr ""
 
+#: src/pages/_app/team.tsx
+msgid "Open"
+msgstr ""
+
 #: src/features/command-bar/ui/command-bar.tsx
 msgid "Open AI assistant"
 msgstr ""
@@ -2291,6 +2295,10 @@ msgstr "Rolle auswählen"
 #: src/features/sign-in/ui/sign-in-form.tsx
 msgid "Select the workspace you want to sign in to."
 msgstr "Wählen Sie den Workspace aus, in dem Sie sich anmelden möchten."
+
+#: src/pages/_app/team.tsx
+msgid "Selected"
+msgstr ""
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Send email verifications, password resets & invitations"

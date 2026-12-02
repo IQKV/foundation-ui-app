@@ -12,6 +12,7 @@ import {
   Box,
   Paper,
   Skeleton,
+  SimpleGrid,
   Alert,
   Avatar,
   Badge,
@@ -123,8 +124,8 @@ function TeamsPanel({
   }, [teams, debouncedSearch]);
 
   return (
-    <Paper withBorder radius="md" className={classes.panel}>
-      <Group justify="space-between" align="center" px="md" py="sm" className={classes.panelHeader}>
+    <Stack gap="md">
+      <Group justify="space-between" align="center">
         <Group gap="xs">
           <Text fw={600} size="sm">
             <Trans>My teams</Trans>
@@ -160,7 +161,7 @@ function TeamsPanel({
       </Group>
 
       {isError && (
-        <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" m="md">
+        <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light">
           <Trans>Could not load teams.</Trans>{" "}
           <Text
             component="span"
@@ -175,22 +176,13 @@ function TeamsPanel({
       )}
 
       {isLoading ? (
-        <Stack gap={0}>
+        <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
           {Array.from({ length: 3 }).map((_, i) => (
-            <Box key={i} px="md" py="sm" className={classes.rowStatic}>
-              <Group gap="sm">
-                <Skeleton circle height={36} width={36} />
-                <Stack gap={4} className={classes.flexOne}>
-                  <Skeleton height={12} width="30%" radius="sm" />
-                  <Skeleton height={10} width="20%" radius="sm" />
-                </Stack>
-                <Skeleton height={20} width={60} radius="xl" />
-              </Group>
-            </Box>
+            <Skeleton key={i} height={132} radius="md" />
           ))}
-        </Stack>
+        </SimpleGrid>
       ) : filtered.length === 0 ? (
-        <Text size="sm" c="dimmed" px="md" py="lg" ta="center">
+        <Text size="sm" c="dimmed" py="lg" ta="center">
           {debouncedSearch ? (
             <Trans>No teams match the search.</Trans>
           ) : (
@@ -198,38 +190,56 @@ function TeamsPanel({
           )}
         </Text>
       ) : (
-        <Stack gap={0}>
-          {filtered.map((team) => (
-            <Box
-              key={team.id}
-              px="md"
-              py="sm"
-              className={`${classes.row} ${team.id === selectedTeamId ? classes.rowActive : ""}`}
-              onClick={() => onSelect(team.id)}
-            >
-              <Group justify="space-between" wrap="nowrap">
-                <Group gap="sm" wrap="nowrap">
-                  <Avatar size={36} radius="md" color={avatarColor(team.name)} variant="filled">
-                    {initials(team.name, team.name)}
-                  </Avatar>
-                  <Text size="sm" fw={500} className={classes.lineTight}>
-                    {team.name}
-                  </Text>
-                </Group>
-                <Group gap="xs" wrap="nowrap">
-                  <Badge variant="light" color={statusColor(team.status)} size="xs" radius="sm">
-                    {team.status}
-                  </Badge>
-                  <Text size="xs" c="dimmed">
-                    {dayjs(team.createdAt).format("MMM D, YYYY")}
-                  </Text>
-                </Group>
-              </Group>
-            </Box>
-          ))}
-        </Stack>
+        <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
+          {filtered.map((team) => {
+            const isSelected = team.id === selectedTeamId;
+            return (
+              <Paper
+                key={team.id}
+                withBorder
+                p="lg"
+                radius="md"
+                className={`${classes.teamCard} ${isSelected ? classes.teamCardActive : ""}`}
+                onClick={() => onSelect(team.id)}
+              >
+                <Stack justify="space-between" className={classes.flexOne}>
+                  <Group gap="sm" wrap="nowrap">
+                    <Avatar size={40} radius="md" color={avatarColor(team.name)} variant="filled">
+                      {initials(team.name, team.name)}
+                    </Avatar>
+                    <Stack gap={2}>
+                      <Text fw={600} className={classes.lineTight}>
+                        {team.name}
+                      </Text>
+                      <Text size="xs" c="dimmed" className={classes.lineTight}>
+                        {dayjs(team.createdAt).format("MMM D, YYYY")}
+                      </Text>
+                    </Stack>
+                  </Group>
+
+                  <Group justify="space-between" align="center" mt="xl">
+                    <Badge variant="light" color={statusColor(team.status)} size="sm" radius="sm">
+                      {team.status}
+                    </Badge>
+                    <Button
+                      variant={isSelected ? "light" : "filled"}
+                      size="xs"
+                      disabled={isSelected}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onSelect(team.id);
+                      }}
+                    >
+                      {isSelected ? <Trans>Selected</Trans> : <Trans>Open</Trans>}
+                    </Button>
+                  </Group>
+                </Stack>
+              </Paper>
+            );
+          })}
+        </SimpleGrid>
       )}
-    </Paper>
+    </Stack>
   );
 }
 
@@ -664,8 +674,7 @@ function CreateTeamModal({ opened, onClose, onCreated }: CreateTeamModalProps) {
   });
 
   const mutation = useMutation({
-    mutationFn: (values: CreateTeamFormValues) =>
-      teamApi.createTeam({ name: values.name.trim() }),
+    mutationFn: (values: CreateTeamFormValues) => teamApi.createTeam({ name: values.name.trim() }),
     onSuccess: (team) => {
       notifications.show({
         title: t`Team created`,

@@ -15,17 +15,27 @@
   text-decoration: underline;
 }
 
-.row {
-  border-bottom: 1px solid var(--app-card-border);
-  cursor: pointer;
-}
-
-.rowActive {
-  background: var(--mantine-color-blue-light);
-}
-
 .rowStatic {
   border-bottom: 1px solid var(--app-card-border);
+}
+
+.teamCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.teamCard:hover {
+  border-color: var(--mantine-color-blue-4);
+}
+
+.teamCardActive {
+  border-color: var(--mantine-color-blue-5);
+  box-shadow: 0 0 0 1px var(--mantine-color-blue-5);
 }
 
 .flexOne {
