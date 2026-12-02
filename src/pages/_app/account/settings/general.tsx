@@ -14,8 +14,10 @@ import {
   Loader,
   Skeleton,
   Alert,
+  SimpleGrid,
+  Title,
 } from "@mantine/core";
-import { IconBuilding, IconUser, IconAlertCircle, IconRefresh } from "@tabler/icons-react";
+import { IconBuilding, IconCheck, IconAlertCircle } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import { useForm } from "@mantine/form";
 import { useEffect } from "react";
@@ -28,7 +30,7 @@ import { useEditProfile, type EditProfileFormValues } from "@/features/edit-prof
 import { AvatarUpload } from "@/features/avatar";
 import { useSession } from "@/processes/session";
 import { TestSelectors } from "@/shared/lib/test-selectors";
-import { isMultiTenantMode, isSingleTenantMode } from "@/app/config";
+import { isMultiTenantMode } from "@/app/config";
 import classes from "./general.module.css";
 
 export const Route = createFileRoute("/_app/account/settings/general")({
@@ -95,11 +97,14 @@ function GeneralSettingsPage() {
 
   useEffect(() => {
     if (profile) {
-      form.setValues({
+      const values = {
         firstName: profile.firstName,
         lastName: profile.lastName,
         locale: profile.locale ?? null,
-      });
+      };
+      form.setInitialValues(values);
+      form.setValues(values);
+      form.resetDirty(values);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profile]);
@@ -146,106 +151,103 @@ function GeneralSettingsPage() {
   return (
     <Container size="md" data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_PAGE}>
       <PageTitle segments={[t`General Settings`]} />
-      <PageHeader
-        title={t`General Settings`}
-        breadcrumbs={[
-          { label: <Trans>Home</Trans>, to: "/" },
-          { label: <Trans>Account Settings</Trans> },
-          { label: <Trans>General</Trans> },
-        ]}
-      />
+      <Group justify="space-between" align="flex-end" className={classes.pageHeader}>
+        <Box>
+          <Title order={1} size="h2" fw={700}>
+            <Trans>My profile</Trans>
+          </Title>
+          <Text c="dimmed" mt={4}>
+            <Trans>Keep your account details up to date.</Trans>
+          </Text>
+        </Box>
+      </Group>
 
       <Stack gap="xl">
-        {/* Avatar Card */}
         <Paper
           withBorder
-          p="xl"
-          radius="md"
-          data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_AVATAR_SECTION}
-        >
-          <Group gap="md" mb="xl">
-            <IconUser size={20} color="var(--mantine-color-blue-6)" />
-            <Text fw={600}>
-              <Trans>Profile Picture</Trans>
-            </Text>
-          </Group>
-          {profile && <AvatarUpload profile={profile} />}
-        </Paper>
-
-        {/* Profile Card */}
-        <Paper
-          withBorder
-          p="xl"
-          radius="md"
+          radius="lg"
+          className={classes.profileCard}
           data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_PROFILE_SECTION}
         >
-          <Group gap="md" mb="xl">
-            <IconUser size={20} color="var(--mantine-color-blue-6)" />
-            <Text fw={600}>
-              <Trans>Profile Information</Trans>
-            </Text>
-          </Group>
+          <Box className={classes.profileBanner} aria-hidden="true" />
 
-          <form onSubmit={handleSubmit}>
-            <Stack gap="md">
-              <Group grow>
-                <TextInput
-                  label={t`First name`}
-                  placeholder={t`First name`}
-                  disabled={profileLoading}
-                  data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_FIRST_NAME_INPUT}
-                  {...form.getInputProps("firstName")}
-                />
-                <TextInput
-                  label={t`Last name`}
-                  placeholder={t`Last name`}
-                  disabled={profileLoading}
-                  data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_LAST_NAME_INPUT}
-                  {...form.getInputProps("lastName")}
-                />
-              </Group>
+          <Box className={classes.profileBody}>
+            <Box
+              className={classes.avatarSection}
+              data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_AVATAR_SECTION}
+            >
+              {profile && <AvatarUpload profile={profile} />}
+            </Box>
 
-              <TextInput
-                label={t`Email`}
-                value={profile?.email ?? ""}
-                readOnly
-                classNames={{ input: classes.readonlyInput }}
-                rightSection={
-                  <Text size="xs" c="dimmed" pr={4}>
-                    <Trans>read-only</Trans>
-                  </Text>
-                }
-                rightSectionWidth={72}
-                data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_EMAIL_INPUT}
-              />
+            <form onSubmit={handleSubmit}>
+              <Stack gap="lg">
+                <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+                  <TextInput
+                    label={t`First name`}
+                    placeholder={t`First name`}
+                    disabled={profileLoading}
+                    data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_FIRST_NAME_INPUT}
+                    {...form.getInputProps("firstName")}
+                  />
+                  <TextInput
+                    label={t`Last name`}
+                    placeholder={t`Last name`}
+                    disabled={profileLoading}
+                    data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_LAST_NAME_INPUT}
+                    {...form.getInputProps("lastName")}
+                  />
+                </SimpleGrid>
 
-              <Select
-                label={t`Language`}
-                description={t`Sets your preferred language for notifications and emails.`}
-                placeholder={localesLoading ? t`Loading…` : t`Select language`}
-                data={localeOptions}
-                rightSection={localesLoading ? <Loader size="xs" /> : undefined}
-                disabled={localesLoading || profileLoading}
-                clearable
-                searchable
-                data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_LOCALE_SELECT}
-                {...form.getInputProps("locale")}
-              />
+                <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+                  <TextInput
+                    label={t`Email`}
+                    value={profile?.email ?? ""}
+                    readOnly
+                    classNames={{ input: classes.readonlyInput }}
+                    rightSection={
+                      <Text size="xs" c="dimmed" pr={4}>
+                        <Trans>read-only</Trans>
+                      </Text>
+                    }
+                    rightSectionWidth={72}
+                    data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_EMAIL_INPUT}
+                  />
+                  <Select
+                    label={t`Language`}
+                    placeholder={localesLoading ? t`Loading…` : t`Select language`}
+                    data={localeOptions}
+                    rightSection={localesLoading ? <Loader size="xs" /> : undefined}
+                    disabled={localesLoading || profileLoading}
+                    clearable
+                    searchable
+                    data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_LOCALE_SELECT}
+                    {...form.getInputProps("locale")}
+                  />
+                </SimpleGrid>
 
-              <Divider />
+                <Divider />
 
-              <Group justify="flex-end">
-                <Button
-                  type="submit"
-                  loading={mutation.isPending}
-                  disabled={profileLoading || !form.isDirty()}
-                  data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_SAVE_BUTTON}
-                >
-                  <Trans>Save changes</Trans>
-                </Button>
-              </Group>
-            </Stack>
-          </form>
+                <Group justify="flex-end" gap="sm">
+                  <Button
+                    variant="default"
+                    onClick={() => form.reset()}
+                    disabled={profileLoading || mutation.isPending || !form.isDirty()}
+                  >
+                    <Trans>Cancel</Trans>
+                  </Button>
+                  <Button
+                    type="submit"
+                    leftSection={<IconCheck size={16} />}
+                    loading={mutation.isPending}
+                    disabled={profileLoading || !form.isDirty()}
+                    data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_SAVE_BUTTON}
+                  >
+                    <Trans>Save profile</Trans>
+                  </Button>
+                </Group>
+              </Stack>
+            </form>
+          </Box>
         </Paper>
 
         {/* Organizations Card — hidden in single-tenant mode */}

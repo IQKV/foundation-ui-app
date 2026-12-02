@@ -3,6 +3,41 @@
   text-decoration: underline;
 }
 
+.pageHeader {
+  margin-block: var(--mantine-spacing-md) var(--mantine-spacing-xl);
+}
+
+.profileCard {
+  overflow: hidden;
+  background: var(--app-surface-bg);
+  box-shadow:
+    0 2px 6px rgb(18 24 40 / 5%),
+    0 14px 36px rgb(18 24 40 / 6%);
+}
+
+.profileBanner {
+  height: 112px;
+  background: linear-gradient(
+    112deg,
+    color-mix(in srgb, var(--mantine-color-violet-5) 15%, var(--app-surface-bg)),
+    color-mix(in srgb, var(--mantine-color-pink-4) 14%, var(--app-surface-bg))
+  );
+  border-bottom: 1px solid var(--app-card-border);
+}
+
+.profileBody {
+  padding: 0 clamp(16px, 4vw, 32px) 28px;
+}
+
+.avatarSection {
+  min-height: 136px;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 0;
+  margin-top: -56px;
+  margin-bottom: 22px;
+}
+
 .readonlyInput {
   cursor: default;
   color: var(--mantine-color-dimmed);
@@ -25,9 +60,25 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--mantine-color-blue-1);
+  background: color-mix(in srgb, var(--mantine-color-blue-5) 12%, var(--app-surface-bg));
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .pageHeader {
+    align-items: flex-start;
+    margin-bottom: var(--mantine-spacing-lg);
+  }
+
+  .profileBanner {
+    height: 88px;
+  }
+
+  .avatarSection {
+    margin-top: -48px;
+    min-height: 122px;
+  }
 }
