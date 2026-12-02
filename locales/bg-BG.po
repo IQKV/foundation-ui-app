@@ -2596,8 +2596,8 @@ msgstr "По избор превод"
 #~ msgstr ""
 
 #: src/pages/_app/team.tsx
-msgid "Optional. Lowercase letters, digits, and hyphens only."
-msgstr ""
+#~ msgid "Optional. Lowercase letters, digits, and hyphens only."
+#~ msgstr ""
 
 #: src/pages/sign-in.tsx
 msgid "or"
@@ -2843,8 +2843,8 @@ msgid "Platform Highlights"
 msgstr "Основни предимства на платформата"
 
 #: src/pages/_app/team.tsx
-msgid "platform-squad"
-msgstr ""
+#~ msgid "platform-squad"
+#~ msgstr ""
 
 #: src/features/complete-profile/model/use-complete-profile.ts
 #: src/features/manage-venue/ui/create-venue-modal.tsx
@@ -3485,7 +3485,6 @@ msgstr "Тясна горна лента за напредък при навиг
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
-#: src/pages/_app/team.tsx
 msgid "Slug"
 msgstr "Слъг"
 
@@ -3498,12 +3497,12 @@ msgid "Slug must be lowercase alphanumeric with hyphens (e.g. about-us or blog/p
 msgstr "Слъгът трябва да е с малки букви и цифри с тирета (напр. about-us или blog/post-title)"
 
 #: src/pages/_app/team.tsx
-msgid "Slug must contain only lowercase letters, digits, and hyphens"
-msgstr ""
+#~ msgid "Slug must contain only lowercase letters, digits, and hyphens"
+#~ msgstr ""
 
 #: src/pages/_app/team.tsx
-msgid "Slug must not exceed 50 characters"
-msgstr ""
+#~ msgid "Slug must not exceed 50 characters"
+#~ msgstr ""
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/signup/ui/signup-form.tsx

@@ -6,7 +6,6 @@ export type TeamInvitationStatus = "PENDING" | "ACCEPTED" | "REVOKED" | "EXPIRED
 export interface Team {
   id: string;
   name: string;
-  slug: string | null;
   status: TeamStatus;
   createdByUserId: string;
   createdAt: string;
@@ -44,7 +43,6 @@ export interface TeamInvitation {
 
 export interface CreateTeamRequest {
   name: string;
-  slug?: string;
 }
 
 export interface UpdateTeamRequest {

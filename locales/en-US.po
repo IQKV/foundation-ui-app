@@ -2596,8 +2596,8 @@ msgstr "Optional translation"
 #~ msgstr "Optional UUID of the matching master-catalog venue. Leave blank if none."
 
 #: src/pages/_app/team.tsx
-msgid "Optional. Lowercase letters, digits, and hyphens only."
-msgstr "Optional. Lowercase letters, digits, and hyphens only."
+#~ msgid "Optional. Lowercase letters, digits, and hyphens only."
+#~ msgstr "Optional. Lowercase letters, digits, and hyphens only."
 
 #: src/pages/sign-in.tsx
 msgid "or"
@@ -2843,8 +2843,8 @@ msgid "Platform Highlights"
 msgstr "Platform Highlights"
 
 #: src/pages/_app/team.tsx
-msgid "platform-squad"
-msgstr "platform-squad"
+#~ msgid "platform-squad"
+#~ msgstr "platform-squad"
 
 #: src/features/complete-profile/model/use-complete-profile.ts
 #: src/features/manage-venue/ui/create-venue-modal.tsx
@@ -3485,7 +3485,6 @@ msgstr "Slim top progress bar for navigation between pages (automatic with route
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
-#: src/pages/_app/team.tsx
 msgid "Slug"
 msgstr "Slug"
 
@@ -3498,12 +3497,12 @@ msgid "Slug must be lowercase alphanumeric with hyphens (e.g. about-us or blog/p
 msgstr "Slug must be lowercase alphanumeric with hyphens (e.g. about-us or blog/post-title)"
 
 #: src/pages/_app/team.tsx
-msgid "Slug must contain only lowercase letters, digits, and hyphens"
-msgstr "Slug must contain only lowercase letters, digits, and hyphens"
+#~ msgid "Slug must contain only lowercase letters, digits, and hyphens"
+#~ msgstr "Slug must contain only lowercase letters, digits, and hyphens"
 
 #: src/pages/_app/team.tsx
-msgid "Slug must not exceed 50 characters"
-msgstr "Slug must not exceed 50 characters"
+#~ msgid "Slug must not exceed 50 characters"
+#~ msgstr "Slug must not exceed 50 characters"
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/signup/ui/signup-form.tsx

@@ -119,10 +119,7 @@ function TeamsPanel({
   const filtered = useMemo(() => {
     const query = debouncedSearch.trim().toLowerCase();
     if (!query) return teams;
-    return teams.filter(
-      (team) =>
-        team.name.toLowerCase().includes(query) || (team.slug ?? "").toLowerCase().includes(query),
-    );
+    return teams.filter((team) => team.name.toLowerCase().includes(query));
   }, [teams, debouncedSearch]);
 
   return (
@@ -215,16 +212,9 @@ function TeamsPanel({
                   <Avatar size={36} radius="md" color={avatarColor(team.name)} variant="filled">
                     {initials(team.name, team.name)}
                   </Avatar>
-                  <Stack gap={1}>
-                    <Text size="sm" fw={500} className={classes.lineTight}>
-                      {team.name}
-                    </Text>
-                    {team.slug && (
-                      <Text size="xs" c="dimmed" className={classes.lineTight}>
-                        {team.slug}
-                      </Text>
-                    )}
-                  </Stack>
+                  <Text size="sm" fw={500} className={classes.lineTight}>
+                    {team.name}
+                  </Text>
                 </Group>
                 <Group gap="xs" wrap="nowrap">
                   <Badge variant="light" color={statusColor(team.status)} size="xs" radius="sm">
@@ -653,10 +643,6 @@ function buildCreateTeamSchema() {
       .string()
       .min(1, t`Name is required`)
       .max(100, t`Name must not exceed 100 characters`),
-    slug: z
-      .string()
-      .max(50, t`Slug must not exceed 50 characters`)
-      .regex(/^[a-z0-9-]*$/, t`Slug must contain only lowercase letters, digits, and hyphens`),
   });
 }
 
@@ -673,16 +659,13 @@ function CreateTeamModal({ opened, onClose, onCreated }: CreateTeamModalProps) {
   const queryClient = useQueryClient();
 
   const form = useForm<CreateTeamFormValues>({
-    initialValues: { name: "", slug: "" },
+    initialValues: { name: "" },
     validate: (values) => validateWithZod(buildCreateTeamSchema(), values),
   });
 
   const mutation = useMutation({
     mutationFn: (values: CreateTeamFormValues) =>
-      teamApi.createTeam({
-        name: values.name.trim(),
-        ...(values.slug.trim() ? { slug: values.slug.trim() } : {}),
-      }),
+      teamApi.createTeam({ name: values.name.trim() }),
     onSuccess: (team) => {
       notifications.show({
         title: t`Team created`,
@@ -730,12 +713,6 @@ function CreateTeamModal({ opened, onClose, onCreated }: CreateTeamModalProps) {
             label={t`Team name`}
             placeholder={t`e.g. Platform Squad`}
             {...form.getInputProps("name")}
-          />
-          <TextInput
-            label={t`Slug`}
-            placeholder={t`platform-squad`}
-            description={t`Optional. Lowercase letters, digits, and hyphens only.`}
-            {...form.getInputProps("slug")}
           />
 
           <Group justify="flex-end" gap="sm">
