@@ -1,0 +1,48 @@
+.panel {
+  overflow: hidden;
+}
+
+.panelHeader {
+  border-bottom: 1px solid var(--app-card-border);
+}
+
+.searchInput {
+  width: 220px;
+}
+
+.retryLink {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.row {
+  border-bottom: 1px solid var(--app-card-border);
+  cursor: pointer;
+}
+
+.rowActive {
+  background: var(--mantine-color-blue-light);
+}
+
+.rowStatic {
+  border-bottom: 1px solid var(--app-card-border);
+}
+
+.flexOne {
+  flex: 1;
+}
+
+.lineTight {
+  line-height: 1.3;
+}
+
+.mailCircle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--mantine-color-violet-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
