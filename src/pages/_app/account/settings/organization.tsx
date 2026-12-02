@@ -12,16 +12,21 @@ import {
   Button,
   ThemeIcon,
   Title,
+  Badge,
+  Box,
+  Skeleton,
+  Alert,
+  CloseButton,
 } from "@mantine/core";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { DataTable } from "mantine-datatable";
 import { notifications } from "@mantine/notifications";
 import {
   IconBuilding,
-  IconPencil,
+  IconArrowRight,
   IconRefresh,
   IconSearch,
   IconX,
+  IconAlertCircle,
   IconPlus,
 } from "@tabler/icons-react";
 import { Trans, useLingui } from "@lingui/react/macro";
@@ -33,6 +38,12 @@ import { PageHeader } from "@/shared/ui";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import { guardMultiTenantRoute } from "@/app/config";
 import classes from "./organization.module.css";
+
+function membershipStatusColor(status: string): string {
+  if (status === "ACTIVE") return "green";
+  if (status === "SUSPENDED") return "orange";
+  return "gray";
+}
 
 export const Route = createFileRoute("/_app/account/settings/organization")({
   beforeLoad: () => {
@@ -134,102 +145,175 @@ function OrganizationsPage() {
           </Stack>
         </Paper>
       ) : (
-        <Paper withBorder radius="md" p="md">
-          <Group justify="space-between" mb="sm">
-            <TextInput
-              placeholder={t`Search organizations…`}
-              leftSection={<IconSearch size={14} />}
-              value={search}
-              onChange={(e) => setSearch(e.currentTarget.value)}
-              className={classes.searchInput}
-              data-testid={TestSelectors.ORGANIZATION_SETTINGS_PAGE_SEARCH_INPUT}
-            />
+        <Paper
+          withBorder
+          radius="md"
+          className={classes.panel}
+          data-testid={TestSelectors.ORGANIZATION_SETTINGS_PAGE_TABLE}
+        >
+          <Group
+            justify="space-between"
+            align="center"
+            px="md"
+            py="sm"
+            className={classes.panelHeader}
+          >
+            <Group gap="xs">
+              <Text fw={600} size="sm">
+                <Trans>Organizations</Trans>
+              </Text>
+              {!isLoading && (
+                <Badge variant="light" color="gray" size="sm" radius="sm">
+                  {orgMemberships.length}
+                </Badge>
+              )}
+            </Group>
+            <Group gap="xs" className={classes.panelControls}>
+              <TextInput
+                placeholder={t`Search organizations…`}
+                leftSection={<IconSearch size={14} />}
+                value={search}
+                onChange={(e) => setSearch(e.currentTarget.value)}
+                size="xs"
+                className={classes.searchInput}
+                rightSection={
+                  search ? <CloseButton size="xs" onClick={() => setSearch("")} /> : null
+                }
+                data-testid={TestSelectors.ORGANIZATION_SETTINGS_PAGE_SEARCH_INPUT}
+              />
 
-            <Tooltip label={t`Refresh`} withArrow>
-              <ActionIcon
-                variant="subtle"
-                color="gray"
-                onClick={() => void refetch()}
-                loading={isFetching}
-                data-testid={TestSelectors.ORGANIZATION_SETTINGS_PAGE_REFRESH_BUTTON}
-              >
-                <IconRefresh size={16} />
-              </ActionIcon>
-            </Tooltip>
+              <Tooltip label={t`Refresh`} withArrow>
+                <ActionIcon
+                  variant="subtle"
+                  color="gray"
+                  size="sm"
+                  onClick={() => void refetch()}
+                  loading={isFetching}
+                  data-testid={TestSelectors.ORGANIZATION_SETTINGS_PAGE_REFRESH_BUTTON}
+                >
+                  <IconRefresh size={15} />
+                </ActionIcon>
+              </Tooltip>
+            </Group>
           </Group>
 
-          <DataTable<UserMembership>
-            withTableBorder
-            withColumnBorders
-            striped
-            highlightOnHover
-            minHeight={260}
-            fetching={isLoading}
-            records={records}
-            noRecordsText={
-              isError
-                ? t`Could not load organizations.`
-                : search.trim()
-                  ? t`No matches.`
-                  : t`No organizations found.`
-            }
-            data-testid={TestSelectors.ORGANIZATION_SETTINGS_PAGE_TABLE}
-            columns={[
-              {
-                accessor: "tenantName",
-                title: t`Organization`,
-                render: (m) => (
-                  <Group gap="xs" wrap="nowrap">
-                    <IconBuilding size={16} />
-                    <Text size="sm" fw={500}>
-                      {m.tenantName}
-                    </Text>
-                  </Group>
-                ),
-              },
-              { accessor: "tenantKey", title: t`Key`, width: 140 },
-              { accessor: "status", title: t`Status`, width: 140 },
-              {
-                accessor: "authorities",
-                title: t`Role`,
-                render: (m) => (m.authorities || []).join(", "),
-              },
-              {
-                accessor: "actions",
-                title: "",
-                width: 64,
-                textAlign: "right",
-                render: (m) => {
-                  const isOwner = (m.authorities || []).includes("TENANT_OWNER");
-                  if (!isOwner) {
-                    // <ActionIcon variant="subtle" aria-label={t`Leave`}>
-                    //   <IconLogout size={16} />
-                    // </ActionIcon>
-                    return null;
-                  }
+          {isError && records.length > 0 && (
+            <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" m="md">
+              <Trans>Could not load organizations.</Trans>{" "}
+              <Text
+                component="span"
+                size="sm"
+                c="red"
+                className={classes.retryLink}
+                onClick={() => void refetch()}
+              >
+                <Trans>Retry</Trans>
+              </Text>
+            </Alert>
+          )}
 
-                  return (
-                    <Tooltip label={t`Edit`} withArrow>
-                      <ActionIcon
-                        variant="subtle"
-                        onClick={() => {
-                          setSwitchingTenantKey(m.tenantKey);
-                          exchangeMutation.mutate({
-                            tenantKey: m.tenantKey,
-                            isPersonal: m.isPersonal,
-                          });
-                        }}
-                        loading={exchangeMutation.isPending && switchingTenantKey === m.tenantKey}
-                        aria-label={t`Edit`}
-                      >
-                        <IconPencil size={16} />
-                      </ActionIcon>
-                    </Tooltip>
-                  );
-                },
-              },
-            ]}
-          />
+          {isLoading ? (
+            <Stack gap={0}>
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Box key={i} px="md" py="sm" className={classes.row}>
+                  <Group gap="sm">
+                    <Skeleton circle height={32} width={32} />
+                    <Stack gap={4} className={classes.flexOne}>
+                      <Skeleton height={12} width="30%" radius="sm" />
+                      <Skeleton height={10} width="20%" radius="sm" />
+                    </Stack>
+                    <Skeleton height={20} width={60} radius="xl" />
+                  </Group>
+                </Box>
+              ))}
+            </Stack>
+          ) : isError && records.length === 0 ? (
+            <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" m="md">
+              <Trans>Could not load organizations.</Trans>{" "}
+              <Text
+                component="span"
+                size="sm"
+                c="red"
+                className={classes.retryLink}
+                onClick={() => void refetch()}
+              >
+                <Trans>Retry</Trans>
+              </Text>
+            </Alert>
+          ) : records.length === 0 ? (
+            <Text size="sm" c="dimmed" px="md" py="lg" ta="center">
+              {search.trim() ? <Trans>No matches.</Trans> : <Trans>No organizations found.</Trans>}
+            </Text>
+          ) : (
+            <Stack gap={0} role="list" aria-label={t`Organizations`}>
+              {records.map((m: UserMembership) => {
+                const isOwner = (m.authorities || []).includes("TENANT_OWNER");
+
+                return (
+                  <Box key={m.tenantKey} px="md" py="sm" className={classes.row} role="listitem">
+                    <Group justify="space-between" className={classes.organizationRow}>
+                      <Group gap="sm" wrap="nowrap" className={classes.organizationIdentity}>
+                        <Box className={classes.organizationIcon}>
+                          <IconBuilding size={16} />
+                        </Box>
+                        <Stack gap={1} className={classes.organizationText}>
+                          <Text size="sm" fw={500} className={classes.lineTight}>
+                            {m.tenantName}
+                          </Text>
+                          <Text size="xs" c="dimmed" className={classes.lineTight}>
+                            {m.tenantKey}
+                          </Text>
+                        </Stack>
+                      </Group>
+                      <Group gap="xs" wrap="wrap" className={classes.organizationMetadata}>
+                        <Badge
+                          variant="light"
+                          color={membershipStatusColor(m.status)}
+                          size="xs"
+                          radius="sm"
+                        >
+                          {m.status}
+                        </Badge>
+                        {(m.authorities || []).map((authority) => (
+                          <Badge
+                            key={authority}
+                            variant="light"
+                            color="violet"
+                            size="xs"
+                            radius="sm"
+                          >
+                            {authority}
+                          </Badge>
+                        ))}
+                        {isOwner && (
+                          <Tooltip label={t`Switch to organization`} withArrow>
+                            <ActionIcon
+                              variant="subtle"
+                              color="gray"
+                              size="sm"
+                              onClick={() => {
+                                setSwitchingTenantKey(m.tenantKey);
+                                exchangeMutation.mutate({
+                                  tenantKey: m.tenantKey,
+                                  isPersonal: m.isPersonal,
+                                });
+                              }}
+                              loading={
+                                exchangeMutation.isPending && switchingTenantKey === m.tenantKey
+                              }
+                              aria-label={t`Switch to organization`}
+                            >
+                              <IconArrowRight size={16} />
+                            </ActionIcon>
+                          </Tooltip>
+                        )}
+                      </Group>
+                    </Group>
+                  </Box>
+                );
+              })}
+            </Stack>
+          )}
         </Paper>
       )}
     </Container>
