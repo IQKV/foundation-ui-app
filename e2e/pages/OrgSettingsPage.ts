@@ -4,7 +4,7 @@ import { ROUTES } from "../config/routes.js";
 import { TIMEOUTS } from "../config/timeouts.js";
 
 /**
- * Page Object for the Organization Settings page (/settings/organization).
+ * Page Object for the Organization Settings page (/account/settings/organization).
  *
  * The page shows a table of the user's organization memberships with search
  * and refresh controls. Tenant owners see an "Edit" button per row that

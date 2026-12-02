@@ -31,7 +31,7 @@ import { TestSelectors } from "@/shared/lib/test-selectors";
 import { isMultiTenantMode, isSingleTenantMode } from "@/app/config";
 import classes from "./general.module.css";
 
-export const Route = createFileRoute("/_app/settings/general")({
+export const Route = createFileRoute("/_app/account/settings/general")({
   component: GeneralSettingsPage,
 });
 
