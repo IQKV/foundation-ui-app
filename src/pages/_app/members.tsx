@@ -41,11 +41,11 @@ import { OrganizationSettings, MemberActions } from "@/features/manage-organizat
 import { useQuota } from "@/features/manage-billing";
 import { isMultiTenantMode } from "@/app/config";
 import { guardMultiTenantRoute } from "@/app/config";
-import classes from "./team.module.css";
+import classes from "./members.module.css";
 
 // ─── Route ────────────────────────────────────────────────────────────────────
 
-export const Route = createFileRoute("/_app/team")({
+export const Route = createFileRoute("/_app/members")({
   beforeLoad: () => {
     guardMultiTenantRoute();
   },
@@ -377,11 +377,11 @@ function TeamPage() {
 
   return (
     <Container size="xl" py={0}>
-      <PageTitle segments={[t`Team`]} />
+      <PageTitle segments={[t`Staff`]} />
 
       <PageHeader
-        title={<Trans>Team</Trans>}
-        breadcrumbs={[{ label: <Trans>Home</Trans>, to: "/" }, { label: <Trans>Team</Trans> }]}
+        title={<Trans>Staff</Trans>}
+        breadcrumbs={[{ label: <Trans>Home</Trans>, to: "/" }, { label: <Trans>Staff</Trans> }]}
         toolbar={
           <TenantOwnerOnly>
             <Tooltip
