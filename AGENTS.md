@@ -115,16 +115,16 @@ src/
 `subscription`, `tenant`, `user`, `venue`, `webhook-log`
 
 **Widgets** (`src/widgets/`): `dashboard-personal-welcome`, `dashboard-signup-chart`,
-`dashboard-stat-card`
+`dashboard-stat-card`, `dashboard-salesroom-stats`, `dashboard-catalog-stats`
 
 **Shared UI** (`src/shared/ui/`): `AppLayout`, `AppLayoutTopNav`, `AuthLayout`, `AuthGuard`,
 `TenantOwnerOnly`, `LoadingOverlay`, `ErrorBoundary`, `UserStatusBadge`, `TenantStatusBadge`,
 `InvitationStatusBadge`, `PageHeader`, `PageTransition`, `ColorSchemeToggle`, `LocaleSwitcher`
 
 **Shared API** (`src/shared/api/`): `httpClient`, `authApi`, `iamApi`, `localesApi`,
-`notificationApi`, `billingApi`, `cmsApi`, `catalogApi`, `venueAssetApi`, `venueAssetImportApi`,
-`uploadFileToPresignedUrl`, `oauth2Api`, `passwordResetApi`, `signupApi`, `auth-interceptor`
-(side-effect import)
+`notificationApi`, `billingApi`, `cmsApi`, `catalogApi`, `salesroomApi`, `venueAssetApi`,
+`venueAssetImportApi`, `uploadFileToPresignedUrl`, `oauth2Api`, `passwordResetApi`, `signupApi`,
+`auth-interceptor` (side-effect import)
 
 **Shared Lib** (`src/shared/lib/`): `validateWithZod`, `queryClient`, `decodeJwt`,
 `isTenantOwner`, `isTenantSession`, `rollout` helpers, `color-utils`, `date-utils`,

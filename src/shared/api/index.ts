@@ -200,3 +200,8 @@ export type {
   CreateBillingSettingsRequest,
   UpdateBillingSettingsRequest,
 } from "./billing";
+
+// ─── Salesroom ────────────────────────────────────────────────────────────────
+
+export { salesroomApi } from "./salesroom";
+export type { BoardCountResponse } from "./salesroom";

@@ -137,6 +137,11 @@ export interface VenueTextContentCountResponse {
 export const catalogApi = {
   listVenues: (params: ListVenueParams = {}) =>
     httpClient.get<VenueListResponse>("/v1/catalog/venues", { params }).then((r) => r.data),
+  /** Returns total venue count for the active tenant (no data loaded, limit=1). */
+  getVenueCount: (): Promise<number> =>
+    httpClient
+      .get<VenueListResponse>("/v1/catalog/venues", { params: { limit: 1, offset: 0 } })
+      .then((r) => r.data.totalElements),
 
   // Semantic (AI) search over the tenant's own venues; returns the safe projection
   // ranked by similarity plus the hard filters the query planner derived.

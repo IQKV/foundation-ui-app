@@ -220,10 +220,12 @@ msgstr "Account linked"
 msgid "Account linked successfully."
 msgstr "Account linked successfully."
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/security.tsx
+msgid "Account security"
+msgstr "Account security"
+
 #: src/pages/_app/account/settings/notifications.tsx
 #: src/pages/_app/account/settings/organization.tsx
-#: src/pages/_app/account/settings/security.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Account Settings"
 msgstr "Account Settings"
@@ -397,6 +399,10 @@ msgstr "Apply accepted ({acceptedCount})"
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
 msgid "Apply all ({totalFound})"
 msgstr "Apply all ({totalFound})"
+
+#: src/widgets/dashboard-salesroom-stats/ui/dashboard-salesroom-stats.tsx
+msgid "Approved boards"
+msgstr "Approved boards"
 
 #: src/features/page-admin/model/types.ts
 #: src/pages/_app/cms-pages.index.tsx
@@ -585,6 +591,10 @@ msgstr "Billing Portal"
 msgid "Billing Portal Unavailable"
 msgstr "Billing Portal Unavailable"
 
+#: src/widgets/dashboard-salesroom-stats/ui/dashboard-salesroom-stats.tsx
+msgid "Boards"
+msgstr "Boards"
+
 #: src/features/ban-user/ui/ban-member-modal.tsx
 #: src/features/ban-user/ui/unban-member-modal.tsx
 #: src/features/change-password/ui/change-password-modal.tsx
@@ -599,6 +609,7 @@ msgstr "Billing Portal Unavailable"
 #: src/features/member-role/ui/transfer-ownership-modal.tsx
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
@@ -1158,8 +1169,8 @@ msgstr "Default locale — required"
 #: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
 #: src/features/manage-venue/ui/delete-venue-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
-#: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
 #: src/pages/_app/venues.index.tsx
@@ -1303,7 +1314,6 @@ msgstr "e.g. Platform Squad"
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Edit"
 msgstr "Edit"
@@ -1697,7 +1707,6 @@ msgstr "Full-screen centered loader shown on first app load (while locale initia
 msgid "Gallery"
 msgstr "Gallery"
 
-#: src/pages/_app/account/settings/general.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "General"
 msgstr "General"
@@ -1771,16 +1780,14 @@ msgstr "Hide raw JSON"
 msgid "Hierarchy"
 msgstr "Hierarchy"
 
+#: src/pages/_app/account/settings/notifications.tsx
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/addons/$addonPath.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/notifications.tsx
-#: src/pages/_app/account/settings/organization.tsx
-#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -1935,9 +1942,13 @@ msgstr "Join {0} and start collaborating with your team."
 msgid "Just a name to get started — everything else can wait."
 msgstr "Just a name to get started — everything else can wait."
 
+#: src/pages/_app/account/settings/general.tsx
+msgid "Keep your account details up to date."
+msgstr "Keep your account details up to date."
+
 #: src/pages/_app/account/settings/organization.tsx
-msgid "Key"
-msgstr "Key"
+#~ msgid "Key"
+#~ msgstr "Key"
 
 #: src/pages/_app/addons/$addonPath.tsx
 #~ msgid "Key Value"
@@ -2101,6 +2112,10 @@ msgstr "Manage your billing information, view invoice history, and update your p
 msgid "Manage your billing information, view order history, and update your payment methods directly via our secure billing portal."
 msgstr "Manage your billing information, view order history, and update your payment methods directly via our secure billing portal."
 
+#: src/pages/_app/account/settings/security.tsx
+msgid "Manage your password and connected sign-in methods."
+msgstr "Manage your password and connected sign-in methods."
+
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Manage your subscription and billing when you are ready"
 msgstr "Manage your subscription and billing when you are ready"
@@ -2213,6 +2228,10 @@ msgstr "Must be a valid UUID"
 #: src/shared/ui/app-layout/app-header.tsx
 msgid "My Account"
 msgstr "My Account"
+
+#: src/pages/_app/account/settings/general.tsx
+msgid "My profile"
+msgstr "My profile"
 
 #: src/pages/_app/team.tsx
 msgid "My teams"
@@ -2613,8 +2632,8 @@ msgid "organization"
 msgstr "organization"
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "Organization"
-msgstr "Organization"
+#~ msgid "Organization"
+#~ msgstr "Organization"
 
 #: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Organization Key"
@@ -2737,8 +2756,11 @@ msgstr "Password must contain uppercase, lowercase, a number, and a special char
 msgid "Password must contain uppercase, lowercase, digit, and special character"
 msgstr "Password must contain uppercase, lowercase, digit, and special character"
 
-#: src/features/change-password/ui/change-password-modal.tsx
 #: src/pages/_app/account/settings/security.tsx
+msgid "Password requirements"
+msgstr "Password requirements"
+
+#: src/features/change-password/ui/change-password-modal.tsx
 msgid "Password requirements:"
 msgstr "Password requirements:"
 
@@ -2927,12 +2949,12 @@ msgid "Profile completeness"
 msgstr "Profile completeness"
 
 #: src/pages/_app/account/settings/general.tsx
-msgid "Profile Information"
-msgstr "Profile Information"
+#~ msgid "Profile Information"
+#~ msgstr "Profile Information"
 
 #: src/pages/_app/account/settings/general.tsx
-msgid "Profile Picture"
-msgstr "Profile Picture"
+#~ msgid "Profile Picture"
+#~ msgstr "Profile Picture"
 
 #: src/pages/-billing-example.tsx
 msgid "Project Management"
@@ -3026,9 +3048,9 @@ msgstr "Recently Added"
 msgid "Redirecting to your workspace..."
 msgstr "Redirecting to your workspace..."
 
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -3070,6 +3092,10 @@ msgstr "Remove from team"
 #: src/features/manage-organization/ui/member-actions.tsx
 msgid "Remove Member"
 msgstr "Remove Member"
+
+#: src/features/avatar/ui/avatar-upload.tsx
+msgid "Remove profile photo"
+msgstr "Remove profile photo"
 
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 msgid "Remove row"
@@ -3138,11 +3164,12 @@ msgstr "Reset your password"
 msgid "Restore access"
 msgstr "Restore access"
 
+#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -3178,7 +3205,6 @@ msgstr "Revoking this invitation will prevent the recipient from accepting it."
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/invite-member/ui/send-invitation-modal.tsx
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/team.tsx
 msgid "Role"
 msgstr "Role"
@@ -3208,7 +3234,6 @@ msgstr "Save Billing Information"
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 #: src/features/manage-venue/ui/edit-venue-modal.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
-#: src/pages/_app/account/settings/general.tsx
 msgid "Save changes"
 msgstr "Save changes"
 
@@ -3217,14 +3242,18 @@ msgstr "Save changes"
 msgid "Save Changes"
 msgstr "Save Changes"
 
-#: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Save failed"
 msgstr "Save failed"
 
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Save note"
 msgstr "Save note"
+
+#: src/pages/_app/account/settings/general.tsx
+msgid "Save profile"
+msgstr "Save profile"
 
 #: src/pages/_app/account/settings/security.tsx
 msgid "Saved"
@@ -3267,7 +3296,6 @@ msgstr "Search…"
 msgid "Secure your account with a strong password and notifications"
 msgstr "Secure your account with a strong password and notifications"
 
-#: src/pages/_app/account/settings/security.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Security"
 msgstr "Security"
@@ -3395,7 +3423,6 @@ msgstr "Set up your workspace in under a minute."
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
-#: src/pages/_app/account/settings/general.tsx
 msgid "Sets your preferred language for notifications and emails."
 msgstr "Sets your preferred language for notifications and emails."
 
@@ -3613,7 +3640,6 @@ msgstr "Start from a blank venue"
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/account/settings/organization.tsx
 msgid "Status"
 msgstr "Status"
 
@@ -3667,6 +3693,10 @@ msgstr "Switch to dark mode"
 #: src/shared/ui/color-scheme-toggle/color-scheme-toggle.tsx
 msgid "Switch to light mode"
 msgstr "Switch to light mode"
+
+#: src/pages/_app/account/settings/organization.tsx
+msgid "Switch to organization"
+msgstr "Switch to organization"
 
 #: src/features/tenant-switcher/ui/tenant-switcher.tsx
 msgid "Switch workspace"
@@ -3988,12 +4018,16 @@ msgid "Upload asset"
 msgstr "Upload asset"
 
 #: src/features/avatar/ui/avatar-upload.tsx
-msgid "Upload avatar"
-msgstr "Upload avatar"
+#~ msgid "Upload avatar"
+#~ msgstr "Upload avatar"
 
 #: src/pages/_app/venues_.$venueId.files.tsx
 msgid "Upload file"
 msgstr "Upload file"
+
+#: src/features/avatar/ui/avatar-upload.tsx
+msgid "Upload photo"
+msgstr "Upload photo"
 
 #: src/pages/_app/venues.add.tsx
 msgid "Upload the venue's own document and we'll structure it — or enter the details by hand."
@@ -4059,6 +4093,7 @@ msgstr "Venue notes"
 #: src/pages/_app/venues.create.tsx
 #: src/pages/_app/venues.index.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
+#: src/widgets/dashboard-catalog-stats/ui/dashboard-catalog-stats.tsx
 msgid "Venues"
 msgstr "Venues"
 
@@ -4130,6 +4165,7 @@ msgstr "Welcome back"
 msgid "Welcome back, {firstName}."
 msgstr "Welcome back, {firstName}."
 
+#: src/pages/_app/index.tsx
 #: src/pages/auth.callback.tsx
 msgid "Welcome back."
 msgstr "Welcome back."

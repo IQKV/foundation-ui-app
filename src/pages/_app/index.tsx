@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Container, SimpleGrid, Skeleton, Stack, Text } from "@mantine/core";
+import { Card, Container, Group, SimpleGrid, Skeleton, Stack, Text } from "@mantine/core";
 import { IconUsers, IconUserCheck, IconUserX } from "@tabler/icons-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
@@ -10,7 +10,13 @@ import { iamApi } from "@/shared/api";
 import { useSession } from "@/processes/session";
 import { FeatureGate, useEntitlementsContext } from "@/features/manage-billing";
 import { BILLING_FEATURES, isMultiTenantMode } from "@/app/config";
-import { DashboardStatCard, DashboardSignupChart, DashboardPersonalWelcome } from "@/widgets";
+import {
+  DashboardStatCard,
+  DashboardSignupChart,
+  DashboardPersonalWelcome,
+  DashboardSalesroomStats,
+  DashboardCatalogStats,
+} from "@/widgets";
 import { widgetExtension } from "@/app/addons";
 
 export const Route = createFileRoute("/_app/")({
@@ -88,79 +94,101 @@ function DashboardPage() {
         <DashboardPersonalWelcome firstName={firstName} lastName={lastName} email={email} />
       ) : (
         <Stack gap="md">
-          {/* Greeting */}
-          {firstName && (
-            <Text c="dimmed" size="sm">
-              <Trans>Welcome back, {firstName}.</Trans>
-            </Text>
-          )}
-
-          {/* Stat cards */}
-          <SimpleGrid cols={{ base: 1, sm: 2, lg: isTenantOwner ? 3 : 1 }} spacing="md">
-            {isMultiTenantMode && (
-              <DashboardStatCard
-                icon={<IconUsers size={20} />}
-                color="blue"
-                value={
-                  membersLoading ? (
-                    <Skeleton height={28} width={48} radius="sm" />
+          {/* Two-column layout: left = greeting + catalog, right = IAM + salesroom stats */}
+          <Group align="flex-start" gap="md" wrap="nowrap">
+            {/* Left column — greeting card + catalog venue count */}
+            <Stack gap="md" style={{ flex: "0 0 280px" }}>
+              <Card p="lg">
+                <Text fw={600} size="md" mb={4}>
+                  {firstName ? (
+                    <Trans>Welcome back, {firstName}.</Trans>
                   ) : (
-                    (memberCount?.toLocaleString() ?? "—")
-                  )
-                }
-                label={<Trans>Staff</Trans>}
-              />
-            )}
+                    <Trans>Welcome back.</Trans>
+                  )}
+                </Text>
+                <Text size="sm" c="dimmed">
+                  {tenantLoading ? (
+                    <Skeleton height={16} width={120} radius="sm" />
+                  ) : (
+                    tenant?.name ?? ""
+                  )}
+                </Text>
+              </Card>
 
-            {/* Additional stat cards visible to TENANT_OWNER, requires advanced_analytics feature */}
-            {isMultiTenantMode && isTenantOwner && tenantKey && (
-              <FeatureGate feature={BILLING_FEATURES.ADVANCED_ANALYTICS}>
-                <>
+              {tenantKey && <DashboardCatalogStats tenantKey={tenantKey} />}
+            </Stack>
+
+            {/* Right column — IAM stat cards + salesroom board counts */}
+            <Stack gap="md" style={{ flex: 1, minWidth: 0 }}>
+              <SimpleGrid cols={{ base: 1, sm: 2, lg: isTenantOwner ? 3 : 1 }} spacing="md">
+                {isMultiTenantMode && (
                   <DashboardStatCard
-                    icon={<IconUserCheck size={20} />}
-                    color="green"
+                    icon={<IconUsers size={20} />}
+                    color="blue"
                     value={
-                      statsLoading ? (
+                      membersLoading ? (
                         <Skeleton height={28} width={48} radius="sm" />
                       ) : (
-                        (statsSnapshot?.activeMembers.toLocaleString() ?? "—")
+                        (memberCount?.toLocaleString() ?? "—")
                       )
                     }
-                    label={<Trans>Active members</Trans>}
+                    label={<Trans>Staff</Trans>}
                   />
-                  <DashboardStatCard
-                    icon={<IconUserX size={20} />}
-                    color="orange"
-                    value={
-                      statsLoading ? (
-                        <Skeleton height={28} width={48} radius="sm" />
-                      ) : statsSnapshot != null ? (
-                        (
-                          statsSnapshot.lockedMembers + statsSnapshot.suspendedMembers
-                        ).toLocaleString()
-                      ) : (
-                        "—"
-                      )
-                    }
-                    label={<Trans>Locked / Suspended</Trans>}
-                  />
-                </>
-              </FeatureGate>
-            )}
-          </SimpleGrid>
+                )}
 
-          {/* Signup trend chart — TENANT_OWNER only, requires advanced_analytics feature */}
-          {isMultiTenantMode && isTenantOwner && tenantKey && (
-            <FeatureGate feature={BILLING_FEATURES.ADVANCED_ANALYTICS} showUpgradePrompt>
-              <DashboardSignupChart
-                tenantKey={tenantKey}
-                activeMembers={statsSnapshot?.activeMembers}
-                lockedMembers={statsSnapshot?.lockedMembers}
-                suspendedMembers={statsSnapshot?.suspendedMembers}
-                statsLoading={statsLoading}
-              />
-            </FeatureGate>
-          )}
+                {/* Additional stat cards visible to TENANT_OWNER, requires advanced_analytics feature */}
+                {isMultiTenantMode && isTenantOwner && tenantKey && (
+                  <FeatureGate feature={BILLING_FEATURES.ADVANCED_ANALYTICS}>
+                    <>
+                      <DashboardStatCard
+                        icon={<IconUserCheck size={20} />}
+                        color="green"
+                        value={
+                          statsLoading ? (
+                            <Skeleton height={28} width={48} radius="sm" />
+                          ) : (
+                            (statsSnapshot?.activeMembers.toLocaleString() ?? "—")
+                          )
+                        }
+                        label={<Trans>Active members</Trans>}
+                      />
+                      <DashboardStatCard
+                        icon={<IconUserX size={20} />}
+                        color="orange"
+                        value={
+                          statsLoading ? (
+                            <Skeleton height={28} width={48} radius="sm" />
+                          ) : statsSnapshot != null ? (
+                            (
+                              statsSnapshot.lockedMembers + statsSnapshot.suspendedMembers
+                            ).toLocaleString()
+                          ) : (
+                            "—"
+                          )
+                        }
+                        label={<Trans>Locked / Suspended</Trans>}
+                      />
+                    </>
+                  </FeatureGate>
+                )}
+              </SimpleGrid>
+
+              {tenantKey && <DashboardSalesroomStats tenantKey={tenantKey} />}
+
+              {/* Signup trend chart — TENANT_OWNER only, requires advanced_analytics feature */}
+              {isMultiTenantMode && isTenantOwner && tenantKey && (
+                <FeatureGate feature={BILLING_FEATURES.ADVANCED_ANALYTICS} showUpgradePrompt>
+                  <DashboardSignupChart
+                    tenantKey={tenantKey}
+                    activeMembers={statsSnapshot?.activeMembers}
+                    lockedMembers={statsSnapshot?.lockedMembers}
+                    suspendedMembers={statsSnapshot?.suspendedMembers}
+                    statsLoading={statsLoading}
+                  />
+                </FeatureGate>
+              )}
+            </Stack>
+          </Group>
 
           {/* Addon widgets */}
           {addonWidgets.length > 0 && (

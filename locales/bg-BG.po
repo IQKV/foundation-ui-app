@@ -220,10 +220,12 @@ msgstr "Акаунтът е свързан"
 msgid "Account linked successfully."
 msgstr "Акаунтът е свързан успешно."
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/security.tsx
+msgid "Account security"
+msgstr ""
+
 #: src/pages/_app/account/settings/notifications.tsx
 #: src/pages/_app/account/settings/organization.tsx
-#: src/pages/_app/account/settings/security.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Account Settings"
 msgstr "Настройки на акаунта"
@@ -396,6 +398,10 @@ msgstr ""
 
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
 msgid "Apply all ({totalFound})"
+msgstr ""
+
+#: src/widgets/dashboard-salesroom-stats/ui/dashboard-salesroom-stats.tsx
+msgid "Approved boards"
 msgstr ""
 
 #: src/features/page-admin/model/types.ts
@@ -585,6 +591,10 @@ msgstr "Портал за фактуриране"
 msgid "Billing Portal Unavailable"
 msgstr "Порталът за фактуриране е недостъпен"
 
+#: src/widgets/dashboard-salesroom-stats/ui/dashboard-salesroom-stats.tsx
+msgid "Boards"
+msgstr ""
+
 #: src/features/ban-user/ui/ban-member-modal.tsx
 #: src/features/ban-user/ui/unban-member-modal.tsx
 #: src/features/change-password/ui/change-password-modal.tsx
@@ -599,6 +609,7 @@ msgstr "Порталът за фактуриране е недостъпен"
 #: src/features/member-role/ui/transfer-ownership-modal.tsx
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
@@ -1158,8 +1169,8 @@ msgstr "Локал по подразбиране — задължителен"
 #: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
 #: src/features/manage-venue/ui/delete-venue-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
-#: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
 #: src/pages/_app/venues.index.tsx
@@ -1303,7 +1314,6 @@ msgstr ""
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Edit"
 msgstr "Редактирай"
@@ -1697,7 +1707,6 @@ msgstr "Цялоекранен центриран индикатор при пъ
 msgid "Gallery"
 msgstr ""
 
-#: src/pages/_app/account/settings/general.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "General"
 msgstr "Общи"
@@ -1771,16 +1780,14 @@ msgstr ""
 msgid "Hierarchy"
 msgstr "Йерархия"
 
+#: src/pages/_app/account/settings/notifications.tsx
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/addons/$addonPath.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/notifications.tsx
-#: src/pages/_app/account/settings/organization.tsx
-#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -1935,9 +1942,13 @@ msgstr "Присъедини се към {0} и започни да работи
 msgid "Just a name to get started — everything else can wait."
 msgstr "Само едно ime за начало — всичко останало може да изчака."
 
+#: src/pages/_app/account/settings/general.tsx
+msgid "Keep your account details up to date."
+msgstr ""
+
 #: src/pages/_app/account/settings/organization.tsx
-msgid "Key"
-msgstr "Ключ"
+#~ msgid "Key"
+#~ msgstr "Ключ"
 
 #: src/pages/_app/addons/$addonPath.tsx
 #~ msgid "Key Value"
@@ -2101,6 +2112,10 @@ msgstr "Управлявайте информацията за фактурир�
 msgid "Manage your billing information, view order history, and update your payment methods directly via our secure billing portal."
 msgstr "Управлявайте информацията за фактуриране, преглеждайте историята на поръчките и актуализирайте методите за плащане директно чрез сигурния портал за фактуриране."
 
+#: src/pages/_app/account/settings/security.tsx
+msgid "Manage your password and connected sign-in methods."
+msgstr ""
+
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Manage your subscription and billing when you are ready"
 msgstr "Управлявайте абонамента и фактурирането, когато сте готови"
@@ -2213,6 +2228,10 @@ msgstr "Трябва да е валиден UUID"
 #: src/shared/ui/app-layout/app-header.tsx
 msgid "My Account"
 msgstr "Моят акаунт"
+
+#: src/pages/_app/account/settings/general.tsx
+msgid "My profile"
+msgstr ""
 
 #: src/pages/_app/team.tsx
 msgid "My teams"
@@ -2613,8 +2632,8 @@ msgid "organization"
 msgstr "организация"
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "Organization"
-msgstr "Организация"
+#~ msgid "Organization"
+#~ msgstr "Организация"
 
 #: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Organization Key"
@@ -2737,8 +2756,11 @@ msgstr "Паролата трябва да съдържа главна букв�
 msgid "Password must contain uppercase, lowercase, digit, and special character"
 msgstr "Паролата трябва да съдържа главна буква, малка буква, цифра и специален символ"
 
-#: src/features/change-password/ui/change-password-modal.tsx
 #: src/pages/_app/account/settings/security.tsx
+msgid "Password requirements"
+msgstr ""
+
+#: src/features/change-password/ui/change-password-modal.tsx
 msgid "Password requirements:"
 msgstr "Изисквания за парола:"
 
@@ -2927,12 +2949,12 @@ msgid "Profile completeness"
 msgstr ""
 
 #: src/pages/_app/account/settings/general.tsx
-msgid "Profile Information"
-msgstr "Информация за профила"
+#~ msgid "Profile Information"
+#~ msgstr "Информация за профила"
 
 #: src/pages/_app/account/settings/general.tsx
-msgid "Profile Picture"
-msgstr "Снимка на профила"
+#~ msgid "Profile Picture"
+#~ msgstr "Снимка на профила"
 
 #: src/pages/-billing-example.tsx
 msgid "Project Management"
@@ -3026,9 +3048,9 @@ msgstr ""
 msgid "Redirecting to your workspace..."
 msgstr "Пренасочване към работното ви пространство..."
 
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -3070,6 +3092,10 @@ msgstr ""
 #: src/features/manage-organization/ui/member-actions.tsx
 msgid "Remove Member"
 msgstr "Премахни член"
+
+#: src/features/avatar/ui/avatar-upload.tsx
+msgid "Remove profile photo"
+msgstr ""
 
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 msgid "Remove row"
@@ -3138,11 +3164,12 @@ msgstr "Нулирайте паролата си"
 msgid "Restore access"
 msgstr "Възстанови достъпа"
 
+#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -3178,7 +3205,6 @@ msgstr "Отмяната на тази покана ще попречи на п�
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/invite-member/ui/send-invitation-modal.tsx
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/team.tsx
 msgid "Role"
 msgstr "Роля"
@@ -3208,7 +3234,6 @@ msgstr "Запази информацията за фактуриране"
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 #: src/features/manage-venue/ui/edit-venue-modal.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
-#: src/pages/_app/account/settings/general.tsx
 msgid "Save changes"
 msgstr "Запази промените"
 
@@ -3217,13 +3242,17 @@ msgstr "Запази промените"
 msgid "Save Changes"
 msgstr "Запази промените"
 
-#: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Save failed"
 msgstr "Запазването не успя"
 
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Save note"
+msgstr ""
+
+#: src/pages/_app/account/settings/general.tsx
+msgid "Save profile"
 msgstr ""
 
 #: src/pages/_app/account/settings/security.tsx
@@ -3267,7 +3296,6 @@ msgstr "Търсете…"
 msgid "Secure your account with a strong password and notifications"
 msgstr "Защитете акаунта си с силна парола и известия"
 
-#: src/pages/_app/account/settings/security.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Security"
 msgstr "Сигурност"
@@ -3395,7 +3423,6 @@ msgstr "Настройте работното си пространство за
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
-#: src/pages/_app/account/settings/general.tsx
 msgid "Sets your preferred language for notifications and emails."
 msgstr "Задава предпочитания от вас език за известия и имейли."
 
@@ -3613,7 +3640,6 @@ msgstr ""
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/account/settings/organization.tsx
 msgid "Status"
 msgstr "Статус"
 
@@ -3667,6 +3693,10 @@ msgstr "Превключи към тъмен режим"
 #: src/shared/ui/color-scheme-toggle/color-scheme-toggle.tsx
 msgid "Switch to light mode"
 msgstr "Превключи към светъл режим"
+
+#: src/pages/_app/account/settings/organization.tsx
+msgid "Switch to organization"
+msgstr ""
 
 #: src/features/tenant-switcher/ui/tenant-switcher.tsx
 msgid "Switch workspace"
@@ -3988,11 +4018,15 @@ msgid "Upload asset"
 msgstr ""
 
 #: src/features/avatar/ui/avatar-upload.tsx
-msgid "Upload avatar"
-msgstr "Качи аватар"
+#~ msgid "Upload avatar"
+#~ msgstr "Качи аватар"
 
 #: src/pages/_app/venues_.$venueId.files.tsx
 msgid "Upload file"
+msgstr ""
+
+#: src/features/avatar/ui/avatar-upload.tsx
+msgid "Upload photo"
 msgstr ""
 
 #: src/pages/_app/venues.add.tsx
@@ -4059,6 +4093,7 @@ msgstr ""
 #: src/pages/_app/venues.create.tsx
 #: src/pages/_app/venues.index.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
+#: src/widgets/dashboard-catalog-stats/ui/dashboard-catalog-stats.tsx
 msgid "Venues"
 msgstr ""
 
@@ -4130,6 +4165,7 @@ msgstr "Добре дошли отново"
 msgid "Welcome back, {firstName}."
 msgstr "Добре дошли отново, {firstName}."
 
+#: src/pages/_app/index.tsx
 #: src/pages/auth.callback.tsx
 msgid "Welcome back."
 msgstr "Добре дошли отново."

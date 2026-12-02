@@ -220,10 +220,12 @@ msgstr "Konto verknüpft"
 msgid "Account linked successfully."
 msgstr "Konto erfolgreich verknüpft."
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/security.tsx
+msgid "Account security"
+msgstr ""
+
 #: src/pages/_app/account/settings/notifications.tsx
 #: src/pages/_app/account/settings/organization.tsx
-#: src/pages/_app/account/settings/security.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Account Settings"
 msgstr "Kontoeinstellungen"
@@ -396,6 +398,10 @@ msgstr ""
 
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
 msgid "Apply all ({totalFound})"
+msgstr ""
+
+#: src/widgets/dashboard-salesroom-stats/ui/dashboard-salesroom-stats.tsx
+msgid "Approved boards"
 msgstr ""
 
 #: src/features/page-admin/model/types.ts
@@ -585,6 +591,10 @@ msgstr "Abrechnungsportal"
 msgid "Billing Portal Unavailable"
 msgstr "Abrechnungsportal nicht verfügbar"
 
+#: src/widgets/dashboard-salesroom-stats/ui/dashboard-salesroom-stats.tsx
+msgid "Boards"
+msgstr ""
+
 #: src/features/ban-user/ui/ban-member-modal.tsx
 #: src/features/ban-user/ui/unban-member-modal.tsx
 #: src/features/change-password/ui/change-password-modal.tsx
@@ -599,6 +609,7 @@ msgstr "Abrechnungsportal nicht verfügbar"
 #: src/features/member-role/ui/transfer-ownership-modal.tsx
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
@@ -1158,8 +1169,8 @@ msgstr "Standard-Gebietsschema — erforderlich"
 #: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
 #: src/features/manage-venue/ui/delete-venue-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
-#: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
 #: src/pages/_app/venues.index.tsx
@@ -1303,7 +1314,6 @@ msgstr ""
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Edit"
 msgstr "Bearbeiten"
@@ -1697,7 +1707,6 @@ msgstr "Vollbild-Ladeanimation beim ersten App-Start (während das Gebietsschema
 msgid "Gallery"
 msgstr ""
 
-#: src/pages/_app/account/settings/general.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "General"
 msgstr "Allgemein"
@@ -1771,16 +1780,14 @@ msgstr ""
 msgid "Hierarchy"
 msgstr "Hierarchie"
 
+#: src/pages/_app/account/settings/notifications.tsx
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/addons/$addonPath.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/notifications.tsx
-#: src/pages/_app/account/settings/organization.tsx
-#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -1935,9 +1942,13 @@ msgstr "{0} beitreten und mit Ihrem Team zusammenarbeiten."
 msgid "Just a name to get started — everything else can wait."
 msgstr "Nur ein Name zum Starten — alles andere kann warten."
 
+#: src/pages/_app/account/settings/general.tsx
+msgid "Keep your account details up to date."
+msgstr ""
+
 #: src/pages/_app/account/settings/organization.tsx
-msgid "Key"
-msgstr "Schlüssel"
+#~ msgid "Key"
+#~ msgstr "Schlüssel"
 
 #: src/pages/_app/addons/$addonPath.tsx
 #~ msgid "Key Value"
@@ -2101,6 +2112,10 @@ msgstr "Verwalten Sie Ihre Abrechnungsinformationen, zeigen Sie den Rechnungsver
 msgid "Manage your billing information, view order history, and update your payment methods directly via our secure billing portal."
 msgstr "Verwalten Sie Ihre Abrechnungsinformationen, zeigen Sie den Bestellverlauf an und aktualisieren Sie Ihre Zahlungsmethoden direkt über unser sicheres Abrechnungsportal."
 
+#: src/pages/_app/account/settings/security.tsx
+msgid "Manage your password and connected sign-in methods."
+msgstr ""
+
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Manage your subscription and billing when you are ready"
 msgstr "Verwalten Sie Ihr Abonnement und Ihre Abrechnung, wenn Sie bereit sind"
@@ -2213,6 +2228,10 @@ msgstr "Muss eine gültige UUID sein"
 #: src/shared/ui/app-layout/app-header.tsx
 msgid "My Account"
 msgstr "Mein Konto"
+
+#: src/pages/_app/account/settings/general.tsx
+msgid "My profile"
+msgstr ""
 
 #: src/pages/_app/team.tsx
 msgid "My teams"
@@ -2613,8 +2632,8 @@ msgid "organization"
 msgstr "Organisation"
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "Organization"
-msgstr "Organisation"
+#~ msgid "Organization"
+#~ msgstr "Organisation"
 
 #: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Organization Key"
@@ -2737,8 +2756,11 @@ msgstr "Passwort muss Groß- und Kleinbuchstaben, eine Zahl und ein Sonderzeiche
 msgid "Password must contain uppercase, lowercase, digit, and special character"
 msgstr "Passwort muss Groß- und Kleinbuchstaben, eine Ziffer und ein Sonderzeichen enthalten"
 
-#: src/features/change-password/ui/change-password-modal.tsx
 #: src/pages/_app/account/settings/security.tsx
+msgid "Password requirements"
+msgstr ""
+
+#: src/features/change-password/ui/change-password-modal.tsx
 msgid "Password requirements:"
 msgstr "Passwortanforderungen:"
 
@@ -2927,12 +2949,12 @@ msgid "Profile completeness"
 msgstr ""
 
 #: src/pages/_app/account/settings/general.tsx
-msgid "Profile Information"
-msgstr "Profilinformationen"
+#~ msgid "Profile Information"
+#~ msgstr "Profilinformationen"
 
 #: src/pages/_app/account/settings/general.tsx
-msgid "Profile Picture"
-msgstr "Profilbild"
+#~ msgid "Profile Picture"
+#~ msgstr "Profilbild"
 
 #: src/pages/-billing-example.tsx
 msgid "Project Management"
@@ -3026,9 +3048,9 @@ msgstr ""
 msgid "Redirecting to your workspace..."
 msgstr "Weiterleitung zu Ihrem Workspace..."
 
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -3070,6 +3092,10 @@ msgstr ""
 #: src/features/manage-organization/ui/member-actions.tsx
 msgid "Remove Member"
 msgstr "Mitglied entfernen"
+
+#: src/features/avatar/ui/avatar-upload.tsx
+msgid "Remove profile photo"
+msgstr ""
 
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 msgid "Remove row"
@@ -3138,11 +3164,12 @@ msgstr "Passwort zurücksetzen"
 msgid "Restore access"
 msgstr "Zugang wiederherstellen"
 
+#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -3178,7 +3205,6 @@ msgstr "Das Widerrufen dieser Einladung verhindert, dass der Empfänger sie anne
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/invite-member/ui/send-invitation-modal.tsx
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/team.tsx
 msgid "Role"
 msgstr "Rolle"
@@ -3208,7 +3234,6 @@ msgstr "Abrechnungsinformationen speichern"
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 #: src/features/manage-venue/ui/edit-venue-modal.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
-#: src/pages/_app/account/settings/general.tsx
 msgid "Save changes"
 msgstr "Änderungen speichern"
 
@@ -3217,13 +3242,17 @@ msgstr "Änderungen speichern"
 msgid "Save Changes"
 msgstr "Änderungen speichern"
 
-#: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Save failed"
 msgstr "Speichern fehlgeschlagen"
 
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Save note"
+msgstr ""
+
+#: src/pages/_app/account/settings/general.tsx
+msgid "Save profile"
 msgstr ""
 
 #: src/pages/_app/account/settings/security.tsx
@@ -3267,7 +3296,6 @@ msgstr "Suchen…"
 msgid "Secure your account with a strong password and notifications"
 msgstr "Sichern Sie Ihr Konto mit einem starken Passwort und Benachrichtigungen"
 
-#: src/pages/_app/account/settings/security.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Security"
 msgstr "Sicherheit"
@@ -3395,7 +3423,6 @@ msgstr "Richten Sie Ihren Workspace in weniger als einer Minute ein."
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
-#: src/pages/_app/account/settings/general.tsx
 msgid "Sets your preferred language for notifications and emails."
 msgstr "Legt Ihre bevorzugte Sprache für Benachrichtigungen und E-Mails fest."
 
@@ -3613,7 +3640,6 @@ msgstr ""
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/account/settings/organization.tsx
 msgid "Status"
 msgstr "Status"
 
@@ -3667,6 +3693,10 @@ msgstr "Zum Dunkelmodus wechseln"
 #: src/shared/ui/color-scheme-toggle/color-scheme-toggle.tsx
 msgid "Switch to light mode"
 msgstr "Zum Hellmodus wechseln"
+
+#: src/pages/_app/account/settings/organization.tsx
+msgid "Switch to organization"
+msgstr ""
 
 #: src/features/tenant-switcher/ui/tenant-switcher.tsx
 msgid "Switch workspace"
@@ -3988,11 +4018,15 @@ msgid "Upload asset"
 msgstr ""
 
 #: src/features/avatar/ui/avatar-upload.tsx
-msgid "Upload avatar"
-msgstr "Avatar hochladen"
+#~ msgid "Upload avatar"
+#~ msgstr "Avatar hochladen"
 
 #: src/pages/_app/venues_.$venueId.files.tsx
 msgid "Upload file"
+msgstr ""
+
+#: src/features/avatar/ui/avatar-upload.tsx
+msgid "Upload photo"
 msgstr ""
 
 #: src/pages/_app/venues.add.tsx
@@ -4059,6 +4093,7 @@ msgstr ""
 #: src/pages/_app/venues.create.tsx
 #: src/pages/_app/venues.index.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
+#: src/widgets/dashboard-catalog-stats/ui/dashboard-catalog-stats.tsx
 msgid "Venues"
 msgstr ""
 
@@ -4130,6 +4165,7 @@ msgstr "Willkommen zurück"
 msgid "Welcome back, {firstName}."
 msgstr "Willkommen zurück, {firstName}."
 
+#: src/pages/_app/index.tsx
 #: src/pages/auth.callback.tsx
 msgid "Welcome back."
 msgstr "Willkommen zurück."
