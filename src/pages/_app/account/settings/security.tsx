@@ -19,6 +19,7 @@ import {
   Switch,
   Accordion,
   Title,
+  SimpleGrid,
 } from "@mantine/core";
 import {
   IconAlertCircle,
@@ -278,112 +279,119 @@ function SecuritySettingsPage() {
   return (
     <Container size="md" data-testid={TestSelectors.SECURITY_SETTINGS_PAGE}>
       <PageTitle segments={[t`Security Settings`]} />
-      <PageHeader
-        title={t`Security Settings`}
-        breadcrumbs={[
-          { label: <Trans>Home</Trans>, to: "/" },
-          { label: <Trans>Account Settings</Trans> },
-          { label: <Trans>Security</Trans> },
-        ]}
-      />
+      <Group justify="space-between" align="flex-end" className={classes.pageHeader}>
+        <Box>
+          <Title order={1} size="h2" fw={700}>
+            <Trans>Account security</Trans>
+          </Title>
+          <Text c="dimmed" mt={4}>
+            <Trans>Manage your password and connected sign-in methods.</Trans>
+          </Text>
+        </Box>
+      </Group>
 
       <Stack gap="xl">
         {/* PRIMARY: Password Change */}
         <Paper
           withBorder
-          p="xl"
-          radius="md"
-          shadow="sm"
+          radius="lg"
+          className={classes.passwordCard}
           data-testid={TestSelectors.SECURITY_SETTINGS_PASSWORD_SECTION}
         >
-          <Group gap="md" mb="md">
-            <IconKey size={24} color="var(--mantine-color-blue-6)" />
-            <div>
-              <Text fw={600} size="lg">
-                <Trans>Change Password</Trans>
-              </Text>
-              <Text size="sm" c="dimmed">
-                <Trans>Update your password to keep your account secure</Trans>
-              </Text>
-            </div>
-          </Group>
-
-          <Divider my="md" />
-
-          <form onSubmit={handleSubmit}>
-            <Stack gap="md">
-              <PasswordInput
-                label={t`Current password`}
-                placeholder={t`Enter your current password`}
-                data-testid={TestSelectors.SECURITY_SETTINGS_CURRENT_PASSWORD_INPUT}
-                {...form.getInputProps("currentPassword")}
-              />
-
-              <PasswordInput
-                label={t`New password`}
-                placeholder={t`Enter new password`}
-                data-testid={TestSelectors.SECURITY_SETTINGS_NEW_PASSWORD_INPUT}
-                {...form.getInputProps("newPassword")}
-              />
-
-              <PasswordInput
-                label={t`Confirm new password`}
-                placeholder={t`Repeat new password`}
-                data-testid={TestSelectors.SECURITY_SETTINGS_CONFIRM_PASSWORD_INPUT}
-                {...form.getInputProps("confirmPassword")}
-              />
-
-              <Stack gap={4}>
-                <Text size="xs" c="dimmed" fw={500}>
-                  <Trans>Password requirements:</Trans>
+          <Box className={classes.securityBanner} aria-hidden="true" />
+          <Box className={classes.passwordBody}>
+            <Group gap="md" mb="lg" className={classes.passwordHeading}>
+              <Box className={classes.keyIcon}>
+                <IconKey size={22} />
+              </Box>
+              <div>
+                <Text fw={600} size="lg">
+                  <Trans>Change Password</Trans>
                 </Text>
-                <List
-                  size="xs"
-                  c="dimmed"
-                  spacing={2}
-                  icon={
-                    <ThemeIcon size={12} radius="xl" color="gray" variant="transparent">
-                      <IconCircleCheck size={12} />
-                    </ThemeIcon>
-                  }
-                >
-                  <List.Item>
-                    <Trans>At least 8 characters, at most 128</Trans>
-                  </List.Item>
-                  <List.Item>
-                    <Trans>Uppercase and lowercase letters</Trans>
-                  </List.Item>
-                  <List.Item>
-                    <Trans>At least one digit</Trans>
-                  </List.Item>
-                  <List.Item>
-                    <Trans>At least one special character</Trans>
-                  </List.Item>
-                </List>
-              </Stack>
+                <Text size="sm" c="dimmed">
+                  <Trans>Update your password to keep your account secure</Trans>
+                </Text>
+              </div>
+            </Group>
 
-              <Group justify="flex-end" mt="md">
-                <Button
-                  type="submit"
-                  size="md"
-                  loading={mutation.isPending}
-                  data-testid={TestSelectors.SECURITY_SETTINGS_CHANGE_PASSWORD_BUTTON}
-                >
-                  <Trans>Change password</Trans>
-                </Button>
-              </Group>
-            </Stack>
-          </form>
+            <form onSubmit={handleSubmit}>
+              <Stack gap="lg">
+                <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" verticalSpacing="md">
+                  <PasswordInput
+                    label={t`Current password`}
+                    placeholder={t`Enter your current password`}
+                    data-testid={TestSelectors.SECURITY_SETTINGS_CURRENT_PASSWORD_INPUT}
+                    {...form.getInputProps("currentPassword")}
+                  />
+
+                  <PasswordInput
+                    label={t`New password`}
+                    placeholder={t`Enter new password`}
+                    data-testid={TestSelectors.SECURITY_SETTINGS_NEW_PASSWORD_INPUT}
+                    {...form.getInputProps("newPassword")}
+                  />
+
+                  <PasswordInput
+                    label={t`Confirm new password`}
+                    placeholder={t`Repeat new password`}
+                    data-testid={TestSelectors.SECURITY_SETTINGS_CONFIRM_PASSWORD_INPUT}
+                    {...form.getInputProps("confirmPassword")}
+                  />
+
+                  <Stack gap="xs" className={classes.requirementsPanel}>
+                    <Text size="xs" c="dimmed" fw={600}>
+                      <Trans>Password requirements</Trans>
+                    </Text>
+                    <List
+                      size="xs"
+                      c="dimmed"
+                      spacing={2}
+                      icon={
+                        <ThemeIcon size={12} radius="xl" color="gray" variant="transparent">
+                          <IconCircleCheck size={12} />
+                        </ThemeIcon>
+                      }
+                    >
+                      <List.Item>
+                        <Trans>At least 8 characters, at most 128</Trans>
+                      </List.Item>
+                      <List.Item>
+                        <Trans>Uppercase and lowercase letters</Trans>
+                      </List.Item>
+                      <List.Item>
+                        <Trans>At least one digit</Trans>
+                      </List.Item>
+                      <List.Item>
+                        <Trans>At least one special character</Trans>
+                      </List.Item>
+                    </List>
+                  </Stack>
+                </SimpleGrid>
+
+                <Divider />
+
+                <Group justify="flex-end">
+                  <Button
+                    type="submit"
+                    loading={mutation.isPending}
+                    data-testid={TestSelectors.SECURITY_SETTINGS_CHANGE_PASSWORD_BUTTON}
+                  >
+                    <Trans>Change password</Trans>
+                  </Button>
+                </Group>
+              </Stack>
+            </form>
+          </Box>
         </Paper>
 
         {/* Roles Card */}
         <Paper
           withBorder
-          radius="md"
+          radius="lg"
           className={classes.panel}
           data-testid={TestSelectors.SECURITY_SETTINGS_ROLES_SECTION}
         >
-          <Group px="md" py="sm" className={classes.panelHeader}>
+          <Group px="md" py="md" className={classes.panelHeader}>
             <IconShieldHalf size={18} color="var(--mantine-color-gray-6)" />
             <div className={classes.flexOne}>
               <Text fw={600} size="sm">
@@ -437,7 +445,16 @@ function SecuritySettingsPage() {
         </Paper>
 
         {/* SECONDARY: Advanced Settings (Collapsible) */}
-        <Accordion variant="separated" radius="md">
+        <Accordion
+          variant="default"
+          radius="lg"
+          classNames={{
+            root: classes.accordionRoot,
+            item: classes.accordionItem,
+            control: classes.accordionControl,
+            panel: classes.accordionPanel,
+          }}
+        >
           <Accordion.Item value="connected-accounts">
             <Accordion.Control icon={<IconLink size={18} />}>
               <Group gap="xs">
@@ -496,7 +513,8 @@ function SecuritySettingsPage() {
                         key={provider}
                         withBorder
                         p="md"
-                        radius="sm"
+                        radius="md"
+                        className={classes.oauthCard}
                         data-testid={`security-settings-oauth2-${provider}`}
                       >
                         <Group justify="space-between" wrap="nowrap" align="center">
