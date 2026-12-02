@@ -4,7 +4,7 @@ import { ROUTES } from "../config/routes.js";
 import { TIMEOUTS } from "../config/timeouts.js";
 
 /**
- * Page Object for the Security Settings page (/settings/security).
+ * Page Object for the Security Settings page (/account/settings/security).
  *
  * The page renders:
  *   - Connected Accounts section (OAuth2 providers)
@@ -18,7 +18,7 @@ export class SecuritySettingsPage {
   // ─── Navigation ───────────────────────────────────────────────────────────
 
   async goto() {
-    await this.page.goto(ROUTES.SETTINGS_SECURITY);
+    await this.page.goto(ROUTES.ACCOUNT_SETTINGS_SECURITY);
     await this.pageRoot.waitFor({ state: "visible", timeout: TIMEOUTS.NAVIGATION });
   }
 

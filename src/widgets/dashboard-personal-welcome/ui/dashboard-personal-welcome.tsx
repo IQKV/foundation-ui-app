@@ -93,7 +93,7 @@ export function DashboardPersonalWelcome({
             >
               <Text size="sm">
                 <Trans>
-                  <Text component={Link} to="/settings/general" size="sm" c="blue.6" fw={500}>
+                  <Text component={Link} to="/account/settings/general" size="sm" c="blue.6" fw={500}>
                     Update your profile
                   </Text>{" "}
                   with your name and avatar.
@@ -110,7 +110,7 @@ export function DashboardPersonalWelcome({
             >
               <Text size="sm">
                 <Trans>
-                  <Text component={Link} to="/settings/security" size="sm" c="blue.6" fw={500}>
+                  <Text component={Link} to="/account/settings/security" size="sm" c="blue.6" fw={500}>
                     Secure your account
                   </Text>{" "}
                   by changing your password.
@@ -127,7 +127,7 @@ export function DashboardPersonalWelcome({
             >
               <Text size="sm">
                 <Trans>
-                  <Text component={Link} to="/settings/notifications" size="sm" c="blue.6" fw={500}>
+                  <Text component={Link} to="/account/settings/notifications" size="sm" c="blue.6" fw={500}>
                     Configure notifications
                   </Text>{" "}
                   to stay informed.
