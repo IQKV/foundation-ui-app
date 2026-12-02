@@ -17,6 +17,10 @@ msgstr ""
 msgid "(no title)"
 msgstr "(sans titre)"
 
+#: src/pages/_app/team.tsx
+msgid "(you)"
+msgstr ""
+
 #. placeholder {0}: localeToNameMap[locale]
 #. placeholder {0}: tenant?.name ?? t`Dashboard`
 #: src/pages/_app/index.tsx
@@ -34,6 +38,10 @@ msgstr "{0} – {1}"
 #: src/features/manage-billing/ui/current-subscription.tsx
 msgid "{0} Days Left"
 msgstr "{0} jours restants"
+
+#: src/pages/_app/team.tsx
+msgid "{displayName} was removed from the team."
+msgstr ""
 
 #: src/features/manage-billing/ui/plan-card.tsx
 msgid "{trialDays} Days Free Trial"
@@ -202,6 +210,7 @@ msgid "Addons"
 msgstr ""
 
 #: src/features/invite-member/model/types.ts
+#: src/pages/_app/team.tsx
 msgid "Admin"
 msgstr "Administrateur"
 
@@ -399,6 +408,7 @@ msgstr "Portail de facturation indisponible"
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
 #: src/pages/_app/cms-pages.create.tsx
+#: src/pages/_app/team.tsx
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -409,6 +419,10 @@ msgstr "S'annule le"
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "Canonical URL"
 msgstr "URL canonique"
+
+#: src/pages/_app/team.tsx
+msgid "Change member role"
+msgstr ""
 
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 msgid "Change Member Role"
@@ -423,6 +437,10 @@ msgstr "Changer le mot de passe"
 #: src/pages/_app/settings/security.tsx
 msgid "Change Password"
 msgstr "Changer le mot de passe"
+
+#: src/pages/_app/team.tsx
+msgid "Change role"
+msgstr ""
 
 #: src/features/manage-organization/ui/member-actions.tsx
 msgid "Change Role"
@@ -486,6 +504,7 @@ msgid "CMS Pages"
 msgstr "Pages CMS"
 
 #: src/features/invite-member/ui/send-invitation-modal.tsx
+#: src/pages/_app/team.tsx
 msgid "colleague@example.com"
 msgstr "colleague@example.com"
 
@@ -590,6 +609,10 @@ msgstr "Copier"
 msgid "Could not create the page. Please check the form and try again."
 msgstr "Impossible de créer la page. Veuillez vérifier le formulaire et réessayer."
 
+#: src/pages/_app/team.tsx
+msgid "Could not create the team. Please try again."
+msgstr ""
+
 #: src/pages/_app/settings/security.tsx
 msgid "Could not delete SSO configuration."
 msgstr "Impossible de supprimer la configuration SSO."
@@ -611,10 +634,12 @@ msgstr "Impossible de récupérer les détails de la page."
 msgid "Could not fetch your account details."
 msgstr "Impossible de récupérer les détails de votre compte."
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "Could not load invitations."
 msgstr "Impossible de charger les invitations."
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "Could not load members."
 msgstr "Impossible de charger les membres."
@@ -623,13 +648,29 @@ msgstr "Impossible de charger les membres."
 msgid "Could not load organizations."
 msgstr "Impossible de charger les organisations."
 
+#: src/pages/_app/team.tsx
+msgid "Could not load teams."
+msgstr ""
+
 #: src/features/manage-billing/model/use-billing-portal.ts
 msgid "Could not open the billing portal. Please try again."
 msgstr "Impossible d'ouvrir le portail de facturation. Veuillez réessayer."
 
+#: src/pages/_app/team.tsx
+msgid "Could not remove the member. You may not have permission, or this is the last owner."
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Could not revoke the invitation. Please try again."
+msgstr ""
+
 #: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Could not save the page. Please check the form and try again."
 msgstr "Impossible de sauvegarder la page. Veuillez vérifier le formulaire et réessayer."
+
+#: src/pages/_app/team.tsx
+msgid "Could not send the invitation. The user may already be a member."
+msgstr ""
 
 #: src/pages/_app/settings/security.tsx
 msgid "Could not start the linking flow."
@@ -651,7 +692,12 @@ msgstr "Impossible de délier ce fournisseur."
 msgid "Could not update SSO configuration."
 msgstr "Impossible de mettre à jour la configuration SSO."
 
+#: src/pages/_app/team.tsx
+msgid "Could not update the role. You may not have permission, or this is the last owner."
+msgstr ""
+
 #: src/features/command-bar/ui/spotlight-modal.tsx
+#: src/pages/_app/team.tsx
 msgid "Create"
 msgstr ""
 
@@ -680,6 +726,10 @@ msgstr "Créer une page"
 #: src/pages/-billing-example.tsx
 msgid "Create Project"
 msgstr "Create Project"
+
+#: src/pages/_app/team.tsx
+msgid "Create team"
+msgstr ""
 
 #: src/pages/create-organization.tsx
 msgid "Create your"
@@ -829,6 +879,10 @@ msgstr "Brouillon"
 msgid "e.g. default, landing"
 msgstr "par ex. default, landing"
 
+#: src/pages/_app/team.tsx
+msgid "e.g. Platform Squad"
+msgstr ""
+
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/settings/organization.tsx
@@ -858,6 +912,7 @@ msgid "Email"
 msgstr "Email"
 
 #: src/features/invite-member/ui/send-invitation-modal.tsx
+#: src/pages/_app/team.tsx
 msgid "Email address"
 msgstr "Adresse email"
 
@@ -955,6 +1010,7 @@ msgid "Expired"
 msgstr "Expiré"
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/invite.$token.tsx
 msgid "Expires"
@@ -963,6 +1019,10 @@ msgstr "Expire"
 #: src/features/ban-user/ui/ban-member-modal.tsx
 msgid "Expires at (optional)"
 msgstr "Expire le (optionnel)"
+
+#: src/pages/_app/team.tsx
+msgid "Failed to create team"
+msgstr ""
 
 #: src/features/manage-billing/ui/billing-info.tsx
 msgid "Failed to load billing settings."
@@ -997,12 +1057,28 @@ msgstr "Échec du chargement de l'historique des remboursements."
 msgid "Failed to load webhook log history."
 msgstr "Échec du chargement de l'historique des logs webhook."
 
+#: src/pages/_app/team.tsx
+msgid "Failed to remove member"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Failed to revoke invitation"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Failed to send invitation"
+msgstr ""
+
 #: src/addons/platform-ai-chat/ui/chat-window.tsx
 msgid "Failed to send message. Please try again."
 msgstr ""
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Failed to send. Please try again."
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Failed to update role"
 msgstr ""
 
 #: src/features/signup/ui/password-strength.tsx
@@ -1123,6 +1199,7 @@ msgstr "Hiérarchie"
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
+#: src/pages/_app/members.tsx
 #: src/pages/_app/settings/general.tsx
 #: src/pages/_app/settings/notifications.tsx
 #: src/pages/_app/settings/organization.tsx
@@ -1192,7 +1269,25 @@ msgstr "Détails de l'invitation"
 msgid "Invitation not found"
 msgstr "Invitation non trouvée"
 
+#: src/pages/_app/team.tsx
+msgid "Invitation revoked"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Invitation sent"
+msgstr ""
+
+#. placeholder {0}: invitation.email
+#: src/pages/_app/team.tsx
+msgid "Invitation sent to {0}."
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Invite"
+msgstr ""
+
 #: src/features/invite-member/ui/send-invitation-modal.tsx
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "Invite member"
 msgstr "Inviter un membre"
@@ -1374,13 +1469,19 @@ msgstr "Utilisateurs max :"
 
 #: src/features/invite-member/model/types.ts
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
+#: src/pages/_app/team.tsx
 msgid "Member"
 msgstr "Membre"
+
+#: src/pages/_app/team.tsx
+msgid "Member removed"
+msgstr ""
 
 #: src/widgets/dashboard-signup-chart/ui/dashboard-signup-chart.tsx
 msgid "Member Signups"
 msgstr "Inscriptions des membres"
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "Members"
 msgstr "Membres"
@@ -1407,6 +1508,7 @@ msgid "Monthly"
 msgstr "Mensuel"
 
 #: src/features/invite-member/model/types.ts
+#: src/pages/_app/team.tsx
 msgid "Must be a valid email address"
 msgstr "Doit être une adresse email valide"
 
@@ -1418,9 +1520,21 @@ msgstr "Doit être un UUID valide"
 msgid "My Account"
 msgstr "Mon compte"
 
+#: src/pages/_app/team.tsx
+msgid "My teams"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Name is required"
+msgstr ""
+
 #: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Name is too short"
 msgstr "Le nom est trop court"
+
+#: src/pages/_app/team.tsx
+msgid "Name must not exceed 100 characters"
+msgstr ""
 
 #: src/features/command-bar/ui/spotlight-modal.tsx
 msgid "navigate"
@@ -1439,8 +1553,6 @@ msgid "New CMS Page"
 msgstr "Nouvelle page CMS"
 
 #: src/features/tenant-switcher/ui/tenant-switcher.tsx
-#: src/shared/ui/app-layout/app-header.tsx
-#: src/shared/ui/app-layout/app-top-nav-bar.tsx
 msgid "New Organization"
 msgstr "Nouvelle organisation"
 
@@ -1461,6 +1573,10 @@ msgstr "Nouveau mot de passe"
 #: src/widgets/dashboard-signup-chart/ui/dashboard-signup-chart.tsx
 msgid "New signups"
 msgstr "Nouvelles inscriptions"
+
+#: src/pages/_app/team.tsx
+msgid "New team"
+msgstr ""
 
 #: src/features/manage-billing/ui/current-subscription.tsx
 msgid "Next Billing Date"
@@ -1490,10 +1606,12 @@ msgstr "Aucun fournisseur de connexion externe n'est activé par votre organisat
 msgid "No matches."
 msgstr "Aucune correspondance."
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "No members found."
 msgstr "Aucun membre trouvé."
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "No members match the search."
 msgstr "Aucun membre ne correspond à la recherche."
@@ -1523,6 +1641,7 @@ msgstr "Aucune page ne correspond au filtre actuel"
 msgid "No password? <0>Email me a sign-in link</0>"
 msgstr "Pas de mot de passe ? <0>Envoyez-moi un lien de connexion</0>"
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "No pending invitations."
 msgstr "Aucune invitation en attente."
@@ -1539,6 +1658,10 @@ msgstr "Aucun résultat"
 #: src/pages/_app/settings/security.tsx
 msgid "No roles assigned."
 msgstr "Aucun rôle attribué."
+
+#: src/pages/_app/team.tsx
+msgid "No teams match the search."
+msgstr ""
 
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "No translations added. At least the default locale is required."
@@ -1638,6 +1761,10 @@ msgstr "Clé de mise en page facultative"
 msgid "Optional translation"
 msgstr "Traduction facultative"
 
+#: src/pages/_app/team.tsx
+msgid "Optional. Lowercase letters, digits, and hyphens only."
+msgstr ""
+
 #: src/pages/sign-in.tsx
 msgid "or"
 msgstr "ou"
@@ -1684,6 +1811,14 @@ msgstr "Organisations"
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "Override page title for search engines"
 msgstr "Remplacer le titre de la page pour les moteurs de recherche"
+
+#: src/pages/_app/team.tsx
+msgid "Owner"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "OWNER cannot be granted via invitation"
+msgstr ""
 
 #: src/pages/_app/cms-pages.index.tsx
 msgid "Page"
@@ -1797,6 +1932,7 @@ msgstr "Paiement réussi"
 msgid "Pending"
 msgstr "En attente"
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "Pending invitations"
 msgstr "Invitations en attente"
@@ -1826,6 +1962,10 @@ msgstr "Caractéristiques du plan"
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Platform Highlights"
 msgstr "Points forts de la plateforme"
+
+#: src/pages/_app/team.tsx
+msgid "platform-squad"
+msgstr ""
 
 #: src/features/complete-profile/model/use-complete-profile.ts
 msgid "Please check the form and try again."
@@ -1923,6 +2063,7 @@ msgid "Redirecting to your workspace..."
 msgstr "Redirection vers votre espace de travail..."
 
 #: src/pages/_app/cms-pages.index.tsx
+#: src/pages/_app/members.tsx
 #: src/pages/_app/settings/organization.tsx
 #: src/pages/_app/team.tsx
 msgid "Refresh"
@@ -1938,12 +2079,25 @@ msgid "Remember your password? <0>Sign in</0>"
 msgstr "Vous vous souvenez de votre mot de passe ? <0>Se connecter</0>"
 
 #: src/features/manage-organization/ui/member-actions.tsx
+#: src/pages/_app/team.tsx
 msgid "Remove"
 msgstr "Retirer"
+
+#: src/pages/_app/team.tsx
+msgid "Remove {displayName} from this team? They will lose access immediately."
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Remove from team"
+msgstr ""
 
 #: src/features/manage-organization/ui/member-actions.tsx
 msgid "Remove Member"
 msgstr "Retirer le membre"
+
+#: src/pages/_app/team.tsx
+msgid "Remove team member"
+msgstr ""
 
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "Renews On"
@@ -1996,6 +2150,7 @@ msgstr "Restaurer l'accès"
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
+#: src/pages/_app/members.tsx
 #: src/pages/_app/settings/general.tsx
 #: src/pages/_app/settings/security.tsx
 #: src/pages/_app/team.tsx
@@ -2010,6 +2165,10 @@ msgstr "Réessayer l'approvisionnement"
 msgid "Revoke"
 msgstr "Révoquer"
 
+#: src/pages/_app/team.tsx
+msgid "Revoke invitation"
+msgstr ""
+
 #: src/shared/ui/invitation-status-badge/invitation-status-badge.tsx
 msgid "Revoked"
 msgstr "Révoqué"
@@ -2021,11 +2180,21 @@ msgstr "Révoquer cette invitation empêchera le destinataire de l'accepter."
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/invite-member/ui/send-invitation-modal.tsx
 #: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/team.tsx
 msgid "Role"
 msgstr "Rôle"
 
+#: src/pages/_app/team.tsx
+msgid "Role updated"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Role updated for {displayName}."
+msgstr ""
+
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/pages/_app/settings/security.tsx
+#: src/pages/_app/team.tsx
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -2057,6 +2226,7 @@ msgstr "Enregistré"
 msgid "Scopes"
 msgstr "Portées"
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "Search by name or email…"
 msgstr "Rechercher par nom ou email…"
@@ -2071,6 +2241,10 @@ msgstr "Rechercher des organisations…"
 
 #: src/features/command-bar/ui/spotlight-modal.tsx
 msgid "Search pages, actions…"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Search teams…"
 msgstr ""
 
 #: src/shared/ui/app-layout/app-nav.tsx
@@ -2110,6 +2284,7 @@ msgid "Select Plan"
 msgstr "Sélectionner le plan"
 
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
+#: src/pages/_app/team.tsx
 msgid "Select role"
 msgstr "Sélectionner le rôle"
 
@@ -2122,6 +2297,7 @@ msgid "Send email verifications, password resets & invitations"
 msgstr "Envoyer des vérifications par email, des réinitialisations de mot de passe et des invitations"
 
 #: src/features/invite-member/ui/send-invitation-modal.tsx
+#: src/pages/_app/team.tsx
 msgid "Send invitation"
 msgstr "Envoyer l'invitation"
 
@@ -2254,6 +2430,7 @@ msgstr "Barre de progression supérieure mince pour la navigation entre les page
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
+#: src/pages/_app/team.tsx
 msgid "Slug"
 msgstr "Slug"
 
@@ -2264,6 +2441,14 @@ msgstr "Le slug est requis"
 #: src/features/page-admin/model/types.ts
 msgid "Slug must be lowercase alphanumeric with hyphens (e.g. about-us or blog/post-title)"
 msgstr "Le slug doit être alphanumérique en minuscules avec des tirets (par ex. about-us ou blog/post-title)"
+
+#: src/pages/_app/team.tsx
+msgid "Slug must contain only lowercase letters, digits, and hyphens"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Slug must not exceed 50 characters"
+msgstr ""
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/signup/ui/signup-form.tsx
@@ -2304,6 +2489,12 @@ msgstr "Configuration SSO supprimée."
 #: src/pages/_app/settings/security.tsx
 msgid "SSO configuration updated."
 msgstr "Configuration SSO mise à jour."
+
+#: src/pages/_app/index.tsx
+#: src/pages/_app/members.tsx
+#: src/shared/ui/app-layout/nav-config.tsx
+msgid "Staff"
+msgstr ""
 
 #: src/pages/loading-demo.tsx
 msgid "Start"
@@ -2375,17 +2566,30 @@ msgstr "Changer d'espace de travail (actuel : {0})"
 msgid "Team"
 msgstr "Équipe"
 
+#. placeholder {0}: team.name
+#: src/pages/_app/team.tsx
+msgid "Team \"{0}\" is ready."
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Team created"
+msgstr ""
+
 #: src/pages/-billing-example.tsx
 msgid "Team Management"
 msgstr "Gestion d'équipe"
 
 #: src/pages/_app/index.tsx
-msgid "Team members"
-msgstr "Membres de l'équipe"
+#~ msgid "Team members"
+#~ msgstr "Membres de l'équipe"
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
 msgid "Team Members"
 msgstr "Membres de l'équipe"
+
+#: src/pages/_app/team.tsx
+msgid "Team name"
+msgstr ""
 
 #: src/pages/complete-profile.tsx
 msgid "Tell us your name so your teammates know who you are."
@@ -2417,6 +2621,10 @@ msgstr "TENANT_OWNER ne peut pas être accordé par invitation"
 #: src/pages/_app/billing/success.tsx
 msgid "Thank you for your subscription. Your account has been upgraded."
 msgstr "Merci pour votre abonnement. Votre compte a été mis à jour."
+
+#: src/pages/_app/team.tsx
+msgid "The invitation has been revoked."
+msgstr ""
 
 #: src/pages/_app/settings/security.tsx
 msgid "The provider was disconnected."
@@ -2642,7 +2850,7 @@ msgstr "Vérifier l'email"
 msgid "Verifying your email address…"
 msgstr "Vérification de votre adresse e-mail…"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/members.tsx
 msgid "View details"
 msgstr "Voir les détails"
 
@@ -2756,6 +2964,10 @@ msgstr "Vous n'avez pas la permission d'accéder à cette zone. Veuillez vous co
 msgid "You do not have permission to manage CMS pages."
 msgstr "Vous n'avez pas la permission de gérer les pages CMS."
 
+#: src/pages/_app/team.tsx
+msgid "You don't belong to any team yet."
+msgstr ""
+
 #: src/features/tenant-switcher/model/use-tenant-switcher.ts
 msgid "You no longer have access to this organization."
 msgstr "Vous n'avez plus accès à cette organisation."
@@ -2768,7 +2980,7 @@ msgstr "Vous utilisez actuellement votre espace de travail personnel. Créez une
 msgid "You've been"
 msgstr "Vous avez été"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/members.tsx
 msgid "You've reached the maximum number of members for your plan. Please upgrade to invite more members."
 msgstr "Vous avez atteint le nombre maximum de membres pour votre plan. Veuillez mettre à jour pour inviter plus de membres."
 

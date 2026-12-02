@@ -26,6 +26,7 @@ import { Route as AppIndexRouteImport } from "./pages/_app/index";
 import { Route as AppAddonsRouteImport } from "./pages/_app/addons";
 import { Route as AppCmsPagesRouteImport } from "./pages/_app/cms-pages";
 import { Route as AppMembersRouteImport } from "./pages/_app/members";
+import { Route as AppTeamRouteImport } from "./pages/_app/team";
 import { Route as AuthCallbackRouteImport } from "./pages/auth.callback";
 import { Route as InviteTokenRouteImport } from "./pages/invite.$token";
 import { Route as MagicLinkIndexRouteImport } from "./pages/magic-link.index";
@@ -126,6 +127,11 @@ const AppMembersRoute = AppMembersRouteImport.update({
   path: "/members",
   getParentRoute: () => AppRoute,
 } as any);
+const AppTeamRoute = AppTeamRouteImport.update({
+  id: "/team",
+  path: "/team",
+  getParentRoute: () => AppRoute,
+} as any);
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: "/auth/callback",
   path: "/auth/callback",
@@ -219,6 +225,7 @@ export interface FileRoutesByFullPath {
   "/addons": typeof AppAddonsRouteWithChildren;
   "/cms-pages": typeof AppCmsPagesRouteWithChildren;
   "/members": typeof AppMembersRoute;
+  "/team": typeof AppTeamRoute;
   "/auth/callback": typeof AuthCallbackRoute;
   "/invite/$token": typeof InviteTokenRoute;
   "/magic-link/verify": typeof MagicLinkVerifyRoute;
@@ -249,6 +256,7 @@ export interface FileRoutesByTo {
   "/verify-email": typeof VerifyEmailRoute;
   "/addons": typeof AppAddonsRouteWithChildren;
   "/members": typeof AppMembersRoute;
+  "/team": typeof AppTeamRoute;
   "/auth/callback": typeof AuthCallbackRoute;
   "/invite/$token": typeof InviteTokenRoute;
   "/magic-link/verify": typeof MagicLinkVerifyRoute;
@@ -284,6 +292,7 @@ export interface FileRoutesById {
   "/_app/addons": typeof AppAddonsRouteWithChildren;
   "/_app/cms-pages": typeof AppCmsPagesRouteWithChildren;
   "/_app/members": typeof AppMembersRoute;
+  "/_app/team": typeof AppTeamRoute;
   "/auth/callback": typeof AuthCallbackRoute;
   "/invite/$token": typeof InviteTokenRoute;
   "/magic-link/verify": typeof MagicLinkVerifyRoute;
@@ -320,6 +329,7 @@ export interface FileRouteTypes {
     | "/addons"
     | "/cms-pages"
     | "/members"
+    | "/team"
     | "/auth/callback"
     | "/invite/$token"
     | "/magic-link/verify"
@@ -350,6 +360,7 @@ export interface FileRouteTypes {
     | "/verify-email"
     | "/addons"
     | "/members"
+    | "/team"
     | "/auth/callback"
     | "/invite/$token"
     | "/magic-link/verify"
@@ -384,6 +395,7 @@ export interface FileRouteTypes {
     | "/_app/addons"
     | "/_app/cms-pages"
     | "/_app/members"
+    | "/_app/team"
     | "/auth/callback"
     | "/invite/$token"
     | "/magic-link/verify"
@@ -541,6 +553,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AppMembersRouteImport;
       parentRoute: typeof AppRoute;
     };
+    "/_app/team": {
+      id: "/_app/team";
+      path: "/team";
+      fullPath: "/team";
+      preLoaderRoute: typeof AppTeamRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     "/auth/callback": {
       id: "/auth/callback";
       path: "/auth/callback";
@@ -677,6 +696,7 @@ interface AppRouteChildren {
   AppAddonsRoute: typeof AppAddonsRouteWithChildren;
   AppCmsPagesRoute: typeof AppCmsPagesRouteWithChildren;
   AppMembersRoute: typeof AppMembersRoute;
+  AppTeamRoute: typeof AppTeamRoute;
   AppIndexRoute: typeof AppIndexRoute;
   AppBillingFailureRoute: typeof AppBillingFailureRoute;
   AppBillingSuccessRoute: typeof AppBillingSuccessRoute;
@@ -691,6 +711,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppAddonsRoute: AppAddonsRouteWithChildren,
   AppCmsPagesRoute: AppCmsPagesRouteWithChildren,
   AppMembersRoute: AppMembersRoute,
+  AppTeamRoute: AppTeamRoute,
   AppIndexRoute: AppIndexRoute,
   AppBillingFailureRoute: AppBillingFailureRoute,
   AppBillingSuccessRoute: AppBillingSuccessRoute,
