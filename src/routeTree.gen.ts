@@ -25,7 +25,7 @@ import { Route as VerifyEmailRouteImport } from "./pages/verify-email"
 import { Route as AppIndexRouteImport } from "./pages/_app/index"
 import { Route as AppAddonsRouteImport } from "./pages/_app/addons"
 import { Route as AppCmsPagesRouteImport } from "./pages/_app/cms-pages"
-import { Route as AppTeamRouteImport } from "./pages/_app/team"
+import { Route as AppMembersRouteImport } from "./pages/_app/members"
 import { Route as AppVenuesRouteImport } from "./pages/_app/venues"
 import { Route as AuthCallbackRouteImport } from "./pages/auth.callback"
 import { Route as InviteTokenRouteImport } from "./pages/invite.$token"
@@ -128,9 +128,9 @@ const AppCmsPagesRoute = AppCmsPagesRouteImport.update({
   path: "/cms-pages",
   getParentRoute: () => AppRoute,
 } as any)
-const AppTeamRoute = AppTeamRouteImport.update({
-  id: "/team",
-  path: "/team",
+const AppMembersRoute = AppMembersRouteImport.update({
+  id: "/members",
+  path: "/members",
   getParentRoute: () => AppRoute,
 } as any)
 const AppVenuesRoute = AppVenuesRouteImport.update({
@@ -262,7 +262,7 @@ export interface FileRoutesByFullPath {
   "/verify-email": typeof VerifyEmailRoute
   "/addons": typeof AppAddonsRouteWithChildren
   "/cms-pages": typeof AppCmsPagesRouteWithChildren
-  "/team": typeof AppTeamRoute
+  "/members": typeof AppMembersRoute
   "/venues": typeof AppVenuesRouteWithChildren
   "/auth/callback": typeof AuthCallbackRoute
   "/invite/$token": typeof InviteTokenRoute
@@ -299,7 +299,7 @@ export interface FileRoutesByTo {
   "/unauthorized": typeof UnauthorizedRoute
   "/verify-email": typeof VerifyEmailRoute
   "/addons": typeof AppAddonsRouteWithChildren
-  "/team": typeof AppTeamRoute
+  "/members": typeof AppMembersRoute
   "/auth/callback": typeof AuthCallbackRoute
   "/invite/$token": typeof InviteTokenRoute
   "/magic-link/verify": typeof MagicLinkVerifyRoute
@@ -340,7 +340,7 @@ export interface FileRoutesById {
   "/verify-email": typeof VerifyEmailRoute
   "/_app/addons": typeof AppAddonsRouteWithChildren
   "/_app/cms-pages": typeof AppCmsPagesRouteWithChildren
-  "/_app/team": typeof AppTeamRoute
+  "/_app/members": typeof AppMembersRoute
   "/_app/venues": typeof AppVenuesRouteWithChildren
   "/auth/callback": typeof AuthCallbackRoute
   "/invite/$token": typeof InviteTokenRoute
@@ -383,7 +383,7 @@ export interface FileRouteTypes {
     | "/verify-email"
     | "/addons"
     | "/cms-pages"
-    | "/team"
+    | "/members"
     | "/venues"
     | "/auth/callback"
     | "/invite/$token"
@@ -420,7 +420,7 @@ export interface FileRouteTypes {
     | "/unauthorized"
     | "/verify-email"
     | "/addons"
-    | "/team"
+    | "/members"
     | "/auth/callback"
     | "/invite/$token"
     | "/magic-link/verify"
@@ -460,7 +460,7 @@ export interface FileRouteTypes {
     | "/verify-email"
     | "/_app/addons"
     | "/_app/cms-pages"
-    | "/_app/team"
+    | "/_app/members"
     | "/_app/venues"
     | "/auth/callback"
     | "/invite/$token"
@@ -618,11 +618,11 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AppCmsPagesRouteImport
       parentRoute: typeof AppRoute
     }
-    "/_app/team": {
-      id: "/_app/team"
-      path: "/team"
-      fullPath: "/team"
-      preLoaderRoute: typeof AppTeamRouteImport
+    "/_app/members": {
+      id: "/_app/members"
+      path: "/members"
+      fullPath: "/members"
+      preLoaderRoute: typeof AppMembersRouteImport
       parentRoute: typeof AppRoute
     }
     "/_app/venues": {
@@ -831,7 +831,7 @@ const AppVenuesRouteWithChildren = AppVenuesRoute._addFileChildren(
 interface AppRouteChildren {
   AppAddonsRoute: typeof AppAddonsRouteWithChildren
   AppCmsPagesRoute: typeof AppCmsPagesRouteWithChildren
-  AppTeamRoute: typeof AppTeamRoute
+  AppMembersRoute: typeof AppMembersRoute
   AppVenuesRoute: typeof AppVenuesRouteWithChildren
   AppIndexRoute: typeof AppIndexRoute
   AppBillingFailureRoute: typeof AppBillingFailureRoute
@@ -848,7 +848,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppAddonsRoute: AppAddonsRouteWithChildren,
   AppCmsPagesRoute: AppCmsPagesRouteWithChildren,
-  AppTeamRoute: AppTeamRoute,
+  AppMembersRoute: AppMembersRoute,
   AppVenuesRoute: AppVenuesRouteWithChildren,
   AppIndexRoute: AppIndexRoute,
   AppBillingFailureRoute: AppBillingFailureRoute,
