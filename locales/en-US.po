@@ -2543,6 +2543,7 @@ msgstr "Only venues you created or that are shared with you appear here."
 msgid "open"
 msgstr "open"
 
+#: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
 msgid "Open"
@@ -3314,6 +3315,10 @@ msgstr "Select the workspace you want to sign in to."
 #: src/pages/_app/venues.index.tsx
 msgid "Select venue"
 msgstr "Select venue"
+
+#: src/pages/_app/team.tsx
+msgid "Selected"
+msgstr "Selected"
 
 #: src/features/venue-semantic-search/ui/VenueSemanticSearchWidget.tsx
 msgid "Semantic Search — Ask anything about your venues in natural language"

@@ -2543,6 +2543,7 @@ msgstr ""
 msgid "open"
 msgstr ""
 
+#: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
 msgid "Open"
@@ -3313,6 +3314,10 @@ msgstr "Изберете работното пространство, в кое�
 
 #: src/pages/_app/venues.index.tsx
 msgid "Select venue"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Selected"
 msgstr ""
 
 #: src/features/venue-semantic-search/ui/VenueSemanticSearchWidget.tsx
