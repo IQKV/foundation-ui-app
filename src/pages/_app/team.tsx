@@ -121,8 +121,7 @@ function TeamsPanel({
     if (!query) return teams;
     return teams.filter(
       (team) =>
-        team.name.toLowerCase().includes(query) ||
-        (team.slug ?? "").toLowerCase().includes(query),
+        team.name.toLowerCase().includes(query) || (team.slug ?? "").toLowerCase().includes(query),
     );
   }, [teams, debouncedSearch]);
 
@@ -507,7 +506,13 @@ function TeamInvitationsPanel({ teamId, canManage }: TeamInvitationsPanelProps) 
   const { t } = useLingui();
   const queryClient = useQueryClient();
 
-  const { data: invitations = [], isLoading, isError, refetch, isFetching } = useQuery({
+  const {
+    data: invitations = [],
+    isLoading,
+    isError,
+    refetch,
+    isFetching,
+  } = useQuery({
     queryKey: ["teamInvitations", teamId],
     queryFn: () => teamApi.listInvitations(teamId),
     enabled: !!teamId,
@@ -1022,20 +1027,14 @@ function RemoveTeamMemberModal({ teamId, member, opened, onClose }: RemoveTeamMe
     >
       <Stack gap="md">
         <Text size="sm">
-          <Trans>
-            Remove {displayName} from this team? They will lose access immediately.
-          </Trans>
+          <Trans>Remove {displayName} from this team? They will lose access immediately.</Trans>
         </Text>
 
         <Group justify="flex-end" gap="sm">
           <Button variant="subtle" color="gray" onClick={handleClose} disabled={mutation.isPending}>
             <Trans>Cancel</Trans>
           </Button>
-          <Button
-            color="red"
-            loading={mutation.isPending}
-            onClick={() => mutation.mutate()}
-          >
+          <Button color="red" loading={mutation.isPending} onClick={() => mutation.mutate()}>
             <Trans>Remove</Trans>
           </Button>
         </Group>

@@ -60,7 +60,9 @@ export const teamApi = {
 
   /** Send a team invitation (OWNER or ADMIN only). */
   sendInvitation: (teamId: string, data: SendTeamInvitationRequest) =>
-    httpClient.post<TeamInvitation>(`/v1/iam/teams/${teamId}/invitations`, data).then((r) => r.data),
+    httpClient
+      .post<TeamInvitation>(`/v1/iam/teams/${teamId}/invitations`, data)
+      .then((r) => r.data),
 
   /** List pending team invitations. */
   listInvitations: (teamId: string) =>
@@ -68,7 +70,5 @@ export const teamApi = {
 
   /** Revoke a pending invitation (inviter, OWNER, or ADMIN). */
   revokeInvitation: (teamId: string, invitationId: string): Promise<void> =>
-    httpClient
-      .delete(`/v1/iam/teams/${teamId}/invitations/${invitationId}`)
-      .then(() => undefined),
+    httpClient.delete(`/v1/iam/teams/${teamId}/invitations/${invitationId}`).then(() => undefined),
 };

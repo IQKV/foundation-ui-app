@@ -21,6 +21,10 @@ msgstr ""
 msgid "(no title)"
 msgstr "(kein Titel)"
 
+#: src/pages/_app/team.tsx
+msgid "(you)"
+msgstr ""
+
 #. placeholder {0}: localeToNameMap[locale]
 #. placeholder {0}: tenant?.name ?? t`Dashboard`
 #: src/pages/_app/index.tsx
@@ -56,6 +60,10 @@ msgstr ""
 
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
 msgid "{acceptedCount} of {totalFound} accepted"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "{displayName} was removed from the team."
 msgstr ""
 
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
@@ -301,6 +309,7 @@ msgstr ""
 
 #: src/features/invite-member/model/types.ts
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
+#: src/pages/_app/team.tsx
 msgid "Admin"
 msgstr "Administrator"
 
@@ -591,6 +600,7 @@ msgstr "Abrechnungsportal nicht verfügbar"
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
 #: src/pages/_app/cms-pages.create.tsx
+#: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
 #: src/pages/_app/venues.$venueId.tsx
@@ -609,6 +619,10 @@ msgstr "Kanonische URL"
 msgid "Catering: {policy}"
 msgstr ""
 
+#: src/pages/_app/team.tsx
+msgid "Change member role"
+msgstr ""
+
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 msgid "Change Member Role"
 msgstr "Mitgliederrolle ändern"
@@ -622,6 +636,10 @@ msgstr "Passwort ändern"
 #: src/pages/_app/settings/security.tsx
 msgid "Change Password"
 msgstr "Passwort ändern"
+
+#: src/pages/_app/team.tsx
+msgid "Change role"
+msgstr ""
 
 #: src/features/manage-organization/ui/member-actions.tsx
 msgid "Change Role"
@@ -719,6 +737,7 @@ msgid "CMS Pages"
 msgstr "CMS-Seiten"
 
 #: src/features/invite-member/ui/send-invitation-modal.tsx
+#: src/pages/_app/team.tsx
 msgid "colleague@example.com"
 msgstr "kollege@beispiel.de"
 
@@ -845,6 +864,10 @@ msgstr "Kopieren"
 msgid "Could not create the page. Please check the form and try again."
 msgstr "Seite konnte nicht erstellt werden. Bitte überprüfen Sie das Formular und versuchen Sie es erneut."
 
+#: src/pages/_app/team.tsx
+msgid "Could not create the team. Please try again."
+msgstr ""
+
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Could not delete note."
 msgstr ""
@@ -890,10 +913,12 @@ msgstr ""
 msgid "Could not fetch your account details."
 msgstr "Ihre Kontodetails konnten nicht abgerufen werden."
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "Could not load invitations."
 msgstr "Einladungen konnten nicht geladen werden."
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "Could not load members."
 msgstr "Mitglieder konnten nicht geladen werden."
@@ -901,6 +926,10 @@ msgstr "Mitglieder konnten nicht geladen werden."
 #: src/pages/_app/settings/organization.tsx
 msgid "Could not load organizations."
 msgstr "Organisationen konnten nicht geladen werden."
+
+#: src/pages/_app/team.tsx
+msgid "Could not load teams."
+msgstr ""
 
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -915,8 +944,16 @@ msgstr ""
 msgid "Could not open the billing portal. Please try again."
 msgstr "Abrechnungsportal konnte nicht geöffnet werden. Bitte versuchen Sie es erneut."
 
+#: src/pages/_app/team.tsx
+msgid "Could not remove the member. You may not have permission, or this is the last owner."
+msgstr ""
+
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
 msgid "Could not revoke access"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Could not revoke the invitation. Please try again."
 msgstr ""
 
 #: src/pages/_app/venues.$venueId.tsx
@@ -929,6 +966,10 @@ msgstr "Seite konnte nicht gespeichert werden. Bitte überprüfen Sie das Formul
 
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
 msgid "Could not save. Please try again."
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Could not send the invitation. The user may already be a member."
 msgstr ""
 
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
@@ -959,6 +1000,10 @@ msgstr "SSO-Konfiguration konnte nicht aktualisiert werden."
 msgid "Could not update the role"
 msgstr ""
 
+#: src/pages/_app/team.tsx
+msgid "Could not update the role. You may not have permission, or this is the last owner."
+msgstr ""
+
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Could not upload the asset."
 msgstr ""
@@ -969,6 +1014,7 @@ msgid "Could not upload the asset. Please try again."
 msgstr ""
 
 #: src/features/command-bar/ui/spotlight-modal.tsx
+#: src/pages/_app/team.tsx
 msgid "Create"
 msgstr ""
 
@@ -997,6 +1043,10 @@ msgstr "Seite erstellen"
 #: src/pages/-billing-example.tsx
 msgid "Create Project"
 msgstr "Projekt erstellen"
+
+#: src/pages/_app/team.tsx
+msgid "Create team"
+msgstr ""
 
 #: src/features/manage-venue/ui/create-venue-modal.tsx
 #: src/pages/_app/venues.create.tsx
@@ -1247,6 +1297,10 @@ msgstr ""
 msgid "e.g. default, landing"
 msgstr "z. B. default, landing"
 
+#: src/pages/_app/team.tsx
+msgid "e.g. Platform Squad"
+msgstr ""
+
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/settings/organization.tsx
@@ -1312,6 +1366,7 @@ msgid "Email"
 msgstr "E-Mail"
 
 #: src/features/invite-member/ui/send-invitation-modal.tsx
+#: src/pages/_app/team.tsx
 msgid "Email address"
 msgstr "E-Mail-Adresse"
 
@@ -1413,6 +1468,7 @@ msgid "Expired"
 msgstr "Abgelaufen"
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/invite.$token.tsx
 msgid "Expires"
@@ -1433,6 +1489,10 @@ msgstr ""
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
 msgid "Extracting…"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Failed to create team"
 msgstr ""
 
 #: src/features/manage-venue/ui/create-venue-modal.tsx
@@ -1483,12 +1543,28 @@ msgstr ""
 msgid "Failed to load webhook log history."
 msgstr "Webhook-Protokollverlauf konnte nicht geladen werden."
 
+#: src/pages/_app/team.tsx
+msgid "Failed to remove member"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Failed to revoke invitation"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Failed to send invitation"
+msgstr ""
+
 #: src/addons/platform-ai-chat/ui/chat-window.tsx
 msgid "Failed to send message. Please try again."
 msgstr ""
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Failed to send. Please try again."
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Failed to update role"
 msgstr ""
 
 #: src/features/manage-venue/ui/edit-venue-modal.tsx
@@ -1700,6 +1776,7 @@ msgstr "Hierarchie"
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
+#: src/pages/_app/members.tsx
 #: src/pages/_app/settings/general.tsx
 #: src/pages/_app/settings/notifications.tsx
 #: src/pages/_app/settings/organization.tsx
@@ -1795,7 +1872,25 @@ msgstr "Einladungsdetails"
 msgid "Invitation not found"
 msgstr "Einladung nicht gefunden"
 
+#: src/pages/_app/team.tsx
+msgid "Invitation revoked"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Invitation sent"
+msgstr ""
+
+#. placeholder {0}: invitation.email
+#: src/pages/_app/team.tsx
+msgid "Invitation sent to {0}."
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Invite"
+msgstr ""
+
 #: src/features/invite-member/ui/send-invitation-modal.tsx
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "Invite member"
 msgstr "Mitglied einladen"
@@ -2055,13 +2150,19 @@ msgstr "Max. Benutzer:"
 
 #: src/features/invite-member/model/types.ts
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
+#: src/pages/_app/team.tsx
 msgid "Member"
 msgstr "Mitglied"
+
+#: src/pages/_app/team.tsx
+msgid "Member removed"
+msgstr ""
 
 #: src/widgets/dashboard-signup-chart/ui/dashboard-signup-chart.tsx
 msgid "Member Signups"
 msgstr "Mitglieder-Registrierungen"
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "Members"
 msgstr "Mitglieder"
@@ -2100,6 +2201,7 @@ msgid "Monthly"
 msgstr "Monatlich"
 
 #: src/features/invite-member/model/types.ts
+#: src/pages/_app/team.tsx
 msgid "Must be a valid email address"
 msgstr "Muss eine gültige E-Mail-Adresse sein"
 
@@ -2112,6 +2214,10 @@ msgstr "Muss eine gültige UUID sein"
 msgid "My Account"
 msgstr "Mein Konto"
 
+#: src/pages/_app/team.tsx
+msgid "My teams"
+msgstr ""
+
 #: src/features/manage-venue/ui/venue-fields.tsx
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 msgid "Name"
@@ -2122,12 +2228,17 @@ msgid "Name A → Z"
 msgstr ""
 
 #: src/features/manage-venue/model/types.ts
+#: src/pages/_app/team.tsx
 msgid "Name is required"
 msgstr ""
 
 #: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Name is too short"
 msgstr "Name ist zu kurz"
+
+#: src/pages/_app/team.tsx
+msgid "Name must not exceed 100 characters"
+msgstr ""
 
 #: src/pages/_app/venues.index.tsx
 msgid "Name or city…"
@@ -2158,8 +2269,6 @@ msgid "New note"
 msgstr ""
 
 #: src/features/tenant-switcher/ui/tenant-switcher.tsx
-#: src/shared/ui/app-layout/app-header.tsx
-#: src/shared/ui/app-layout/app-top-nav-bar.tsx
 msgid "New Organization"
 msgstr "Neue Organisation"
 
@@ -2180,6 +2289,10 @@ msgstr "Neues Passwort"
 #: src/widgets/dashboard-signup-chart/ui/dashboard-signup-chart.tsx
 msgid "New signups"
 msgstr "Neue Registrierungen"
+
+#: src/pages/_app/team.tsx
+msgid "New team"
+msgstr ""
 
 #: src/pages/_app/venues.create.tsx
 #: src/pages/_app/venues.index.tsx
@@ -2256,10 +2369,12 @@ msgstr "Keine Treffer."
 msgid "No members available"
 msgstr ""
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "No members found."
 msgstr "Keine Mitglieder gefunden."
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "No members match the search."
 msgstr "Keine Mitglieder entsprechen der Suche."
@@ -2293,6 +2408,7 @@ msgstr "Keine Seiten entsprechen dem aktuellen Filter"
 msgid "No password? <0>Email me a sign-in link</0>"
 msgstr "Kein Passwort? <0>Anmeldelink per E-Mail senden</0>"
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "No pending invitations."
 msgstr "Keine ausstehenden Einladungen."
@@ -2321,6 +2437,10 @@ msgstr ""
 
 #: src/pages/_app/venues_.$venueId.research.tsx
 msgid "No sources for this venue."
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "No teams match the search."
 msgstr ""
 
 #: src/pages/_app/venues_.$venueId.files.tsx
@@ -2475,6 +2595,10 @@ msgstr "Optionale Übersetzung"
 #~ msgid "Optional UUID of the matching master-catalog venue. Leave blank if none."
 #~ msgstr ""
 
+#: src/pages/_app/team.tsx
+msgid "Optional. Lowercase letters, digits, and hyphens only."
+msgstr ""
+
 #: src/pages/sign-in.tsx
 msgid "or"
 msgstr "oder"
@@ -2531,6 +2655,14 @@ msgstr "Seitentitel für Suchmaschinen überschreiben"
 #: src/pages/_app/venues_.$venueId.research.tsx
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Overview"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Owner"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "OWNER cannot be granted via invitation"
 msgstr ""
 
 #: src/pages/_app/cms-pages.index.tsx
@@ -2645,6 +2777,7 @@ msgstr "Zahlung erfolgreich"
 msgid "Pending"
 msgstr "Ausstehend"
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "Pending invitations"
 msgstr "Ausstehende Einladungen"
@@ -2708,6 +2841,10 @@ msgstr "Tarif-Funktionen"
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Platform Highlights"
 msgstr "Plattform-Highlights"
+
+#: src/pages/_app/team.tsx
+msgid "platform-squad"
+msgstr ""
 
 #: src/features/complete-profile/model/use-complete-profile.ts
 #: src/features/manage-venue/ui/create-venue-modal.tsx
@@ -2889,6 +3026,7 @@ msgid "Redirecting to your workspace..."
 msgstr "Weiterleitung zu Ihrem Workspace..."
 
 #: src/pages/_app/cms-pages.index.tsx
+#: src/pages/_app/members.tsx
 #: src/pages/_app/settings/organization.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
@@ -2912,11 +3050,20 @@ msgid "Remember your password? <0>Sign in</0>"
 msgstr "Passwort erinnert? <0>Anmelden</0>"
 
 #: src/features/manage-organization/ui/member-actions.tsx
+#: src/pages/_app/team.tsx
 msgid "Remove"
 msgstr "Entfernen"
 
+#: src/pages/_app/team.tsx
+msgid "Remove {displayName} from this team? They will lose access immediately."
+msgstr ""
+
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 msgid "Remove contact"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Remove from team"
 msgstr ""
 
 #: src/features/manage-organization/ui/member-actions.tsx
@@ -2925,6 +3072,10 @@ msgstr "Mitglied entfernen"
 
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 msgid "Remove row"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Remove team member"
 msgstr ""
 
 #: src/features/manage-billing/ui/entitlements-card.tsx
@@ -2988,6 +3139,7 @@ msgstr "Zugang wiederherstellen"
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
+#: src/pages/_app/members.tsx
 #: src/pages/_app/settings/general.tsx
 #: src/pages/_app/settings/security.tsx
 #: src/pages/_app/team.tsx
@@ -3010,6 +3162,10 @@ msgstr "Widerrufen"
 msgid "Revoke access"
 msgstr ""
 
+#: src/pages/_app/team.tsx
+msgid "Revoke invitation"
+msgstr ""
+
 #: src/shared/ui/invitation-status-badge/invitation-status-badge.tsx
 msgid "Revoked"
 msgstr "Widerrufen"
@@ -3022,8 +3178,17 @@ msgstr "Das Widerrufen dieser Einladung verhindert, dass der Empfänger sie anne
 #: src/features/invite-member/ui/send-invitation-modal.tsx
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 #: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/team.tsx
 msgid "Role"
 msgstr "Rolle"
+
+#: src/pages/_app/team.tsx
+msgid "Role updated"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Role updated for {displayName}."
+msgstr ""
 
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
 msgid "Run"
@@ -3031,6 +3196,7 @@ msgstr ""
 
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/pages/_app/settings/security.tsx
+#: src/pages/_app/team.tsx
 msgid "Save"
 msgstr "Speichern"
 
@@ -3067,6 +3233,7 @@ msgstr "Gespeichert"
 msgid "Scopes"
 msgstr "Bereiche"
 
+#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "Search by name or email…"
 msgstr "Nach Name oder E-Mail suchen…"
@@ -3085,6 +3252,10 @@ msgstr "Organisationen suchen…"
 
 #: src/features/command-bar/ui/spotlight-modal.tsx
 msgid "Search pages, actions…"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Search teams…"
 msgstr ""
 
 #: src/shared/ui/app-layout/app-nav.tsx
@@ -3132,6 +3303,7 @@ msgid "Select Plan"
 msgstr "Tarif auswählen"
 
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
+#: src/pages/_app/team.tsx
 msgid "Select role"
 msgstr "Rolle auswählen"
 
@@ -3156,6 +3328,7 @@ msgid "Send email verifications, password resets & invitations"
 msgstr "E-Mail-Verifizierungen, Passwort-Zurücksetzen und Einladungen senden"
 
 #: src/features/invite-member/ui/send-invitation-modal.tsx
+#: src/pages/_app/team.tsx
 msgid "Send invitation"
 msgstr "Einladung senden"
 
@@ -3312,6 +3485,7 @@ msgstr "Schlanker oberer Fortschrittsbalken für Navigation zwischen Seiten (aut
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
+#: src/pages/_app/team.tsx
 msgid "Slug"
 msgstr "Slug"
 
@@ -3322,6 +3496,14 @@ msgstr "Slug ist erforderlich"
 #: src/features/page-admin/model/types.ts
 msgid "Slug must be lowercase alphanumeric with hyphens (e.g. about-us or blog/post-title)"
 msgstr "Slug muss alphanumerische Kleinbuchstaben mit Bindestrichen enthalten (z. B. about-us oder blog/post-title)"
+
+#: src/pages/_app/team.tsx
+msgid "Slug must contain only lowercase letters, digits, and hyphens"
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Slug must not exceed 50 characters"
+msgstr ""
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/signup/ui/signup-form.tsx
@@ -3402,6 +3584,12 @@ msgstr "SSO-Konfiguration entfernt."
 #: src/pages/_app/settings/security.tsx
 msgid "SSO configuration updated."
 msgstr "SSO-Konfiguration aktualisiert."
+
+#: src/pages/_app/index.tsx
+#: src/pages/_app/members.tsx
+#: src/shared/ui/app-layout/nav-config.tsx
+msgid "Staff"
+msgstr ""
 
 #: src/pages/loading-demo.tsx
 msgid "Start"
@@ -3490,17 +3678,30 @@ msgstr "Arbeitsbereich wechseln (aktuell: {0})"
 msgid "Team"
 msgstr "Team"
 
+#. placeholder {0}: team.name
+#: src/pages/_app/team.tsx
+msgid "Team \"{0}\" is ready."
+msgstr ""
+
+#: src/pages/_app/team.tsx
+msgid "Team created"
+msgstr ""
+
 #: src/pages/-billing-example.tsx
 msgid "Team Management"
 msgstr "Teamverwaltung"
 
 #: src/pages/_app/index.tsx
-msgid "Team members"
-msgstr "Teammitglieder"
+#~ msgid "Team members"
+#~ msgstr "Teammitglieder"
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
 msgid "Team Members"
 msgstr "Teammitglieder"
+
+#: src/pages/_app/team.tsx
+msgid "Team name"
+msgstr ""
 
 #: src/pages/complete-profile.tsx
 msgid "Tell us your name so your teammates know who you are."
@@ -3541,6 +3742,10 @@ msgstr ""
 #: src/pages/_app/billing/success.tsx
 msgid "Thank you for your subscription. Your account has been upgraded."
 msgstr "Vielen Dank für Ihr Abonnement. Ihr Konto wurde aufgewertet."
+
+#: src/pages/_app/team.tsx
+msgid "The invitation has been revoked."
+msgstr ""
 
 #: src/pages/_app/settings/security.tsx
 msgid "The provider was disconnected."
@@ -3869,7 +4074,7 @@ msgstr "E-Mail verifizieren"
 msgid "Verifying your email address…"
 msgstr "Ihre E-Mail-Adresse wird verifiziert…"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/members.tsx
 msgid "View details"
 msgstr "Details anzeigen"
 
@@ -4052,6 +4257,10 @@ msgstr "Sie haben keine Berechtigung, auf diesen Bereich zuzugreifen. Bitte meld
 msgid "You do not have permission to manage CMS pages."
 msgstr "Sie haben keine Berechtigung, CMS-Seiten zu verwalten."
 
+#: src/pages/_app/team.tsx
+msgid "You don't belong to any team yet."
+msgstr ""
+
 #: src/features/tenant-switcher/model/use-tenant-switcher.ts
 msgid "You no longer have access to this organization."
 msgstr "Sie haben keinen Zugriff mehr auf diese Organisation."
@@ -4064,7 +4273,7 @@ msgstr "Sie verwenden derzeit Ihren persönlichen Arbeitsbereich. Erstellen Sie 
 msgid "You've been"
 msgstr "Sie wurden"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/members.tsx
 msgid "You've reached the maximum number of members for your plan. Please upgrade to invite more members."
 msgstr "Sie haben die maximale Anzahl an Mitgliedern für Ihren Plan erreicht. Bitte upgraden Sie, um weitere Mitglieder einzuladen."
 
