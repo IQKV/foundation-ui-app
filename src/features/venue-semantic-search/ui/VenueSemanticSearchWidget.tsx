@@ -119,7 +119,12 @@ export function VenueSemanticSearchWidget({
                     : { type: "spring", stiffness: 400, damping: 20 }
                 }
               >
-                <Badge variant="light" color="blue" leftSection={<IconSparkles size={12} />} size="sm">
+                <Badge
+                  variant="light"
+                  color="blue"
+                  leftSection={<IconSparkles size={12} />}
+                  size="sm"
+                >
                   <Trans>Beta</Trans>
                 </Badge>
               </motion.div>
@@ -154,9 +159,7 @@ export function VenueSemanticSearchWidget({
             className={classes.inputWrapper}
             animate={{
               y: focused && !reduceMotion ? -1 : 0,
-              boxShadow: focused
-                ? "0 0 0 3px rgba(34,139,230,0.14)"
-                : "0 0 0 0 rgba(34,139,230,0)",
+              boxShadow: focused ? "0 0 0 3px rgba(34,139,230,0.14)" : "0 0 0 0 rgba(34,139,230,0)",
             }}
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
           >

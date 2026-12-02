@@ -127,7 +127,9 @@
 .previewModalContent {
   border-radius: 10px;
   border: 1px solid var(--mantine-color-gray-3);
-  box-shadow: 0 16px 40px rgb(17, 28, 43, 0.18), 0 2px 8px rgb(17, 28, 43, 0.08);
+  box-shadow:
+    0 16px 40px rgb(17, 28, 43, 0.18),
+    0 2px 8px rgb(17, 28, 43, 0.08);
   overflow: hidden;
 }
 

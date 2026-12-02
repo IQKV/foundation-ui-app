@@ -49,7 +49,7 @@ export function AppTopNavBar() {
   const navigate = useNavigate();
   const routerState = useRouterState();
   const currentPath = routerState.location.pathname;
-  const { isTenantOwner, payload } = useSession();
+  const { isTenantOwner, isPersonalWorkspace, payload } = useSession();
   const authorities = payload?.authorities ?? [];
   const canManagePages = authorities.includes("TENANT_OWNER") || authorities.includes("ADMIN");
   const [drawerOpened, setDrawerOpened] = useState(false);
@@ -59,6 +59,7 @@ export function AppTopNavBar() {
   const sections = buildNavSections(
     {
       isMultiTenantMode,
+      isPersonalWorkspace,
       isTenantOwner,
       canManagePages,
     },

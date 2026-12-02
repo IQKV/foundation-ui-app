@@ -31,12 +31,16 @@ interface SectionCardProps {
 
 function SectionCard({ icon, title, hint, children }: SectionCardProps) {
   return (
-    <Paper shadow="sm" radius="md" p="lg" withBorder classNames={{ root: accentClasses.sectionCard }}>
+    <Paper
+      shadow="sm"
+      radius="md"
+      p="lg"
+      withBorder
+      classNames={{ root: accentClasses.sectionCard }}
+    >
       <Stack gap="lg">
         <Group gap="sm" align="flex-start">
-          <div className={classes.iconTile}>
-            {icon}
-          </div>
+          <div className={classes.iconTile}>{icon}</div>
           <Stack gap={2}>
             <Text size="md" fw={700} lh={1.2}>
               {title}

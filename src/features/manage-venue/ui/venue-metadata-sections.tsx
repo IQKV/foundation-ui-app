@@ -71,14 +71,7 @@ function SuggestionChip({
   onDismiss: () => void;
 }) {
   return (
-    <Group
-      gap={6}
-      wrap="nowrap"
-      mt={2}
-      px={8}
-      py={4}
-      className={classes.suggestionChip}
-    >
+    <Group gap={6} wrap="nowrap" mt={2} px={8} py={4} className={classes.suggestionChip}>
       <IconSparkles size={11} color="var(--mantine-color-violet-6)" style={{ flexShrink: 0 }} />
       <Text size="xs" c="violet" fw={500} className={classes.suggestionText}>
         {suggestion.value}
@@ -138,7 +131,13 @@ function ExtractResultChip({
             </Text>
           </Stack>
           <Group gap={4} className={classes.extractChipActions}>
-            <ActionIcon size="xs" variant="light" color="teal" aria-label="Accept" onClick={onAccept}>
+            <ActionIcon
+              size="xs"
+              variant="light"
+              color="teal"
+              aria-label="Accept"
+              onClick={onAccept}
+            >
               <IconCheck size={11} />
             </ActionIcon>
             <ActionIcon size="xs" variant="light" color="gray" aria-label="Skip" onClick={onSkip}>
@@ -147,12 +146,7 @@ function ExtractResultChip({
           </Group>
         </Group>
         {result.evidence && (
-          <Text
-            size="xs"
-            c="dimmed"
-            fs="italic"
-            className={classes.extractEvidence}
-          >
+          <Text size="xs" c="dimmed" fs="italic" className={classes.extractEvidence}>
             "{result.evidence}"
           </Text>
         )}
@@ -221,12 +215,7 @@ function ValueChip({ definition, value }: { definition: MetadataFieldDefinition;
           —
         </Text>
       ) : (
-        <Text
-          size="sm"
-          c="var(--mantine-color-text)"
-          fw={600}
-          className={classes.chipValue}
-        >
+        <Text size="sm" c="var(--mantine-color-text)" fw={600} className={classes.chipValue}>
           {text}
         </Text>
       )}
@@ -523,7 +512,11 @@ function RecordArrayEditor({
       </Stack>
       {rows.map((row, index) => (
         <Group key={index} gap="xs" wrap="nowrap" align="flex-end">
-          <SimpleGrid cols={{ base: 1, sm: fields.length }} spacing="xs" className={classes.flexInput}>
+          <SimpleGrid
+            cols={{ base: 1, sm: fields.length }}
+            spacing="xs"
+            className={classes.flexInput}
+          >
             {fields.map((field) =>
               field.type === "integer" || field.type === "decimal" ? (
                 <NumberInput

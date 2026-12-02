@@ -107,7 +107,13 @@ function InfoSectionCard({
 }: InfoSectionCardProps) {
   const allFilled = filled != null && total != null && filled === total && total > 0;
   return (
-    <Paper withBorder radius="md" p="lg" shadow="sm" classNames={{ root: accentClasses.sectionCard }}>
+    <Paper
+      withBorder
+      radius="md"
+      p="lg"
+      shadow="sm"
+      classNames={{ root: accentClasses.sectionCard }}
+    >
       <Group justify="space-between" align="flex-start" mb="sm">
         <Group gap={8}>
           <ThemeIcon size={28} radius="sm" variant="light" color="blue">
@@ -299,7 +305,12 @@ function PhotosTab({
         onClose={() => setPreview(null)}
         size="xl"
         centered
-        classNames={{ content: classes.previewModalContent, header: classes.previewModalHeader, title: classes.previewModalTitle, body: classes.previewModalBody }}
+        classNames={{
+          content: classes.previewModalContent,
+          header: classes.previewModalHeader,
+          title: classes.previewModalTitle,
+          body: classes.previewModalBody,
+        }}
         title={
           preview && (
             <Text fw={700} size="sm" lineClamp={1}>
@@ -434,7 +445,13 @@ function AssetsTab({
           {assets.map((asset) => {
             const name = asset.label ?? asset.fileName ?? asset.id;
             return (
-              <Paper key={asset.id} withBorder p="sm" radius="md" classNames={{ root: accentClasses.assetRow }}>
+              <Paper
+                key={asset.id}
+                withBorder
+                p="sm"
+                radius="md"
+                classNames={{ root: accentClasses.assetRow }}
+              >
                 <Group justify="space-between" wrap="nowrap">
                   <Group gap="sm" wrap="nowrap" style={{ minWidth: 0 }}>
                     <ThemeIcon
@@ -547,7 +564,12 @@ function AssetsTab({
         onClose={() => setPreview(null)}
         size="xl"
         centered
-        classNames={{ content: classes.previewModalContent, header: classes.previewModalHeader, title: classes.previewModalTitle, body: classes.previewModalBody }}
+        classNames={{
+          content: classes.previewModalContent,
+          header: classes.previewModalHeader,
+          title: classes.previewModalTitle,
+          body: classes.previewModalBody,
+        }}
         title={
           preview && (
             <Stack gap={0}>
@@ -607,7 +629,13 @@ function AssetsTab({
               <Box className={classes.previewSurface}>
                 {!preview.url ? (
                   <Stack align="center" gap="sm" py="xl">
-                    <Box className={classes.previewIconTile} style={{ background: PREVIEW_TOKENS.accentTile, color: PREVIEW_TOKENS.accentText }}>
+                    <Box
+                      className={classes.previewIconTile}
+                      style={{
+                        background: PREVIEW_TOKENS.accentTile,
+                        color: PREVIEW_TOKENS.accentText,
+                      }}
+                    >
                       <IconPhoto size={26} />
                     </Box>
                     <Loader size="sm" />
@@ -700,7 +728,13 @@ function SourcesTab({
             </Paper>
           )}
           {sources.map((source) => (
-            <Paper key={source.id} withBorder p="sm" radius="md" classNames={{ root: accentClasses.assetRow }}>
+            <Paper
+              key={source.id}
+              withBorder
+              p="sm"
+              radius="md"
+              classNames={{ root: accentClasses.assetRow }}
+            >
               <Group justify="space-between" wrap="nowrap">
                 <Group gap="sm" wrap="nowrap" style={{ minWidth: 0 }}>
                   <ThemeIcon
@@ -743,7 +777,12 @@ function SourcesTab({
         onClose={() => onPreview(null)}
         size="xl"
         centered
-        classNames={{ content: classes.previewModalContent, header: classes.previewModalHeader, title: classes.previewModalTitle, body: classes.previewModalBody }}
+        classNames={{
+          content: classes.previewModalContent,
+          header: classes.previewModalHeader,
+          title: classes.previewModalTitle,
+          body: classes.previewModalBody,
+        }}
         title={
           preview && (
             <Stack gap={0}>
@@ -1430,7 +1469,8 @@ function VenueResearchPage() {
                               fw={700}
                               tt="uppercase"
                               c="dimmed"
-                              className={classes.sectionLabel}                            >
+                              className={classes.sectionLabel}
+                            >
                               <Trans>Metadata</Trans>
                             </Text>
                           }

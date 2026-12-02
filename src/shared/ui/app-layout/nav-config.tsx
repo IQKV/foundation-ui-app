@@ -49,6 +49,7 @@ export interface NavSection {
 
 export interface NavSessionFlags {
   isMultiTenantMode: boolean;
+  isPersonalWorkspace: boolean;
   isTenantOwner: boolean;
   canManagePages: boolean;
 }
@@ -65,15 +66,19 @@ export interface NavSessionFlags {
  * @param addonItems  Extra NavItems appended to the Workspace section
  */
 export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] = []): NavSection[] {
-  const { isMultiTenantMode, isTenantOwner, canManagePages } = flags;
+  const { isMultiTenantMode, isPersonalWorkspace, isTenantOwner, canManagePages } = flags;
 
   const workspaceItems: NavItem[] = [
     { label: <Trans>Dashboard</Trans>, icon: IconDashboard, to: "/" },
     // Venues: read-only tenant venue catalog — visible to all tenant members.
     { label: <Trans>Venues</Trans>, icon: IconBuildingStore, to: "/venues" },
+    // Team: personal squad — visible only in personal workspace
+    ...(isMultiTenantMode && isPersonalWorkspace
+      ? [{ label: <Trans>Team</Trans>, icon: IconUsers, to: "/team" }]
+      : []),
     { label: <Trans>Billing</Trans>, icon: IconCreditCard, to: "/billing" },
-    // Team: visible only when multi-tenant AND tenant owner
-    ...(isMultiTenantMode && isTenantOwner
+    // Staff: org members — visible only when multi-tenant AND tenant owner
+    ...(isMultiTenantMode && isTenantOwner && !isPersonalWorkspace
       ? [{ label: <Trans>Staff</Trans>, icon: IconUsers, to: "/members" }]
       : []),
     // CMS Pages: visible only to users with TENANT_OWNER or ADMIN authority
@@ -96,7 +101,7 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     {
       id: "workspace",
       label: <Trans>Workspace</Trans>,
-      prefixes: ["/", "/venues", "/billing", "/members", "/cms-pages", "/addons"],
+      prefixes: ["/", "/venues", "/team", "/billing", "/members", "/cms-pages", "/addons"],
       items: workspaceItems,
     },
     {
