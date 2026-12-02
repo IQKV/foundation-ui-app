@@ -59,7 +59,7 @@ function OrganizationsPage() {
     onSuccess: async (res, { isPersonal }) => {
       setTokens(res.accessToken, res.refreshToken, res.tenantKey, isPersonal);
       queryClient.removeQueries();
-      void navigate({ to: "/team" });
+      void navigate({ to: "/members" });
     },
     onError: () => {
       notifications.show({

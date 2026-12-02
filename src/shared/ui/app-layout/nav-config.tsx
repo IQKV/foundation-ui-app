@@ -71,7 +71,7 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     { label: <Trans>Billing</Trans>, icon: IconCreditCard, to: "/billing" },
     // Team: visible only when multi-tenant AND tenant owner
     ...(isMultiTenantMode && isTenantOwner
-      ? [{ label: <Trans>Team</Trans>, icon: IconUsers, to: "/team" }]
+      ? [{ label: <Trans>Staff</Trans>, icon: IconUsers, to: "/members" }]
       : []),
     // CMS Pages: visible only to users with TENANT_OWNER or ADMIN authority
     ...(canManagePages
@@ -93,7 +93,7 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     {
       id: "workspace",
       label: <Trans>Workspace</Trans>,
-      prefixes: ["/", "/billing", "/team", "/cms-pages", "/addons"],
+      prefixes: ["/", "/billing", "/members", "/cms-pages", "/addons"],
       items: workspaceItems,
     },
     {

@@ -108,7 +108,7 @@ function DashboardPage() {
                     (memberCount?.toLocaleString() ?? "—")
                   )
                 }
-                label={<Trans>Team members</Trans>}
+                label={<Trans>Staff</Trans>}
               />
             )}
 
