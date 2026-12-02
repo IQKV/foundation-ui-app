@@ -61,6 +61,24 @@ export type {
 
 export type { PagedResponse } from "./iam";
 
+// ─── Teams ────────────────────────────────────────────────────────────────────
+
+export { teamApi } from "./team";
+export type {
+  Team,
+  TeamRole,
+  TeamStatus,
+  TeamMember,
+  TeamMemberStatus,
+  TeamWithMembers,
+  TeamInvitation,
+  TeamInvitationStatus,
+  CreateTeamRequest,
+  UpdateTeamRequest,
+  SendTeamInvitationRequest,
+  UpdateTeamMemberRoleRequest,
+} from "./team";
+
 // ─── CMS ──────────────────────────────────────────────────────────────────────
 
 export { cmsApi } from "./cms";
