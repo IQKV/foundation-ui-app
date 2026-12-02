@@ -47,7 +47,7 @@ import { storePostAuthRedirect } from "@/shared/lib/oauth2-post-auth";
 import { useSession } from "@/processes/session";
 import classes from "./security.module.css";
 
-export const Route = createFileRoute("/_app/settings/security")({
+export const Route = createFileRoute("/_app/account/settings/security")({
   component: SecuritySettingsPage,
 });
 
@@ -84,7 +84,7 @@ function SecuritySettingsPage() {
   const linkMutation = useMutation({
     mutationFn: (provider: string) => oauth2Api.getLinkAuthorizationUrl(provider),
     onSuccess: (url) => {
-      storePostAuthRedirect("/_app/settings/security");
+      storePostAuthRedirect("/_app/account/settings/security");
       window.location.href = url;
     },
     onError: () => {

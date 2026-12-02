@@ -34,7 +34,7 @@ import { TestSelectors } from "@/shared/lib/test-selectors";
 import { guardMultiTenantRoute } from "@/app/config";
 import classes from "./organization.module.css";
 
-export const Route = createFileRoute("/_app/settings/organization")({
+export const Route = createFileRoute("/_app/account/settings/organization")({
   beforeLoad: () => {
     guardMultiTenantRoute();
   },

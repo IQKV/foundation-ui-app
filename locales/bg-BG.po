@@ -82,7 +82,7 @@ msgstr "• Поканете екипа си — първите ви стъпк�
 msgid "• No technical background needed — our intuitive UI is designed for everyone."
 msgstr "• Не е необходим технически опит — интуитивният ни интерфейс е създаден за всеки."
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "••••••••"
 msgstr "••••••••"
 
@@ -156,15 +156,15 @@ msgstr "Акаунтът е свързан"
 msgid "Account linked successfully."
 msgstr "Акаунтът е свързан успешно."
 
-#: src/pages/_app/settings/general.tsx
-#: src/pages/_app/settings/notifications.tsx
-#: src/pages/_app/settings/organization.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/notifications.tsx
+#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/security.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Account Settings"
 msgstr "Настройки на акаунта"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Account unlinked"
 msgstr "Акаунтът е разкачен"
 
@@ -234,7 +234,7 @@ msgstr "Всички статуси"
 msgid "All the boring stuff is already done — focus on your idea!"
 msgstr "Всичко скучно е вече свършено — фокусирайте се върху идеята си!"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Allow users to sign in with this provider"
 msgstr ""
 
@@ -303,17 +303,17 @@ msgid "At least 8 characters"
 msgstr "Поне 8 символа"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "At least 8 characters, at most 128"
 msgstr "Поне 8 символа, най-много 128"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "At least one digit"
 msgstr "Поне една цифра"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "At least one special character"
 msgstr "Поне един специален символ"
 
@@ -429,12 +429,12 @@ msgid "Change Member Role"
 msgstr "Промяна на ролята на члена"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Change password"
 msgstr "Промяна на парола"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Change Password"
 msgstr "Промяна на парола"
 
@@ -468,19 +468,19 @@ msgid "Choose a strong password with at least 8 characters, including uppercase,
 msgstr "Изберете силна парола с поне 8 символа, включваща главна буква, малка буква, цифра и специален символ."
 
 #: src/features/notification-bell/ui/notification-bell.tsx
-#: src/pages/_app/settings/notifications.tsx
+#: src/pages/_app/account/settings/notifications.tsx
 msgid "Clear all"
 msgstr "Изчисти всички"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Client ID"
 msgstr "Клиентски идентификатор"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Client ID is required"
 msgstr "Клиентският идентификатор е задължителен"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Client secret"
 msgstr "Клиентска тайна"
 
@@ -524,11 +524,11 @@ msgstr "Попълнете профила си"
 msgid "Completing sign-in"
 msgstr "Завършване на входа"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Configure a custom OIDC provider for your tenant. The client secret is write-only and will not be shown after saving."
 msgstr "Конфигурирайте персонализиран OIDC доставчик за вашия наемател. Клиентската тайна е само за запис и няма да бъде показана след запазване."
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Configure custom OIDC provider for your organization"
 msgstr ""
 
@@ -538,7 +538,7 @@ msgstr "Конфигуриране на настройките"
 
 #: src/features/change-password/ui/change-password-modal.tsx
 #: src/features/reset-password/ui/reset-password-form.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Confirm new password"
 msgstr "Потвърди новата парола"
 
@@ -546,16 +546,16 @@ msgstr "Потвърди новата парола"
 msgid "Confirm your"
 msgstr "Потвърдете"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Connect"
 msgstr "Свържи"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 #: src/pages/auth.callback.tsx
 msgid "Connected"
 msgstr "Свързан"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Connected Accounts"
 msgstr "Свързани акаунти"
 
@@ -613,7 +613,7 @@ msgstr "Не може да се създаде страницата. Моля, �
 msgid "Could not create the team. Please try again."
 msgstr ""
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Could not delete SSO configuration."
 msgstr "Не може да се изтрие SSO конфигурацията."
 
@@ -629,8 +629,8 @@ msgstr "Не може да се извлекат страниците от API."
 msgid "Could not fetch the page details."
 msgstr "Не може да се извлекат детайлите на страницата."
 
-#: src/pages/_app/settings/general.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Could not fetch your account details."
 msgstr "Не може да се извлекат детайлите на вашия акаунт."
 
@@ -644,7 +644,7 @@ msgstr "Не може да се заредят поканите."
 msgid "Could not load members."
 msgstr "Не може да се заредят членовете."
 
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/organization.tsx
 msgid "Could not load organizations."
 msgstr "Не може да се заредят организациите."
 
@@ -672,11 +672,11 @@ msgstr "Не може да се запази страницата. Моля, п�
 msgid "Could not send the invitation. The user may already be a member."
 msgstr ""
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Could not start the linking flow."
 msgstr "Не може да се стартира процесът на свързване."
 
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/organization.tsx
 msgid "Could not switch organization."
 msgstr "Не може да се смени организацията."
 
@@ -684,11 +684,11 @@ msgstr "Не може да се смени организацията."
 msgid "Could not switch organization. Please try again."
 msgstr "Не може да се смени организацията. Моля, опитайте отново."
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Could not unlink this provider."
 msgstr "Не може да се разкачи този доставчик."
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Could not update SSO configuration."
 msgstr "Не може да се актуализира SSO конфигурацията."
 
@@ -715,7 +715,7 @@ msgstr "Създай акаунт и се присъедини"
 msgid "Create organization"
 msgstr "Създай организация"
 
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/organization.tsx
 msgid "Create Organization"
 msgstr "Създай организация"
 
@@ -772,12 +772,12 @@ msgid "Currency"
 msgstr "Валута"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Current password"
 msgstr "Текуща парола"
 
 #: src/features/change-password/model/types.ts
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Current password is required"
 msgstr "Текущата парола е задължителна"
 
@@ -818,12 +818,12 @@ msgstr "Локал по подразбиране — задължителен"
 
 #: src/features/page-admin/ui/delete-page-modal.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Delete"
 msgstr "Изтрий"
 
 #: src/features/page-admin/ui/delete-page-modal.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Delete failed"
 msgstr "Изтриването не успя"
 
@@ -831,7 +831,7 @@ msgstr "Изтриването не успя"
 msgid "Delete Page"
 msgstr "Изтрий страница"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
 msgid "Deleted"
@@ -853,15 +853,15 @@ msgstr "Демо лента за напредък"
 msgid "Didn't receive it? Check your spam folder or"
 msgstr "Не сте получили? Проверете папката за спам или"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Disconnect"
 msgstr "Разкачи"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Display name"
 msgstr "Показвано име"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Display name is required"
 msgstr "Показваното име е задължително"
 
@@ -885,7 +885,7 @@ msgstr ""
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/organization.tsx
 msgid "Edit"
 msgstr "Редактирай"
 
@@ -906,7 +906,7 @@ msgstr "Редактирай профил"
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/magic-link/ui/magic-link-initiate-form.tsx
 #: src/features/sign-in/ui/sign-in-form.tsx
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/pages/invite.$token.tsx
 msgid "Email"
 msgstr "Имейл"
@@ -944,7 +944,7 @@ msgstr "Имейл потвърден:"
 msgid "email@company.com"
 msgstr "имейл@компания.com"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Enabled"
 msgstr "Активирано"
 
@@ -956,7 +956,7 @@ msgid "Enter a valid email address"
 msgstr "Въведете валиден имейл адрес"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Enter new password"
 msgstr "Въведете нова парола"
 
@@ -965,7 +965,7 @@ msgid "Enter the email address associated with your account and we'll send you a
 msgstr "Въведете имейл адреса, свързан с акаунта ви, и ще ви изпратим връзка за нулиране на паролата."
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Enter your current password"
 msgstr "Въведете текущата си парола"
 
@@ -1001,7 +1001,7 @@ msgstr "Тип събитие"
 msgid "Example: acme1234"
 msgstr "Пример: acme1234"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Example: Contoso SSO"
 msgstr "Пример: Contoso SSO"
 
@@ -1044,8 +1044,8 @@ msgstr "Зареждането на страниците не успя"
 msgid "Failed to load plans. Please try again later."
 msgstr "Зареждането на плановете не успя. Моля, опитайте отново по-късно."
 
-#: src/pages/_app/settings/general.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Failed to load profile"
 msgstr "Зареждането на профила не успя"
 
@@ -1100,7 +1100,7 @@ msgstr "Функции"
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 #: src/features/signup/ui/signup-form.tsx
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/pages/invite.$token.tsx
 msgid "First name"
 msgstr "Собствено ime"
@@ -1109,7 +1109,7 @@ msgstr "Собствено ime"
 #: src/features/complete-profile/model/types.ts
 #: src/features/edit-profile/model/types.ts
 #: src/features/signup/model/use-signup.ts
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "First name is required"
 msgstr "Собственото ime е задължително"
 
@@ -1137,12 +1137,12 @@ msgstr "Безплатен"
 msgid "Full-screen centered loader shown on first app load (while locale initializes)."
 msgstr "Цялоекранен центриран индикатор при първото зареждане на приложението (докато локалът се инициализира)."
 
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "General"
 msgstr "Общи"
 
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "General Settings"
 msgstr "Общи настройки"
 
@@ -1150,7 +1150,7 @@ msgstr "Общи настройки"
 msgid "Get Started"
 msgstr "Започнете"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -1181,7 +1181,7 @@ msgstr ""
 msgid "Good"
 msgstr "Добра"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Google"
 msgstr "Google"
 
@@ -1200,10 +1200,10 @@ msgstr "Йерархия"
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/settings/general.tsx
-#: src/pages/_app/settings/notifications.tsx
-#: src/pages/_app/settings/organization.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/notifications.tsx
+#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/team.tsx
 msgid "Home"
 msgstr "Начало"
@@ -1212,7 +1212,7 @@ msgstr "Начало"
 msgid "HTML content. At least one paragraph required for the default locale."
 msgstr "HTML съдържание. Необходим е поне един параграф за локала по подразбиране."
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "https://issuer.example.com"
 msgstr "https://issuer.example.com"
 
@@ -1300,11 +1300,11 @@ msgstr "Покани членове"
 msgid "invited."
 msgstr "поканени."
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Issuer URI"
 msgstr "Издател URI"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Issuer URI is required"
 msgstr "Издателят URI е задължителен"
 
@@ -1328,7 +1328,7 @@ msgstr "Присъедини се към {0} и започни да работи
 msgid "Just a name to get started — everything else can wait."
 msgstr "Само едно ime за начало — всичко останало може да изчака."
 
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/organization.tsx
 msgid "Key"
 msgstr "Ключ"
 
@@ -1338,7 +1338,7 @@ msgstr "Ключ"
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/shared/ui/locale-switcher/locale-switcher.tsx
 msgid "Language"
 msgstr "Език"
@@ -1350,7 +1350,7 @@ msgstr "Езикът е задължителен"
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 #: src/features/signup/ui/signup-form.tsx
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/pages/invite.$token.tsx
 msgid "Last name"
 msgstr "Фамилно ime"
@@ -1359,7 +1359,7 @@ msgstr "Фамилно ime"
 #: src/features/complete-profile/model/types.ts
 #: src/features/edit-profile/model/types.ts
 #: src/features/signup/model/use-signup.ts
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Last name is required"
 msgstr "Фамилното ime е задължително"
 
@@ -1367,7 +1367,7 @@ msgstr "Фамилното ime е задължително"
 msgid "Last name is too long"
 msgstr "Фамилното ime е твърде дълго"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Leave blank to keep existing secret"
 msgstr ""
 
@@ -1379,11 +1379,11 @@ msgstr "Ограничена поддръжка"
 msgid "Link expired or invalid"
 msgstr "Връзката е изтекла или невалидна"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Link external accounts for quick sign-in"
 msgstr ""
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Link failed"
 msgstr "Свързването не успя"
 
@@ -1409,7 +1409,7 @@ msgstr "Зареждане..."
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Loading…"
 msgstr "Зареждане…"
 
@@ -1455,7 +1455,7 @@ msgstr "Управлявайте абонамента и фактуриране�
 #~ msgstr "Управлявайте екипа, абонаментите и настройките — на едно място, защитено с корпоративно удостоверяване."
 
 #: src/features/notification-bell/ui/notification-bell.tsx
-#: src/pages/_app/settings/notifications.tsx
+#: src/pages/_app/account/settings/notifications.tsx
 msgid "Mark all as read"
 msgstr "Маркирай всички като прочетени"
 
@@ -1498,7 +1498,7 @@ msgstr ""
 msgid "Meta description for search engines"
 msgstr "Мета описание за търсачки"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Microsoft"
 msgstr "Microsoft"
 
@@ -1566,7 +1566,7 @@ msgstr "Нова страница"
 
 #: src/features/change-password/ui/change-password-modal.tsx
 #: src/features/reset-password/ui/reset-password-form.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "New password"
 msgstr "Нова парола"
 
@@ -1598,11 +1598,11 @@ msgstr "Все още не е конфигурирана информация з
 msgid "No conversations yet. Start a new chat."
 msgstr ""
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "No external sign-in providers are enabled by your organization."
 msgstr ""
 
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/organization.tsx
 msgid "No matches."
 msgstr "Няма съвпадения."
 
@@ -1617,15 +1617,15 @@ msgid "No members match the search."
 msgstr "Няма членове, съответстващи на търсенето."
 
 #: src/features/notification-bell/ui/notification-bell.tsx
-#: src/pages/_app/settings/notifications.tsx
+#: src/pages/_app/account/settings/notifications.tsx
 msgid "No notifications yet"
 msgstr "Все още няма известия"
 
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/organization.tsx
 msgid "No organizations found."
 msgstr "Не са намерени организации."
 
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/organization.tsx
 msgid "No organizations yet"
 msgstr "Все още няма организации"
 
@@ -1655,7 +1655,7 @@ msgstr "Няма налични планове в момента."
 msgid "No results"
 msgstr "Няма резултати"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "No roles assigned."
 msgstr "Не са присвоени роли."
 
@@ -1680,12 +1680,12 @@ msgstr "Не се притеснявайте — въведете имейла �
 msgid "None (top-level)"
 msgstr "Няма (горно ниво)"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Not connected"
 msgstr "Не е свързан"
 
 #: src/features/notification-bell/ui/notification-bell.tsx
-#: src/pages/_app/settings/notifications.tsx
+#: src/pages/_app/account/settings/notifications.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Notifications"
 msgstr "Известия"
@@ -1707,7 +1707,7 @@ msgstr "OG описание"
 msgid "OG title"
 msgstr "OG заглавие"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "OIDC discovery endpoint"
 msgstr ""
 
@@ -1747,7 +1747,7 @@ msgstr "Open Graph заглавие"
 msgid "Open spotlight search"
 msgstr ""
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "openid profile email"
 msgstr "openid profile email"
 
@@ -1777,7 +1777,7 @@ msgstr "или"
 msgid "organization"
 msgstr "организация"
 
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/organization.tsx
 msgid "Organization"
 msgstr "Организация"
 
@@ -1805,8 +1805,8 @@ msgstr "Наименованието на организацията е твър
 msgid "Organization Settings"
 msgstr "Настройки на организацията"
 
-#: src/pages/_app/settings/general.tsx
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/organization.tsx
 #: src/shared/ui/app-layout/app-header.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Organizations"
@@ -1873,7 +1873,7 @@ msgstr "Паролата е задължителна"
 #: src/features/change-password/model/types.ts
 #: src/features/reset-password/model/use-reset-password.ts
 #: src/features/signup/model/use-signup.ts
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Password must be at least 8 characters"
 msgstr "Паролата трябва да е поне 8 символа"
 
@@ -1881,7 +1881,7 @@ msgstr "Паролата трябва да е поне 8 символа"
 #: src/features/change-password/model/types.ts
 #: src/features/reset-password/model/use-reset-password.ts
 #: src/features/signup/model/use-signup.ts
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Password must be at most 128 characters"
 msgstr "Паролата трябва да е най-много 128 символа"
 
@@ -1891,12 +1891,12 @@ msgid "Password must contain uppercase, lowercase, a number, and a special chara
 msgstr "Паролата трябва да съдържа главна буква, малка буква, цифра и специален символ"
 
 #: src/features/change-password/model/types.ts
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Password must contain uppercase, lowercase, digit, and special character"
 msgstr "Паролата трябва да съдържа главна буква, малка буква, цифра и специален символ"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Password requirements:"
 msgstr "Изисквания за парола:"
 
@@ -1914,7 +1914,7 @@ msgstr "парола."
 
 #: src/features/change-password/model/types.ts
 #: src/features/reset-password/model/use-reset-password.ts
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Passwords do not match"
 msgstr "Паролите не съвпадат"
 
@@ -1941,7 +1941,7 @@ msgstr "Изчакващо"
 msgid "Pending invitations"
 msgstr "Изчакващи покани"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Permissions assigned to your account"
 msgstr ""
 
@@ -2007,11 +2007,11 @@ msgstr "Приоритетна поддръжка е налична"
 msgid "Priority Support:"
 msgstr "Приоритетна поддръжка:"
 
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Profile Information"
 msgstr "Информация за профила"
 
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Profile Picture"
 msgstr "Снимка на профила"
 
@@ -2027,7 +2027,7 @@ msgstr "Проекти"
 msgid "Provide a reason for the ban…"
 msgstr "Посочете причина за забраната…"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Provider key"
 msgstr "Ключ на доставчика"
 
@@ -2045,7 +2045,7 @@ msgid "quick step."
 msgstr "бърза стъпка."
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/pages/invite.$token.tsx
 msgid "read-only"
 msgstr "само за четене"
@@ -2068,7 +2068,7 @@ msgstr "Пренасочване към работното ви простран
 
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/team.tsx
 msgid "Refresh"
 msgstr "Обнови"
@@ -2108,7 +2108,7 @@ msgid "Renews On"
 msgstr "Подновява се на"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Repeat new password"
 msgstr "Повторете новата парола"
 
@@ -2124,7 +2124,7 @@ msgstr "Поискайте нова магическа връзка"
 msgid "Request a new reset link"
 msgstr "Поискайте нова връзка за нулиране"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Required for new configuration"
 msgstr ""
 
@@ -2155,8 +2155,8 @@ msgstr "Възстанови достъпа"
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/settings/general.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/team.tsx
 msgid "Retry"
 msgstr "Опитай отново"
@@ -2183,7 +2183,7 @@ msgstr "Отмяната на тази покана ще попречи на п�
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/invite-member/ui/send-invitation-modal.tsx
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/team.tsx
 msgid "Role"
 msgstr "Роля"
@@ -2197,7 +2197,7 @@ msgid "Role updated for {displayName}."
 msgstr ""
 
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/team.tsx
 msgid "Save"
 msgstr "Запази"
@@ -2208,7 +2208,7 @@ msgstr "Запази информацията за фактуриране"
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Save changes"
 msgstr "Запази промените"
 
@@ -2218,15 +2218,15 @@ msgid "Save Changes"
 msgstr "Запази промените"
 
 #: src/pages/_app/cms-pages.$pageId.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Save failed"
 msgstr "Запазването не успя"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Saved"
 msgstr "Запазено"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Scopes"
 msgstr "Обхвати"
 
@@ -2239,7 +2239,7 @@ msgstr "Търсете по ime или имейл…"
 msgid "Search event type…"
 msgstr "Търсете тип събитие…"
 
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/organization.tsx
 msgid "Search organizations…"
 msgstr "Търсете организации…"
 
@@ -2259,12 +2259,12 @@ msgstr "Търсете…"
 msgid "Secure your account with a strong password and notifications"
 msgstr "Защитете акаунта си с силна парола и известия"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Security"
 msgstr "Сигурност"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Security Settings"
 msgstr "Настройки за сигурност"
 
@@ -2278,7 +2278,7 @@ msgstr ""
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/shared/ui/locale-switcher/locale-switcher.tsx
 msgid "Select language"
 msgstr "Изберете език"
@@ -2367,7 +2367,7 @@ msgstr "Настройте работното си пространство за
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Sets your preferred language for notifications and emails."
 msgstr "Задава предпочитания от вас език за известия и имейли."
 
@@ -2489,11 +2489,11 @@ msgstr "Нещо се обърка. Моля, опитайте отново."
 msgid "Special character"
 msgstr "Специален символ"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "SSO configuration removed."
 msgstr "SSO конфигурацията е премахната."
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "SSO configuration updated."
 msgstr "SSO конфигурацията е актуализирана."
 
@@ -2517,7 +2517,7 @@ msgstr "Започнете да изграждате"
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/organization.tsx
 msgid "Status"
 msgstr "Статус"
 
@@ -2543,7 +2543,7 @@ msgstr "Спрян"
 msgid "Switch between workspaces anytime using the workspace switcher in the sidebar."
 msgstr "Превключвайте между работни пространства по всяко време с помощта на превключвателя в страничната лента."
 
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/organization.tsx
 msgid "Switch failed"
 msgstr "Превключването не успя"
 
@@ -2617,7 +2617,7 @@ msgstr "Наемател"
 msgid "Tenant Owner"
 msgstr "Собственик на наемателя"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Tenant SSO Configuration"
 msgstr ""
 
@@ -2633,7 +2633,7 @@ msgstr "Благодарим ви за абонамента. Акаунтът в
 msgid "The invitation has been revoked."
 msgstr ""
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "The provider was disconnected."
 msgstr "Доставчикът беше разкачен."
 
@@ -2783,7 +2783,7 @@ msgstr "Разблокирай член"
 msgid "Unbanning this member will restore their access to this tenant. They will be able to access this tenant again with their existing credentials."
 msgstr "Разблокирането на този член ще възстанови достъпа им до наемателя. Те ще могат да достъпват наемателя отново с текущите си данни за достъп."
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Unique identifier for this SSO provider"
 msgstr ""
 
@@ -2791,7 +2791,7 @@ msgstr ""
 msgid "Unlimited"
 msgstr "Неограничено"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Unlink failed"
 msgstr "Разкачването не успя"
 
@@ -2799,7 +2799,7 @@ msgstr "Разкачването не успя"
 msgid "Unverified"
 msgstr "Непотвърден"
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Update your password to keep your account secure"
 msgstr ""
 
@@ -2816,7 +2816,7 @@ msgid "Upload avatar"
 msgstr "Качи аватар"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Uppercase and lowercase letters"
 msgstr "Главни и малки букви"
 
@@ -2949,7 +2949,7 @@ msgstr "Годишно"
 msgid "You are already a member of this organization."
 msgstr "Вече сте член на тази организация."
 
-#: src/pages/_app/settings/general.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "You are not a member of any organization."
 msgstr "Не сте член на никоя организация."
 
@@ -2979,7 +2979,7 @@ msgstr ""
 msgid "You no longer have access to this organization."
 msgstr "Вече нямате достъп до тази организация."
 
-#: src/pages/_app/settings/organization.tsx
+#: src/pages/_app/account/settings/organization.tsx
 msgid "You're currently using your personal workspace. Create an organization to collaborate with others, manage members, and share resources."
 msgstr "В момента използвате личното си работно пространство. Създайте организация, за да работите с другите, управлявате членове и споделяте ресурси."
 
@@ -3041,7 +3041,7 @@ msgstr "Информацията за плащане се обработва с�
 #~ msgid "Your personal workspace doesn't require a subscription. Upgrade to an organization workspace to access additional features and team collaboration."
 #~ msgstr "Личното ви работно пространство не изисква абонамент. Надградете до организационно работно пространство, за да получите достъп до допълнителни функции и екипно сътрудничество."
 
-#: src/pages/_app/settings/security.tsx
+#: src/pages/_app/account/settings/security.tsx
 msgid "Your Roles"
 msgstr ""
 
