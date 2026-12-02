@@ -6,14 +6,12 @@
  * Shows:
  *  - Logo/brand mark (left)
  *  - Section tabs (center) — click navigates to first item in that section
- *  - Utility strip (right) — tenant switcher, New Org button, locale, theme, notifications, user menu
+ *  - Utility strip (right) — tenant switcher, locale, theme, notifications, user menu
  *  - Mobile drawer with full nav
  */
 
-import { Group, Button, Box, Drawer, UnstyledButton, Burger } from "@mantine/core";
-import { IconPlus } from "@tabler/icons-react";
+import { Group, Box, Drawer, UnstyledButton, Burger } from "@mantine/core";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Trans } from "@lingui/react/macro";
 import { ColorSchemeToggle } from "@/shared/ui/color-scheme-toggle/color-scheme-toggle";
 import { LocaleSwitcher } from "@/shared/ui/locale-switcher/locale-switcher";
 import { NotificationBell } from "@/features/notification-bell";
@@ -118,16 +116,6 @@ export function AppTopNavBar() {
         <Group gap="xs" ml="auto" className={classes.utilityStrip}>
           {isMultiTenantMode && <TenantSwitcher />}
           <AskAiButton />
-          {isMultiTenantMode && (
-            <Button
-              variant="filled"
-              size="sm"
-              leftSection={<IconPlus size={14} />}
-              onClick={() => void navigate({ to: "/create-organization" })}
-            >
-              <Trans>New Organization</Trans>
-            </Button>
-          )}
           <LocaleSwitcher />
           <ColorSchemeToggle />
           <NotificationBell />

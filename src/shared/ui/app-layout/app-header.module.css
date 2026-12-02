@@ -1,6 +1,25 @@
 /* Circular avatar trigger inside the header user menu */
 .userMenuButton {
   cursor: pointer;
-  border-radius: 50%;
+  border-radius: var(--mantine-radius-sm);
   line-height: 0;
+  padding: 4px 6px;
+  transition: background 120ms ease;
+}
+
+.userMenuButton:hover {
+  background: var(--app-user-menu-trigger-hover, var(--mantine-color-default-hover));
+}
+
+.userMenuName {
+  color: var(--app-user-menu-name, var(--mantine-color-text));
+}
+
+.userMenuRole {
+  color: var(--app-user-menu-role, var(--mantine-color-dimmed));
+}
+
+.userMenuChevron {
+  color: var(--app-user-menu-chevron, var(--mantine-color-dimmed));
+  flex-shrink: 0;
 }
