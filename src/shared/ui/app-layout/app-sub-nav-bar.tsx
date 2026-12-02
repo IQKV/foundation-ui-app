@@ -21,7 +21,7 @@ import classes from "./app-sub-nav-bar.module.css";
 export function AppSubNavBar() {
   const routerState = useRouterState();
   const currentPath = routerState.location.pathname;
-  const { isTenantOwner, payload } = useSession();
+  const { isTenantOwner, isPersonalWorkspace, payload } = useSession();
   const authorities = payload?.authorities ?? [];
   const canManagePages = authorities.includes("TENANT_OWNER") || authorities.includes("ADMIN");
 
@@ -30,6 +30,7 @@ export function AppSubNavBar() {
   const sections = buildNavSections(
     {
       isMultiTenantMode,
+      isPersonalWorkspace,
       isTenantOwner,
       canManagePages,
     },

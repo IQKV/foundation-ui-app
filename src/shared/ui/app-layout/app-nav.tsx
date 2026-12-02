@@ -30,7 +30,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 }
 
 export function AppNav() {
-  const { isTenantOwner, payload } = useSession();
+  const { isTenantOwner, isPersonalWorkspace, payload } = useSession();
   const routerState = useRouterState();
   const currentPath = routerState.location.pathname;
   const [search, setSearch] = useState("");
@@ -43,6 +43,7 @@ export function AppNav() {
   const sections = buildNavSections(
     {
       isMultiTenantMode,
+      isPersonalWorkspace,
       isTenantOwner,
       canManagePages,
     },
