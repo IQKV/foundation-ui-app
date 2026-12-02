@@ -180,7 +180,7 @@ function GeneralSettingsPage() {
             </Box>
 
             <form onSubmit={handleSubmit}>
-              <Stack gap="lg">
+              <Stack gap="md">
                 <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
                   <TextInput
                     label={t`First name`}

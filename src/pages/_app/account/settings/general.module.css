@@ -4,7 +4,7 @@
 }
 
 .pageHeader {
-  margin-block: var(--mantine-spacing-md) var(--mantine-spacing-xl);
+  margin-block: var(--mantine-spacing-sm) var(--mantine-spacing-lg);
 }
 
 .profileCard {
@@ -16,7 +16,7 @@
 }
 
 .profileBanner {
-  height: 112px;
+  height: 92px;
   background: linear-gradient(
     112deg,
     color-mix(in srgb, var(--mantine-color-violet-5) 15%, var(--app-surface-bg)),
@@ -26,16 +26,16 @@
 }
 
 .profileBody {
-  padding: 0 clamp(16px, 4vw, 32px) 28px;
+  padding: 0 clamp(16px, 4vw, 32px) 22px;
 }
 
 .avatarSection {
-  min-height: 136px;
+  min-height: 126px;
   display: flex;
   align-items: flex-start;
   padding-top: 0;
-  margin-top: -56px;
-  margin-bottom: 22px;
+  margin-top: -44px;
+  margin-bottom: 14px;
 }
 
 .readonlyInput {
@@ -74,11 +74,11 @@
   }
 
   .profileBanner {
-    height: 88px;
+    height: 76px;
   }
 
   .avatarSection {
-    margin-top: -48px;
-    min-height: 122px;
+    margin-top: -38px;
+    min-height: 120px;
   }
 }
