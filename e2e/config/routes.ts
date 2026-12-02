@@ -13,7 +13,7 @@ export const ROUTES = {
   RESET_PASSWORD: "/reset-password",
   DASHBOARD: "/",
   ACCOUNT_SETTINGS_GENERAL: "/account/settings/general",
-  SETTINGS_SECURITY: "/account/settings/security",
+  ACCOUNT_SETTINGS_SECURITY: "/account/settings/security",
   ACCOUNT_SETTINGS_ORGANIZATION: "/account/settings/organization",
   NOT_FOUND: "/404",
   SERVER_ERROR: "/500",

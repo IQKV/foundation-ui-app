@@ -97,7 +97,7 @@ authTest.describe("A11y — Authenticated pages", () => {
   });
 
   authTest("security settings page has no violations", async ({ tenantPage }) => {
-    await tenantPage.goto(ROUTES.SETTINGS_SECURITY);
+    await tenantPage.goto(ROUTES.ACCOUNT_SETTINGS_SECURITY);
     await tenantPage
       .locator(byTestId(TestSelectors.SECURITY_SETTINGS_PAGE))
       .waitFor({ state: "visible", timeout: TIMEOUTS.NAVIGATION });

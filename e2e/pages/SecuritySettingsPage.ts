@@ -18,7 +18,7 @@ export class SecuritySettingsPage {
   // ─── Navigation ───────────────────────────────────────────────────────────
 
   async goto() {
-    await this.page.goto(ROUTES.SETTINGS_SECURITY);
+    await this.page.goto(ROUTES.ACCOUNT_SETTINGS_SECURITY);
     await this.pageRoot.waitFor({ state: "visible", timeout: TIMEOUTS.NAVIGATION });
   }
 

@@ -44,7 +44,7 @@ test.describe("Security Settings Page", () => {
   test("navigating directly to /settings/security works when authenticated", async ({
     tenantPage,
   }) => {
-    await tenantPage.goto(ROUTES.SETTINGS_SECURITY);
+    await tenantPage.goto(ROUTES.ACCOUNT_SETTINGS_SECURITY);
     await expect(security.pageRoot).toBeVisible({ timeout: TIMEOUTS.NAVIGATION });
   });
 });
