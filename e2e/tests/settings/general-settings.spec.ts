@@ -43,10 +43,17 @@ test.describe("General Settings Page", () => {
     await settings.firstNameInput.fill(current);
   });
 
-  test("save button is visible and enabled", async () => {
+  test("save button reflects profile edits", async () => {
     await settings.waitForProfileFormReady();
     await expect(settings.saveButton).toBeVisible();
+    await expect(settings.saveButton).toBeDisabled();
+
+    const current = await settings.firstNameInput.inputValue();
+    await settings.firstNameInput.fill(`${current} Updated`);
     await expect(settings.saveButton).toBeEnabled();
+
+    await settings.firstNameInput.fill(current);
+    await expect(settings.saveButton).toBeDisabled();
   });
 
   test("navigating directly to /settings/general works when authenticated", async ({

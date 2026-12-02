@@ -156,7 +156,6 @@ msgstr "Compte lié"
 msgid "Account linked successfully."
 msgstr "Compte lié avec succès."
 
-#: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/account/settings/notifications.tsx
 #: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/account/settings/security.tsx
@@ -407,6 +406,7 @@ msgstr "Portail de facturation indisponible"
 #: src/features/member-role/ui/transfer-ownership-modal.tsx
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/team.tsx
 msgid "Cancel"
@@ -817,8 +817,8 @@ msgid "Default locale — required"
 msgstr "Langue par défaut — requise"
 
 #: src/features/page-admin/ui/delete-page-modal.tsx
-#: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/cms-pages.index.tsx
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -883,9 +883,9 @@ msgstr "par ex. default, landing"
 msgid "e.g. Platform Squad"
 msgstr ""
 
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/account/settings/organization.tsx
 msgid "Edit"
 msgstr "Modifier"
 
@@ -1137,7 +1137,6 @@ msgstr "Gratuit"
 msgid "Full-screen centered loader shown on first app load (while locale initializes)."
 msgstr "Chargeur plein écran centré affiché au premier chargement de l'application (pendant l'initialisation de la langue)."
 
-#: src/pages/_app/account/settings/general.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "General"
 msgstr "Général"
@@ -1194,16 +1193,15 @@ msgstr "Voici ce que vous pouvez faire depuis votre espace de travail personnel 
 msgid "Hierarchy"
 msgstr "Hiérarchie"
 
+#: src/pages/_app/account/settings/notifications.tsx
+#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/addons/$addonPath.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/notifications.tsx
-#: src/pages/_app/account/settings/organization.tsx
-#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/team.tsx
 msgid "Home"
 msgstr "Accueil"
@@ -1327,6 +1325,10 @@ msgstr "Rejoignez {0} et commencez à collaborer avec votre équipe."
 #: src/pages/complete-profile.tsx
 msgid "Just a name to get started — everything else can wait."
 msgstr "Juste un nom pour commencer — tout le reste peut attendre."
+
+#: src/pages/_app/account/settings/general.tsx
+msgid "Keep your account details up to date."
+msgstr ""
 
 #: src/pages/_app/account/settings/organization.tsx
 msgid "Key"
@@ -1519,6 +1521,10 @@ msgstr "Doit être un UUID valide"
 #: src/shared/ui/app-layout/app-header.tsx
 msgid "My Account"
 msgstr "Mon compte"
+
+#: src/pages/_app/account/settings/general.tsx
+msgid "My profile"
+msgstr ""
 
 #: src/pages/_app/team.tsx
 msgid "My teams"
@@ -2008,12 +2014,12 @@ msgid "Priority Support:"
 msgstr "Support prioritaire :"
 
 #: src/pages/_app/account/settings/general.tsx
-msgid "Profile Information"
-msgstr "Informations du profil"
+#~ msgid "Profile Information"
+#~ msgstr "Informations du profil"
 
 #: src/pages/_app/account/settings/general.tsx
-msgid "Profile Picture"
-msgstr "Photo de profil"
+#~ msgid "Profile Picture"
+#~ msgstr "Photo de profil"
 
 #: src/pages/-billing-example.tsx
 msgid "Project Management"
@@ -2066,9 +2072,9 @@ msgstr "Reçu le"
 msgid "Redirecting to your workspace..."
 msgstr "Redirection vers votre espace de travail..."
 
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/team.tsx
 msgid "Refresh"
 msgstr "Actualiser"
@@ -2098,6 +2104,10 @@ msgstr ""
 #: src/features/manage-organization/ui/member-actions.tsx
 msgid "Remove Member"
 msgstr "Retirer le membre"
+
+#: src/features/avatar/ui/avatar-upload.tsx
+msgid "Remove profile photo"
+msgstr ""
 
 #: src/pages/_app/team.tsx
 msgid "Remove team member"
@@ -2152,11 +2162,11 @@ msgstr "Réinitialisez votre mot de passe"
 msgid "Restore access"
 msgstr "Restaurer l'accès"
 
+#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/team.tsx
 msgid "Retry"
 msgstr "Réessayer"
@@ -2208,7 +2218,6 @@ msgstr "Enregistrer les informations de facturation"
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
-#: src/pages/_app/account/settings/general.tsx
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
@@ -2217,10 +2226,14 @@ msgstr "Enregistrer les modifications"
 msgid "Save Changes"
 msgstr "Enregistrer les modifications"
 
-#: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Save failed"
 msgstr "L'enregistrement a échoué"
+
+#: src/pages/_app/account/settings/general.tsx
+msgid "Save profile"
+msgstr ""
 
 #: src/pages/_app/account/settings/security.tsx
 msgid "Saved"
@@ -2367,7 +2380,6 @@ msgstr "Configurez votre espace de travail en moins d'une minute."
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
-#: src/pages/_app/account/settings/general.tsx
 msgid "Sets your preferred language for notifications and emails."
 msgstr "Définit votre langue préférée pour les notifications et les e-mails."
 
@@ -2514,10 +2526,10 @@ msgstr "Commencer à construire"
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/manage-billing/ui/refund-list.tsx
 #: src/features/manage-billing/ui/webhook-log-list.tsx
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/account/settings/organization.tsx
 msgid "Status"
 msgstr "Statut"
 
@@ -2812,8 +2824,12 @@ msgid "Updated"
 msgstr "Mis à jour"
 
 #: src/features/avatar/ui/avatar-upload.tsx
-msgid "Upload avatar"
-msgstr "Télécharger l'avatar"
+#~ msgid "Upload avatar"
+#~ msgstr "Télécharger l'avatar"
+
+#: src/features/avatar/ui/avatar-upload.tsx
+msgid "Upload photo"
+msgstr ""
 
 #: src/features/change-password/ui/change-password-modal.tsx
 #: src/pages/_app/account/settings/security.tsx

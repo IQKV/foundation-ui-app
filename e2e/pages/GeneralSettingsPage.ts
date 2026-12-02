@@ -37,7 +37,9 @@ export class GeneralSettingsPage {
   }
 
   get organizationsSection(): Locator {
-    return this.page.locator(byTestId(TestSelectors.GENERAL_ACCOUNT_SETTINGS_ORGANIZATIONS_SECTION));
+    return this.page.locator(
+      byTestId(TestSelectors.GENERAL_ACCOUNT_SETTINGS_ORGANIZATIONS_SECTION),
+    );
   }
 
   // ─── Profile form locators ────────────────────────────────────────────────

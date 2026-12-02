@@ -90,7 +90,13 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     { label: <Trans>Security</Trans>, icon: IconLock, to: "/account/settings/security" },
     { label: <Trans>Notifications</Trans>, icon: IconBell, to: "/account/settings/notifications" },
     ...(isMultiTenantMode
-      ? [{ label: <Trans>Organizations</Trans>, icon: IconBuilding, to: "/account/settings/organization" }]
+      ? [
+          {
+            label: <Trans>Organizations</Trans>,
+            icon: IconBuilding,
+            to: "/account/settings/organization",
+          },
+        ]
       : []),
   ];
 

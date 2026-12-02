@@ -156,7 +156,6 @@ msgstr "Акаунтът е свързан"
 msgid "Account linked successfully."
 msgstr "Акаунтът е свързан успешно."
 
-#: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/account/settings/notifications.tsx
 #: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/account/settings/security.tsx
@@ -407,6 +406,7 @@ msgstr "Порталът за фактуриране е недостъпен"
 #: src/features/member-role/ui/transfer-ownership-modal.tsx
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/team.tsx
 msgid "Cancel"
@@ -817,8 +817,8 @@ msgid "Default locale — required"
 msgstr "Локал по подразбиране — задължителен"
 
 #: src/features/page-admin/ui/delete-page-modal.tsx
-#: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/cms-pages.index.tsx
 msgid "Delete"
 msgstr "Изтрий"
 
@@ -883,9 +883,9 @@ msgstr "напр. default, landing"
 msgid "e.g. Platform Squad"
 msgstr ""
 
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/account/settings/organization.tsx
 msgid "Edit"
 msgstr "Редактирай"
 
@@ -1137,7 +1137,6 @@ msgstr "Безплатен"
 msgid "Full-screen centered loader shown on first app load (while locale initializes)."
 msgstr "Цялоекранен центриран индикатор при първото зареждане на приложението (докато локалът се инициализира)."
 
-#: src/pages/_app/account/settings/general.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "General"
 msgstr "Общи"
@@ -1194,16 +1193,15 @@ msgstr "Ето какво можете да направите от личнот
 msgid "Hierarchy"
 msgstr "Йерархия"
 
+#: src/pages/_app/account/settings/notifications.tsx
+#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/addons/$addonPath.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/notifications.tsx
-#: src/pages/_app/account/settings/organization.tsx
-#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/team.tsx
 msgid "Home"
 msgstr "Начало"
@@ -1327,6 +1325,10 @@ msgstr "Присъедини се към {0} и започни да работи
 #: src/pages/complete-profile.tsx
 msgid "Just a name to get started — everything else can wait."
 msgstr "Само едно ime за начало — всичко останало може да изчака."
+
+#: src/pages/_app/account/settings/general.tsx
+msgid "Keep your account details up to date."
+msgstr ""
 
 #: src/pages/_app/account/settings/organization.tsx
 msgid "Key"
@@ -1519,6 +1521,10 @@ msgstr "Трябва да е валиден UUID"
 #: src/shared/ui/app-layout/app-header.tsx
 msgid "My Account"
 msgstr "Моят акаунт"
+
+#: src/pages/_app/account/settings/general.tsx
+msgid "My profile"
+msgstr ""
 
 #: src/pages/_app/team.tsx
 msgid "My teams"
@@ -2008,12 +2014,12 @@ msgid "Priority Support:"
 msgstr "Приоритетна поддръжка:"
 
 #: src/pages/_app/account/settings/general.tsx
-msgid "Profile Information"
-msgstr "Информация за профила"
+#~ msgid "Profile Information"
+#~ msgstr "Информация за профила"
 
 #: src/pages/_app/account/settings/general.tsx
-msgid "Profile Picture"
-msgstr "Снимка на профила"
+#~ msgid "Profile Picture"
+#~ msgstr "Снимка на профила"
 
 #: src/pages/-billing-example.tsx
 msgid "Project Management"
@@ -2066,9 +2072,9 @@ msgstr "Получено на"
 msgid "Redirecting to your workspace..."
 msgstr "Пренасочване към работното ви пространство..."
 
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/team.tsx
 msgid "Refresh"
 msgstr "Обнови"
@@ -2098,6 +2104,10 @@ msgstr ""
 #: src/features/manage-organization/ui/member-actions.tsx
 msgid "Remove Member"
 msgstr "Премахни член"
+
+#: src/features/avatar/ui/avatar-upload.tsx
+msgid "Remove profile photo"
+msgstr ""
 
 #: src/pages/_app/team.tsx
 msgid "Remove team member"
@@ -2152,11 +2162,11 @@ msgstr "Нулирайте паролата си"
 msgid "Restore access"
 msgstr "Възстанови достъпа"
 
+#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/team.tsx
 msgid "Retry"
 msgstr "Опитай отново"
@@ -2208,7 +2218,6 @@ msgstr "Запази информацията за фактуриране"
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
-#: src/pages/_app/account/settings/general.tsx
 msgid "Save changes"
 msgstr "Запази промените"
 
@@ -2217,10 +2226,14 @@ msgstr "Запази промените"
 msgid "Save Changes"
 msgstr "Запази промените"
 
-#: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Save failed"
 msgstr "Запазването не успя"
+
+#: src/pages/_app/account/settings/general.tsx
+msgid "Save profile"
+msgstr ""
 
 #: src/pages/_app/account/settings/security.tsx
 msgid "Saved"
@@ -2367,7 +2380,6 @@ msgstr "Настройте работното си пространство за
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
-#: src/pages/_app/account/settings/general.tsx
 msgid "Sets your preferred language for notifications and emails."
 msgstr "Задава предпочитания от вас език за известия и имейли."
 
@@ -2514,10 +2526,10 @@ msgstr "Започнете да изграждате"
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/manage-billing/ui/refund-list.tsx
 #: src/features/manage-billing/ui/webhook-log-list.tsx
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/account/settings/organization.tsx
 msgid "Status"
 msgstr "Статус"
 
@@ -2812,8 +2824,12 @@ msgid "Updated"
 msgstr "Актуализирано"
 
 #: src/features/avatar/ui/avatar-upload.tsx
-msgid "Upload avatar"
-msgstr "Качи аватар"
+#~ msgid "Upload avatar"
+#~ msgstr "Качи аватар"
+
+#: src/features/avatar/ui/avatar-upload.tsx
+msgid "Upload photo"
+msgstr ""
 
 #: src/features/change-password/ui/change-password-modal.tsx
 #: src/pages/_app/account/settings/security.tsx
