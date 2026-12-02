@@ -1762,8 +1762,8 @@ msgid "Optional translation"
 msgstr "Traduction facultative"
 
 #: src/pages/_app/team.tsx
-msgid "Optional. Lowercase letters, digits, and hyphens only."
-msgstr ""
+#~ msgid "Optional. Lowercase letters, digits, and hyphens only."
+#~ msgstr ""
 
 #: src/pages/sign-in.tsx
 msgid "or"
@@ -1964,8 +1964,8 @@ msgid "Platform Highlights"
 msgstr "Points forts de la plateforme"
 
 #: src/pages/_app/team.tsx
-msgid "platform-squad"
-msgstr ""
+#~ msgid "platform-squad"
+#~ msgstr ""
 
 #: src/features/complete-profile/model/use-complete-profile.ts
 msgid "Please check the form and try again."
@@ -2430,7 +2430,6 @@ msgstr "Barre de progression supérieure mince pour la navigation entre les page
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
-#: src/pages/_app/team.tsx
 msgid "Slug"
 msgstr "Slug"
 
@@ -2443,12 +2442,12 @@ msgid "Slug must be lowercase alphanumeric with hyphens (e.g. about-us or blog/p
 msgstr "Le slug doit être alphanumérique en minuscules avec des tirets (par ex. about-us ou blog/post-title)"
 
 #: src/pages/_app/team.tsx
-msgid "Slug must contain only lowercase letters, digits, and hyphens"
-msgstr ""
+#~ msgid "Slug must contain only lowercase letters, digits, and hyphens"
+#~ msgstr ""
 
 #: src/pages/_app/team.tsx
-msgid "Slug must not exceed 50 characters"
-msgstr ""
+#~ msgid "Slug must not exceed 50 characters"
+#~ msgstr ""
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/signup/ui/signup-form.tsx
