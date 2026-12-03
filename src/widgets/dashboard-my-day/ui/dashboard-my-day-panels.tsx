@@ -171,7 +171,7 @@ export function RecentCatalogCard({ tenantKey }: { tenantKey: string }) {
 
   return (
     <Card withBorder radius="lg" p={0}>
-      <Card.Section inheritPadding py="md">
+      <Card.Section px="lg" py="md">
         <Group justify="space-between" align="flex-start" gap="md">
           <Stack gap={2}>
             <Text fw={600}>
