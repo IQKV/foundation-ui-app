@@ -37,7 +37,7 @@ export function DashboardSalesroomStats({ tenantKey }: DashboardSalesroomStatsPr
           {totalLoading ? (
             <Skeleton height={28} width={48} radius="sm" />
           ) : (
-            (total?.count.toLocaleString() ?? "—")
+            (total?.total.toLocaleString() ?? "—")
           )}
         </Text>
         <Text size="sm" c="dimmed">
@@ -55,7 +55,7 @@ export function DashboardSalesroomStats({ tenantKey }: DashboardSalesroomStatsPr
           {approvedLoading ? (
             <Skeleton height={28} width={48} radius="sm" />
           ) : (
-            (approved?.count.toLocaleString() ?? "—")
+            (approved?.total.toLocaleString() ?? "—")
           )}
         </Text>
         <Text size="sm" c="dimmed">

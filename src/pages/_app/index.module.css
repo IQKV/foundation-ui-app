@@ -1,0 +1,41 @@
+.page {
+  width: 100%;
+}
+
+.hero {
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--mantine-primary-color-light) 58%, var(--mantine-color-body)),
+    var(--mantine-color-body) 72%
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--mantine-primary-color-light) 60%,
+    var(--mantine-color-default-border)
+  );
+  box-shadow: var(--mantine-shadow-xs);
+}
+
+.contentGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
+  gap: var(--mantine-spacing-md);
+  align-items: start;
+}
+
+.mainColumn,
+.sideColumn {
+  min-width: 0;
+}
+
+@media (max-width: 64em) {
+  .contentGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 36em) {
+  .hero {
+    padding: var(--mantine-spacing-md);
+  }
+}

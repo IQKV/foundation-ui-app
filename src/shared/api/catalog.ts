@@ -144,9 +144,7 @@ export const catalogApi = {
     httpClient.get<VenueListResponse>("/v1/catalog/venues", { params }).then((r) => r.data),
   /** Returns total venue count for the active tenant (database COUNT, no rows loaded). */
   getVenueCount: (): Promise<number> =>
-    httpClient
-      .get<VenueCountResponse>("/v1/catalog/venues/count")
-      .then((r) => r.data.total),
+    httpClient.get<VenueCountResponse>("/v1/catalog/venues/count").then((r) => r.data.total),
 
   // Semantic (AI) search over the tenant's own venues; returns the safe projection
   // ranked by similarity plus the hard filters the query planner derived.

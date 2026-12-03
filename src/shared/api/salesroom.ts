@@ -1,7 +1,8 @@
 import { httpClient } from "./http-client";
 
 export interface BoardCountResponse {
-  count: number;
+  status: string | null;
+  total: number;
 }
 
 export const salesroomApi = {

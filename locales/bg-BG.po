@@ -26,8 +26,6 @@ msgid "(you)"
 msgstr ""
 
 #. placeholder {0}: localeToNameMap[locale]
-#. placeholder {0}: tenant?.name ?? t`Dashboard`
-#: src/pages/_app/index.tsx
 #: src/shared/locales/index.ts
 msgid "{0}"
 msgstr "{0}"
@@ -52,6 +50,16 @@ msgstr ""
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
 #~ msgid "{0} suggestion(s) — accept individually or apply all"
 #~ msgstr ""
+
+#. placeholder {0}: subscription.trialDaysLeft
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "{0} trial days remaining"
+msgstr ""
+
+#. placeholder {0}: Math.round(venue.similarity * 100)
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "{0}% match"
+msgstr ""
 
 #. placeholder {0}: pendingPatches.length
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
@@ -208,6 +216,11 @@ msgstr ""
 msgid "Access Denied"
 msgstr "Достъпът е отказан"
 
+#. placeholder {0}: dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Access ends {0}"
+msgstr ""
+
 #: src/pages/loading-demo.tsx
 msgid "Accessible with proper keyboard handling"
 msgstr "Достъпно с правилна клавиатурна обработка"
@@ -263,12 +276,20 @@ msgstr "АКТИВЕН"
 msgid "Active members"
 msgstr "Активни членове"
 
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Active subscription"
+msgstr ""
+
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Add a new note"
 msgstr ""
 
 #: src/pages/_app/venues.add.tsx
 msgid "Add a venue"
+msgstr ""
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Add a venue to start collecting details, files, and research in one place."
 msgstr ""
 
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
@@ -283,6 +304,10 @@ msgstr "Добави локал"
 #~ msgid "Add note"
 #~ msgstr ""
 
+#: src/pages/_app/index.tsx
+msgid "Add or import a venue"
+msgstr ""
+
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 msgid "Add row"
 msgstr ""
@@ -290,6 +315,10 @@ msgstr ""
 #: src/pages/_app/venues.add.tsx
 #: src/pages/_app/venues.create.tsx
 msgid "Add to catalog"
+msgstr ""
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Add your first venue"
 msgstr ""
 
 #: src/pages/_app/addons/$addonPath.tsx
@@ -333,6 +362,10 @@ msgstr ""
 
 #: src/pages/_app/venues.index.tsx
 msgid "AI Ranked"
+msgstr ""
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "AI venue search is unavailable right now. Try again in a moment."
 msgstr ""
 
 #: src/pages/_app/venues.index.tsx
@@ -562,6 +595,10 @@ msgstr "Забрани член"
 msgid "Banning this member will immediately invalidate all their active sessions, revoke their access to this tenant, and send them a notification email. They will not be able to access this tenant again until unbanned."
 msgstr "Забраняването на този член незабавно ще анулира всички активни сесии, ще отмени достъпа им до наемателя и ще изпрати имейл с известие. Те няма да могат да достъпват наемателя отново, докато не бъдат разблокирани."
 
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Best matches"
+msgstr ""
+
 #: src/features/venue-semantic-search/ui/VenueSemanticSearchWidget.tsx
 msgid "Beta"
 msgstr ""
@@ -594,6 +631,10 @@ msgstr "Порталът за фактуриране е недостъпен"
 #: src/widgets/dashboard-salesroom-stats/ui/dashboard-salesroom-stats.tsx
 msgid "Boards"
 msgstr ""
+
+#: src/pages/_app/index.tsx
+#~ msgid "Browse catalog"
+#~ msgstr ""
 
 #: src/features/ban-user/ui/ban-member-modal.tsx
 #: src/features/ban-user/ui/unban-member-modal.tsx
@@ -1488,6 +1529,14 @@ msgstr "Изтича"
 msgid "Expires at (optional)"
 msgstr "Изтича на (по избор)"
 
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Explore plans to unlock more workspace capacity and features."
+msgstr ""
+
+#: src/pages/_app/index.tsx
+msgid "Explore venues with AI"
+msgstr ""
+
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 msgid "Extract"
 msgstr ""
@@ -1646,6 +1695,14 @@ msgstr ""
 msgid "Filters"
 msgstr ""
 
+#: src/pages/_app/index.tsx
+msgid "Find useful next steps"
+msgstr ""
+
+#: src/pages/_app/index.tsx
+msgid "Find venues to shortlist"
+msgstr ""
+
 #: src/pages/_app/venues.$venueId.tsx
 #~ msgid "Finish now"
 #~ msgstr ""
@@ -1767,9 +1824,17 @@ msgstr "Google"
 msgid "Grid view"
 msgstr ""
 
+#: src/pages/_app/index.tsx
+msgid "Help me shortlist venues for my event. Ask me about location, capacity, and must-have amenities."
+msgstr ""
+
 #: src/widgets/dashboard-personal-welcome/ui/dashboard-personal-welcome.tsx
 msgid "Here's what you can do from your personal workspace:"
 msgstr "Ето какво можете да направите от личното си работно пространство:"
+
+#: src/pages/_app/index.tsx
+msgid "Here’s what’s happening in your workspace."
+msgstr ""
 
 #: src/pages/_app/venues_.$venueId.research.tsx
 msgid "Hide raw JSON"
@@ -1838,6 +1903,10 @@ msgstr "Ако <0>{0}</0> е регистриран, скоро ще получ�
 #: src/pages/loading-demo.tsx
 msgid "Implementation Details"
 msgstr "Детайли на имплементацията"
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Import venue details"
+msgstr ""
 
 #: src/features/accept-invitation/model/use-accept-invitation.ts
 msgid "Incorrect password. Please try again."
@@ -2071,6 +2140,10 @@ msgstr "Локалът е задължителен"
 #~ msgid "Location"
 #~ msgstr ""
 
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Location not set"
+msgstr ""
+
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
 #: src/widgets/dashboard-signup-chart/ui/dashboard-signup-chart.tsx
 msgid "Locked"
@@ -2096,8 +2169,20 @@ msgstr "Малка буква"
 msgid "Magic link is invalid or has expired. Please request a new one."
 msgstr "Магическата връзка е невалидна или е изтекла. Моля, поискайте нова."
 
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Make this workspace yours"
+msgstr ""
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Manage"
+msgstr ""
+
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Manage files"
+msgstr ""
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Manage subscription"
 msgstr ""
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
@@ -2119,6 +2204,10 @@ msgstr ""
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Manage your subscription and billing when you are ready"
 msgstr "Управлявайте абонамента и фактурирането, когато сте готови"
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Manage your team"
+msgstr ""
 
 #: src/shared/ui/auth-layout/auth-layout.tsx
 #~ msgid "Manage your team, subscriptions, and settings — all from one place, secured by enterprise-grade authentication."
@@ -2229,6 +2318,10 @@ msgstr "Трябва да е валиден UUID"
 msgid "My Account"
 msgstr "Моят акаунт"
 
+#: src/pages/_app/index.tsx
+msgid "My Day"
+msgstr ""
+
 #: src/pages/_app/account/settings/general.tsx
 msgid "My profile"
 msgstr ""
@@ -2333,6 +2426,10 @@ msgstr ""
 #: src/features/manage-billing/ui/current-subscription.tsx
 msgid "Next Billing Date"
 msgstr "Следваща дата за фактуриране"
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "No active subscription"
+msgstr ""
 
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "No active subscription found. Subscribe to a plan to access platform features."
@@ -2474,6 +2571,10 @@ msgstr "Не са добавени преводи. Необходим е пон�
 msgid "No venues match your filters"
 msgstr ""
 
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "No venues matched those requirements. Try changing your search."
+msgstr ""
+
 #: src/pages/_app/venues.index.tsx
 #~ msgid "No venues yet"
 #~ msgstr ""
@@ -2575,6 +2676,10 @@ msgstr ""
 #: src/features/manage-billing/ui/billing-portal-button.tsx
 msgid "Open Billing Portal"
 msgstr "Отвори портала за фактуриране"
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Open files"
+msgstr ""
 
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "Open Graph description"
@@ -2844,6 +2949,10 @@ msgstr ""
 msgid "Pick a source…"
 msgstr ""
 
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Pick up where you left off in your venue catalog."
+msgstr ""
+
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Pin"
 msgstr ""
@@ -3036,6 +3145,14 @@ msgstr "Получено на"
 #~ msgid "Recent activity"
 #~ msgstr ""
 
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Recent venues are unavailable right now."
+msgstr ""
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Recently added"
+msgstr ""
+
 #: src/pages/_app/venues.index.tsx
 msgid "Recently Added"
 msgstr ""
@@ -3105,6 +3222,11 @@ msgstr ""
 msgid "Remove team member"
 msgstr ""
 
+#. placeholder {0}: dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Renews {0}"
+msgstr ""
+
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "Renews On"
 msgstr "Подновява се на"
@@ -3139,6 +3261,10 @@ msgstr ""
 #: src/pages/_app/venues.$venueId.tsx
 #~ msgid "Research & edit"
 #~ msgstr ""
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Research venue"
+msgstr ""
 
 #: src/features/signup/ui/verify-email-prompt.tsx
 msgid "Resend in {resendCooldown}s"
@@ -3181,6 +3307,10 @@ msgstr "Опитай отново"
 #: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Retry Provisioning"
 msgstr "Повторен опит за подготовка"
+
+#: src/pages/_app/index.tsx
+msgid "Review my venue catalog and suggest which venue profiles or source documents I should research next."
+msgstr ""
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 msgid "Revoke"
@@ -3288,6 +3418,10 @@ msgstr ""
 msgid "Search teams…"
 msgstr ""
 
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Search your catalog by event needs, atmosphere, or must-have details."
+msgstr ""
+
 #: src/shared/ui/app-layout/app-nav.tsx
 msgid "Search…"
 msgstr "Търсете…"
@@ -3307,6 +3441,10 @@ msgstr "Настройки за сигурност"
 #: src/features/notification-bell/ui/notification-bell.tsx
 msgid "See all notifications"
 msgstr "Вижте всички известия"
+
+#: src/pages/_app/index.tsx
+msgid "See coverage and research gaps"
+msgstr ""
 
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
 msgid "Select a member"
@@ -3437,6 +3575,14 @@ msgstr ""
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
 msgid "Share with a workspace member"
 msgstr ""
+
+#: src/pages/_app/index.tsx
+msgid "Shared Catalog and Salesroom activity across this workspace."
+msgstr ""
+
+#: src/pages/_app/index.tsx
+#~ msgid "Shared Catalog and Salesroom at a glance."
+#~ msgstr ""
 
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
 msgid "Sharing"
@@ -3616,7 +3762,6 @@ msgstr "SSO конфигурацията е премахната."
 msgid "SSO configuration updated."
 msgstr "SSO конфигурацията е актуализирана."
 
-#: src/pages/_app/index.tsx
 #: src/pages/_app/members.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Staff"
@@ -3632,6 +3777,10 @@ msgstr "Започнете да изграждате"
 
 #: src/pages/_app/venues.add.tsx
 msgid "Start from a blank venue"
+msgstr ""
+
+#: src/pages/_app/index.tsx
+msgid "Start with your event requirements"
 msgstr ""
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
@@ -3651,6 +3800,10 @@ msgstr "Все още се настройва…"
 msgid "Strong"
 msgstr "Силна"
 
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Subscription details could not be loaded."
+msgstr ""
+
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Suggested"
 msgstr ""
@@ -3666,6 +3819,14 @@ msgstr ""
 #: src/pages/_app/venues_.$venueId.research.tsx
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Summarise this venue"
+msgstr ""
+
+#: src/pages/_app/index.tsx
+msgid "Summarize my catalog"
+msgstr ""
+
+#: src/pages/_app/index.tsx
+msgid "Summarize my venue catalog, highlighting profile coverage and research gaps."
 msgstr ""
 
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
@@ -3758,6 +3919,10 @@ msgstr "Собственик на наемателя"
 
 #: src/pages/_app/account/settings/security.tsx
 msgid "Tenant SSO Configuration"
+msgstr ""
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Tenant workspace"
 msgstr ""
 
 #: src/features/invite-member/ui/send-invitation-modal.tsx
@@ -3920,6 +4085,10 @@ msgstr "Преводи"
 msgid "Trial Active"
 msgstr "Пробният период е активен"
 
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Trial period is active"
+msgstr ""
+
 #: src/features/manage-billing/ui/current-subscription.tsx
 msgid "Trial Status"
 msgstr "Статус на пробния период"
@@ -3998,6 +4167,10 @@ msgstr ""
 msgid "Update your password to keep your account secure"
 msgstr ""
 
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Update your profile"
+msgstr ""
+
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Update your profile and preferences in account settings"
 msgstr "Актуализирайте профила и предпочитанията си в настройките на акаунта"
@@ -4073,6 +4246,10 @@ msgstr ""
 msgid "Venue ID"
 msgstr ""
 
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Venue intelligence"
+msgstr ""
+
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 msgid "Venue name"
 msgstr ""
@@ -4113,9 +4290,17 @@ msgstr "Потвърди имейл"
 msgid "Verifying your email address…"
 msgstr "Потвърждаване на имейл адреса ви…"
 
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "View all"
+msgstr ""
+
 #: src/pages/_app/members.tsx
 msgid "View details"
 msgstr "Вижте детайлите"
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "View plans"
+msgstr ""
 
 #: src/pages/_app/venues.index.tsx
 msgid "View record"
@@ -4200,6 +4385,10 @@ msgstr ""
 msgid "What documents exist?"
 msgstr ""
 
+#: src/pages/_app/index.tsx
+msgid "What should I research next?"
+msgstr ""
+
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "What you can do"
 msgstr "Какво можете да правите"
@@ -4258,9 +4447,21 @@ msgstr "Работно пространство"
 msgid "Workspace key"
 msgstr "Ключ на работното пространство"
 
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Workspace members"
+msgstr ""
+
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
 msgid "Workspace members who can access this venue."
 msgstr ""
+
+#: src/pages/_app/index.tsx
+msgid "Workspace pulse"
+msgstr ""
+
+#: src/pages/_app/index.tsx
+#~ msgid "Workspace tools"
+#~ msgstr ""
 
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/venues.index.tsx
@@ -4334,6 +4535,10 @@ msgstr "Акаунтът ви е заключен или спрян."
 #: src/features/sign-in/model/use-sign-in.ts
 msgid "Your account is not active or has been suspended"
 msgstr "Акаунтът ви не е активен или е спрян"
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "Your catalog is ready to grow"
+msgstr ""
 
 #: src/pages/verify-email.tsx
 msgid "Your email address has been confirmed. You're all set."

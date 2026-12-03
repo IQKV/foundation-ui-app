@@ -1,0 +1,113 @@
+.intelligenceCard {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--mantine-primary-color-light) 28%, var(--mantine-color-body)),
+    var(--mantine-color-body) 56%
+  );
+}
+
+.venueRow {
+  display: flex;
+  width: 100%;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-md);
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+  border-bottom: 1px solid var(--mantine-color-default-border);
+  color: var(--mantine-color-text);
+  text-align: left;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.venueRow:last-child {
+  border-bottom: 0;
+}
+
+.venueRow:hover {
+  background: color-mix(in srgb, var(--mantine-primary-color-light) 34%, var(--mantine-color-body));
+}
+
+.venueRow:focus-within {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: -2px;
+}
+
+.venueResult {
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: var(--mantine-radius-md);
+  background: color-mix(in srgb, var(--mantine-color-body) 86%, var(--mantine-primary-color-light));
+}
+
+.venueDate {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.venueInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.venueNameLink {
+  display: block;
+  overflow: hidden;
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.venueNameLink:hover {
+  color: var(--mantine-primary-color-filled);
+}
+
+.iconLink {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--mantine-radius-sm);
+  color: var(--mantine-color-dimmed);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.iconLink:hover {
+  background: color-mix(in srgb, var(--mantine-primary-color-light) 34%, var(--mantine-color-body));
+  color: var(--mantine-color-text);
+}
+
+.iconLink:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}
+
+.venueActions,
+.resultActions {
+  flex: 0 0 auto;
+}
+
+.skeletonText {
+  flex: 1;
+}
+
+@media (max-width: 36em) {
+  .venueRow {
+    padding-inline: var(--mantine-spacing-sm);
+  }
+
+  .venueDate {
+    display: none;
+  }
+
+  .venueResult {
+    padding-inline: var(--mantine-spacing-xs);
+  }
+}
