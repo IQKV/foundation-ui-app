@@ -17,7 +17,7 @@ export default {
       label: "AI Chat",
       to: "/addons/platform-ai-chat",
       icon: ({ size }) => <IconMessageChatbot size={size} />,
-      section: "workspace",
+      section: "misc",
       order: 80,
     });
   },

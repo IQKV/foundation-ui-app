@@ -7,7 +7,7 @@ class NavigationExtensionPointImpl implements NavigationExtensionPoint {
     this.items.push(item);
   }
 
-  getNavItems(section: "workspace" | "account"): NavItemExtension[] {
+  getNavItems(section: "workspace" | "account" | "misc"): NavItemExtension[] {
     return this.items
       .filter((item) => !item.section || item.section === section)
       .sort((a, b) => (a.order || 100) - (b.order || 100));

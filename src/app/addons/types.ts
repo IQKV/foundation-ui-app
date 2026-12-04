@@ -27,14 +27,14 @@ export interface NavItemExtension {
   to: string;
   icon: ComponentType<{ size?: number }>;
   order?: number;
-  section?: "workspace" | "account";
+  section?: "workspace" | "account" | "misc";
   roles?: string[];
   feature?: string;
 }
 
 export interface NavigationExtensionPoint {
   registerNavItem(item: NavItemExtension): void;
-  getNavItems(section: "workspace" | "account"): NavItemExtension[];
+  getNavItems(section: "workspace" | "account" | "misc"): NavItemExtension[];
 }
 
 // Widget Extension Point Types

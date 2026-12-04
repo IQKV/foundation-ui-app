@@ -1508,6 +1508,10 @@ msgstr "Мета описание за търсачки"
 msgid "Microsoft"
 msgstr "Microsoft"
 
+#: src/shared/ui/app-layout/nav-config.tsx
+msgid "Misc"
+msgstr ""
+
 #: src/features/manage-billing/ui/plan-list.tsx
 #: src/widgets/dashboard-signup-chart/ui/dashboard-signup-chart.tsx
 msgid "Monthly"

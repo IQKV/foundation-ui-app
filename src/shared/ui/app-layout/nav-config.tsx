@@ -5,9 +5,10 @@
  * Consumed by both the sidebar variant (AppNav) and the top-nav variant
  * (AppTopNavBar / AppSubNavBar) so adding a route only needs one edit here.
  *
- * Navigation is split into two sections:
- *   - "workspace"       — main app items, visibility gated by session flags
- *   - "accountSettings" — personal settings sub-items
+ * Navigation is split into three sections:
+ *   - "workspace" — main app items, visibility gated by session flags
+ *   - "account"   — settings and operations sub-items
+ *   - "misc"      — addon-contributed links, rendered only when any are present
  *
  * The `id` field is a stable machine key used for active-section detection
  * and data-testid generation.
@@ -59,7 +60,7 @@ export interface NavSessionFlags {
  * stays free of React hooks and side-effects — callers own the hook calls.
  *
  * @param flags       Session-derived feature flags that gate conditional items
- * @param addonItems  Extra NavItems appended to the Workspace section
+ * @param addonItems  Addon-contributed NavItems, rendered in the Misc section
  */
 export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] = []): NavSection[] {
   const { isMultiTenantMode, isPersonalWorkspace, isTenantOwner, canManagePages } = flags;
@@ -67,7 +68,6 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
   const workspaceItems: NavItem[] = [
     { label: <Trans>Dashboard</Trans>, icon: IconDashboard, to: "/" },
     { label: <Trans>Billing</Trans>, icon: IconCreditCard, to: "/billing" },
-    ...addonItems,
   ];
 
   const accountItems: NavItem[] = [
@@ -86,11 +86,11 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
       : []),
   ];
 
-  return [
+  const sections: NavSection[] = [
     {
       id: "workspace",
       label: <Trans>Workspace</Trans>,
-      prefixes: ["/", "/venues", "/billing", "/addons"],
+      prefixes: ["/", "/venues", "/billing"],
       items: workspaceItems,
     },
     {
@@ -100,6 +100,18 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
       items: accountItems,
     },
   ];
+
+  // Addon links (e.g. AI Chat) render as their own section, only when present.
+  if (addonItems.length > 0) {
+    sections.push({
+      id: "misc",
+      label: <Trans>Misc</Trans>,
+      prefixes: ["/addons"],
+      items: addonItems,
+    });
+  }
+
+  return sections;
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────

@@ -38,7 +38,7 @@ export function AppNav() {
   const authorities = payload?.authorities ?? [];
   const canManagePages = authorities.includes("TENANT_OWNER") || authorities.includes("ADMIN");
 
-  const addonItems = navigationExtension.getNavItems("workspace");
+  const addonItems = navigationExtension.getNavItems("misc");
 
   const sections = buildNavSections(
     {
