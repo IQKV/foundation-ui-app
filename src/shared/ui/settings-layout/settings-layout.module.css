@@ -2,19 +2,18 @@
  * Settings sub-layout
  *
  * Full-height two-column layout inside AppLayout's content area:
- *   left  ΓÇö 240 px nav panel (surface bg, sticky)
- *   right ΓÇö flex content column (shell bg)
+ *   left  - 240 px nav panel (surface bg, sticky)
+ *   right - flex content column (shell bg)
  *
- * The heading lives inside the nav column so it aligns with the nav items,
- * matching the reference design where title + nav form one visual unit.
+ * The heading lives inside the nav column so it aligns with the nav items.
  */
 
-/* ΓöÇΓöÇ Root ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* Root */
 
 .root {
   display: grid;
   grid-template-columns: 240px 1fr;
-  min-height: calc(100vh - 52px); /* full height below the app header */
+  min-height: calc(100vh - 52px);
 }
 
 @media (width <= 767px) {
@@ -23,7 +22,7 @@
   }
 }
 
-/* ΓöÇΓöÇ Left nav panel ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* Left nav panel */
 
 .nav {
   background: var(--app-surface-bg);
@@ -33,7 +32,6 @@
   max-height: calc(100vh - 52px);
   overflow-y: auto;
   overflow-x: hidden;
-  /* hide scrollbar ΓÇö nav is short enough to not need one in practice */
   scrollbar-width: none;
 }
 
@@ -50,31 +48,31 @@
   }
 }
 
-/* ΓöÇΓöÇ Heading (inside the nav column) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* Heading */
 
 .heading {
   padding: 28px 20px 16px;
 }
 
-/* ΓöÇΓöÇ Section label ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* Section label */
 
 .sectionLabel {
-  color: var(--mantine-color-dimmed);
-  font-size: 0.675rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
+  color: light-dark(rgb(30 36 51 / 38%), rgb(255 255 255 / 30%));
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   user-select: none;
-  padding: 16px 20px 4px;
+  padding: 16px 20px 2px;
 }
 
-/* ΓöÇΓöÇ Nav item ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* Nav item - full-width bar, rounded on the right only */
 
 .navItemRoot {
   position: relative;
-  border-radius: 0;
-  margin: 0;
-  padding-block: 8px;
+  border-radius: 0 var(--mantine-radius-sm) var(--mantine-radius-sm) 0;
+  margin: 1px 10px 1px 0;
+  padding-block: 9px;
   padding-inline: 20px;
   background: transparent;
 }
@@ -84,8 +82,9 @@
 }
 
 /* Active: left accent bar + tinted background */
+
 .navItemRoot.navItemRootActive[data-active] {
-  background: light-dark(rgb(99 102 241 / 8%), rgb(99 102 241 / 18%));
+  background: light-dark(rgb(99 102 241 / 9%), rgb(99 102 241 / 20%));
 }
 
 .navItemRoot.navItemRootActive[data-active]::before {
@@ -100,10 +99,10 @@
 }
 
 .navItemRoot.navItemRootActive[data-active]:hover {
-  background: light-dark(rgb(99 102 241 / 8%), rgb(99 102 241 / 18%));
+  background: light-dark(rgb(99 102 241 / 9%), rgb(99 102 241 / 20%));
 }
 
-/* ΓöÇΓöÇ Nav item label ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* Nav item label */
 
 .navItemLabel {
   font-size: var(--mantine-font-size-sm);
@@ -116,7 +115,7 @@
   color: light-dark(var(--mantine-color-violet-7), var(--mantine-color-violet-3));
 }
 
-/* ΓöÇΓöÇ Nav item icon ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* Nav item icon */
 
 .navItemSection {
   width: 20px;
@@ -128,7 +127,7 @@
   color: light-dark(var(--mantine-color-violet-6), var(--mantine-color-violet-4));
 }
 
-/* ΓöÇΓöÇ Right content column ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* Right content column */
 
 .content {
   min-width: 0;
