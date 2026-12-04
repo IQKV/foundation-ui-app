@@ -61,13 +61,13 @@
 /* Section label */
 
 .sectionLabel {
-  color: light-dark(rgb(30 36 51 / 35%), rgb(255 255 255 / 28%));
-  font-size: 0.6rem;
+  color: light-dark(rgb(30 36 51 / 28%), rgb(255 255 255 / 22%));
+  font-size: 0.57rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   user-select: none;
-  padding: 20px 16px 4px;
+  padding: 24px 16px 6px;
 }
 
 /*
