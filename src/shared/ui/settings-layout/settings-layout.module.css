@@ -52,44 +52,10 @@
   padding: 28px 16px 20px;
 }
 
-/*
- * Nav item
- *
- * Override Mantine's --nl-bg / --nl-hover CSS variables so active and hover
- * backgrounds use our tokens. border-left drives the indicator on every item.
- * padding-left 13px = 16px indent - 3px border width, keeps text aligned.
- */
-
-.navItemRoot {
-  --nl-bg: light-dark(rgb(99 102 241 / 9%), rgb(99 102 241 / 20%));
-  --nl-hover: light-dark(rgb(99 102 241 / 13%), rgb(99 102 241 / 26%));
-  --nl-color: inherit;
-
-  border-radius: 0 !important;
-  margin: 0;
-  padding-block: 10px !important;
-  padding-left: 13px !important;
-  padding-right: 16px !important;
-  background: transparent;
-  border-left: 3px solid light-dark(var(--app-card-border), rgb(255 255 255 / 10%));
-}
-
-.navItemRoot:hover:not([data-active]) {
-  background-color: light-dark(rgb(30 36 51 / 5%), rgb(255 255 255 / 6%)) !important;
-  border-left-color: light-dark(rgb(30 36 51 / 25%), rgb(255 255 255 / 28%));
-}
-
-.navItemRoot[data-active] {
-  border-left-color: light-dark(
-    var(--mantine-color-violet-6),
-    var(--mantine-color-violet-4)
-  ) !important;
-}
-
 /* Nav item label */
 
 .navItemLabel {
-  font-size: var(--mantine-font-size-sm) !important;
+  font-size: var(--mantine-font-size-sm);
   font-weight: 400;
   color: light-dark(rgb(30 36 51 / 65%), rgb(255 255 255 / 60%));
 }

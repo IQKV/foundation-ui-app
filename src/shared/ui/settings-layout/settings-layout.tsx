@@ -2,16 +2,7 @@
  * SettingsLayout
  *
  * Sub-layout for settings-related pages. Renders inside AppLayout's content
- * column ╬ô├ç├╢ it does NOT replace AppLayout, it replaces the page's own container.
- *
- * Structure:
- *
- *   ╬ô├╢├«╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢┬╝╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ë
- *   ╬ô├╢├⌐  Settings       ╬ô├╢├⌐                                   ╬ô├╢├⌐
- *   ╬ô├╢├⌐  heading        ╬ô├╢├⌐  {children}                       ╬ô├╢├⌐
- *   ╬ô├╢├⌐  ╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç  ╬ô├╢├⌐  (shell-bg content area)          ╬ô├╢├⌐
- *   ╬ô├╢├⌐  nav sections   ╬ô├╢├⌐                                   ╬ô├╢├⌐
- *   ╬ô├╢├╢╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢Γöñ╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├┐
+ * column — it does NOT replace AppLayout, it replaces the page's own container.
  *
  * Wrapping a new page in settings:
  *   1. Import SettingsLayout from "@/shared/ui"
@@ -36,7 +27,7 @@ interface SettingsLayoutProps {
   children: React.ReactNode;
 }
 
-// ╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç Nav item ╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç
+// ─── Nav item ─────────────────────────────────────────────────────────────────
 
 function SettingsNavItemRenderer({
   item,
@@ -56,8 +47,27 @@ function SettingsNavItemRenderer({
       component={Link}
       to={item.to}
       data-testid={settingsNavSlug(item)}
+      // Use `styles` (inline) for anything that fights Mantine's cascade,
+      // and `classNames` only for label/icon slots that Mantine doesn't override.
+      styles={{
+        root: {
+          borderRadius: 0,
+          margin: 0,
+          paddingBlock: 10,
+          paddingLeft: 13,  // 16px indent − 3px border
+          paddingRight: 16,
+          borderLeft: isActive
+            ? "3px solid var(--mantine-color-violet-6)"
+            : "3px solid light-dark(rgb(30 36 51 / 18%), rgb(255 255 255 / 18%))",
+          background: isActive
+            ? "light-dark(rgb(99 102 241 / 9%), rgb(99 102 241 / 20%))"
+            : "transparent",
+          // Override Mantine hover vars so its own :hover rule applies our color
+          "--nl-hover": "light-dark(rgb(30 36 51 / 6%), rgb(255 255 255 / 7%))",
+          "--nl-bg": "light-dark(rgb(99 102 241 / 9%), rgb(99 102 241 / 20%))",
+        } as React.CSSProperties,
+      }}
       classNames={{
-        root: classes.navItemRoot,
         label: `${classes.navItemLabel} ${isActive ? classes.navItemLabelActive : ""}`,
         section: `${classes.navItemSection} ${isActive ? classes.navItemSectionActive : ""}`,
       }}
@@ -65,7 +75,7 @@ function SettingsNavItemRenderer({
   );
 }
 
-// ╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç Layout ╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç
+// ─── Layout ───────────────────────────────────────────────────────────────────
 
 export function SettingsLayout({ children }: SettingsLayoutProps) {
   const routerState = useRouterState();
@@ -76,7 +86,7 @@ export function SettingsLayout({ children }: SettingsLayoutProps) {
 
   return (
     <div className={classes.root}>
-      {/* Left nav ╬ô├ç├╢ heading + sections */}
+      {/* Left nav — heading + sections */}
       <Box component="nav" aria-label="Settings navigation" className={classes.nav}>
         <Box className={classes.heading}>
           <Title order={1} size="h2" fw={700}>
