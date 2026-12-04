@@ -71,12 +71,12 @@
   padding-left: 13px !important;
   padding-right: 16px !important;
   background: transparent;
-  border-left: 3px solid light-dark(rgb(30 36 51 / 18%), rgb(255 255 255 / 18%));
+  border-left: 3px solid light-dark(var(--app-card-border), rgb(255 255 255 / 10%));
 }
 
 .navItemRoot:hover:not([data-active]) {
   background-color: light-dark(rgb(30 36 51 / 5%), rgb(255 255 255 / 6%)) !important;
-  border-left-color: light-dark(rgb(30 36 51 / 35%), rgb(255 255 255 / 35%));
+  border-left-color: light-dark(rgb(30 36 51 / 25%), rgb(255 255 255 / 28%));
 }
 
 .navItemRoot[data-active] {
