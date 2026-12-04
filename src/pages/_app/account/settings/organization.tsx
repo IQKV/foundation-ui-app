@@ -1,7 +1,6 @@
 import { createElement, useMemo, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
-  Container,
   Group,
   TextInput,
   Paper,
@@ -34,7 +33,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
 import { iamApi, authApi, type UserMembership } from "@/shared/api";
 import { setTokens } from "@/processes/session";
-import { PageHeader } from "@/shared/ui";
+import { SettingsLayout } from "@/shared/ui";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import { guardMultiTenantRoute } from "@/app/config";
 import classes from "./organization.module.css";
@@ -106,16 +105,15 @@ function OrganizationsPage() {
   }, [orgMemberships, search]);
 
   return (
-    <Container size="xl" py={0} data-testid={TestSelectors.ORGANIZATION_SETTINGS_PAGE}>
+    <SettingsLayout>
       <PageTitle segments={[t`Organizations`]} />
-      <PageHeader
-        title={<Trans>Organizations</Trans>}
-        breadcrumbs={[
-          { label: <Trans>Home</Trans>, to: "/" },
-          { label: <Trans>Account Settings</Trans> },
-          { label: <Trans>Organizations</Trans> },
-        ]}
-      />
+      <Group justify="space-between" align="flex-end" mb="lg" data-testid={TestSelectors.ORGANIZATION_SETTINGS_PAGE}>
+        <Box>
+          <Title order={2} size="h3" fw={700}>
+            <Trans>Organizations</Trans>
+          </Title>
+        </Box>
+      </Group>
 
       {/* Empty state: user only has a personal workspace — prompt to create an org */}
       {hasOnlyPersonalWorkspace ? (
@@ -316,6 +314,6 @@ function OrganizationsPage() {
           )}
         </Paper>
       )}
-    </Container>
+    </SettingsLayout>
   );
 }

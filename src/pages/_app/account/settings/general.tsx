@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  Container,
   Stack,
   Paper,
   Text,
@@ -25,7 +24,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
 import { iamApi, localesApi } from "@/shared/api";
-import { PageHeader } from "@/shared/ui";
+import { SettingsLayout } from "@/shared/ui";
 import { useEditProfile, type EditProfileFormValues } from "@/features/edit-profile";
 import { AvatarUpload } from "@/features/avatar";
 import { useSession } from "@/processes/session";
@@ -121,8 +120,7 @@ function GeneralSettingsPage() {
 
   if (isError) {
     return (
-      <Container size="md">
-        <PageHeader title={t`General Settings`} />
+      <SettingsLayout>
         <Alert
           icon={<IconAlertCircle size={16} />}
           title={t`Failed to load profile`}
@@ -140,7 +138,7 @@ function GeneralSettingsPage() {
             <Trans>Retry</Trans>
           </Text>
         </Alert>
-      </Container>
+      </SettingsLayout>
     );
   }
 
@@ -149,11 +147,11 @@ function GeneralSettingsPage() {
   const orgsLoading = isMultiTenantMode ? membershipsLoading : profileLoading;
 
   return (
-    <Container size="md" data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_PAGE}>
+    <SettingsLayout>
       <PageTitle segments={[t`General Settings`]} />
-      <Group justify="space-between" align="flex-end" className={classes.pageHeader}>
+      <Group justify="space-between" align="flex-end" className={classes.pageHeader} data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_PAGE}>
         <Box>
-          <Title order={1} size="h2" fw={700}>
+          <Title order={2} size="h3" fw={700}>
             <Trans>My profile</Trans>
           </Title>
           <Text c="dimmed" mt={4}>
@@ -310,6 +308,6 @@ function GeneralSettingsPage() {
           </Paper>
         )}
       </Stack>
-    </Container>
+    </SettingsLayout>
   );
 }

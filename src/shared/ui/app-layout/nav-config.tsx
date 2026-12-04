@@ -80,10 +80,6 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     ...(isMultiTenantMode && isPersonalWorkspace
       ? [{ label: <Trans>Team</Trans>, icon: IconUsers, to: "/team" }]
       : []),
-    // Staff: org members — visible only when multi-tenant AND tenant owner, not personal workspace
-    ...(isMultiTenantMode && isTenantOwner && !isPersonalWorkspace
-      ? [{ label: <Trans>Staff</Trans>, icon: IconUsers, to: "/members" }]
-      : []),
   ];
 
   const sections: NavSection[] = [

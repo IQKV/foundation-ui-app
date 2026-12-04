@@ -1,4 +1,6 @@
 export { AppLayout, AppLayoutTopNav } from "./app-layout";
+export { SettingsLayout } from "./settings-layout";
+export type { SettingsNavItem, SettingsNavSection, SettingsNavFlags } from "./settings-layout";
 export { AuthLayout, authGradientTextClass } from "./auth-layout";
 export type { AuthLayoutProps } from "./auth-layout";
 export { AuthGuard } from "./auth-guard";

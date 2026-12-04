@@ -1,0 +1,118 @@
+/*
+ * Settings sub-layout
+ *
+ * Two-column grid inside the existing AppLayout content area:
+ *   left  — fixed-width nav panel (220 px)
+ *   right — flex content column (min-width 0, scrollable)
+ *
+ * On narrow viewports (< 768 px) the nav collapses above the content.
+ */
+
+/* ── Page-level header (title + subtitle) ───────────────────────────────── */
+
+.heading {
+  padding: var(--mantine-spacing-lg) var(--mantine-spacing-md) var(--mantine-spacing-md);
+  border-bottom: 1px solid var(--app-card-border);
+}
+
+/* ── Two-column body ─────────────────────────────────────────────────────── */
+
+.body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: start;
+  min-height: calc(100vh - 52px);
+}
+
+@media (width <= 767px) {
+  .body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Left nav panel ──────────────────────────────────────────────────────── */
+
+.nav {
+  position: sticky;
+  top: 52px; /* below the app header bar */
+  max-height: calc(100vh - 52px);
+  overflow-y: auto;
+  border-right: 1px solid var(--app-card-border);
+  padding-block: var(--mantine-spacing-xs);
+}
+
+@media (width <= 767px) {
+  .nav {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--app-card-border);
+    padding-block: var(--mantine-spacing-xs);
+  }
+}
+
+/* ── Section label inside the nav ───────────────────────────────────────── */
+
+.sectionLabel {
+  color: var(--mantine-color-dimmed);
+  font-size: 0.675rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  user-select: none;
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm) 2px;
+}
+
+/* ── Right content column ────────────────────────────────────────────────── */
+
+.content {
+  min-width: 0;
+  padding: var(--mantine-spacing-lg) var(--mantine-spacing-md);
+}
+
+/* ── Nav item styles (light surface — settings panel is not the dark sidebar) */
+
+.navItemRoot {
+  border-radius: var(--mantine-radius-xs);
+  margin-inline: 6px;
+  padding-block: 7px;
+  padding-inline: 10px;
+  background: transparent;
+}
+
+.navItemRoot:hover:not([data-active]) {
+  background-color: light-dark(rgb(30 36 51 / 6%), rgb(255 255 255 / 7%));
+}
+
+.navItemRoot.navItemRootActive[data-active] {
+  background: light-dark(rgb(59 78 240 / 10%), rgb(59 78 240 / 70%));
+}
+
+.navItemRoot.navItemRootActive[data-active]:hover {
+  background: light-dark(rgb(59 78 240 / 10%), rgb(59 78 240 / 70%));
+}
+
+.navItemLabel {
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 400;
+  color: light-dark(rgb(30 36 51 / 70%), rgb(255 255 255 / 65%));
+}
+
+.navItemLabel:hover {
+  color: light-dark(#1e2433, #fff);
+}
+
+.navItemLabelActive {
+  font-weight: 600;
+  color: light-dark(#1e2433, #fff);
+}
+
+.navItemSection {
+  width: 20px;
+  margin-right: 8px;
+  color: light-dark(rgb(30 36 51 / 50%), rgb(255 255 255 / 45%));
+}
+
+.navItemSectionActive {
+  color: light-dark(#1e2433, #fff);
+}

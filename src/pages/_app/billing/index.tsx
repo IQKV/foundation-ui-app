@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  Container,
   Stack,
   Text,
   Paper,
@@ -14,7 +13,7 @@ import { IconCreditCard, IconInfoCircle, IconPackage } from "@tabler/icons-react
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
-import { PageHeader } from "@/shared/ui";
+import { SettingsLayout } from "@/shared/ui";
 import { useSession } from "@/processes/session";
 import { paymentGatewayType } from "@/app/config";
 import {
@@ -71,11 +70,10 @@ function BillingPage() {
   };
 
   return (
-    <Container size="md" data-testid={TestSelectors.PAGE("billing")}>
+    <SettingsLayout>
       <PageTitle segments={[t`Billing`]} />
-      <PageHeader title={t`Billing`} />
 
-      <Stack gap="xl">
+      <Stack gap="xl" data-testid={TestSelectors.PAGE("billing")}>
         <CurrentSubscription tenantKey={tenantKey ?? undefined} personal={personal} />
 
         {canManageBilling && (
@@ -180,6 +178,6 @@ function BillingPage() {
           </>
         )}
       </Stack>
-    </Container>
+    </SettingsLayout>
   );
 }
