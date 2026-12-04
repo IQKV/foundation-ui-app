@@ -24,38 +24,38 @@ importers:
         specifier: 6.12.0
         version: 6.12.0(@babel/core@7.29.17)(react@19.3.1)
       '@mantine/carousel':
-        specifier: ^9.8.3
-        version: 9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(embla-carousel-react@8.6.0(react@19.3.1))(embla-carousel@8.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^9.9.0
+        version: 9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(embla-carousel-react@8.6.0(react@19.3.1))(embla-carousel@8.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/charts':
-        specifier: ^9.8.3
-        version: 9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(recharts@3.10.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1))
+        specifier: ^9.9.0
+        version: 9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(recharts@3.10.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1))
       '@mantine/core':
-        specifier: ^9.8.3
-        version: 9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^9.9.0
+        version: 9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/dates':
-        specifier: ^9.8.3
-        version: 9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(dayjs@1.11.23)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^9.9.0
+        version: 9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(dayjs@1.11.23)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/dropzone':
-        specifier: ^9.8.3
-        version: 9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^9.9.0
+        version: 9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/form':
-        specifier: ^9.8.3
-        version: 9.8.3(react@19.3.1)
+        specifier: ^9.9.0
+        version: 9.9.0(react@19.3.1)
       '@mantine/hooks':
-        specifier: ^9.8.3
-        version: 9.8.3(react@19.3.1)
+        specifier: ^9.9.0
+        version: 9.9.0(react@19.3.1)
       '@mantine/modals':
-        specifier: ^9.8.3
-        version: 9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^9.9.0
+        version: 9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/notifications':
-        specifier: ^9.8.3
-        version: 9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^9.9.0
+        version: 9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/nprogress':
-        specifier: ^9.8.3
-        version: 9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^9.9.0
+        version: 9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mantine/tiptap':
-        specifier: ^9.8.3
-        version: 9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(@tiptap/extension-link@3.35.1(@tiptap/core@3.35.1(@tiptap/pm@3.35.1))(@tiptap/pm@3.35.1))(@tiptap/react@3.35.1(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.1(@tiptap/pm@3.35.1))(@tiptap/pm@3.35.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^9.9.0
+        version: 9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(@tiptap/extension-link@3.35.1(@tiptap/core@3.35.1(@tiptap/pm@3.35.1))(@tiptap/pm@3.35.1))(@tiptap/react@3.35.1(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.1(@tiptap/pm@3.35.1))(@tiptap/pm@3.35.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@microsoft/fetch-event-source':
         specifier: ^2.0.1
         version: 2.0.1
@@ -160,7 +160,7 @@ importers:
         version: 5.13.0
       mantine-datatable:
         specifier: ^9.8.5
-        version: 9.8.5(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(clsx@2.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 9.8.5(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(clsx@2.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       miragejs:
         specifier: ^0.1.48
         version: 0.1.48
@@ -1228,94 +1228,94 @@ packages:
       rolldown:
         optional: true
 
-  '@mantine/carousel@9.8.3':
-    resolution: {integrity: sha512-crKLZPOx+mBDFbghNu46vxdnILA1vKZPJ0M85+o3z0Lq3XkiUgcjL4z89V0u5SomTIw5KSmFRuzPHc4pO6n/bw==}
+  '@mantine/carousel@9.9.0':
+    resolution: {integrity: sha512-dquhCODxpAS5jSIRTZWyNJXvgK1Ptxt+3zeG2qHKLlCz6iNif0vzZ4dzyNiZJTahvtRV3o6HS4i0esxB4kFFHg==}
     peerDependencies:
-      '@mantine/core': 9.8.3
-      '@mantine/hooks': 9.8.3
+      '@mantine/core': 9.9.0
+      '@mantine/hooks': 9.9.0
       embla-carousel: '>=8.0.0'
       embla-carousel-react: '>=8.0.0'
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@mantine/charts@9.8.3':
-    resolution: {integrity: sha512-t9xhrZyi6UWzNTLVmJPVrhj6B+ZTzO1ZgoOtoT/D+AKcxfOBfI/XEUXZ48XRA1q9LkNKwUpE1OLeaw939VvKsA==}
+  '@mantine/charts@9.9.0':
+    resolution: {integrity: sha512-mpJfOqKDl8JN8JG6AM9g0Wj5Xhihcq4Y4Gl0Bce5k1wkEiDZ1aIhbnxJOhIy81PnusZyqPbEVy+4UnlU8EcpAw==}
     peerDependencies:
-      '@mantine/core': 9.8.3
-      '@mantine/hooks': 9.8.3
+      '@mantine/core': 9.9.0
+      '@mantine/hooks': 9.9.0
       react: ^19.2.0
       react-dom: ^19.2.0
       recharts: '>=3.2.1'
 
-  '@mantine/core@9.8.3':
-    resolution: {integrity: sha512-Ec+PLOh7tk+CRAAgCpgy8Ut31keF4+IIVsZxd4DeP7xJ7PYmI7l+Ct757RkuM+lcmigT3Q0QHSc1Wwsfqz7rxA==}
+  '@mantine/core@9.9.0':
+    resolution: {integrity: sha512-QRuoRhZRNeR60hzvaIKSz09b6+Js0YpXqt8kWP0jkPqLpDTWjoV1BHjZ83Ve5MvuDu6xDarogp+tzO1UQWPjtw==}
     peerDependencies:
-      '@mantine/hooks': 9.8.3
+      '@mantine/hooks': 9.9.0
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@mantine/dates@9.8.3':
-    resolution: {integrity: sha512-i7xi8mhanAGnb0PZp0Ax2n9ce7f/EpiaOB+LBjA9+khjDTO9uRaPKwMMnlTnC4u80PdAC54O3CqvrwtOopg+Ow==}
+  '@mantine/dates@9.9.0':
+    resolution: {integrity: sha512-ycf5FY/J+f8KIhNFjFXIIQqeaYnFaAEnRuj/c1aE9QqA9QFdFH4NIb6qgqqxxNbTaBLU4TIK9ld25CF5owfgxw==}
     peerDependencies:
-      '@mantine/core': 9.8.3
-      '@mantine/hooks': 9.8.3
+      '@mantine/core': 9.9.0
+      '@mantine/hooks': 9.9.0
       dayjs: '>=1.0.0'
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@mantine/dropzone@9.8.3':
-    resolution: {integrity: sha512-UcCwY9s5WCnLiWC20n6CXPbhNAotN9zZ+Afyi0BzZyjM8hhbhUUBcOHLXIkxDsoCz+hYA4qFf3r52QkT/wrmXw==}
+  '@mantine/dropzone@9.9.0':
+    resolution: {integrity: sha512-l1AVpeRQsaB9rllHZ436f+iiogmYnpROAIFDJaIrK7lD6itp1fVK6C7nXXi1jXz+e5LqDaNLXMDqn7Raq5OS3g==}
     engines: {node: '>=22'}
     peerDependencies:
-      '@mantine/core': 9.8.3
-      '@mantine/hooks': 9.8.3
+      '@mantine/core': 9.9.0
+      '@mantine/hooks': 9.9.0
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@mantine/form@9.8.3':
-    resolution: {integrity: sha512-p6T0dKNiD82X2U3rllxYTC6SbRbsLyazWr2xgzVoTSLkKnYL07U+EiPulyK6r+SrkgWZ2WB9j/wBF9DCP3BrQQ==}
+  '@mantine/form@9.9.0':
+    resolution: {integrity: sha512-O5kTUjYLfqgDNrORwp8oQYP5jb5RQNOQLi6nC9tn+1ZqD2n4G9x80B9Z7W1/kcJqBajRF3KMyHIa3UHcwwmhug==}
     peerDependencies:
       react: ^19.2.0
 
-  '@mantine/hooks@9.8.3':
-    resolution: {integrity: sha512-TZR/muFZvFXBp7H0DKUfYTKitDuiCHdkafuOdO5foor9na6y80ENl426Ow2Dy/sMVwAmCUVWUmcr3gVBaLpUjQ==}
+  '@mantine/hooks@9.9.0':
+    resolution: {integrity: sha512-GQ5muAl/8SWRuh1muuV7r2Nb90m1BKs+41Q/7ggRZTu+/x5+YR/sJYb4EyfShZwCpcVtNENA0qTyRED/d2lG4w==}
     peerDependencies:
       react: ^19.2.0
 
-  '@mantine/modals@9.8.3':
-    resolution: {integrity: sha512-gSNFlkxIgRGtfkXi+cwDMY2LGhphX/zBiajB/obWUY/aNJhraftWoura/x+CkP6tYFUnTKEkqwP5oGJNZe7zyg==}
+  '@mantine/modals@9.9.0':
+    resolution: {integrity: sha512-HBF10p9YeqAgeR3OnLrxvdakCiD7o+BxK14hrEzmClSnqMX4H6x7oGvZmfL59xAwi3kw+TFtXupngk2xxmUimw==}
     peerDependencies:
-      '@mantine/core': 9.8.3
-      '@mantine/hooks': 9.8.3
-      react: ^19.2.0
-      react-dom: ^19.2.0
-
-  '@mantine/notifications@9.8.3':
-    resolution: {integrity: sha512-cabK6mieshOUke7d0PVLyRuMwaTRe3flGs9RtKxjK0uy/umZPHLUcmx/9eMOKz0B4QBJLMWlQGevNsi7vt74zg==}
-    peerDependencies:
-      '@mantine/core': 9.8.3
-      '@mantine/hooks': 9.8.3
+      '@mantine/core': 9.9.0
+      '@mantine/hooks': 9.9.0
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@mantine/nprogress@9.8.3':
-    resolution: {integrity: sha512-nawaPjWuVlJAdI+GcqjJfJIFa37Yuj/Z1h60qT6CsEp3R1/pWwrpXHduGyl/uWkulMKzLxkC5QQQFBr2wNGkGA==}
+  '@mantine/notifications@9.9.0':
+    resolution: {integrity: sha512-EthsOpylqz8wK5RthOONI76vzVMaWN/WY8hUqQ7ddTKY9v4oNuhfcMR2As//CqAV8gC5jYQWa7L99F2jyImnOQ==}
     peerDependencies:
-      '@mantine/core': 9.8.3
-      '@mantine/hooks': 9.8.3
+      '@mantine/core': 9.9.0
+      '@mantine/hooks': 9.9.0
       react: ^19.2.0
       react-dom: ^19.2.0
 
-  '@mantine/store@9.8.3':
-    resolution: {integrity: sha512-taADlYjOQ2B+dEWB2HxJMomAn+SIDJJN+w/D5evWhz3KynYw9Xi5ehzj1BUcLuiLjNYR1PxITiKxR7NUMfP5Gw==}
+  '@mantine/nprogress@9.9.0':
+    resolution: {integrity: sha512-F3Rvu+JSlAHf+SWEhoW/odJGTU/w1X1K4rEU85JJlTU1na3zetnqZPa4t43pIGmO+KwtUOY4bSW3SG+w2MN+BA==}
+    peerDependencies:
+      '@mantine/core': 9.9.0
+      '@mantine/hooks': 9.9.0
+      react: ^19.2.0
+      react-dom: ^19.2.0
+
+  '@mantine/store@9.9.0':
+    resolution: {integrity: sha512-6EWJK7GHNoRkIM7kffplJDIsLpu0gPpmv9KqnqUltCRmBHBXgdBsc3yHxWY8vkWoL71TdZdRtCYYEbBNSbD78w==}
     peerDependencies:
       react: ^19.2.0
 
-  '@mantine/tiptap@9.8.3':
-    resolution: {integrity: sha512-eSxV9RKDTAxmcRRzVwaMdeWBglUYT1FP5WPF+b97fXk536SOrM0UvcVuQTwirYBuqJaGmQR8gAA6u4UuxSDrBw==}
+  '@mantine/tiptap@9.9.0':
+    resolution: {integrity: sha512-Exqj4FGHgLh0R8DPVONqRt8OcXuHfchtuL9elPqOn1MYSftJoBTbSnfyfjKZTcTkg/S/2aAhekXHmmG4vYXGJw==}
     peerDependencies:
-      '@mantine/core': 9.8.3
-      '@mantine/hooks': 9.8.3
+      '@mantine/core': 9.9.0
+      '@mantine/hooks': 9.9.0
       '@tiptap/extension-link': '>=3.3.0'
       '@tiptap/react': '>=3.3.0'
       react: ^19.2.0
@@ -2462,16 +2462,16 @@ packages:
     resolution: {integrity: sha512-OMeFv8aRwk9Xtf3JhRmQrjtMxCj7qqfnsueASuL8xUgItoblIL9eCIyt4Zv0hk3LBp/s7NqviZgQhiAfDhJb/A==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
-  '@tanstack/solid-virtual@3.13.58':
-    resolution: {integrity: sha512-7VxvbFNkK1efxQig1ciVCViyfB+UnF5S8naFQEKgVCkfMyPvjNjy5yRALi6xCgQfS9OWRbg9gSrYAxQ4OYlblw==}
+  '@tanstack/solid-virtual@3.13.59':
+    resolution: {integrity: sha512-FzT0GQwoS5bKeG/OchN5dlauuJjjzfYRASNfTyyTCQ2necVeTak//KNWoISqfvPUzZAuWcGj6B+eNTqzbzZ02w==}
     peerDependencies:
       solid-js: ^1.3.0
 
   '@tanstack/store@0.11.3':
     resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
 
-  '@tanstack/virtual-core@3.19.16':
-    resolution: {integrity: sha512-bdHBFIYGLvR/yb7slnoR+PdbgxBnLG2emsjxpOrXBbY9scz6hNyCYJqA2oXEF/xOYcy8iyxO413qMgBbwkBjmQ==}
+  '@tanstack/virtual-core@3.19.17':
+    resolution: {integrity: sha512-oPqgWxdEaEVPdksi76yQ0IuLWA/mPv/ThES3pbTVicrnHOhDAYJMWOrigfPwgTZO0LrebMM/TEW8/VqZWpNCrw==}
 
   '@tanstack/virtual-file-routes@1.162.0':
     resolution: {integrity: sha512-uhOeFyxLcU41HzvrxsGpiWdcMbScY1EDgbZ5K7DVRMYInbLYWAC0EA/kx9wXAoSM8q82bUG2hRl8+EAjE6XAbA==}
@@ -3136,8 +3136,8 @@ packages:
   base64-js@1.5.1:
     resolution: {integrity: sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==}
 
-  baseline-browser-mapping@2.11.41:
-    resolution: {integrity: sha512-yjL/sZCpbpL0ocwmrUe1YFUelyMcifcByF4UYCBDyubFXQRs3lUjo9VoPKdjoFFhmzLAAGNJb1GBBCQJ6B4eyg==}
+  baseline-browser-mapping@2.11.42:
+    resolution: {integrity: sha512-zZavzWoNo65+3gcv5AQetEgQ86Rbsge3QPe3wjQFjl1D4/mYzqreOR6DkE0SMMBqYr95w0mLi+69+V0SSeOStQ==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -3260,8 +3260,8 @@ packages:
     resolution: {integrity: sha512-Gmy6FhYlCY7uOElZUSbxo2UCDH8owEk996gkbrpsgGtrJLM3J7jGxl9Ic7Qwwj4ivOE5AWZWRMecDdF7hqGjFA==}
     engines: {node: '>=10'}
 
-  caniuse-lite@1.0.30001829:
-    resolution: {integrity: sha512-FeVvlaVr3r+cdHIYXyZhtVkqroSYjYaoNxItxQNjusurUE+IqODawDsbzk02HJgi2RdKiaGGFm+EKbXku+yITg==}
+  caniuse-lite@1.0.30001830:
+    resolution: {integrity: sha512-0TFl6VuW52V0JxUPXnqjNNxZ9I8bAH9to34KYZZBUWe/5yD+YBWda/mBXxlwnLLHm5LSoGyyo2KeuNheSJXywA==}
 
   ccount@2.0.1:
     resolution: {integrity: sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==}
@@ -3796,8 +3796,8 @@ packages:
   dom-helpers@5.2.1:
     resolution: {integrity: sha512-nRCa7CK3VTrM2NmGkIy4cbK7IZlgBE/PYMn55rrXefr5xXDP0LdtfPnblFDoVdcAfslJ7or6iqAUnx0CCGIWQA==}
 
-  dom-serializer@3.1.2:
-    resolution: {integrity: sha512-T/5a3rNRUBPdJXI1uMA852Hwft5p+qSoy2WktR7DrcE3T8OoRLa+EhPnnhLtQ23g8/82N8fTK0HdcdlTN7omZQ==}
+  dom-serializer@3.2.0:
+    resolution: {integrity: sha512-qSwy2wBIDAEcElArdIvo2TIarfWJuyKrtmNFPQ43l3ADeEdvXxTcmjFKb+Xw+1ryolATMQLCsecVnypTnFeHKg==}
     engines: {node: '>=20.19.0'}
 
   domelementtype@3.0.0:
@@ -3808,8 +3808,8 @@ packages:
     resolution: {integrity: sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==}
     engines: {node: '>=20.19.0'}
 
-  domutils@4.0.2:
-    resolution: {integrity: sha512-qI4JLRKnSzqFqr7hAlS5xQDusBCjKSEG4t4+7aNrIQMHBcsC2TGEhuyABJdYkgSewL57PNLYEiibY2iPKhKpaA==}
+  domutils@4.1.1:
+    resolution: {integrity: sha512-+2wnY7KtKRbd/sHzKsrNHK7OZrmykkVrZMbXpBFEA+KDDxcAzVBAh9vEDkcQJFo6NRXONFM9OCqgd1vu8KHnYg==}
     engines: {node: '>=20.19.0'}
 
   dot-prop@5.3.0:
@@ -3855,8 +3855,8 @@ packages:
     engines: {node: '>=0.12.18'}
     hasBin: true
 
-  electron-to-chromium@1.5.498:
-    resolution: {integrity: sha512-P02U3wj5rBL6EuG122W02qXCQnsH4D7ZslICjT5mfXoWP9RuFd4Ys/1+h/qH5vOZqUSV24SsiAQIq3BshcYLBw==}
+  electron-to-chromium@1.5.501:
+    resolution: {integrity: sha512-UVcdnFm1UW3UZBBL/Nsi7mLqdxGqUbzW0rO0WsdEqwJr4vnFWrs93MBig2neS0TnQ5MUCwg3y91FhM/+oZE4hg==}
 
   embla-carousel-react@8.6.0:
     resolution: {integrity: sha512-0/PjqU7geVmo6F734pmPqpyHqiM99olvyecY7zdweCw+6tKEXnrE90pBiBbMMU8s5tICemzpQ3hi5EpxzGW+JA==}
@@ -4129,8 +4129,8 @@ packages:
   flat-cache@6.1.23:
     resolution: {integrity: sha512-f++BY9pTk+983xK1FLzlLpmM0i0z+jHmx3QESGkURMXujQZz1k5wzwX6hjnQ8goaD0B+sYnDK1yZ6MTyZfUaqA==}
 
-  flatted@3.5.1:
-    resolution: {integrity: sha512-qzp88St5qssOkS6hnWEvsFqE6SGoQtamMc6ghNo2s2idGn3rvHl/mdmLKQr5egZeVcqHfVCXtPoY+DP0flzPTg==}
+  flatted@3.6.0:
+    resolution: {integrity: sha512-1Szo+c/GCm/cKBovrfT0Wpqw7fiqZg/xzlZtLtvWlYyvT4zUGZTS8Qo3sXPQ0nWqMg3N4nEFL2Ukzrjnsopwbg==}
 
   follow-redirects@1.16.3:
     resolution: {integrity: sha512-toOSoqN6d51Wjf1aOFJYcoVv1aND9rj/CwjLU0Vz40oDuSpWDayCeKe4JpL5NL0WdFvoOOCI3BRo69HahjbR1A==}
@@ -4247,8 +4247,8 @@ packages:
   git-hooks-list@4.2.1:
     resolution: {integrity: sha512-WNvqJjOxxs/8ZP9+DWdwWJ7cDsd60NHf39XnD82pDVrKO5q7xfPqpkK6hwEAmBa/ZSEE4IOoR75EzbbIuwGlMw==}
 
-  git-up@8.1.1:
-    resolution: {integrity: sha512-FDenSF3fVqBYSaJoYy1KSc2wosx0gCvKP+c+PRBht7cAaiCeQlBtfBDX9vgnNOHmdePlSFITVcn4pFfcgNvx3g==}
+  git-up@8.1.2:
+    resolution: {integrity: sha512-yx6ljzC+A6T+thY2Q7JEMCj+gAn3e8do1qlF4dbufLdUzCsjb/18rVLQ4dxD2Mjus+nnOX3/TAMOqfafo8rwYg==}
 
   git-url-parse@16.1.0:
     resolution: {integrity: sha512-cPLz4HuK86wClEW7iDdeAKcCVlWXmrLpb2L+G9goW0Z1dtpNS6BXXSOckUTlJT/LDQViE1QZKstNORzHsLnobw==}
@@ -4949,8 +4949,8 @@ packages:
   mdast-util-to-hast@13.2.2:
     resolution: {integrity: sha512-l2pnmOuqs+SGLVpTVXnRLQu5v1AzvDe181404fbXzzqObVxrAnnVxapAP27pUwzLBL/ABIkgUhGlPVU7QSvIFg==}
 
-  mdast-util-to-markdown@2.2.5:
-    resolution: {integrity: sha512-mxOMQQ8NgisvTarkSUqZwi6GmzNo490V932DpEK/0+OETIeVJBzq4QuMt45fqqcsF5EYMlJENjSSAZxh89VJsg==}
+  mdast-util-to-markdown@2.2.6:
+    resolution: {integrity: sha512-GDbyC4afP2aT/HEji0xCZw2EC3rx38tYMXPPM9nMPEVd9VF1876GjqxxIgne6IwrmywDRbMv4p1+uBNrmmAROA==}
 
   mdast-util-to-string@4.0.0:
     resolution: {integrity: sha512-0H44vDimn51F0YwvxSJSm0eCDOJTRlmN0R1yBh4HLj9wiV1Dn0QoXGbvFAWj2hSItVTlCmBF1hqKlIyUBVFLPg==}
@@ -5589,8 +5589,8 @@ packages:
   prosemirror-gapcursor@1.4.1:
     resolution: {integrity: sha512-pMdYaEnjNMSwl11yjEGtgTmLkR08m/Vl+Jj443167p9eB3HVQKhYCc4gmHVDsLPODfZfjr/MmirsdyZziXbQKw==}
 
-  prosemirror-history@1.5.2:
-    resolution: {integrity: sha512-/VCI9OUPT69PzzoKmLJ6xLTkMCXmpt/M6/tOlctR5DjSAinniYgjkw6Ao/Obmq/f5mG5csTQi6a9AWhwFVLSNA==}
+  prosemirror-history@1.5.3:
+    resolution: {integrity: sha512-eVxyydMxDLDud1kfuLjv6TgNeu0gsjoSSZC88gRlZezUblmfhOjPPBI2Xe26619EwlO/0vdeeyio7DQTXj8GrA==}
 
   prosemirror-inputrules@1.7.0:
     resolution: {integrity: sha512-8osbijqTD9BtFWbtWbrJ47zvwwiC4/+Y993VzCKRYjPw3jK+CixvRlFu7UgT6mExqPnu12WOh+IF9l6921vqhA==}
@@ -5610,11 +5610,11 @@ packages:
   prosemirror-tables@1.8.5:
     resolution: {integrity: sha512-V/0cDCsHKHe/tfWkeCmthNUcEp1IVO3p6vwN8XtwE9PZQLAZJigbw3QoraAdfJPir4NKJtNvOB8oYGKRl+t0Dw==}
 
-  prosemirror-transform@1.12.7:
-    resolution: {integrity: sha512-/e87cbxcM5WJOJrL1IrM9gJqO3EK8LdQoPvs+r4ss1lRO5t5QeqkU0SlmDvcitCSDUbm8s/MxbBB6ds4pY6Xlg==}
+  prosemirror-transform@1.12.8:
+    resolution: {integrity: sha512-OmqKxAqqZzJlkTqxV3VSd/6puAHDEpM3brVPGWDj5O4Ji+VTA+zFIN93nVfyzCY9aRppUj/ZI74pZqzSHa2XEg==}
 
-  prosemirror-view@1.44.0:
-    resolution: {integrity: sha512-Ga7889C0DYI1AI0zzgXBNVElPRLh6B2+K87XLjza90Bm/02XyEGXUr0gnla+Oefv7krvo3VIUDwM+YHKU9xGxg==}
+  prosemirror-view@1.44.1:
+    resolution: {integrity: sha512-Nbt8y1j4RI1PR/iuarAWTQ9ja/jgy9QaxEUdRdAcitfMxV8I/f15/0IO4b2jwbSN/p10tiaNfvmSjHVn641s3A==}
 
   protocols@2.0.2:
     resolution: {integrity: sha512-hHVTzba3wboROl0/aWRRG9dMytgH6ow//STBZh43l/wQgmMhYhOFi0EHWAPtoCz9IAUymsyP0TSBHkhgMEGNnQ==}
@@ -5663,8 +5663,8 @@ packages:
     peerDependencies:
       react: ^19.3.1
 
-  react-dropzone@20.1.4:
-    resolution: {integrity: sha512-LyjT9iQySNkJGC6yL+XTlmfTRxHhPx0eSoTh+WlR0Ge+W35rLcRH/oH7w5bzijfPHeCFcLnO9G7i+hX+LINAAA==}
+  react-dropzone@20.2.1:
+    resolution: {integrity: sha512-8ldzI42a+iz6jlC5t0HoOO5ce65dU8ZGo8ZpesL2E57JByC8LBUieMrkGj97YYfgMaYKwkhpkfYxKOCKAekywA==}
     engines: {node: '>= 22'}
     peerDependencies:
       '@types/react': '*'
@@ -7749,28 +7749,28 @@ snapshots:
       - esbuild
       - supports-color
 
-  '@mantine/carousel@9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(embla-carousel-react@8.6.0(react@19.3.1))(embla-carousel@8.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/carousel@9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(embla-carousel-react@8.6.0(react@19.3.1))(embla-carousel@8.6.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@mantine/core': 9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 9.8.3(react@19.3.1)
+      '@mantine/core': 9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 9.9.0(react@19.3.1)
       embla-carousel: 8.6.0
       embla-carousel-react: 8.6.0(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@mantine/charts@9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(recharts@3.10.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1))':
+  '@mantine/charts@9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(recharts@3.10.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1))':
     dependencies:
-      '@mantine/core': 9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 9.8.3(react@19.3.1)
+      '@mantine/core': 9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 9.9.0(react@19.3.1)
       es-toolkit: 1.53.2
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       recharts: 3.10.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react-is@18.3.1)(react@19.3.1)(redux@5.0.1)
 
-  '@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@floating-ui/react': 0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 9.8.3(react@19.3.1)
+      '@mantine/hooks': 9.9.0(react@19.3.1)
       clsx: 2.1.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -7780,68 +7780,68 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@mantine/dates@9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(dayjs@1.11.23)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/dates@9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(dayjs@1.11.23)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@mantine/core': 9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 9.8.3(react@19.3.1)
+      '@mantine/core': 9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 9.9.0(react@19.3.1)
       clsx: 2.1.1
       dayjs: 1.11.23
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@mantine/dropzone@9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/dropzone@9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@mantine/core': 9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 9.8.3(react@19.3.1)
+      '@mantine/core': 9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 9.9.0(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      react-dropzone: 20.1.4(@types/react@19.3.3)(react@19.3.1)
+      react-dropzone: 20.2.1(@types/react@19.3.3)(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
 
-  '@mantine/form@9.8.3(react@19.3.1)':
+  '@mantine/form@9.9.0(react@19.3.1)':
     dependencies:
       '@standard-schema/spec': 1.1.0
       fast-deep-equal: 3.1.3
       klona: 2.0.6
       react: 19.3.1
 
-  '@mantine/hooks@9.8.3(react@19.3.1)':
+  '@mantine/hooks@9.9.0(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
-  '@mantine/modals@9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/modals@9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@mantine/core': 9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 9.8.3(react@19.3.1)
+      '@mantine/core': 9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 9.9.0(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@mantine/notifications@9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/notifications@9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@mantine/core': 9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 9.8.3(react@19.3.1)
-      '@mantine/store': 9.8.3(react@19.3.1)
+      '@mantine/core': 9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 9.9.0(react@19.3.1)
+      '@mantine/store': 9.9.0(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       react-transition-group: 4.4.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
-  '@mantine/nprogress@9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/nprogress@9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@mantine/core': 9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 9.8.3(react@19.3.1)
-      '@mantine/store': 9.8.3(react@19.3.1)
+      '@mantine/core': 9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 9.9.0(react@19.3.1)
+      '@mantine/store': 9.9.0(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@mantine/store@9.8.3(react@19.3.1)':
+  '@mantine/store@9.9.0(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
-  '@mantine/tiptap@9.8.3(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(@tiptap/extension-link@3.35.1(@tiptap/core@3.35.1(@tiptap/pm@3.35.1))(@tiptap/pm@3.35.1))(@tiptap/react@3.35.1(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.1(@tiptap/pm@3.35.1))(@tiptap/pm@3.35.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mantine/tiptap@9.9.0(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(@tiptap/extension-link@3.35.1(@tiptap/core@3.35.1(@tiptap/pm@3.35.1))(@tiptap/pm@3.35.1))(@tiptap/react@3.35.1(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.1(@tiptap/pm@3.35.1))(@tiptap/pm@3.35.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@mantine/core': 9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 9.8.3(react@19.3.1)
+      '@mantine/core': 9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 9.9.0(react@19.3.1)
       '@tiptap/extension-link': 3.35.1(@tiptap/core@3.35.1(@tiptap/pm@3.35.1))(@tiptap/pm@3.35.1)
       '@tiptap/react': 3.35.1(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.1(@tiptap/pm@3.35.1))(@tiptap/pm@3.35.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
@@ -8546,7 +8546,7 @@ snapshots:
       '@solid-primitives/storage': 1.3.11(solid-js@1.9.20)
       '@tanstack/match-sorter-utils': 9.2.6
       '@tanstack/query-core': 5.108.4
-      '@tanstack/solid-virtual': 3.13.58(solid-js@1.9.20)
+      '@tanstack/solid-virtual': 3.13.59(solid-js@1.9.20)
       solid-js: 1.9.20
       solid-transition-group: 0.2.3(solid-js@1.9.20)
       superjson: 2.2.7
@@ -8660,14 +8660,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@tanstack/solid-virtual@3.13.58(solid-js@1.9.20)':
+  '@tanstack/solid-virtual@3.13.59(solid-js@1.9.20)':
     dependencies:
-      '@tanstack/virtual-core': 3.19.16
+      '@tanstack/virtual-core': 3.19.17
       solid-js: 1.9.20
 
   '@tanstack/store@0.11.3': {}
 
-  '@tanstack/virtual-core@3.19.16': {}
+  '@tanstack/virtual-core@3.19.17': {}
 
   '@tanstack/virtual-file-routes@1.162.0': {}
 
@@ -8843,15 +8843,15 @@ snapshots:
       prosemirror-commands: 1.7.2
       prosemirror-dropcursor: 1.8.4
       prosemirror-gapcursor: 1.4.1
-      prosemirror-history: 1.5.2
+      prosemirror-history: 1.5.3
       prosemirror-inputrules: 1.7.0
       prosemirror-keymap: 1.2.3
       prosemirror-model: 1.25.13
       prosemirror-schema-list: 1.6.1
       prosemirror-state: 1.4.4
       prosemirror-tables: 1.8.5
-      prosemirror-transform: 1.12.7
-      prosemirror-view: 1.44.0
+      prosemirror-transform: 1.12.8
+      prosemirror-view: 1.44.1
 
   '@tiptap/react@3.35.1(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.1(@tiptap/pm@3.35.1))(@tiptap/pm@3.35.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -9181,7 +9181,7 @@ snapshots:
     dependencies:
       '@vitest/utils': 5.0.5
       fflate: 0.8.3
-      flatted: 3.5.1
+      flatted: 3.6.0
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.0
@@ -9338,7 +9338,7 @@ snapshots:
   autoprefixer@10.7.1(postcss@8.5.34):
     dependencies:
       browserslist: 4.29.6
-      caniuse-lite: 1.0.30001829
+      caniuse-lite: 1.0.30001830
       fraction.js: 5.3.4
       picocolors: 1.1.1
       postcss: 8.5.34
@@ -9379,7 +9379,7 @@ snapshots:
 
   base64-js@1.5.1: {}
 
-  baseline-browser-mapping@2.11.41: {}
+  baseline-browser-mapping@2.11.42: {}
 
   basic-ftp@5.3.1: {}
 
@@ -9416,9 +9416,9 @@ snapshots:
 
   browserslist@4.29.6:
     dependencies:
-      baseline-browser-mapping: 2.11.41
-      caniuse-lite: 1.0.30001829
-      electron-to-chromium: 1.5.498
+      baseline-browser-mapping: 2.11.42
+      caniuse-lite: 1.0.30001830
+      electron-to-chromium: 1.5.501
       node-releases: 2.0.67
       update-browserslist-db: 1.4.0(browserslist@4.29.6)
 
@@ -9529,7 +9529,7 @@ snapshots:
 
   camelcase@6.3.0: {}
 
-  caniuse-lite@1.0.30001829: {}
+  caniuse-lite@1.0.30001830: {}
 
   ccount@2.0.1: {}
 
@@ -10050,11 +10050,11 @@ snapshots:
       '@babel/runtime': 7.29.17
       csstype: 3.2.4
 
-  dom-serializer@3.1.2:
+  dom-serializer@3.2.0:
     dependencies:
       domelementtype: 3.0.0
       domhandler: 6.0.1
-      entities: 8.1.0
+      entities: 9.0.0
 
   domelementtype@3.0.0: {}
 
@@ -10062,9 +10062,9 @@ snapshots:
     dependencies:
       domelementtype: 3.0.0
 
-  domutils@4.0.2:
+  domutils@4.1.1:
     dependencies:
-      dom-serializer: 3.1.2
+      dom-serializer: 3.2.0
       domelementtype: 3.0.0
       domhandler: 6.0.1
 
@@ -10096,7 +10096,7 @@ snapshots:
 
   ejs@5.0.1: {}
 
-  electron-to-chromium@1.5.498: {}
+  electron-to-chromium@1.5.501: {}
 
   embla-carousel-react@8.6.0(react@19.3.1):
     dependencies:
@@ -10378,10 +10378,10 @@ snapshots:
   flat-cache@6.1.23:
     dependencies:
       cacheable: 2.5.0
-      flatted: 3.5.1
+      flatted: 3.6.0
       hookified: 1.15.1
 
-  flatted@3.5.1: {}
+  flatted@3.6.0: {}
 
   follow-redirects@1.16.3: {}
 
@@ -10501,14 +10501,14 @@ snapshots:
 
   git-hooks-list@4.2.1: {}
 
-  git-up@8.1.1:
+  git-up@8.1.2:
     dependencies:
       is-ssh: 1.4.1
       parse-url: 9.2.0
 
   git-url-parse@16.1.0:
     dependencies:
-      git-up: 8.1.1
+      git-up: 8.1.2
 
   gitzy@7.2.2: {}
 
@@ -10665,7 +10665,7 @@ snapshots:
     dependencies:
       domelementtype: 3.0.0
       domhandler: 6.0.1
-      domutils: 4.0.2
+      domutils: 4.1.1
       entities: 8.1.0
 
   http-parser-js@0.5.10: {}
@@ -11126,10 +11126,10 @@ snapshots:
       '@babel/types': 7.29.17
       source-map-js: 1.3.0
 
-  mantine-datatable@9.8.5(@mantine/core@9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.8.3(react@19.3.1))(clsx@2.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  mantine-datatable@9.8.5(@mantine/core@9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@mantine/hooks@9.9.0(react@19.3.1))(clsx@2.1.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      '@mantine/core': 9.8.3(@mantine/hooks@9.8.3(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@mantine/hooks': 9.8.3(react@19.3.1)
+      '@mantine/core': 9.9.0(@mantine/hooks@9.9.0(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mantine/hooks': 9.9.0(react@19.3.1)
       clsx: 2.1.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -11162,7 +11162,7 @@ snapshots:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       mdast-util-from-markdown: 2.1.0
-      mdast-util-to-markdown: 2.2.5
+      mdast-util-to-markdown: 2.2.6
     transitivePeerDependencies:
       - supports-color
 
@@ -11175,7 +11175,7 @@ snapshots:
       ccount: 2.0.1
       devlop: 1.1.0
       mdast-util-from-markdown: 2.1.0
-      mdast-util-to-markdown: 2.2.5
+      mdast-util-to-markdown: 2.2.6
       parse-entities: 4.0.2
       stringify-entities: 4.0.5
       unist-util-stringify-position: 4.0.0
@@ -11190,7 +11190,7 @@ snapshots:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       mdast-util-from-markdown: 2.1.0
-      mdast-util-to-markdown: 2.2.5
+      mdast-util-to-markdown: 2.2.6
     transitivePeerDependencies:
       - supports-color
 
@@ -11211,7 +11211,7 @@ snapshots:
       unist-util-visit: 5.2.0
       vfile: 6.0.3
 
-  mdast-util-to-markdown@2.2.5:
+  mdast-util-to-markdown@2.2.6:
     dependencies:
       '@types/mdast': 4.0.4
       '@types/unist': 3.0.3
@@ -12077,38 +12077,38 @@ snapshots:
 
   prosemirror-changeset@2.4.6:
     dependencies:
-      prosemirror-transform: 1.12.7
+      prosemirror-transform: 1.12.8
 
   prosemirror-commands@1.7.2:
     dependencies:
       prosemirror-model: 1.25.13
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.12.7
+      prosemirror-transform: 1.12.8
 
   prosemirror-dropcursor@1.8.4:
     dependencies:
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.12.7
-      prosemirror-view: 1.44.0
+      prosemirror-transform: 1.12.8
+      prosemirror-view: 1.44.1
 
   prosemirror-gapcursor@1.4.1:
     dependencies:
       prosemirror-keymap: 1.2.3
       prosemirror-model: 1.25.13
       prosemirror-state: 1.4.4
-      prosemirror-view: 1.44.0
+      prosemirror-view: 1.44.1
 
-  prosemirror-history@1.5.2:
+  prosemirror-history@1.5.3:
     dependencies:
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.12.7
-      prosemirror-view: 1.44.0
+      prosemirror-transform: 1.12.8
+      prosemirror-view: 1.44.1
       rope-sequence: 1.3.4
 
   prosemirror-inputrules@1.7.0:
     dependencies:
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.12.7
+      prosemirror-transform: 1.12.8
 
   prosemirror-keymap@1.2.3:
     dependencies:
@@ -12123,31 +12123,31 @@ snapshots:
     dependencies:
       prosemirror-model: 1.25.13
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.12.7
+      prosemirror-transform: 1.12.8
 
   prosemirror-state@1.4.4:
     dependencies:
       prosemirror-model: 1.25.13
-      prosemirror-transform: 1.12.7
-      prosemirror-view: 1.44.0
+      prosemirror-transform: 1.12.8
+      prosemirror-view: 1.44.1
 
   prosemirror-tables@1.8.5:
     dependencies:
       prosemirror-keymap: 1.2.3
       prosemirror-model: 1.25.13
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.12.7
-      prosemirror-view: 1.44.0
+      prosemirror-transform: 1.12.8
+      prosemirror-view: 1.44.1
 
-  prosemirror-transform@1.12.7:
+  prosemirror-transform@1.12.8:
     dependencies:
       prosemirror-model: 1.25.13
 
-  prosemirror-view@1.44.0:
+  prosemirror-view@1.44.1:
     dependencies:
       prosemirror-model: 1.25.13
       prosemirror-state: 1.4.4
-      prosemirror-transform: 1.12.7
+      prosemirror-transform: 1.12.8
 
   protocols@2.0.2: {}
 
@@ -12203,7 +12203,7 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-dropzone@20.1.4(@types/react@19.3.3)(react@19.3.1):
+  react-dropzone@20.2.1(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       attr-accept: 4.0.1
       file-selector: 5.0.3
