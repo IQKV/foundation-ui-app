@@ -70,36 +70,29 @@
   padding: 20px 16px 4px;
 }
 
-/* Nav item - full-width bar, rounded on the right only */
+/* Nav item - full-width bar with left border on all items */
 
 .navItemRoot {
   position: relative;
-  border-radius: 0 var(--mantine-radius-sm) var(--mantine-radius-sm) 0;
-  margin: 1px 12px 1px 0;
+  border-radius: 0;
+  margin: 0;
   padding-block: 10px;
   padding-inline: 16px;
+  padding-left: 13px; /* 16px - 3px border width to keep text aligned */
   background: transparent;
+  border-left: 3px solid light-dark(var(--app-card-border), rgb(255 255 255 / 12%));
 }
 
 .navItemRoot:hover:not([data-active]) {
   background: light-dark(rgb(30 36 51 / 5%), rgb(255 255 255 / 6%));
+  border-left-color: light-dark(rgb(30 36 51 / 20%), rgb(255 255 255 / 25%));
 }
 
-/* Active: left accent bar + tinted background */
+/* Active: violet border + tinted background */
 
 .navItemRoot.navItemRootActive[data-active] {
   background: light-dark(rgb(99 102 241 / 9%), rgb(99 102 241 / 20%));
-}
-
-.navItemRoot.navItemRootActive[data-active]::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  border-radius: 0 2px 2px 0;
-  background: light-dark(var(--mantine-color-violet-6), var(--mantine-color-violet-4));
+  border-left-color: light-dark(var(--mantine-color-violet-6), var(--mantine-color-violet-4));
 }
 
 .navItemRoot.navItemRootActive[data-active]:hover {
