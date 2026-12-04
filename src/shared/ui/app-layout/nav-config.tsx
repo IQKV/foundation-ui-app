@@ -19,7 +19,6 @@ import { Trans } from "@lingui/react/macro";
 import {
   IconDashboard,
   IconUsers,
-  IconCreditCard,
   IconUserCircle,
   IconFileText,
 } from "@tabler/icons-react";
@@ -67,7 +66,6 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
 
   const workspaceItems: NavItem[] = [
     { label: <Trans>Dashboard</Trans>, icon: IconDashboard, to: "/" },
-    { label: <Trans>Billing</Trans>, icon: IconCreditCard, to: "/billing" },
   ];
 
   const accountItems: NavItem[] = [
@@ -86,7 +84,7 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     {
       id: "workspace",
       label: <Trans>Workspace</Trans>,
-      prefixes: ["/", "/venues", "/billing"],
+      prefixes: ["/"],
       items: workspaceItems,
     },
     {
