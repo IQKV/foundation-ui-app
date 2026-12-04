@@ -82,14 +82,27 @@ export function SettingsLayout({ children }: SettingsLayoutProps) {
           <Title order={1} size="h2" fw={700}>
             <Trans>Settings</Trans>
           </Title>
-          <Text c="dimmed" size="sm" mt={4} className={classes.headingSubtitle}>
+          <Text c="dimmed" size="sm" mt={4} style={{ whiteSpace: "nowrap" }}>
             <Trans>Manage your profile and workspace.</Trans>
           </Text>
         </Box>
 
         {sections.map((section) => (
           <Stack key={section.id} gap={0}>
-            <Text className={classes.sectionLabel}>{section.label}</Text>
+            <Text
+              size="xs"
+              fw={600}
+              tt="uppercase"
+              lts="0.1em"
+              c="dimmed"
+              opacity={0.55}
+              px={16}
+              pt={24}
+              pb={6}
+              style={{ fontSize: "0.57rem" }}
+            >
+              {section.label}
+            </Text>
             {section.items.map((item) => (
               <SettingsNavItemRenderer key={item.id} item={item} currentPath={currentPath} />
             ))}

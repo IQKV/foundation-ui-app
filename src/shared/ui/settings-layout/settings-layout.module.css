@@ -4,8 +4,6 @@
  * Full-height two-column layout inside AppLayout's content area:
  *   left  - 260 px nav panel (surface bg, sticky)
  *   right - flex content column (shell bg)
- *
- * The heading lives inside the nav column so it aligns with the nav items.
  */
 
 /* Root */
@@ -54,33 +52,15 @@
   padding: 28px 16px 20px;
 }
 
-.headingSubtitle {
-  white-space: nowrap;
-}
-
-/* Section label */
-
-.sectionLabel {
-  color: light-dark(rgb(30 36 51 / 35%), rgb(255 255 255 / 28%));
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  user-select: none;
-  padding: 20px 16px 4px;
-}
-
 /*
  * Nav item
  *
- * We override Mantine's --nl-bg / --nl-hover CSS variables so the active and
- * hover backgrounds come from our tokens, not Mantine's primary-color-light.
- * border-left drives the active/inactive indicator ΓÇö no ::before needed.
- * padding-left is 13px (16 ΓêÆ 3) to keep icon/label visually at 16px indent.
+ * Override Mantine's --nl-bg / --nl-hover CSS variables so active and hover
+ * backgrounds use our tokens. border-left drives the indicator on every item.
+ * padding-left 13px = 16px indent - 3px border width, keeps text aligned.
  */
 
 .navItemRoot {
-  /* Mantine variable overrides ΓÇö zero specificity fight */
   --nl-bg: light-dark(rgb(99 102 241 / 9%), rgb(99 102 241 / 20%));
   --nl-hover: light-dark(rgb(99 102 241 / 13%), rgb(99 102 241 / 26%));
   --nl-color: inherit;
@@ -88,19 +68,17 @@
   border-radius: 0 !important;
   margin: 0;
   padding-block: 10px !important;
-  padding-left: 13px !important;  /* 16px indent - 3px border */
+  padding-left: 13px !important;
   padding-right: 16px !important;
   background: transparent;
   border-left: 3px solid light-dark(var(--app-card-border), rgb(255 255 255 / 10%));
 }
 
-/* Inactive hover ΓÇö override Mantine's gray-0/dark-6 defaults */
 .navItemRoot:hover:not([data-active]) {
   background-color: light-dark(rgb(30 36 51 / 5%), rgb(255 255 255 / 6%)) !important;
   border-left-color: light-dark(rgb(30 36 51 / 25%), rgb(255 255 255 / 28%));
 }
 
-/* Active ΓÇö Mantine picks up --nl-bg via its own [data-active] rule */
 .navItemRoot[data-active] {
   border-left-color: light-dark(
     var(--mantine-color-violet-6),
