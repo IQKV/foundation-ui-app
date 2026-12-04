@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  Container,
   Text,
   Stack,
   Group,
@@ -16,6 +15,7 @@ import {
   Avatar,
   Badge,
   CloseButton,
+  Title,
 } from "@mantine/core";
 import { useDisclosure, useDebouncedValue } from "@mantine/hooks";
 import { useQuery } from "@tanstack/react-query";
@@ -34,7 +34,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
 import { iamApi } from "@/shared/api";
 import type { Invitation, TenantMember } from "@/shared/api";
-import { InvitationStatusBadge, PageHeader, TenantOwnerOnly } from "@/shared/ui";
+import { InvitationStatusBadge, TenantOwnerOnly, SettingsLayout } from "@/shared/ui";
 import { useSession } from "@/processes/session";
 import { SendInvitationModal, InvitationDetailsModal } from "@/features/invite-member";
 import { OrganizationSettings, MemberActions } from "@/features/manage-organization";
@@ -376,35 +376,36 @@ function TeamPage() {
     maxUsers > 0 && memberCount?.count !== undefined && memberCount.count >= maxUsers;
 
   return (
-    <Container size="xl" py={0}>
+    <SettingsLayout>
       <PageTitle segments={[t`Staff`]} />
 
-      <PageHeader
-        title={<Trans>Staff</Trans>}
-        breadcrumbs={[{ label: <Trans>Home</Trans>, to: "/" }, { label: <Trans>Staff</Trans> }]}
-        toolbar={
-          <TenantOwnerOnly>
-            <Tooltip
-              label={
-                isAtLimit
-                  ? t`You've reached the maximum number of members for your plan. Please upgrade to invite more members.`
-                  : undefined
-              }
-              withArrow
-              disabled={!isAtLimit}
+      <Group justify="space-between" align="center" mb="lg">
+        <Box>
+          <Title order={2} size="h3" fw={700}>
+            <Trans>Staff</Trans>
+          </Title>
+        </Box>
+        <TenantOwnerOnly>
+          <Tooltip
+            label={
+              isAtLimit
+                ? t`You've reached the maximum number of members for your plan. Please upgrade to invite more members.`
+                : undefined
+            }
+            withArrow
+            disabled={!isAtLimit}
+          >
+            <Button
+              leftSection={isAtLimit ? <IconLock size={16} /> : <IconPlus size={16} />}
+              size="sm"
+              onClick={openInvite}
+              disabled={isAtLimit}
             >
-              <Button
-                leftSection={isAtLimit ? <IconLock size={16} /> : <IconPlus size={16} />}
-                size="sm"
-                onClick={openInvite}
-                disabled={isAtLimit}
-              >
-                <Trans>Invite member</Trans>
-              </Button>
-            </Tooltip>
-          </TenantOwnerOnly>
-        }
-      />
+              <Trans>Invite member</Trans>
+            </Button>
+          </Tooltip>
+        </TenantOwnerOnly>
+      </Group>
 
       <Stack gap="md">
         <TenantOwnerOnly>
@@ -421,6 +422,6 @@ function TeamPage() {
       {tenantKey && (
         <SendInvitationModal tenantKey={tenantKey} opened={inviteOpened} onClose={closeInvite} />
       )}
-    </Container>
+    </SettingsLayout>
   );
 }

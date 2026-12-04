@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   Avatar,
-  Container,
   Stack,
   Paper,
   Text,
@@ -41,7 +40,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
 import { iamApi, oauth2Api } from "@/shared/api";
-import { PageHeader } from "@/shared/ui";
+import { SettingsLayout } from "@/shared/ui";
 import { useChangePassword } from "@/features/change-password";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import { storePostAuthRedirect } from "@/shared/lib/oauth2-post-auth";
@@ -253,8 +252,7 @@ function SecuritySettingsPage() {
 
   if (isError) {
     return (
-      <Container size="md">
-        <PageHeader title={t`Security Settings`} />
+      <SettingsLayout>
         <Alert
           icon={<IconAlertCircle size={16} />}
           title={t`Failed to load profile`}
@@ -272,16 +270,16 @@ function SecuritySettingsPage() {
             <Trans>Retry</Trans>
           </Text>
         </Alert>
-      </Container>
+      </SettingsLayout>
     );
   }
 
   return (
-    <Container size="md" data-testid={TestSelectors.SECURITY_SETTINGS_PAGE}>
+    <SettingsLayout>
       <PageTitle segments={[t`Security Settings`]} />
-      <Group justify="space-between" align="flex-end" className={classes.pageHeader}>
+      <Group justify="space-between" align="flex-end" className={classes.pageHeader} data-testid={TestSelectors.SECURITY_SETTINGS_PAGE}>
         <Box>
-          <Title order={1} size="h2" fw={700}>
+          <Title order={2} size="h3" fw={700}>
             <Trans>Account security</Trans>
           </Title>
           <Text c="dimmed" mt={4}>
@@ -683,6 +681,6 @@ function SecuritySettingsPage() {
           )}
         </Accordion>
       </Stack>
-    </Container>
+    </SettingsLayout>
   );
 }

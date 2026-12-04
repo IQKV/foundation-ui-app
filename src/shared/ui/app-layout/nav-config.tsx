@@ -19,7 +19,6 @@ import { Trans } from "@lingui/react/macro";
 import {
   IconDashboard,
   IconUsers,
-  IconCreditCard,
   IconUserCircle,
   IconFileText,
   IconBuildingStore,
@@ -70,7 +69,6 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     { label: <Trans>Dashboard</Trans>, icon: IconDashboard, to: "/" },
     // Venues: read-only tenant venue catalog — visible to all tenant members.
     { label: <Trans>Venues</Trans>, icon: IconBuildingStore, to: "/venues" },
-    { label: <Trans>Billing</Trans>, icon: IconCreditCard, to: "/billing" },
   ];
 
   const accountItems: NavItem[] = [
@@ -83,17 +81,13 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     ...(isMultiTenantMode && isPersonalWorkspace
       ? [{ label: <Trans>Team</Trans>, icon: IconUsers, to: "/team" }]
       : []),
-    // Staff: org members — visible only when multi-tenant AND tenant owner, not personal workspace
-    ...(isMultiTenantMode && isTenantOwner && !isPersonalWorkspace
-      ? [{ label: <Trans>Staff</Trans>, icon: IconUsers, to: "/members" }]
-      : []),
   ];
 
   const sections: NavSection[] = [
     {
       id: "workspace",
       label: <Trans>Workspace</Trans>,
-      prefixes: ["/", "/venues", "/billing"],
+      prefixes: ["/", "/venues"],
       items: workspaceItems,
     },
     {
