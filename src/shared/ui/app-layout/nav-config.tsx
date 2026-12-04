@@ -30,6 +30,13 @@ export interface NavItem {
   /** Tabler icon component — callers size it themselves. */
   icon: ComponentType<{ size?: number }>;
   to: string;
+  /**
+   * Additional path prefixes that mark this item as active.
+   * Use when the item is a logical "home" for a sub-layout whose routes
+   * don't share the item's own `to` prefix (e.g. Settings covers /members
+   * and /billing in addition to /account/settings).
+   */
+  activePathPrefixes?: string[];
 }
 
 export interface NavSection {
@@ -69,7 +76,9 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
   ];
 
   const accountItems: NavItem[] = [
-    { label: <Trans>Settings</Trans>, icon: IconUserCircle, to: "/account/settings/general" },
+    { label: <Trans>Settings</Trans>, icon: IconUserCircle, to: "/account/settings/general",
+      // Active on any settings-layout page, not just the general tab.
+      activePathPrefixes: ["/account/settings", "/members", "/billing"] },
     // CMS Pages: visible only to users with TENANT_OWNER or ADMIN authority
     ...(canManagePages
       ? [{ label: <Trans>CMS Pages</Trans>, icon: IconFileText, to: "/cms-pages" }]
@@ -124,6 +133,9 @@ export function getActiveSection(sections: NavSection[], pathname: string): stri
 /** Returns true when a nav item's route is the active one. */
 export function isNavItemActive(item: NavItem, pathname: string): boolean {
   if (item.to === "/") return pathname === "/";
+  if (item.activePathPrefixes?.some((p) => pathname === p || pathname.startsWith(p + "/"))) {
+    return true;
+  }
   return pathname === item.to || pathname.startsWith(item.to + "/");
 }
 
