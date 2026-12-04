@@ -66,15 +66,7 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
 
   const workspaceItems: NavItem[] = [
     { label: <Trans>Dashboard</Trans>, icon: IconDashboard, to: "/" },
-    // Team: personal squad — visible only in personal workspace
-    ...(isMultiTenantMode && isPersonalWorkspace
-      ? [{ label: <Trans>Team</Trans>, icon: IconUsers, to: "/team" }]
-      : []),
     { label: <Trans>Billing</Trans>, icon: IconCreditCard, to: "/billing" },
-    // Staff: org members — visible only when multi-tenant AND tenant owner, not personal workspace
-    ...(isMultiTenantMode && isTenantOwner && !isPersonalWorkspace
-      ? [{ label: <Trans>Staff</Trans>, icon: IconUsers, to: "/members" }]
-      : []),
     ...addonItems,
   ];
 
@@ -84,19 +76,27 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     ...(canManagePages
       ? [{ label: <Trans>CMS Pages</Trans>, icon: IconFileText, to: "/cms-pages" }]
       : []),
+    // Team: personal squad — visible only in personal workspace
+    ...(isMultiTenantMode && isPersonalWorkspace
+      ? [{ label: <Trans>Team</Trans>, icon: IconUsers, to: "/team" }]
+      : []),
+    // Staff: org members — visible only when multi-tenant AND tenant owner, not personal workspace
+    ...(isMultiTenantMode && isTenantOwner && !isPersonalWorkspace
+      ? [{ label: <Trans>Staff</Trans>, icon: IconUsers, to: "/members" }]
+      : []),
   ];
 
   return [
     {
       id: "workspace",
       label: <Trans>Workspace</Trans>,
-      prefixes: ["/", "/venues", "/team", "/billing", "/members", "/addons"],
+      prefixes: ["/", "/venues", "/billing", "/addons"],
       items: workspaceItems,
     },
     {
       id: "account",
       label: <Trans>Operate</Trans>,
-      prefixes: ["/account/settings", "/cms-pages"],
+      prefixes: ["/account/settings", "/cms-pages", "/team", "/members"],
       items: accountItems,
     },
   ];
