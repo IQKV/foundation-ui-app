@@ -6,11 +6,11 @@
  *
  * Structure:
  *
- *   ┌─────────────────────────────────────────────────────┐
- *   │  Settings heading (title + subtitle)                │
- *   ├─────────────────┬───────────────────────────────────┤
- *   │  settings nav   │  {children}                       │
- *   │  (220 px)       │                                   │
+ *   ┌─────────────────┬───────────────────────────────────┐
+ *   │  Settings       │                                   │
+ *   │  heading        │  {children}                       │
+ *   │  ─────────────  │  (shell-bg content area)          │
+ *   │  nav sections   │                                   │
  *   └─────────────────┴───────────────────────────────────┘
  *
  * Wrapping a new page in settings:
@@ -20,8 +20,7 @@
  */
 
 import { Box, Text, Title, Stack, NavLink } from "@mantine/core";
-import { Link } from "@tanstack/react-router";
-import { useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Trans } from "@lingui/react/macro";
 import { useSession } from "@/processes/session";
 import { isMultiTenantMode } from "@/app/config";
@@ -39,7 +38,13 @@ interface SettingsLayoutProps {
 
 // ─── Nav item ─────────────────────────────────────────────────────────────────
 
-function SettingsNavItemRenderer({ item, currentPath }: { item: SettingsNavItem; currentPath: string }) {
+function SettingsNavItemRenderer({
+  item,
+  currentPath,
+}: {
+  item: SettingsNavItem;
+  currentPath: string;
+}) {
   const isActive = isSettingsItemActive(item, currentPath);
   const IconComponent = item.icon;
 
@@ -70,34 +75,30 @@ export function SettingsLayout({ children }: SettingsLayoutProps) {
   const sections = buildSettingsNavSections({ isMultiTenantMode, isTenantOwner });
 
   return (
-    <Box>
-      {/* Page-level heading */}
-      <Box className={classes.heading}>
-        <Title order={1} size="h2" fw={700}>
-          <Trans>Settings</Trans>
-        </Title>
-        <Text c="dimmed" size="sm" mt={2}>
-          <Trans>Manage your profile and workspace.</Trans>
-        </Text>
-      </Box>
-
-      {/* Two-column body */}
-      <div className={classes.body}>
-        {/* Left nav */}
-        <Box component="nav" aria-label="Settings navigation" className={classes.nav}>
-          {sections.map((section) => (
-            <Stack key={section.id} gap={0}>
-              <Text className={classes.sectionLabel}>{section.label}</Text>
-              {section.items.map((item) => (
-                <SettingsNavItemRenderer key={item.id} item={item} currentPath={currentPath} />
-              ))}
-            </Stack>
-          ))}
+    <div className={classes.root}>
+      {/* Left nav — heading + sections */}
+      <Box component="nav" aria-label="Settings navigation" className={classes.nav}>
+        <Box className={classes.heading}>
+          <Title order={1} size="h2" fw={700}>
+            <Trans>Settings</Trans>
+          </Title>
+          <Text c="dimmed" size="sm" mt={4}>
+            <Trans>Manage your profile and workspace.</Trans>
+          </Text>
         </Box>
 
-        {/* Right content */}
-        <Box className={classes.content}>{children}</Box>
-      </div>
-    </Box>
+        {sections.map((section) => (
+          <Stack key={section.id} gap={0}>
+            <Text className={classes.sectionLabel}>{section.label}</Text>
+            {section.items.map((item) => (
+              <SettingsNavItemRenderer key={item.id} item={item} currentPath={currentPath} />
+            ))}
+          </Stack>
+        ))}
+      </Box>
+
+      {/* Right content */}
+      <Box className={classes.content}>{children}</Box>
+    </div>
   );
 }
