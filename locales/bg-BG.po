@@ -156,10 +156,12 @@ msgstr "Акаунтът е свързан"
 msgid "Account linked successfully."
 msgstr "Акаунтът е свързан успешно."
 
+#: src/pages/_app/account/settings/security.tsx
+msgid "Account security"
+msgstr ""
+
 #: src/pages/_app/account/settings/notifications.tsx
 #: src/pages/_app/account/settings/organization.tsx
-#: src/pages/_app/account/settings/security.tsx
-#: src/shared/ui/app-layout/nav-config.tsx
 msgid "Account Settings"
 msgstr "Настройки на акаунта"
 
@@ -883,7 +885,6 @@ msgstr "напр. default, landing"
 msgid "e.g. Platform Squad"
 msgstr ""
 
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
 msgid "Edit"
@@ -1138,8 +1139,8 @@ msgid "Full-screen centered loader shown on first app load (while locale initial
 msgstr "Цялоекранен центриран индикатор при първото зареждане на приложението (докато локалът се инициализира)."
 
 #: src/shared/ui/app-layout/nav-config.tsx
-msgid "General"
-msgstr "Общи"
+#~ msgid "General"
+#~ msgstr "Общи"
 
 #: src/pages/_app/account/settings/general.tsx
 msgid "General Settings"
@@ -1195,7 +1196,6 @@ msgstr "Йерархия"
 
 #: src/pages/_app/account/settings/notifications.tsx
 #: src/pages/_app/account/settings/organization.tsx
-#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/addons/$addonPath.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
@@ -1331,8 +1331,8 @@ msgid "Keep your account details up to date."
 msgstr ""
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "Key"
-msgstr "Ключ"
+#~ msgid "Key"
+#~ msgstr "Ключ"
 
 #: src/pages/_app/addons/$addonPath.tsx
 #~ msgid "Key Value"
@@ -1447,6 +1447,10 @@ msgstr "Управлявайте информацията за фактурир�
 #: src/pages/_app/billing/index.tsx
 msgid "Manage your billing information, view order history, and update your payment methods directly via our secure billing portal."
 msgstr "Управлявайте информацията за фактуриране, преглеждайте историята на поръчките и актуализирайте методите за плащане директно чрез сигурния портал за фактуриране."
+
+#: src/pages/_app/account/settings/security.tsx
+msgid "Manage your password and connected sign-in methods."
+msgstr ""
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Manage your subscription and billing when you are ready"
@@ -1757,6 +1761,10 @@ msgstr ""
 msgid "openid profile email"
 msgstr "openid profile email"
 
+#: src/shared/ui/app-layout/nav-config.tsx
+msgid "Operate"
+msgstr ""
+
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Optional — makes this a child page"
@@ -1784,8 +1792,8 @@ msgid "organization"
 msgstr "организация"
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "Organization"
-msgstr "Организация"
+#~ msgid "Organization"
+#~ msgstr "Организация"
 
 #: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Organization Key"
@@ -1901,8 +1909,11 @@ msgstr "Паролата трябва да съдържа главна букв�
 msgid "Password must contain uppercase, lowercase, digit, and special character"
 msgstr "Паролата трябва да съдържа главна буква, малка буква, цифра и специален символ"
 
-#: src/features/change-password/ui/change-password-modal.tsx
 #: src/pages/_app/account/settings/security.tsx
+msgid "Password requirements"
+msgstr ""
+
+#: src/features/change-password/ui/change-password-modal.tsx
 msgid "Password requirements:"
 msgstr "Изисквания за парола:"
 
@@ -2163,6 +2174,7 @@ msgid "Restore access"
 msgstr "Възстанови достъпа"
 
 #: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
@@ -2193,7 +2205,6 @@ msgstr "Отмяната на тази покана ще попречи на п�
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/invite-member/ui/send-invitation-modal.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/team.tsx
 msgid "Role"
 msgstr "Роля"
@@ -2272,7 +2283,6 @@ msgstr "Търсете…"
 msgid "Secure your account with a strong password and notifications"
 msgstr "Защитете акаунта си с силна парола и известия"
 
-#: src/pages/_app/account/settings/security.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Security"
 msgstr "Сигурност"
@@ -2386,6 +2396,10 @@ msgstr "Задава предпочитания от вас език за изв
 #: src/features/signup/ui/provisioning-wait.tsx
 msgid "Setting up your workspace"
 msgstr "Настройване на работното ви пространство"
+
+#: src/shared/ui/app-layout/nav-config.tsx
+msgid "Settings"
+msgstr ""
 
 #. placeholder {0}: notifications.length
 #. placeholder {1}: listData?.totalElements ?? 0
@@ -2526,7 +2540,6 @@ msgstr "Започнете да изграждате"
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/manage-billing/ui/refund-list.tsx
 #: src/features/manage-billing/ui/webhook-log-list.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
@@ -2570,6 +2583,10 @@ msgstr "Превключи към тъмен режим"
 #: src/shared/ui/color-scheme-toggle/color-scheme-toggle.tsx
 msgid "Switch to light mode"
 msgstr "Превключи към светъл режим"
+
+#: src/pages/_app/account/settings/organization.tsx
+msgid "Switch to organization"
+msgstr ""
 
 #: src/features/tenant-switcher/ui/tenant-switcher.tsx
 msgid "Switch workspace"

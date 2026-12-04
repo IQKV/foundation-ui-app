@@ -156,10 +156,12 @@ msgstr "Konto verknüpft"
 msgid "Account linked successfully."
 msgstr "Konto erfolgreich verknüpft."
 
+#: src/pages/_app/account/settings/security.tsx
+msgid "Account security"
+msgstr ""
+
 #: src/pages/_app/account/settings/notifications.tsx
 #: src/pages/_app/account/settings/organization.tsx
-#: src/pages/_app/account/settings/security.tsx
-#: src/shared/ui/app-layout/nav-config.tsx
 msgid "Account Settings"
 msgstr "Kontoeinstellungen"
 
@@ -883,7 +885,6 @@ msgstr "z. B. default, landing"
 msgid "e.g. Platform Squad"
 msgstr ""
 
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
 msgid "Edit"
@@ -1138,8 +1139,8 @@ msgid "Full-screen centered loader shown on first app load (while locale initial
 msgstr "Vollbild-Ladeanimation beim ersten App-Start (während das Gebietsschema initialisiert wird)."
 
 #: src/shared/ui/app-layout/nav-config.tsx
-msgid "General"
-msgstr "Allgemein"
+#~ msgid "General"
+#~ msgstr "Allgemein"
 
 #: src/pages/_app/account/settings/general.tsx
 msgid "General Settings"
@@ -1195,7 +1196,6 @@ msgstr "Hierarchie"
 
 #: src/pages/_app/account/settings/notifications.tsx
 #: src/pages/_app/account/settings/organization.tsx
-#: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/addons/$addonPath.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
@@ -1331,8 +1331,8 @@ msgid "Keep your account details up to date."
 msgstr ""
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "Key"
-msgstr "Schlüssel"
+#~ msgid "Key"
+#~ msgstr "Schlüssel"
 
 #: src/pages/_app/addons/$addonPath.tsx
 #~ msgid "Key Value"
@@ -1447,6 +1447,10 @@ msgstr "Verwalten Sie Ihre Abrechnungsinformationen, zeigen Sie den Rechnungsver
 #: src/pages/_app/billing/index.tsx
 msgid "Manage your billing information, view order history, and update your payment methods directly via our secure billing portal."
 msgstr "Verwalten Sie Ihre Abrechnungsinformationen, zeigen Sie den Bestellverlauf an und aktualisieren Sie Ihre Zahlungsmethoden direkt über unser sicheres Abrechnungsportal."
+
+#: src/pages/_app/account/settings/security.tsx
+msgid "Manage your password and connected sign-in methods."
+msgstr ""
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Manage your subscription and billing when you are ready"
@@ -1757,6 +1761,10 @@ msgstr ""
 msgid "openid profile email"
 msgstr "openid profile email"
 
+#: src/shared/ui/app-layout/nav-config.tsx
+msgid "Operate"
+msgstr ""
+
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Optional — makes this a child page"
@@ -1784,8 +1792,8 @@ msgid "organization"
 msgstr "Organisation"
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "Organization"
-msgstr "Organisation"
+#~ msgid "Organization"
+#~ msgstr "Organisation"
 
 #: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Organization Key"
@@ -1901,8 +1909,11 @@ msgstr "Passwort muss Groß- und Kleinbuchstaben, eine Zahl und ein Sonderzeiche
 msgid "Password must contain uppercase, lowercase, digit, and special character"
 msgstr "Passwort muss Groß- und Kleinbuchstaben, eine Ziffer und ein Sonderzeichen enthalten"
 
-#: src/features/change-password/ui/change-password-modal.tsx
 #: src/pages/_app/account/settings/security.tsx
+msgid "Password requirements"
+msgstr ""
+
+#: src/features/change-password/ui/change-password-modal.tsx
 msgid "Password requirements:"
 msgstr "Passwortanforderungen:"
 
@@ -2163,6 +2174,7 @@ msgid "Restore access"
 msgstr "Zugang wiederherstellen"
 
 #: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
@@ -2193,7 +2205,6 @@ msgstr "Das Widerrufen dieser Einladung verhindert, dass der Empfänger sie anne
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/invite-member/ui/send-invitation-modal.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/team.tsx
 msgid "Role"
 msgstr "Rolle"
@@ -2272,7 +2283,6 @@ msgstr "Suchen…"
 msgid "Secure your account with a strong password and notifications"
 msgstr "Sichern Sie Ihr Konto mit einem starken Passwort und Benachrichtigungen"
 
-#: src/pages/_app/account/settings/security.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Security"
 msgstr "Sicherheit"
@@ -2386,6 +2396,10 @@ msgstr "Legt Ihre bevorzugte Sprache für Benachrichtigungen und E-Mails fest."
 #: src/features/signup/ui/provisioning-wait.tsx
 msgid "Setting up your workspace"
 msgstr "Ihr Workspace wird eingerichtet"
+
+#: src/shared/ui/app-layout/nav-config.tsx
+msgid "Settings"
+msgstr ""
 
 #. placeholder {0}: notifications.length
 #. placeholder {1}: listData?.totalElements ?? 0
@@ -2526,7 +2540,6 @@ msgstr "Beginnen Sie zu bauen"
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/manage-billing/ui/refund-list.tsx
 #: src/features/manage-billing/ui/webhook-log-list.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
@@ -2570,6 +2583,10 @@ msgstr "Zum Dunkelmodus wechseln"
 #: src/shared/ui/color-scheme-toggle/color-scheme-toggle.tsx
 msgid "Switch to light mode"
 msgstr "Zum Hellmodus wechseln"
+
+#: src/pages/_app/account/settings/organization.tsx
+msgid "Switch to organization"
+msgstr ""
 
 #: src/features/tenant-switcher/ui/tenant-switcher.tsx
 msgid "Switch workspace"
