@@ -20,7 +20,6 @@ import {
   IconUsers,
   IconCreditCard,
   IconUserCircle,
-  IconLock,
   IconFileText,
   IconBuildingStore,
 } from "@tabler/icons-react";
@@ -70,38 +69,37 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     { label: <Trans>Dashboard</Trans>, icon: IconDashboard, to: "/" },
     // Venues: read-only tenant venue catalog — visible to all tenant members.
     { label: <Trans>Venues</Trans>, icon: IconBuildingStore, to: "/venues" },
-    // Team: personal squad — visible only in personal workspace
-    ...(isMultiTenantMode && isPersonalWorkspace
-      ? [{ label: <Trans>Team</Trans>, icon: IconUsers, to: "/team" }]
-      : []),
     { label: <Trans>Billing</Trans>, icon: IconCreditCard, to: "/billing" },
-    // Staff: org members — visible only when multi-tenant AND tenant owner
-    ...(isMultiTenantMode && isTenantOwner && !isPersonalWorkspace
-      ? [{ label: <Trans>Staff</Trans>, icon: IconUsers, to: "/members" }]
-      : []),
-    // CMS Pages: visible only to users with TENANT_OWNER or ADMIN authority
-    ...(canManagePages
-      ? [{ label: <Trans>CMS Pages</Trans>, icon: IconFileText, to: "/cms-pages" }]
-      : []),
     ...addonItems,
   ];
 
   const accountItems: NavItem[] = [
     { label: <Trans>Settings</Trans>, icon: IconUserCircle, to: "/account/settings/general" },
-    { label: <Trans>Security</Trans>, icon: IconLock, to: "/account/settings/security" },
+    // CMS Pages: visible only to users with TENANT_OWNER or ADMIN authority
+    ...(canManagePages
+      ? [{ label: <Trans>CMS Pages</Trans>, icon: IconFileText, to: "/cms-pages" }]
+      : []),
+    // Team: personal squad — visible only in personal workspace
+    ...(isMultiTenantMode && isPersonalWorkspace
+      ? [{ label: <Trans>Team</Trans>, icon: IconUsers, to: "/team" }]
+      : []),
+    // Staff: org members — visible only when multi-tenant AND tenant owner, not personal workspace
+    ...(isMultiTenantMode && isTenantOwner && !isPersonalWorkspace
+      ? [{ label: <Trans>Staff</Trans>, icon: IconUsers, to: "/members" }]
+      : []),
   ];
 
   return [
     {
       id: "workspace",
       label: <Trans>Workspace</Trans>,
-      prefixes: ["/", "/venues", "/team", "/billing", "/members", "/cms-pages", "/addons"],
+      prefixes: ["/", "/venues", "/billing", "/addons"],
       items: workspaceItems,
     },
     {
       id: "account",
       label: <Trans>Operate</Trans>,
-      prefixes: ["/account/settings"],
+      prefixes: ["/account/settings", "/cms-pages", "/team", "/members"],
       items: accountItems,
     },
   ];

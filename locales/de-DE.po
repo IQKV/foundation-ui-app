@@ -3432,8 +3432,8 @@ msgid "Secure your account with a strong password and notifications"
 msgstr "Sichern Sie Ihr Konto mit einem starken Passwort und Benachrichtigungen"
 
 #: src/shared/ui/app-layout/nav-config.tsx
-msgid "Security"
-msgstr "Sicherheit"
+#~ msgid "Security"
+#~ msgstr "Sicherheit"
 
 #: src/pages/_app/account/settings/security.tsx
 msgid "Security Settings"
