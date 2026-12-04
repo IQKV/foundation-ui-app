@@ -1,31 +1,24 @@
 /*
  * Settings sub-layout
  *
- * Two-column grid inside the existing AppLayout content area:
- *   left  ΓÇö fixed-width nav panel (220 px)
- *   right ΓÇö flex content column (min-width 0, scrollable)
+ * Full-height two-column layout inside AppLayout's content area:
+ *   left  ΓÇö 240 px nav panel (surface bg, sticky)
+ *   right ΓÇö flex content column (shell bg)
  *
- * On narrow viewports (< 768 px) the nav collapses above the content.
+ * The heading lives inside the nav column so it aligns with the nav items,
+ * matching the reference design where title + nav form one visual unit.
  */
 
-/* ΓöÇΓöÇ Page-level header (title + subtitle) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* ΓöÇΓöÇ Root ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
 
-.heading {
-  padding: var(--mantine-spacing-lg) var(--mantine-spacing-md) var(--mantine-spacing-md);
-  border-bottom: 1px solid var(--app-card-border);
-}
-
-/* ΓöÇΓöÇ Two-column body ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
-
-.body {
+.root {
   display: grid;
-  grid-template-columns: 220px 1fr;
-  align-items: start;
-  min-height: calc(100vh - 52px);
+  grid-template-columns: 240px 1fr;
+  min-height: calc(100vh - 52px); /* full height below the app header */
 }
 
 @media (width <= 767px) {
-  .body {
+  .root {
     grid-template-columns: 1fr;
   }
 }
@@ -33,12 +26,19 @@
 /* ΓöÇΓöÇ Left nav panel ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
 
 .nav {
+  background: var(--app-surface-bg);
+  border-right: 1px solid var(--app-card-border);
   position: sticky;
-  top: 52px; /* below the app header bar */
+  top: 52px;
   max-height: calc(100vh - 52px);
   overflow-y: auto;
-  border-right: 1px solid var(--app-card-border);
-  padding-block: var(--mantine-spacing-xs);
+  overflow-x: hidden;
+  /* hide scrollbar ΓÇö nav is short enough to not need one in practice */
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
 }
 
 @media (width <= 767px) {
@@ -47,72 +47,97 @@
     max-height: none;
     border-right: none;
     border-bottom: 1px solid var(--app-card-border);
-    padding-block: var(--mantine-spacing-xs);
   }
 }
 
-/* ΓöÇΓöÇ Section label inside the nav ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+/* ΓöÇΓöÇ Heading (inside the nav column) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+
+.heading {
+  padding: 28px 20px 16px;
+}
+
+/* ΓöÇΓöÇ Section label ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
 
 .sectionLabel {
   color: var(--mantine-color-dimmed);
   font-size: 0.675rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   user-select: none;
-  padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm) 2px;
+  padding: 16px 20px 4px;
+}
+
+/* ΓöÇΓöÇ Nav item ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+
+.navItemRoot {
+  position: relative;
+  border-radius: 0;
+  margin: 0;
+  padding-block: 8px;
+  padding-inline: 20px;
+  background: transparent;
+}
+
+.navItemRoot:hover:not([data-active]) {
+  background: light-dark(rgb(30 36 51 / 5%), rgb(255 255 255 / 6%));
+}
+
+/* Active: left accent bar + tinted background */
+.navItemRoot.navItemRootActive[data-active] {
+  background: light-dark(rgb(99 102 241 / 8%), rgb(99 102 241 / 18%));
+}
+
+.navItemRoot.navItemRootActive[data-active]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: light-dark(var(--mantine-color-violet-6), var(--mantine-color-violet-4));
+}
+
+.navItemRoot.navItemRootActive[data-active]:hover {
+  background: light-dark(rgb(99 102 241 / 8%), rgb(99 102 241 / 18%));
+}
+
+/* ΓöÇΓöÇ Nav item label ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+
+.navItemLabel {
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 400;
+  color: light-dark(rgb(30 36 51 / 65%), rgb(255 255 255 / 60%));
+}
+
+.navItemLabelActive {
+  font-weight: 600;
+  color: light-dark(var(--mantine-color-violet-7), var(--mantine-color-violet-3));
+}
+
+/* ΓöÇΓöÇ Nav item icon ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
+
+.navItemSection {
+  width: 20px;
+  margin-right: 10px;
+  color: light-dark(rgb(30 36 51 / 40%), rgb(255 255 255 / 35%));
+}
+
+.navItemSectionActive {
+  color: light-dark(var(--mantine-color-violet-6), var(--mantine-color-violet-4));
 }
 
 /* ΓöÇΓöÇ Right content column ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ */
 
 .content {
   min-width: 0;
-  padding: var(--mantine-spacing-lg) var(--mantine-spacing-md);
+  background: var(--app-shell-bg);
+  padding: 28px 32px;
 }
 
-/* ΓöÇΓöÇ Nav item styles (light surface ΓÇö settings panel is not the dark sidebar) */
-
-.navItemRoot {
-  border-radius: var(--mantine-radius-xs);
-  margin-inline: 6px;
-  padding-block: 7px;
-  padding-inline: 10px;
-  background: transparent;
-}
-
-.navItemRoot:hover:not([data-active]) {
-  background-color: light-dark(rgb(30 36 51 / 6%), rgb(255 255 255 / 7%));
-}
-
-.navItemRoot.navItemRootActive[data-active] {
-  background: light-dark(rgb(59 78 240 / 10%), rgb(59 78 240 / 70%));
-}
-
-.navItemRoot.navItemRootActive[data-active]:hover {
-  background: light-dark(rgb(59 78 240 / 10%), rgb(59 78 240 / 70%));
-}
-
-.navItemLabel {
-  font-size: var(--mantine-font-size-sm);
-  font-weight: 400;
-  color: light-dark(rgb(30 36 51 / 70%), rgb(255 255 255 / 65%));
-}
-
-.navItemLabel:hover {
-  color: light-dark(#1e2433, #fff);
-}
-
-.navItemLabelActive {
-  font-weight: 600;
-  color: light-dark(#1e2433, #fff);
-}
-
-.navItemSection {
-  width: 20px;
-  margin-right: 8px;
-  color: light-dark(rgb(30 36 51 / 50%), rgb(255 255 255 / 45%));
-}
-
-.navItemSectionActive {
-  color: light-dark(#1e2433, #fff);
+@media (width <= 767px) {
+  .content {
+    padding: 20px 16px;
+  }
 }
