@@ -4,15 +4,6 @@
  * Sub-layout for settings-related pages. Renders inside AppLayout's content
  * column ΓÇö it does NOT replace AppLayout, it replaces the page's own container.
  *
- * Structure:
- *
- *   ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
- *   Γöé  Settings       Γöé                                   Γöé
- *   Γöé  heading        Γöé  {children}                       Γöé
- *   Γöé  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ  Γöé  (shell-bg content area)          Γöé
- *   Γöé  nav sections   Γöé                                   Γöé
- *   ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
- *
  * Wrapping a new page in settings:
  *   1. Import SettingsLayout from "@/shared/ui"
  *   2. Replace the page's outer <Container> with <SettingsLayout>
@@ -56,8 +47,27 @@ function SettingsNavItemRenderer({
       component={Link}
       to={item.to}
       data-testid={settingsNavSlug(item)}
+      // Use `styles` (inline) for anything that fights Mantine's cascade,
+      // and `classNames` only for label/icon slots that Mantine doesn't override.
+      styles={{
+        root: {
+          borderRadius: 0,
+          margin: 0,
+          paddingBlock: 10,
+          paddingLeft: 13,  // 16px indent ΓêÆ 3px border
+          paddingRight: 16,
+          borderLeft: isActive
+            ? "3px solid var(--mantine-color-violet-6)"
+            : "3px solid light-dark(rgb(30 36 51 / 18%), rgb(255 255 255 / 18%))",
+          background: isActive
+            ? "light-dark(rgb(99 102 241 / 9%), rgb(99 102 241 / 20%))"
+            : "transparent",
+          // Override Mantine hover vars so its own :hover rule applies our color
+          "--nl-hover": "light-dark(rgb(30 36 51 / 6%), rgb(255 255 255 / 7%))",
+          "--nl-bg": "light-dark(rgb(99 102 241 / 9%), rgb(99 102 241 / 20%))",
+        } as React.CSSProperties,
+      }}
       classNames={{
-        root: classes.navItemRoot,
         label: `${classes.navItemLabel} ${isActive ? classes.navItemLabelActive : ""}`,
         section: `${classes.navItemSection} ${isActive ? classes.navItemSectionActive : ""}`,
       }}
