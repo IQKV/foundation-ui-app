@@ -1696,7 +1696,6 @@ msgstr "Не е свързан"
 
 #: src/features/notification-bell/ui/notification-bell.tsx
 #: src/pages/_app/account/settings/notifications.tsx
-#: src/shared/ui/app-layout/nav-config.tsx
 msgid "Notifications"
 msgstr "Известия"
 
@@ -1822,7 +1821,6 @@ msgstr "Настройки на организацията"
 #: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/account/settings/organization.tsx
 #: src/shared/ui/app-layout/app-header.tsx
-#: src/shared/ui/app-layout/nav-config.tsx
 msgid "Organizations"
 msgstr "Организации"
 
@@ -2292,8 +2290,8 @@ msgid "Security Settings"
 msgstr "Настройки за сигурност"
 
 #: src/features/notification-bell/ui/notification-bell.tsx
-msgid "See all notifications"
-msgstr "Вижте всички известия"
+#~ msgid "See all notifications"
+#~ msgstr "Вижте всички известия"
 
 #: src/addons/platform-ai-chat/ui/chat-window.tsx
 msgid "Select a session or start a new chat."
@@ -2399,6 +2397,10 @@ msgstr "Настройване на работното ви пространст
 
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Settings"
+msgstr ""
+
+#: src/features/notification-bell/ui/notification-bell.tsx
+msgid "Show all"
 msgstr ""
 
 #. placeholder {0}: notifications.length
