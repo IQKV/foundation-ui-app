@@ -20,7 +20,6 @@ import {
   IconUsers,
   IconCreditCard,
   IconUserCircle,
-  IconLock,
   IconFileText,
 } from "@tabler/icons-react";
 
@@ -76,29 +75,28 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     ...(isMultiTenantMode && isTenantOwner && !isPersonalWorkspace
       ? [{ label: <Trans>Staff</Trans>, icon: IconUsers, to: "/members" }]
       : []),
-    // CMS Pages: visible only to users with TENANT_OWNER or ADMIN authority
-    ...(canManagePages
-      ? [{ label: <Trans>CMS Pages</Trans>, icon: IconFileText, to: "/cms-pages" }]
-      : []),
     ...addonItems,
   ];
 
   const accountItems: NavItem[] = [
     { label: <Trans>Settings</Trans>, icon: IconUserCircle, to: "/account/settings/general" },
-    { label: <Trans>Security</Trans>, icon: IconLock, to: "/account/settings/security" },
+    // CMS Pages: visible only to users with TENANT_OWNER or ADMIN authority
+    ...(canManagePages
+      ? [{ label: <Trans>CMS Pages</Trans>, icon: IconFileText, to: "/cms-pages" }]
+      : []),
   ];
 
   return [
     {
       id: "workspace",
       label: <Trans>Workspace</Trans>,
-      prefixes: ["/", "/venues", "/team", "/billing", "/members", "/cms-pages", "/addons"],
+      prefixes: ["/", "/venues", "/team", "/billing", "/members", "/addons"],
       items: workspaceItems,
     },
     {
       id: "account",
       label: <Trans>Operate</Trans>,
-      prefixes: ["/account/settings"],
+      prefixes: ["/account/settings", "/cms-pages"],
       items: accountItems,
     },
   ];
