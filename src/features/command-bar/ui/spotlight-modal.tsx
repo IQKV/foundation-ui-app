@@ -106,7 +106,7 @@ export function SpotlightModal() {
   const inputRef = useRef<HTMLInputElement>(null);
   const rowRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const addonItems = navigationExtension.getNavItems("workspace");
+  const addonItems = navigationExtension.getNavItems("misc");
   const sections = buildNavSections(
     { isMultiTenantMode, isPersonalWorkspace, isTenantOwner, canManagePages },
     addonItems,

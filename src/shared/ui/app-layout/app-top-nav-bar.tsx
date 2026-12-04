@@ -54,7 +54,7 @@ export function AppTopNavBar() {
   const canManagePages = authorities.includes("TENANT_OWNER") || authorities.includes("ADMIN");
   const [drawerOpened, setDrawerOpened] = useState(false);
 
-  const addonItems = navigationExtension.getNavItems("workspace");
+  const addonItems = navigationExtension.getNavItems("misc");
 
   const sections = buildNavSections(
     {
