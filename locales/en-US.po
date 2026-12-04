@@ -239,7 +239,6 @@ msgstr "Account security"
 
 #: src/pages/_app/account/settings/notifications.tsx
 #: src/pages/_app/account/settings/organization.tsx
-#: src/shared/ui/app-layout/nav-config.tsx
 msgid "Account Settings"
 msgstr "Account Settings"
 
@@ -1765,8 +1764,8 @@ msgid "Gallery"
 msgstr "Gallery"
 
 #: src/shared/ui/app-layout/nav-config.tsx
-msgid "General"
-msgstr "General"
+#~ msgid "General"
+#~ msgstr "General"
 
 #: src/pages/_app/account/settings/general.tsx
 msgid "General Settings"
@@ -2614,7 +2613,6 @@ msgstr "Nothing found"
 
 #: src/features/notification-bell/ui/notification-bell.tsx
 #: src/pages/_app/account/settings/notifications.tsx
-#: src/shared/ui/app-layout/nav-config.tsx
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -2702,6 +2700,10 @@ msgstr "Open spotlight search"
 msgid "openid profile email"
 msgstr "openid profile email"
 
+#: src/shared/ui/app-layout/nav-config.tsx
+msgid "Operate"
+msgstr "Operate"
+
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Optional — makes this a child page"
@@ -2767,7 +2769,6 @@ msgstr "Organization Settings"
 #: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/account/settings/organization.tsx
 #: src/shared/ui/app-layout/app-header.tsx
-#: src/shared/ui/app-layout/nav-config.tsx
 msgid "Organizations"
 msgstr "Organizations"
 
@@ -3439,8 +3440,8 @@ msgid "Security Settings"
 msgstr "Security Settings"
 
 #: src/features/notification-bell/ui/notification-bell.tsx
-msgid "See all notifications"
-msgstr "See all notifications"
+#~ msgid "See all notifications"
+#~ msgstr "See all notifications"
 
 #: src/pages/_app/index.tsx
 msgid "See coverage and research gaps"
@@ -3568,6 +3569,10 @@ msgstr "Sets your preferred language for notifications and emails."
 msgid "Setting up your workspace"
 msgstr "Setting up your workspace"
 
+#: src/shared/ui/app-layout/nav-config.tsx
+msgid "Settings"
+msgstr "Settings"
+
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
 msgid "Share"
 msgstr "Share"
@@ -3591,6 +3596,10 @@ msgstr "Sharing"
 #: src/features/manage-venue/ui/venue-fields.tsx
 msgid "Short \"About\" line shown under the venue's name."
 msgstr "Short \"About\" line shown under the venue's name."
+
+#: src/features/notification-bell/ui/notification-bell.tsx
+msgid "Show all"
+msgstr "Show all"
 
 #: src/pages/_app/venues_.$venueId.research.tsx
 msgid "Show raw JSON"

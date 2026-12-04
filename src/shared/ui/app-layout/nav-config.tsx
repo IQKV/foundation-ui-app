@@ -21,8 +21,6 @@ import {
   IconCreditCard,
   IconUserCircle,
   IconLock,
-  IconBell,
-  IconBuilding,
   IconFileText,
   IconBuildingStore,
 } from "@tabler/icons-react";
@@ -89,18 +87,8 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
   ];
 
   const accountItems: NavItem[] = [
-    { label: <Trans>General</Trans>, icon: IconUserCircle, to: "/account/settings/general" },
+    { label: <Trans>Settings</Trans>, icon: IconUserCircle, to: "/account/settings/general" },
     { label: <Trans>Security</Trans>, icon: IconLock, to: "/account/settings/security" },
-    { label: <Trans>Notifications</Trans>, icon: IconBell, to: "/account/settings/notifications" },
-    ...(isMultiTenantMode
-      ? [
-          {
-            label: <Trans>Organizations</Trans>,
-            icon: IconBuilding,
-            to: "/account/settings/organization",
-          },
-        ]
-      : []),
   ];
 
   return [
@@ -112,7 +100,7 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     },
     {
       id: "account",
-      label: <Trans>Account Settings</Trans>,
+      label: <Trans>Operate</Trans>,
       prefixes: ["/account/settings"],
       items: accountItems,
     },

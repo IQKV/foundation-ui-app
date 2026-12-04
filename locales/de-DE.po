@@ -239,7 +239,6 @@ msgstr ""
 
 #: src/pages/_app/account/settings/notifications.tsx
 #: src/pages/_app/account/settings/organization.tsx
-#: src/shared/ui/app-layout/nav-config.tsx
 msgid "Account Settings"
 msgstr "Kontoeinstellungen"
 
@@ -1765,8 +1764,8 @@ msgid "Gallery"
 msgstr ""
 
 #: src/shared/ui/app-layout/nav-config.tsx
-msgid "General"
-msgstr "Allgemein"
+#~ msgid "General"
+#~ msgstr "Allgemein"
 
 #: src/pages/_app/account/settings/general.tsx
 msgid "General Settings"
@@ -2614,7 +2613,6 @@ msgstr ""
 
 #: src/features/notification-bell/ui/notification-bell.tsx
 #: src/pages/_app/account/settings/notifications.tsx
-#: src/shared/ui/app-layout/nav-config.tsx
 msgid "Notifications"
 msgstr "Benachrichtigungen"
 
@@ -2702,6 +2700,10 @@ msgstr ""
 msgid "openid profile email"
 msgstr "openid profile email"
 
+#: src/shared/ui/app-layout/nav-config.tsx
+msgid "Operate"
+msgstr ""
+
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Optional — makes this a child page"
@@ -2767,7 +2769,6 @@ msgstr "Organisationseinstellungen"
 #: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/account/settings/organization.tsx
 #: src/shared/ui/app-layout/app-header.tsx
-#: src/shared/ui/app-layout/nav-config.tsx
 msgid "Organizations"
 msgstr "Organisationen"
 
@@ -3439,8 +3440,8 @@ msgid "Security Settings"
 msgstr "Sicherheitseinstellungen"
 
 #: src/features/notification-bell/ui/notification-bell.tsx
-msgid "See all notifications"
-msgstr "Alle Benachrichtigungen anzeigen"
+#~ msgid "See all notifications"
+#~ msgstr "Alle Benachrichtigungen anzeigen"
 
 #: src/pages/_app/index.tsx
 msgid "See coverage and research gaps"
@@ -3568,6 +3569,10 @@ msgstr "Legt Ihre bevorzugte Sprache für Benachrichtigungen und E-Mails fest."
 msgid "Setting up your workspace"
 msgstr "Ihr Workspace wird eingerichtet"
 
+#: src/shared/ui/app-layout/nav-config.tsx
+msgid "Settings"
+msgstr ""
+
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
 msgid "Share"
 msgstr ""
@@ -3590,6 +3595,10 @@ msgstr ""
 
 #: src/features/manage-venue/ui/venue-fields.tsx
 msgid "Short \"About\" line shown under the venue's name."
+msgstr ""
+
+#: src/features/notification-bell/ui/notification-bell.tsx
+msgid "Show all"
 msgstr ""
 
 #: src/pages/_app/venues_.$venueId.research.tsx

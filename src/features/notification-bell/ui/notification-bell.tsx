@@ -101,17 +101,28 @@ export function NotificationBell() {
               </Badge>
             )}
           </Group>
-          {hasUnread && (
+          <Group gap="md">
+            {hasUnread && (
+              <Anchor
+                component="button"
+                size="xs"
+                onClick={() => markAllAsRead.mutate()}
+                disabled={markAllAsRead.isPending}
+                data-testid={TestSelectors.NOTIFICATION_MARK_ALL_READ}
+              >
+                {t`Mark all as read`}
+              </Anchor>
+            )}
             <Anchor
-              component="button"
+              component={Link}
+              to="/account/settings/notifications"
               size="xs"
-              onClick={() => markAllAsRead.mutate()}
-              disabled={markAllAsRead.isPending}
-              data-testid={TestSelectors.NOTIFICATION_MARK_ALL_READ}
+              onClick={close}
+              data-testid={TestSelectors.NOTIFICATION_SEE_ALL}
             >
-              {t`Mark all as read`}
+              {t`Show all`}
             </Anchor>
-          )}
+          </Group>
         </Group>
 
         <Divider />
@@ -143,45 +154,29 @@ export function NotificationBell() {
           )}
         </ScrollArea.Autosize>
 
-        {/* Footer — Clear all and count hint */}
+        {/* Footer — showing count and clear all */}
         {notifications.length > 0 && (
           <>
             <Divider />
-            <Stack gap={0} p="xs">
-              <Anchor
-                component={Link}
-                to="/account/settings/notifications"
-                size="xs"
-                ta="center"
-                py="xs"
-                onClick={close}
-                data-testid={TestSelectors.NOTIFICATION_SEE_ALL}
+            <Group justify="space-between" p="xs">
+              <Box>
+                {(listData?.totalElements ?? 0) > notifications.length && (
+                  <Text size="xs" c="dimmed">
+                    {t`Showing ${notifications.length} of ${listData?.totalElements ?? 0}`}
+                  </Text>
+                )}
+              </Box>
+              <Button
+                variant="subtle"
+                size="compact-xs"
+                color="red"
+                onClick={() => deleteAll.mutate()}
+                loading={deleteAll.isPending}
+                data-testid={TestSelectors.NOTIFICATION_DELETE_ALL}
               >
-                {t`See all notifications`}
-              </Anchor>
-
-              <Divider variant="dashed" />
-
-              <Group pt="xs" justify="space-between">
-                <Box>
-                  {(listData?.totalElements ?? 0) > notifications.length && (
-                    <Text size="xs" c="dimmed">
-                      {t`Showing ${notifications.length} of ${listData?.totalElements ?? 0}`}
-                    </Text>
-                  )}
-                </Box>
-                <Button
-                  variant="subtle"
-                  size="compact-xs"
-                  color="red"
-                  onClick={() => deleteAll.mutate()}
-                  loading={deleteAll.isPending}
-                  data-testid={TestSelectors.NOTIFICATION_DELETE_ALL}
-                >
-                  {t`Clear all`}
-                </Button>
-              </Group>
-            </Stack>
+                {t`Clear all`}
+              </Button>
+            </Group>
           </>
         )}
       </Popover.Dropdown>
