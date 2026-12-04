@@ -57,7 +57,7 @@ function SettingsNavItemRenderer({
       to={item.to}
       data-testid={settingsNavSlug(item)}
       classNames={{
-        root: `${classes.navItemRoot} ${isActive ? classes.navItemRootActive : ""}`,
+        root: classes.navItemRoot,
         label: `${classes.navItemLabel} ${isActive ? classes.navItemLabelActive : ""}`,
         section: `${classes.navItemSection} ${isActive ? classes.navItemSectionActive : ""}`,
       }}

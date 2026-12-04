@@ -70,39 +70,48 @@
   padding: 20px 16px 4px;
 }
 
-/* Nav item - full-width bar with left border on all items */
+/*
+ * Nav item
+ *
+ * We override Mantine's --nl-bg / --nl-hover CSS variables so the active and
+ * hover backgrounds come from our tokens, not Mantine's primary-color-light.
+ * border-left drives the active/inactive indicator ΓÇö no ::before needed.
+ * padding-left is 13px (16 ΓêÆ 3) to keep icon/label visually at 16px indent.
+ */
 
 .navItemRoot {
-  position: relative;
-  border-radius: 0;
+  /* Mantine variable overrides ΓÇö zero specificity fight */
+  --nl-bg: light-dark(rgb(99 102 241 / 9%), rgb(99 102 241 / 20%));
+  --nl-hover: light-dark(rgb(99 102 241 / 13%), rgb(99 102 241 / 26%));
+  --nl-color: inherit;
+
+  border-radius: 0 !important;
   margin: 0;
-  padding-block: 10px;
-  padding-inline: 16px;
-  padding-left: 13px; /* 16px - 3px border width to keep text aligned */
+  padding-block: 10px !important;
+  padding-left: 13px !important;  /* 16px indent - 3px border */
+  padding-right: 16px !important;
   background: transparent;
-  border-left: 3px solid light-dark(var(--app-card-border), rgb(255 255 255 / 12%));
+  border-left: 3px solid light-dark(var(--app-card-border), rgb(255 255 255 / 10%));
 }
 
+/* Inactive hover ΓÇö override Mantine's gray-0/dark-6 defaults */
 .navItemRoot:hover:not([data-active]) {
-  background: light-dark(rgb(30 36 51 / 5%), rgb(255 255 255 / 6%));
-  border-left-color: light-dark(rgb(30 36 51 / 20%), rgb(255 255 255 / 25%));
+  background-color: light-dark(rgb(30 36 51 / 5%), rgb(255 255 255 / 6%)) !important;
+  border-left-color: light-dark(rgb(30 36 51 / 25%), rgb(255 255 255 / 28%));
 }
 
-/* Active: violet border + tinted background */
-
-.navItemRoot.navItemRootActive[data-active] {
-  background: light-dark(rgb(99 102 241 / 9%), rgb(99 102 241 / 20%));
-  border-left-color: light-dark(var(--mantine-color-violet-6), var(--mantine-color-violet-4));
-}
-
-.navItemRoot.navItemRootActive[data-active]:hover {
-  background: light-dark(rgb(99 102 241 / 9%), rgb(99 102 241 / 20%));
+/* Active ΓÇö Mantine picks up --nl-bg via its own [data-active] rule */
+.navItemRoot[data-active] {
+  border-left-color: light-dark(
+    var(--mantine-color-violet-6),
+    var(--mantine-color-violet-4)
+  ) !important;
 }
 
 /* Nav item label */
 
 .navItemLabel {
-  font-size: var(--mantine-font-size-sm);
+  font-size: var(--mantine-font-size-sm) !important;
   font-weight: 400;
   color: light-dark(rgb(30 36 51 / 65%), rgb(255 255 255 / 60%));
 }
