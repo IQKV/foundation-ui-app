@@ -82,7 +82,7 @@ export function SettingsLayout({ children }: SettingsLayoutProps) {
           <Title order={1} size="h2" fw={700}>
             <Trans>Settings</Trans>
           </Title>
-          <Text c="dimmed" size="sm" mt={4}>
+          <Text c="dimmed" size="sm" mt={4} className={classes.headingSubtitle}>
             <Trans>Manage your profile and workspace.</Trans>
           </Text>
         </Box>
