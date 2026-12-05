@@ -1,6 +1,6 @@
 import { createTheme, type MantineThemeOverride, type CSSVariablesResolver } from "@mantine/core";
 
-// ── Slate gray ramp (HSL 215°, low saturation) ───────────────────────────────
+// ΓöÇΓöÇ Slate gray ramp (HSL 215┬░, low saturation) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 const slateGray: MantineThemeOverride["colors"] = {
   gray: [
     "#f8f9fb", // 0
@@ -16,7 +16,7 @@ const slateGray: MantineThemeOverride["colors"] = {
   ],
 };
 
-// ── Mantine dark color ramp for dark theme components ─────────────────────────
+// ΓöÇΓöÇ Mantine dark color ramp for dark theme components ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 const darkColors: MantineThemeOverride["colors"] = {
   dark: [
     "#C1C2C5", // 0
@@ -32,7 +32,7 @@ const darkColors: MantineThemeOverride["colors"] = {
   ],
 };
 
-// ── Deep indigo accent ────────────────────────────────────────────────────────
+// ΓöÇΓöÇ Deep indigo accent ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 const indigoAccent: MantineThemeOverride["colors"] = {
   blue: [
     "#eef0ff", // 0
@@ -41,8 +41,8 @@ const indigoAccent: MantineThemeOverride["colors"] = {
     "#95a0fb", // 3
     "#7280f8", // 4
     "#5465f5", // 5
-    "#3b4ef0", // 6 ← primary light
-    "#2c3dd4", // 7 ← primary dark
+    "#3b4ef0", // 6 ΓåÉ primary light
+    "#2c3dd4", // 7 ΓåÉ primary dark
     "#1e2ea8", // 8
     "#111b7a", // 9
   ],
@@ -68,7 +68,7 @@ export const theme = createTheme({
     xl: "1.25rem",
   },
 
-  // Tailwind-like scale — one notch softer than before so surfaces read rounded.
+  // Tailwind-like scale ΓÇö one notch softer than before so surfaces read rounded.
   radius: {
     xs: "4px",
     sm: "6px",
@@ -86,7 +86,7 @@ export const theme = createTheme({
     xl: "2rem",
   },
 
-  // Soft, layered shadows (tailwind-style) — diffuse and low-opacity.
+  // Soft, layered shadows (tailwind-style) ΓÇö diffuse and low-opacity.
   shadows: {
     xs: "0 1px 2px 0 rgb(17 28 43 / 0.04)",
     sm: "0 1px 3px 0 rgb(17 28 43 / 0.06), 0 1px 2px -1px rgb(17 28 43 / 0.04)",
@@ -161,8 +161,11 @@ export const theme = createTheme({
       styles: { root: { letterSpacing: "-0.02em" } },
     },
     Divider: {
-      // Scheme-aware hairline — gray-2 is near-white and disappears in dark mode.
-      styles: { root: { borderColor: "var(--mantine-color-default-border)" } },
+      styles: {
+        root: {
+          "--divider-color": "light-dark(rgb(30 36 51 / 8%), rgb(255 255 255 / 8%))",
+        } as React.CSSProperties,
+      },
     },
   },
 });
@@ -170,7 +173,7 @@ export const theme = createTheme({
 /**
  * CSS variables for the app shell.
  *
- * The sidebar is always dark (independent of light/dark mode) — same
+ * The sidebar is always dark (independent of light/dark mode) ΓÇö same
  * pattern as the admin app. The header and page canvas switch between
  * light and dark as normal.
  *
@@ -180,9 +183,9 @@ export const theme = createTheme({
  */
 export const cssVariablesResolver: CSSVariablesResolver = () => ({
   variables: {
-    // ── Sidebar — always dark ──────────────────────────────────────────────
+    // ΓöÇΓöÇ Sidebar ΓÇö always dark ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
     "--app-sidebar-bg": "#1e2433",
-    // ── Topbar — always dark (text colors in AppTopNavBar are hardcoded white) ──
+    // ΓöÇΓöÇ Topbar ΓÇö always dark (text colors in AppTopNavBar are hardcoded white) ΓöÇΓöÇ
     "--app-topbar-bg": "#1e2433",
     "--app-topbar-border": "rgba(255,255,255,0.06)",
     "--app-sidebar-logo-bg": "#181d2b",
@@ -212,7 +215,7 @@ export const cssVariablesResolver: CSSVariablesResolver = () => ({
     "--app-surface-bg": "#ffffff",
     "--app-card-border": "#e4e8ef",
     "--app-header-shadow": "0 1px 0 #e4e8ef, 0 2px 8px rgba(17,28,43,0.06)",
-    // Subnav — light gray bar (inverse of dark topbar)
+    // Subnav ΓÇö light gray bar (inverse of dark topbar)
     "--app-subnav-bg": "#e9ecf0",
     "--app-subnav-border": "#d0d6e2",
   },
@@ -222,7 +225,7 @@ export const cssVariablesResolver: CSSVariablesResolver = () => ({
     "--app-surface-bg": "#1a2436",
     "--app-card-border": "rgba(255,255,255,0.08)",
     "--app-header-shadow": "0 1px 0 rgba(255,255,255,0.06), 0 2px 8px rgba(0,0,0,0.3)",
-    // Subnav — dark tone slightly lighter than topbar
+    // Subnav ΓÇö dark tone slightly lighter than topbar
     "--app-subnav-bg": "#151e30",
     "--app-subnav-border": "rgba(255,255,255,0.08)",
   },
