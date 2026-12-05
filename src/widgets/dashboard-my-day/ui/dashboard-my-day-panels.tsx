@@ -171,13 +171,13 @@ export function RecentCatalogCard({ tenantKey }: { tenantKey: string }) {
 
   return (
     <Card withBorder radius="lg" p={0}>
-      <Card.Section px="lg" py="md">
+      <Card.Section px="xl" py="lg">
         <Group justify="space-between" align="flex-start" gap="md">
-          <Stack gap={2}>
+          <Stack gap={4}>
             <Text fw={600}>
               <Trans>Recently added</Trans>
             </Text>
-            <Text size="sm" c="dimmed">
+            <Text size="sm" c="dimmed" opacity={0.75}>
               <Trans>Pick up where you left off in your venue catalog.</Trans>
             </Text>
           </Stack>
@@ -277,20 +277,20 @@ export function WorkspaceCard({
 }) {
   return (
     <Card withBorder radius="lg" p={0}>
-      <Card.Section px="lg" py="md">
+      <Card.Section px="xl" py="lg">
         <Group justify="space-between" align="center">
           <Group gap="sm" wrap="nowrap">
             <ThemeIcon size="lg" variant="light" color="blue" radius="md">
               <IconBuilding size={19} />
             </ThemeIcon>
-            <Stack gap={2}>
+            <Stack gap={4}>
               <Text fw={600}>
                 <Trans>Tenant workspace</Trans>
               </Text>
               {tenantLoading ? (
                 <Skeleton height={14} width={120} />
               ) : (
-                <Text size="sm" c="dimmed" lineClamp={1}>
+                <Text size="sm" c="dimmed" opacity={0.75} lineClamp={1}>
                   {tenantName}
                 </Text>
               )}
@@ -312,13 +312,13 @@ export function WorkspaceCard({
 
       <Divider />
 
-      <Box px="lg" py="md">
+      <Box px="xl" py="lg">
         <Group justify="space-between" align="center">
           <Group gap="xs">
             <ThemeIcon size="sm" variant="light" color="blue" radius="sm">
               <IconUsers size={14} />
             </ThemeIcon>
-            <Text size="sm" c="dimmed">
+            <Text size="sm" c="dimmed" opacity={0.75}>
               <Trans>Workspace members</Trans>
             </Text>
           </Group>
@@ -350,7 +350,7 @@ export function DashboardSubscriptionCard({
 
   return (
     <Card withBorder radius="lg" p={0}>
-      <Card.Section px="lg" py="md">
+      <Card.Section px="xl" py="lg">
         <Group justify="space-between" align="center">
           <Group gap="sm">
             <ThemeIcon size="lg" variant="light" color="violet" radius="md">
@@ -374,14 +374,14 @@ export function DashboardSubscriptionCard({
 
       <Divider />
 
-      <Box px="lg" py="md">
+      <Box px="xl" py="lg">
         {isLoading ? (
           <Stack gap="sm">
             <Skeleton height={24} width="52%" />
             <Skeleton height={14} width="72%" />
           </Stack>
         ) : isError && !hasNoSubscription ? (
-          <Text size="sm" c="dimmed">
+          <Text size="sm" c="dimmed" opacity={0.75}>
             <Trans>Subscription details could not be loaded.</Trans>
           </Text>
         ) : subscription ? (
@@ -390,7 +390,7 @@ export function DashboardSubscriptionCard({
               {subscription.planId}
             </Text>
             {subscription.isInTrial ? (
-              <Text size="sm" c="dimmed">
+              <Text size="sm" c="dimmed" opacity={0.75}>
                 {subscription.trialDaysLeft && subscription.trialDaysLeft > 0 ? (
                   <Trans>{subscription.trialDaysLeft} trial days remaining</Trans>
                 ) : (
@@ -398,7 +398,7 @@ export function DashboardSubscriptionCard({
                 )}
               </Text>
             ) : (
-              <Text size="sm" c="dimmed">
+              <Text size="sm" c="dimmed" opacity={0.75}>
                 {subscription.cancelAtPeriodEnd ? (
                   <Trans>
                     Access ends {dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")}
@@ -414,7 +414,7 @@ export function DashboardSubscriptionCard({
             <Text size="md" fw={600}>
               <Trans>No active subscription</Trans>
             </Text>
-            <Text size="sm" c="dimmed">
+            <Text size="sm" c="dimmed" opacity={0.75}>
               <Trans>Explore plans to unlock more workspace capacity and features.</Trans>
             </Text>
           </Stack>
@@ -431,7 +431,7 @@ export function DashboardSubscriptionCard({
 export function PersonalWorkspaceCard() {
   return (
     <Card withBorder radius="lg" p={0}>
-      <Card.Section px="lg" py="md">
+      <Card.Section px="xl" py="lg">
         <Group gap="sm">
           <ThemeIcon size="lg" variant="light" color="teal" radius="md">
             <IconUserCircle size={19} />
@@ -444,7 +444,7 @@ export function PersonalWorkspaceCard() {
 
       <Divider />
 
-      <Box px="lg" py="md">
+      <Box px="xl" py="lg">
         <Stack gap="xs">
           <Button
             component={Link}
