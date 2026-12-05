@@ -118,6 +118,7 @@ export function SettingsLayout({ children }: SettingsLayoutProps) {
             ))}
           </Stack>
         ))}
+        <div className={classes.navFooter} />
       </Box>
 
       {/* Right content */}

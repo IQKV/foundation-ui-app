@@ -2,35 +2,47 @@
  * Settings sub-layout
  *
  * Full-height two-column layout inside AppLayout's content area:
- *   left  - 260 px nav panel (surface bg, sticky)
+ *   left  - 260 px nav card (surface bg, bordered, rounded, sticky)
  *   right - flex content column (shell bg)
+ *
+ * .root has padding so the nav card floats inside the shell background
+ * rather than bleeding edge-to-edge.
  */
 
-/* Root */
+/* Root — padded so the nav card has breathing room */
 
 .root {
   display: grid;
   grid-template-columns: 260px 1fr;
+  align-items: start;
+  gap: 0 24px;
+  padding: 24px 24px 24px 20px;
   min-height: calc(100vh - 52px);
+  box-sizing: border-box;
 }
 
 @media (width <= 767px) {
   .root {
     grid-template-columns: 1fr;
+    gap: 16px 0;
+    padding: 16px;
   }
 }
 
-/* Left nav panel */
+/* Left nav card */
 
 .nav {
   background: var(--app-surface-bg);
-  border-right: 1px solid var(--app-card-border);
+  border: 1px solid var(--app-card-border);
+  border-radius: var(--mantine-radius-md);
+  box-shadow:
+    0 1px 3px rgb(18 24 40 / 6%),
+    0 4px 16px rgb(18 24 40 / 5%);
   position: sticky;
-  top: 52px;
-  max-height: calc(100vh - 52px);
+  top: calc(52px + 24px); /* header height + root padding-top */
+  max-height: calc(100vh - 52px - 48px); /* viewport - header - top+bottom padding */
   overflow-y: auto;
   overflow-x: hidden;
-  scrollbar-width: none;
 }
 
 .nav::-webkit-scrollbar {
@@ -41,15 +53,13 @@
   .nav {
     position: static;
     max-height: none;
-    border-right: none;
-    border-bottom: 1px solid var(--app-card-border);
   }
 }
 
 /* Heading */
 
 .heading {
-  padding: 28px 16px 20px;
+  padding: 24px 16px 16px;
 }
 
 /* Nav item label */
@@ -77,16 +87,21 @@
   color: light-dark(var(--mantine-color-violet-6), var(--mantine-color-violet-4));
 }
 
+/* Bottom padding inside the nav card */
+
+.navFooter {
+  height: 12px;
+}
+
 /* Right content column */
 
 .content {
   min-width: 0;
-  background: var(--app-shell-bg);
-  padding: 28px 32px;
+  padding: 0;
 }
 
 @media (width <= 767px) {
   .content {
-    padding: 20px 16px;
+    padding: 0;
   }
 }
