@@ -214,23 +214,18 @@ export function RecentCatalogCard({ tenantKey }: { tenantKey: string }) {
         <Stack gap={0}>
           {data.items.map((venue) => (
             <Box key={venue.id} className={classes.venueRow}>
-              <Group gap="sm" wrap="nowrap" className={classes.venueInfo}>
-                <ThemeIcon size={36} variant="light" color="teal" radius="md">
-                  <IconBuildingStore size={18} />
-                </ThemeIcon>
-                <Stack gap={2} className={classes.venueInfo}>
-                  <Link
-                    to="/venues/$venueId"
-                    params={{ venueId: venue.id }}
-                    className={classes.venueNameLink}
-                  >
-                    {venue.name}
-                  </Link>
-                  <Text size="xs" c="dimmed" truncate>
-                    {venue.city || venue.address || <Trans>Location not set</Trans>}
-                  </Text>
-                </Stack>
-              </Group>
+              <Stack gap={2} className={classes.venueInfo}>
+                <Link
+                  to="/venues/$venueId"
+                  params={{ venueId: venue.id }}
+                  className={classes.venueNameLink}
+                >
+                  {venue.name}
+                </Link>
+                <Text size="xs" c="dimmed" truncate>
+                  {venue.city || venue.address || <Trans>Location not set</Trans>}
+                </Text>
+              </Stack>
               <Group gap={4} wrap="nowrap" className={classes.venueActions}>
                 <Text size="xs" c="dimmed" className={classes.venueDate}>
                   {dayjs(venue.createdAt).format("MMM D")}
