@@ -2,7 +2,7 @@
  * SettingsLayout
  *
  * Sub-layout for settings-related pages. Renders inside AppLayout's content
- * column — it does NOT replace AppLayout, it replaces the page's own container.
+ * column ╬ô├ç├╢ it does NOT replace AppLayout, it replaces the page's own container.
  *
  * Wrapping a new page in settings:
  *   1. Import SettingsLayout from "@/shared/ui"
@@ -27,7 +27,7 @@ interface SettingsLayoutProps {
   children: React.ReactNode;
 }
 
-// ─── Nav item ─────────────────────────────────────────────────────────────────
+// ╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç Nav item ╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç
 
 function SettingsNavItemRenderer({
   item,
@@ -54,7 +54,7 @@ function SettingsNavItemRenderer({
           borderRadius: 0,
           margin: 0,
           paddingBlock: 10,
-          paddingLeft: 13,  // 16px indent − 3px border
+          paddingLeft: 13,  // 16px indent ╬ô├¬├å 3px border
           paddingRight: 16,
           borderLeft: isActive
             ? "3px solid var(--mantine-color-violet-6)"
@@ -75,7 +75,7 @@ function SettingsNavItemRenderer({
   );
 }
 
-// ─── Layout ───────────────────────────────────────────────────────────────────
+// ╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç Layout ╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç╬ô├╢├ç
 
 export function SettingsLayout({ children }: SettingsLayoutProps) {
   const routerState = useRouterState();
@@ -86,7 +86,7 @@ export function SettingsLayout({ children }: SettingsLayoutProps) {
 
   return (
     <div className={classes.root}>
-      {/* Left nav — heading + sections */}
+      {/* Left nav ╬ô├ç├╢ heading + sections */}
       <Box component="nav" aria-label="Settings navigation" className={classes.nav}>
         <Box className={classes.heading}>
           <Title order={1} size="h2" fw={700}>
@@ -118,6 +118,7 @@ export function SettingsLayout({ children }: SettingsLayoutProps) {
             ))}
           </Stack>
         ))}
+        <div className={classes.navFooter} />
       </Box>
 
       {/* Right content */}
