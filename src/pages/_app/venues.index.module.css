@@ -98,7 +98,7 @@
 
 .rowActions {
   flex-shrink: 0;
-  border-left: 1px solid var(--mantine-color-default-border);
+  border-left: 1px solid light-dark(rgb(30 36 51 / 8%), rgb(255 255 255 / 8%));
 }
 
 /* ── Thumbnail placeholder ───────────────────────────────────────────────── */

@@ -14,7 +14,6 @@ import {
   Paper,
   Skeleton,
   Alert,
-  Anchor,
   Badge,
   Select,
   CloseButton,
@@ -37,7 +36,6 @@ import {
   IconLayoutList,
   IconLayoutGrid,
   IconMapPin,
-  IconExternalLink,
   IconPlus,
   IconEye,
   IconEdit,
@@ -265,11 +263,6 @@ function VenueRow({
   onDelete,
 }: VenueCardProps) {
   const { t } = useLingui();
-  const hasCoordinates = venue.locationLat != null && venue.locationLng != null;
-  const coordinates = hasCoordinates ? `${venue.locationLat}, ${venue.locationLng}` : null;
-  const mapUrl = hasCoordinates
-    ? `https://maps.google.com/?q=${venue.locationLat},${venue.locationLng}`
-    : null;
   const locationLine = [venue.address, venue.city].filter(Boolean).join(", ");
 
   return (
@@ -311,10 +304,9 @@ function VenueRow({
             )}
           </Group>
 
-          <Group gap={4} wrap="nowrap">
-            <IconMapPin size={13} color="var(--mantine-color-gray-5)" style={{ flexShrink: 0 }} />
+          <Group gap={8} wrap="wrap">
             {locationLine ? (
-              <Text size="sm" lineClamp={1}>
+              <Text size="sm" c="dimmed" lineClamp={1}>
                 {locationLine}
               </Text>
             ) : (
@@ -322,42 +314,6 @@ function VenueRow({
                 <Trans>No address on record</Trans>
               </Text>
             )}
-          </Group>
-
-          <Group gap={8} wrap="wrap">
-            <Group gap={4} wrap="nowrap">
-              <Text size="xs" c="dimmed">
-                <Trans>Coordinates</Trans>:
-              </Text>
-              {coordinates ? (
-                <>
-                  <Text size="xs" ff="monospace">
-                    {coordinates}
-                  </Text>
-                  {mapUrl && (
-                    <Anchor
-                      href={mapUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      size="xs"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <Group gap={3} wrap="nowrap">
-                        <IconExternalLink size={11} />
-                        <Trans>Maps</Trans>
-                      </Group>
-                    </Anchor>
-                  )}
-                </>
-              ) : (
-                <Text size="xs" c="dimmed" fs="italic">
-                  —
-                </Text>
-              )}
-            </Group>
-            <Text size="xs" c="dimmed" ff="monospace" lineClamp={1} style={{ minWidth: 0 }}>
-              {venue.id}
-            </Text>
           </Group>
         </Stack>
 
@@ -389,10 +345,7 @@ function VenueRow({
           align="center"
           py="sm"
           px="xs"
-          style={{
-            flexShrink: 0,
-            borderLeft: "1px solid var(--mantine-color-default-border)",
-          }}
+          className={classes.rowActions}
           onClick={(e) => e.stopPropagation()}
         >
           {canDelete && (
