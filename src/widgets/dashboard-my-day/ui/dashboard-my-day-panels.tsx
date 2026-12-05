@@ -276,55 +276,59 @@ export function WorkspaceCard({
   canManageMembers: boolean;
 }) {
   return (
-    <Card withBorder radius="lg" p="lg">
-      <Group justify="space-between" align="flex-start">
-        <Group gap="sm" wrap="nowrap">
-          <ThemeIcon size="lg" variant="light" color="blue" radius="md">
-            <IconBuilding size={19} />
-          </ThemeIcon>
-          <Stack gap={2}>
-            <Text fw={600}>
-              <Trans>Tenant workspace</Trans>
-            </Text>
-            {tenantLoading ? (
-              <Skeleton height={14} width={120} />
-            ) : (
-              <Text size="sm" c="dimmed" lineClamp={1}>
-                {tenantName}
+    <Card withBorder radius="lg" p={0}>
+      <Card.Section px="lg" py="md">
+        <Group justify="space-between" align="center">
+          <Group gap="sm" wrap="nowrap">
+            <ThemeIcon size="lg" variant="light" color="blue" radius="md">
+              <IconBuilding size={19} />
+            </ThemeIcon>
+            <Stack gap={2}>
+              <Text fw={600}>
+                <Trans>Tenant workspace</Trans>
               </Text>
-            )}
-          </Stack>
+              {tenantLoading ? (
+                <Skeleton height={14} width={120} />
+              ) : (
+                <Text size="sm" c="dimmed" lineClamp={1}>
+                  {tenantName}
+                </Text>
+              )}
+            </Stack>
+          </Group>
+          {canManageMembers && (
+            <Button
+              component={Link}
+              to="/members"
+              variant="subtle"
+              size="xs"
+              rightSection={<IconArrowRight size={14} />}
+            >
+              <Trans>Manage</Trans>
+            </Button>
+          )}
         </Group>
-        {canManageMembers && (
-          <Button
-            component={Link}
-            to="/members"
-            variant="subtle"
-            size="xs"
-            rightSection={<IconArrowRight size={14} />}
-          >
-            <Trans>Manage</Trans>
-          </Button>
-        )}
-      </Group>
+      </Card.Section>
 
-      <Divider my="md" />
+      <Divider />
 
-      <Group justify="space-between" align="center">
-        <Group gap="xs">
-          <ThemeIcon size="sm" variant="light" color="blue" radius="sm">
-            <IconUsers size={14} />
-          </ThemeIcon>
-          <Text size="sm" c="dimmed">
-            <Trans>Workspace members</Trans>
-          </Text>
+      <Box px="lg" py="md">
+        <Group justify="space-between" align="center">
+          <Group gap="xs">
+            <ThemeIcon size="sm" variant="light" color="blue" radius="sm">
+              <IconUsers size={14} />
+            </ThemeIcon>
+            <Text size="sm" c="dimmed">
+              <Trans>Workspace members</Trans>
+            </Text>
+          </Group>
+          {membersLoading ? (
+            <Skeleton height={20} width={36} />
+          ) : (
+            <Text fw={700}>{memberCount?.toLocaleString() ?? "—"}</Text>
+          )}
         </Group>
-        {membersLoading ? (
-          <Skeleton height={20} width={36} />
-        ) : (
-          <Text fw={700}>{memberCount?.toLocaleString() ?? "—"}</Text>
-        )}
-      </Group>
+      </Box>
     </Card>
   );
 }
@@ -345,112 +349,125 @@ export function DashboardSubscriptionCard({
   const hasNoSubscription = isAxiosError(error) && error.response?.status === 404;
 
   return (
-    <Card withBorder radius="lg" p="lg">
-      <Group justify="space-between" mb="md">
-        <Group gap="sm">
-          <ThemeIcon size="lg" variant="light" color="violet" radius="md">
-            <IconCreditCard size={19} />
-          </ThemeIcon>
-          <Text fw={600}>
-            <Trans>Active subscription</Trans>
-          </Text>
-        </Group>
-        {!isLoading && subscription && (
-          <Badge
-            color={getSubscriptionStatusColor(subscription.status)}
-            variant="light"
-            radius="sm"
-          >
-            {subscription.status}
-          </Badge>
-        )}
-      </Group>
-
-      {isLoading ? (
-        <Stack gap="sm">
-          <Skeleton height={24} width="52%" />
-          <Skeleton height={14} width="72%" />
-        </Stack>
-      ) : isError && !hasNoSubscription ? (
-        <Text size="sm" c="dimmed">
-          <Trans>Subscription details could not be loaded.</Trans>
-        </Text>
-      ) : subscription ? (
-        <Stack gap="xs">
-          <Text size="lg" fw={700}>
-            {subscription.planId}
-          </Text>
-          {subscription.isInTrial ? (
-            <Text size="sm" c="dimmed">
-              {subscription.trialDaysLeft && subscription.trialDaysLeft > 0 ? (
-                <Trans>{subscription.trialDaysLeft} trial days remaining</Trans>
-              ) : (
-                <Trans>Trial period is active</Trans>
-              )}
+    <Card withBorder radius="lg" p={0}>
+      <Card.Section px="lg" py="md">
+        <Group justify="space-between" align="center">
+          <Group gap="sm">
+            <ThemeIcon size="lg" variant="light" color="violet" radius="md">
+              <IconCreditCard size={19} />
+            </ThemeIcon>
+            <Text fw={600}>
+              <Trans>Active subscription</Trans>
             </Text>
-          ) : (
-            <Text size="sm" c="dimmed">
-              {subscription.cancelAtPeriodEnd ? (
-                <Trans>
-                  Access ends {dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")}
-                </Trans>
-              ) : (
-                <Trans>Renews {dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")}</Trans>
-              )}
-            </Text>
+          </Group>
+          {!isLoading && subscription && (
+            <Badge
+              color={getSubscriptionStatusColor(subscription.status)}
+              variant="light"
+              radius="sm"
+            >
+              {subscription.status}
+            </Badge>
           )}
-        </Stack>
-      ) : (
-        <Stack gap="xs">
-          <Text size="md" fw={600}>
-            <Trans>No active subscription</Trans>
-          </Text>
-          <Text size="sm" c="dimmed">
-            <Trans>Explore plans to unlock more workspace capacity and features.</Trans>
-          </Text>
-        </Stack>
-      )}
+        </Group>
+      </Card.Section>
 
-      <Button component={Link} to="/billing" variant="light" size="sm" fullWidth mt="lg">
-        {subscription ? <Trans>Manage subscription</Trans> : <Trans>View plans</Trans>}
-      </Button>
+      <Divider />
+
+      <Box px="lg" py="md">
+        {isLoading ? (
+          <Stack gap="sm">
+            <Skeleton height={24} width="52%" />
+            <Skeleton height={14} width="72%" />
+          </Stack>
+        ) : isError && !hasNoSubscription ? (
+          <Text size="sm" c="dimmed">
+            <Trans>Subscription details could not be loaded.</Trans>
+          </Text>
+        ) : subscription ? (
+          <Stack gap="xs">
+            <Text size="lg" fw={700}>
+              {subscription.planId}
+            </Text>
+            {subscription.isInTrial ? (
+              <Text size="sm" c="dimmed">
+                {subscription.trialDaysLeft && subscription.trialDaysLeft > 0 ? (
+                  <Trans>{subscription.trialDaysLeft} trial days remaining</Trans>
+                ) : (
+                  <Trans>Trial period is active</Trans>
+                )}
+              </Text>
+            ) : (
+              <Text size="sm" c="dimmed">
+                {subscription.cancelAtPeriodEnd ? (
+                  <Trans>
+                    Access ends {dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")}
+                  </Trans>
+                ) : (
+                  <Trans>Renews {dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")}</Trans>
+                )}
+              </Text>
+            )}
+          </Stack>
+        ) : (
+          <Stack gap="xs">
+            <Text size="md" fw={600}>
+              <Trans>No active subscription</Trans>
+            </Text>
+            <Text size="sm" c="dimmed">
+              <Trans>Explore plans to unlock more workspace capacity and features.</Trans>
+            </Text>
+          </Stack>
+        )}
+
+        <Button component={Link} to="/billing" variant="light" size="sm" fullWidth mt="lg">
+          {subscription ? <Trans>Manage subscription</Trans> : <Trans>View plans</Trans>}
+        </Button>
+      </Box>
     </Card>
   );
 }
 
 export function PersonalWorkspaceCard() {
   return (
-    <Card withBorder radius="lg" p="lg">
-      <Group gap="sm" mb="md">
-        <ThemeIcon size="lg" variant="light" color="teal" radius="md">
-          <IconUserCircle size={19} />
-        </ThemeIcon>
-        <Text fw={600}>
-          <Trans>Make this workspace yours</Trans>
-        </Text>
-      </Group>
-      <Stack gap="xs">
-        <Button
-          component={Link}
-          to="/team"
-          variant="light"
-          color="gray"
-          justify="space-between"
-          rightSection={<IconArrowRight size={15} />}
-        >
-          <Trans>Manage your team</Trans>
-        </Button>
-        <Button
-          component={Link}
-          to="/account/settings/general"
-          variant="light"
-          color="gray"
-          justify="space-between"
-          rightSection={<IconArrowRight size={15} />}
-        >
-          <Trans>Update your profile</Trans>
-        </Button>
-      </Stack>
+    <Card withBorder radius="lg" p={0}>
+      <Card.Section px="lg" py="md">
+        <Group gap="sm">
+          <ThemeIcon size="lg" variant="light" color="teal" radius="md">
+            <IconUserCircle size={19} />
+          </ThemeIcon>
+          <Text fw={600}>
+            <Trans>Make this workspace yours</Trans>
+          </Text>
+        </Group>
+      </Card.Section>
+
+      <Divider />
+
+      <Box px="lg" py="md">
+        <Stack gap="xs">
+          <Button
+            component={Link}
+            to="/team"
+            variant="light"
+            color="gray"
+            justify="space-between"
+            rightSection={<IconArrowRight size={15} />}
+          >
+            <Trans>Manage your team</Trans>
+          </Button>
+          <Button
+            component={Link}
+            to="/account/settings/general"
+            variant="light"
+            color="gray"
+            justify="space-between"
+            rightSection={<IconArrowRight size={15} />}
+          >
+            <Trans>Update your profile</Trans>
+          </Button>
+        </Stack>
+      </Box>
     </Card>
   );
 }
