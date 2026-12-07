@@ -23,6 +23,7 @@ import {
   BillingInfo,
   RefundList,
   WebhookLogList,
+  UsageSection,
   useActiveSubscription,
   useCreateCheckoutSession,
   useBillingSettings,
@@ -75,6 +76,9 @@ function BillingPage() {
 
       <Stack gap="xl" data-testid={TestSelectors.PAGE("billing")}>
         <CurrentSubscription tenantKey={tenantKey ?? undefined} personal={personal} />
+
+        {/* Resource consumption vs plan allowance — tenant subjects only */}
+        {!personal && <UsageSection />}
 
         {canManageBilling && (
           <>

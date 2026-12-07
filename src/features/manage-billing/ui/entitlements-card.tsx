@@ -155,7 +155,7 @@ export function EntitlementsCard() {
                 </Text>
               </Stack>
 
-              {isEntitlementsActive && (
+              {isEntitlementsActive && entitlements.currentPeriodEnd && (
                 <Stack gap={0}>
                   <Text size="sm" c="dimmed">
                     <Trans>Renews On</Trans>
@@ -175,7 +175,7 @@ export function EntitlementsCard() {
         <Divider />
 
         {/* Features */}
-        <PlanEntitlement features={entitlements.features} showTitle={false} />
+        <PlanEntitlement features={entitlements.planEntitlement} showTitle={false} />
       </Stack>
     </Paper>
   );

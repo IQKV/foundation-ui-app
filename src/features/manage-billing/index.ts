@@ -19,6 +19,8 @@ export {
 } from "./model/use-billing-settings";
 export { useRefunds } from "./model/use-refunds";
 export { useWebhookLogs } from "./model/use-webhook-logs";
+export { useUsage } from "./model/use-usage";
+export { UsageSection } from "./ui/usage-section";
 export { useEntitlements } from "./model/use-entitlements";
 export {
   EntitlementsProvider,

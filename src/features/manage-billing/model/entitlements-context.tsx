@@ -41,7 +41,7 @@ export function EntitlementsProvider({ children }: EntitlementsProviderProps) {
   const usesPersonalWorkspaceEntitlements = isMultiTenantMode && isPersonalWorkspace;
 
   const resolvedFeatures = (): PlanEntitlement => {
-    if (entitlements.data?.features) return entitlements.data.features;
+    if (entitlements.data?.planEntitlement) return entitlements.data.planEntitlement;
     if (usesPersonalWorkspaceEntitlements) return DEFAULT_PERSONAL_WORKSPACE_FEATURES;
     return DEFAULT_FREE_TENANT_ENTITLEMENT;
   };

@@ -190,6 +190,7 @@ export type {
   PricingModel,
   PlanFeature,
   PlanEntitlement,
+  MeterAllowance,
   SubscriptionResponse,
   EntitlementsResponse,
   BillingSettingsResponse,
@@ -199,6 +200,10 @@ export type {
   PortalSessionResponse,
   CreateBillingSettingsRequest,
   UpdateBillingSettingsRequest,
+  SubjectUsage,
+  UsageEntry,
+  UsageMetricUnit,
+  UsageSubjectType,
 } from "./billing";
 
 // ─── Salesroom ────────────────────────────────────────────────────────────────

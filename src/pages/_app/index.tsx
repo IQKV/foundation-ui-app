@@ -36,6 +36,7 @@ import {
   DashboardSignupChart,
   DashboardCatalogStats,
   DashboardSalesroomStats,
+  DashboardUsage,
   PersonalWorkspaceCard,
   RecentCatalogCard,
   VenueIntelligencePanel,
@@ -210,6 +211,9 @@ function DashboardPage() {
                 canManageMembers={isTenantOwner}
               />
             )}
+
+            {/* Seat usage vs plan quota — tenant scope */}
+            {isMultiTenantMode && !isPersonalWorkspace && tenantKey && <DashboardUsage />}
 
             {canManageSubscription && (
               <DashboardSubscriptionCard tenantKey={tenantKey} personal={isPersonalWorkspace} />
