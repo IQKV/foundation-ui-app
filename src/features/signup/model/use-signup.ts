@@ -13,28 +13,34 @@ import { validateWithZod } from "@/shared/lib/zod-form-validation";
 // ─── Schema factory ───────────────────────────────────────────────────────────
 
 function buildSignupSchema() {
-  return z.object({
-    firstName: z
-      .string()
-      .min(1, t`First name is required`)
-      .max(100, t`First name is too long`),
-    lastName: z
-      .string()
-      .min(1, t`Last name is required`)
-      .max(100, t`Last name is too long`),
-    email: z
-      .string()
-      .min(1, t`Email is required`)
-      .email(t`Enter a valid email address`),
-    password: z
-      .string()
-      .min(8, t`Password must be at least 8 characters`)
-      .max(128, t`Password must be at most 128 characters`)
-      .regex(
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).+$/,
-        t`Password must contain uppercase, lowercase, a number, and a special character`,
-      ),
-  });
+  return z
+    .object({
+      firstName: z
+        .string()
+        .min(1, t`First name is required`)
+        .max(100, t`First name is too long`),
+      lastName: z
+        .string()
+        .min(1, t`Last name is required`)
+        .max(100, t`Last name is too long`),
+      email: z
+        .string()
+        .min(1, t`Email is required`)
+        .email(t`Enter a valid email address`),
+      password: z
+        .string()
+        .min(8, t`Password must be at least 8 characters`)
+        .max(128, t`Password must be at most 128 characters`)
+        .regex(
+          /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).+$/,
+          t`Password must contain uppercase, lowercase, a number, and a special character`,
+        ),
+      confirmPassword: z.string().min(1, t`Please confirm your password`),
+    })
+    .refine((values) => values.password === values.confirmPassword, {
+      message: t`Passwords do not match`,
+      path: ["confirmPassword"],
+    });
 }
 
 type SignupSchema = ReturnType<typeof buildSignupSchema>;
@@ -116,6 +122,7 @@ export function useSignup(): UseSignupReturn {
       lastName: "",
       email: "",
       password: "",
+      confirmPassword: "",
     },
   });
 
