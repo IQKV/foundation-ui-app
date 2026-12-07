@@ -193,7 +193,17 @@ function DashboardPage() {
           </Group>
         </Paper>
 
-        {tenantKey && <VenueIntelligencePanel tenantKey={tenantKey} />}
+        {tenantKey && (
+          <div className={classes.contentGrid}>
+            <Stack gap="md" className={classes.mainColumn}>
+              <VenueIntelligencePanel tenantKey={tenantKey} />
+            </Stack>
+
+            <Stack gap="md" className={classes.sideColumn}>
+              <DashboardWorkspacePulse tenantKey={tenantKey} />
+            </Stack>
+          </div>
+        )}
 
         <div className={classes.contentGrid}>
           <Stack gap="md" className={classes.mainColumn}>
@@ -211,8 +221,6 @@ function DashboardPage() {
             {isMultiTenantMode && isPersonalWorkspace && <PersonalWorkspaceCard />}
           </Stack>
         </div>
-
-        {tenantKey && <DashboardWorkspacePulse tenantKey={tenantKey} />}
 
         {isMultiTenantMode && isTenantOwner && tenantKey && (
           <FeatureGate feature={BILLING_FEATURES.ADVANCED_ANALYTICS}>
