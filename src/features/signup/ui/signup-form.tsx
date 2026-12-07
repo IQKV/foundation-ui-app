@@ -101,6 +101,18 @@ export function SignupForm({ form, isLoading, errorMessage, onSubmit }: SignupFo
           />
         </Stack>
 
+        {/* Repeat password */}
+        <PasswordInput
+          id="signup-confirm-password"
+          data-testid="sign-up-confirm-password-input"
+          label={t`Confirm password`}
+          placeholder={t`Repeat your password`}
+          autoComplete="new-password"
+          disabled={isLoading}
+          inputWrapperOrder={["label", "input", "error"]}
+          {...form.getInputProps("confirmPassword")}
+        />
+
         <Button
           type="submit"
           fullWidth
