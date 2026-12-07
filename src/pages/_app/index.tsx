@@ -160,6 +160,14 @@ function DashboardPage() {
                   (tenant?.name ?? <Trans>Here’s what’s happening in your workspace.</Trans>)
                 )}
               </Text>
+              {isMultiTenantMode && !isPersonalWorkspace && (
+                <Anchor component={Link} to="/account/settings/organization" size="sm" fw={500}>
+                  <Group gap={6} wrap="nowrap" component="span">
+                    <IconBuilding size={16} />
+                    <Trans>Manage organization</Trans>
+                  </Group>
+                </Anchor>
+              )}
             </Stack>
 
             <Group gap="sm">
@@ -181,14 +189,6 @@ function DashboardPage() {
                 <Trans>Explore venues with AI</Trans>
               </Button>
               <AskAiButton />
-              {isMultiTenantMode && !isPersonalWorkspace && (
-                <Anchor component={Link} to="/account/settings/organization" size="sm" fw={500}>
-                  <Group gap={6} wrap="nowrap" component="span">
-                    <IconBuilding size={16} />
-                    <Trans>Manage organization</Trans>
-                  </Group>
-                </Anchor>
-              )}
             </Group>
           </Group>
         </Paper>
