@@ -4,6 +4,7 @@ import type {
   PricingModel,
   PlanFeature,
   PlanEntitlement,
+  MeterAllowance,
   Entitlements,
   Subscription,
   CreateCheckoutSessionRequest,
@@ -15,6 +16,7 @@ import type {
 } from "@/entities/subscription";
 import type { Refund } from "@/entities/refund";
 import type { WebhookLog, PagedWebhookLogResponse } from "@/entities/webhook-log";
+import type { SubjectUsage } from "@/entities/usage";
 
 // Re-export entity types so existing imports from "@/shared/api" keep working.
 export type {
@@ -22,6 +24,7 @@ export type {
   PricingModel,
   PlanFeature,
   PlanEntitlement,
+  MeterAllowance,
   CreateCheckoutSessionRequest,
   CheckoutSessionResponse,
   PortalSessionResponse,
@@ -29,6 +32,7 @@ export type {
   WebhookLog,
   PagedWebhookLogResponse,
 };
+export type { SubjectUsage, UsageEntry, UsageMetricUnit, UsageSubjectType } from "@/entities/usage";
 
 // API response aliases — keep the *Response suffix that consumers already use.
 export type SubscriptionResponse = Subscription;
@@ -108,6 +112,13 @@ export const billingApi = {
    */
   getEntitlements: () =>
     httpClient.get<Entitlements>("/v1/billing/entitlements/me").then((r) => r.data),
+
+  /**
+   * Get the current subject's recorded usage totals across every metered metric.
+   * Subject resolves to tenant (multi-tenant) or user (single-tenant) based on mode.
+   * Backend: GET /api/v1/billing/usage/me
+   */
+  getMyUsage: () => httpClient.get<SubjectUsage>("/v1/billing/usage/me").then((r) => r.data),
 
   /**
    * List refunds for the current user (personal workspace).

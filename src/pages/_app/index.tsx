@@ -10,7 +10,12 @@ import { iamApi } from "@/shared/api";
 import { useSession } from "@/processes/session";
 import { FeatureGate, useEntitlementsContext } from "@/features/manage-billing";
 import { BILLING_FEATURES, isMultiTenantMode } from "@/app/config";
-import { DashboardStatCard, DashboardSignupChart, DashboardPersonalWelcome } from "@/widgets";
+import {
+  DashboardStatCard,
+  DashboardSignupChart,
+  DashboardPersonalWelcome,
+  DashboardUsage,
+} from "@/widgets";
 import { widgetExtension } from "@/app/addons";
 
 export const Route = createFileRoute("/_app/")({
@@ -148,6 +153,9 @@ function DashboardPage() {
               </FeatureGate>
             )}
           </SimpleGrid>
+
+          {/* Seat usage vs plan quota — tenant scope */}
+          {isMultiTenantMode && tenantKey && <DashboardUsage />}
 
           {/* Signup trend chart — TENANT_OWNER only, requires advanced_analytics feature */}
           {isMultiTenantMode && isTenantOwner && tenantKey && (
