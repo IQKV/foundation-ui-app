@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "@mantine/form";
 import { useNavigate } from "@tanstack/react-router";
 import { isAxiosError } from "axios";
@@ -113,7 +113,17 @@ export function useSignup(): UseSignupReturn {
 
   // Credentials held in memory only — never persisted
   const credentialsRef = useRef<{ email: string; password: string } | null>(null);
+  // Cooldown timer id — cleared on unmount to avoid a stray interval
+  const cooldownTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    return () => {
+      if (cooldownTimerRef.current !== null) {
+        clearInterval(cooldownTimerRef.current);
+      }
+    };
+  }, []);
 
   const form = useForm<SignupFormValues>({
     validate: (values) => validateWithZod(buildSignupSchema(), values),
@@ -203,6 +213,7 @@ export function useSignup(): UseSignupReturn {
         return prev - 1;
       });
     }, 1000);
+    cooldownTimerRef.current = tick;
   };
 
   return {

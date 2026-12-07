@@ -70,11 +70,7 @@ function SignupPage() {
             <Trans>Create your account</Trans>
           </Title>
           <Text c="dimmed" size="sm">
-            {isMultiTenantMode ? (
-              <Trans>Set up your account in under a minute.</Trans>
-            ) : (
-              <Trans>Set up your account in under a minute.</Trans>
-            )}
+            <Trans>Set up your account in under a minute.</Trans>
           </Text>
         </Box>
       )}

@@ -6,7 +6,6 @@ import { z } from "zod";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { Link } from "@tanstack/react-router";
-import { isAxiosError } from "axios";
 import { PageTitle } from "@/shared/lib/page-title";
 import { AuthLayout, authGradientTextClass } from "@/shared/ui";
 import { httpClient } from "@/shared/api/http-client";
@@ -45,11 +44,10 @@ function VerifyEmailPage() {
       .then(() => {
         if (!cancelled) setState("success");
       })
-      .catch((err: unknown) => {
+      .catch(() => {
         if (cancelled) return;
-        const status = isAxiosError(err) ? (err.response?.status ?? 0) : 0;
-        // 400 = invalid/expired token; anything else = treat as invalid too
-        setState(status === 400 || status === 0 ? "invalid" : "invalid");
+        // Any failure (invalid/expired token, or other error) is shown as invalid.
+        setState("invalid");
       });
 
     return () => {
