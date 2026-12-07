@@ -39,6 +39,22 @@ msgstr "{0} – {1}"
 msgid "{0} Days Left"
 msgstr "{0} дни остават"
 
+#. placeholder {0}: memberLimit.toLocaleString()
+#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
+msgid "{0} included"
+msgstr ""
+
+#. placeholder {0}: used.toLocaleString()
+#. placeholder {1}: memberLimit.toLocaleString()
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "{0} of {1}"
+msgstr ""
+
+#. placeholder {0}: used.toLocaleString()
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "{0} used"
+msgstr ""
+
 #: src/pages/_app/team.tsx
 msgid "{displayName} was removed from the team."
 msgstr ""
@@ -148,6 +164,10 @@ msgstr "Достъпът е отказан"
 msgid "Accessible with proper keyboard handling"
 msgstr "Достъпно с правилна клавиатурна обработка"
 
+#: src/shared/ui/settings-layout/settings-nav-config.tsx
+msgid "Account"
+msgstr ""
+
 #: src/pages/auth.callback.tsx
 msgid "Account linked"
 msgstr "Акаунтът е свързан"
@@ -161,7 +181,6 @@ msgid "Account security"
 msgstr ""
 
 #: src/pages/_app/account/settings/notifications.tsx
-#: src/pages/_app/account/settings/organization.tsx
 msgid "Account Settings"
 msgstr "Настройки на акаунта"
 
@@ -334,6 +353,7 @@ msgstr "Автоматична интеграция с рутер чрез <0>ro
 msgid "Available Plans"
 msgstr "Налични планове"
 
+#: src/features/onboarding/ui/onboarding-modal.tsx
 #: src/pages/create-organization.tsx
 msgid "Back"
 msgstr "Назад"
@@ -374,10 +394,15 @@ msgstr "Забрани член"
 msgid "Banning this member will immediately invalidate all their active sessions, revoke their access to this tenant, and send them a notification email. They will not be able to access this tenant again until unbanned."
 msgstr "Забраняването на този член незабавно ще анулира всички активни сесии, ще отмени достъпа им до наемателя и ще изпрати имейл с известие. Те няма да могат да достъпват наемателя отново, докато не бъдат разблокирани."
 
+#: src/features/onboarding/ui/onboarding-modal.tsx
 #: src/pages/_app/billing/index.tsx
-#: src/shared/ui/app-layout/nav-config.tsx
+#: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Billing"
 msgstr "Фактуриране"
+
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Billing email"
+msgstr ""
 
 #: src/features/manage-billing/ui/billing-info.tsx
 msgid "Billing Email"
@@ -421,6 +446,10 @@ msgstr "Отменя се на"
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "Canonical URL"
 msgstr "Каноничен URL"
+
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Capabilities"
+msgstr ""
 
 #: src/pages/_app/team.tsx
 msgid "Change member role"
@@ -543,6 +572,10 @@ msgstr "Конфигуриране на настройките"
 #: src/pages/_app/account/settings/security.tsx
 msgid "Confirm new password"
 msgstr "Потвърди новата парола"
+
+#: src/features/signup/ui/signup-form.tsx
+msgid "Confirm password"
+msgstr ""
 
 #: src/pages/verify-email.tsx
 msgid "Confirm your"
@@ -1147,6 +1180,10 @@ msgid "General Settings"
 msgstr "Общи настройки"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Get started"
+msgstr ""
+
+#: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Get Started"
 msgstr "Започнете"
 
@@ -1194,14 +1231,16 @@ msgstr "Ето какво можете да направите от личнот
 msgid "Hierarchy"
 msgstr "Йерархия"
 
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Highlights"
+msgstr ""
+
 #: src/pages/_app/account/settings/notifications.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/addons/$addonPath.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
-#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 msgid "Home"
 msgstr "Начало"
@@ -1452,6 +1491,10 @@ msgstr "Управлявайте информацията за фактурир�
 msgid "Manage your password and connected sign-in methods."
 msgstr ""
 
+#: src/shared/ui/settings-layout/settings-layout.tsx
+msgid "Manage your profile and workspace."
+msgstr ""
+
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Manage your subscription and billing when you are ready"
 msgstr "Управлявайте абонамента и фактурирането, когато сте готови"
@@ -1487,10 +1530,16 @@ msgstr ""
 msgid "Member Signups"
 msgstr "Регистрации на членове"
 
+#: src/features/manage-billing/ui/usage-section.tsx
 #: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
+#: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Members"
 msgstr "Членове"
+
+#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
+msgid "Members in your workspace"
+msgstr ""
 
 #: src/addons/platform-ai-chat/ui/chat-window.tsx
 msgid "Message exceeds {MAX_INPUT_CHARS} character limit"
@@ -1590,6 +1639,10 @@ msgstr "Нови регистрации"
 
 #: src/pages/_app/team.tsx
 msgid "New team"
+msgstr ""
+
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Next"
 msgstr ""
 
 #: src/features/manage-billing/ui/current-subscription.tsx
@@ -1773,6 +1826,10 @@ msgstr ""
 msgid "Optional — makes this a child page"
 msgstr "По избор — прави страницата дъщерна"
 
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Optional — nothing is charged here. You can change or add this later under Billing settings."
+msgstr ""
+
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Optional layout key"
@@ -1825,6 +1882,7 @@ msgstr "Настройки на организацията"
 #: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/account/settings/organization.tsx
 #: src/shared/ui/app-layout/app-header.tsx
+#: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Organizations"
 msgstr "Организации"
 
@@ -1933,6 +1991,7 @@ msgstr "парола."
 
 #: src/features/change-password/model/types.ts
 #: src/features/reset-password/model/use-reset-password.ts
+#: src/features/signup/model/use-signup.ts
 #: src/pages/_app/account/settings/security.tsx
 msgid "Passwords do not match"
 msgstr "Паролите не съвпадат"
@@ -1995,6 +2054,7 @@ msgid "Please check the form and try again."
 msgstr "Моля, проверете формуляра и опитайте отново."
 
 #: src/features/reset-password/model/use-reset-password.ts
+#: src/features/signup/model/use-signup.ts
 msgid "Please confirm your password"
 msgstr "Моля, потвърдете паролата си"
 
@@ -2025,6 +2085,10 @@ msgstr "Приоритетна поддръжка е налична"
 #: src/pages/-billing-example.tsx
 msgid "Priority Support:"
 msgstr "Приоритетна поддръжка:"
+
+#: src/shared/ui/settings-layout/settings-nav-config.tsx
+msgid "Profile"
+msgstr ""
 
 #: src/pages/_app/account/settings/general.tsx
 #~ msgid "Profile Information"
@@ -2139,6 +2203,10 @@ msgstr "Повторете новата парола"
 msgid "Repeat your new password"
 msgstr "Повторете новата си парола"
 
+#: src/features/signup/ui/signup-form.tsx
+msgid "Repeat your password"
+msgstr ""
+
 #: src/features/magic-link/ui/magic-link-exchange-form.tsx
 msgid "Request a new magic link"
 msgstr "Поискайте нова магическа връзка"
@@ -2170,6 +2238,10 @@ msgstr "Нулиране на парола"
 #: src/pages/forgot-password.tsx
 msgid "Reset your password"
 msgstr "Нулирайте паролата си"
+
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "Resource consumption for the current billing period."
+msgstr ""
 
 #: src/features/ban-user/ui/unban-member-modal.tsx
 msgid "Restore access"
@@ -2281,13 +2353,17 @@ msgstr ""
 msgid "Search…"
 msgstr "Търсете…"
 
+#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
+msgid "Seats"
+msgstr ""
+
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Secure your account with a strong password and notifications"
 msgstr "Защитете акаунта си с силна парола и известия"
 
-#: src/shared/ui/app-layout/nav-config.tsx
-#~ msgid "Security"
-#~ msgstr "Сигурност"
+#: src/shared/ui/settings-layout/settings-nav-config.tsx
+msgid "Security"
+msgstr "Сигурност"
 
 #: src/pages/_app/account/settings/security.tsx
 msgid "Security Settings"
@@ -2400,6 +2476,7 @@ msgid "Setting up your workspace"
 msgstr "Настройване на работното ви пространство"
 
 #: src/shared/ui/app-layout/nav-config.tsx
+#: src/shared/ui/settings-layout/settings-layout.tsx
 msgid "Settings"
 msgstr ""
 
@@ -2531,7 +2608,6 @@ msgstr "SSO конфигурацията е актуализирана."
 
 #: src/pages/_app/index.tsx
 #: src/pages/_app/members.tsx
-#: src/shared/ui/app-layout/nav-config.tsx
 msgid "Staff"
 msgstr ""
 
@@ -2725,6 +2801,10 @@ msgid "This verification link has expired or has already been used. Request a ne
 msgstr "Тази връзка за потвърждение е изтекла или вече е използвана. Поискайте нова от настройките на акаунта ви."
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Tip"
+msgstr ""
+
+#: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Tips"
 msgstr "Съвети"
 
@@ -2823,6 +2903,7 @@ msgid "Unique identifier for this SSO provider"
 msgstr ""
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
+#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
 msgid "Unlimited"
 msgstr "Неограничено"
 
@@ -2868,6 +2949,19 @@ msgstr "Главна буква"
 msgid "URL path, e.g. about-us or blog/post"
 msgstr "URL път, напр. about-us или blog/post"
 
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "Usage"
+msgstr ""
+
+#: src/features/manage-billing/ui/usage-section.tsx
+#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
+msgid "Usage data is not available yet."
+msgstr ""
+
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Use the address you want invoices and receipts sent to."
+msgstr ""
+
 #: src/shared/ui/app-layout/app-header.tsx
 msgid "User menu"
 msgstr ""
@@ -2900,6 +2994,10 @@ msgstr "Потвърждаване на имейл адреса ви…"
 msgid "View details"
 msgstr "Вижте детайлите"
 
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "We pre-filled this with the email you just signed up with ({suggestedEmail}). Feel free to change it."
+msgstr ""
+
 #: src/features/signup/ui/verify-email-prompt.tsx
 msgid "We sent a verification link to <0>{email}</0>. Click it to confirm your email address."
 msgstr "Изпратихме връзка за потвърждение на <0>{email}</0>. Кликнете върху нея, за да потвърдите имейл адреса си."
@@ -2923,6 +3021,10 @@ msgstr "Слаба"
 #: src/features/manage-billing/ui/webhook-log-list.tsx
 msgid "Webhook Logs"
 msgstr "Журнал на webhook"
+
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Welcome"
+msgstr ""
 
 #: src/pages/invite.$token.tsx
 msgid "Welcome aboard"
@@ -2969,6 +3071,7 @@ msgid "Work email"
 msgstr "Служебен имейл"
 
 #: src/shared/ui/app-layout/nav-config.tsx
+#: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Workspace"
 msgstr "Работно пространство"
 
