@@ -43,7 +43,9 @@ describe("EntitlementsCard", () => {
 
     await renderWithProviders(<EntitlementsCard />);
 
-    expect(screen.getByTestId(TestSelectors.ENTITLEMENTS_PLAN_CODE)).toHaveTextContent("pro-monthly");
+    expect(screen.getByTestId(TestSelectors.ENTITLEMENTS_PLAN_CODE)).toHaveTextContent(
+      "pro-monthly",
+    );
     expect(screen.getByTestId(TestSelectors.PLAN_FEATURE_MAX_USERS)).toBeInTheDocument();
   });
 
