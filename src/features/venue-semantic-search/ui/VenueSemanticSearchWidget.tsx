@@ -20,6 +20,8 @@ interface VenueSemanticSearchWidgetProps {
   onSearch: (query: string) => void;
   onClear: () => void;
   isSearching?: boolean;
+  /** Denser variant for embedded use (e.g. the dashboard panel): smaller input, no helper text. */
+  compact?: boolean;
 }
 
 const REST_SHADOW = "0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1)";
@@ -33,6 +35,7 @@ export function VenueSemanticSearchWidget({
   onSearch,
   onClear,
   isSearching,
+  compact,
 }: VenueSemanticSearchWidgetProps) {
   const { t } = useLingui();
   const reduceMotion = useReducedMotion();
@@ -128,9 +131,11 @@ export function VenueSemanticSearchWidget({
                   <Trans>Beta</Trans>
                 </Badge>
               </motion.div>
-              <Text size="sm" fw={500} c="dimmed">
-                <Trans>Semantic Search — Ask anything about your venues in natural language</Trans>
-              </Text>
+              {!compact && (
+                <Text size="sm" fw={500} c="dimmed">
+                  <Trans>Semantic Search — Ask anything about your venues in natural language</Trans>
+                </Text>
+              )}
             </Group>
             <AnimatePresence initial={false}>
               {value && (
@@ -164,9 +169,11 @@ export function VenueSemanticSearchWidget({
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
           >
             <TextInput
-              size="md"
+              size={compact ? "sm" : "md"}
               placeholder={t`e.g. "Find venues in Berlin with a rooftop terrace and space for 200 guests"`}
-              leftSection={<IconSearch size={20} className={classes.searchIcon} />}
+              leftSection={
+                <IconSearch size={compact ? 18 : 20} className={classes.searchIcon} />
+              }
               value={value}
               data-testid={TestSelectors.VENUES_AI_SEARCH_INPUT}
               onChange={(e) => setValue(e.currentTarget.value)}
@@ -204,17 +211,20 @@ export function VenueSemanticSearchWidget({
             />
           </motion.div>
 
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.35, ease: "easeOut" }}
-          >
-            <Text size="xs" c="dimmed" fs="italic">
-              <Trans>
-                Pro tip: You can search by vibe, amenities, capacity, or specific location details.
-              </Trans>
-            </Text>
-          </motion.div>
+          {!compact && (
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15, duration: 0.35, ease: "easeOut" }}
+            >
+              <Text size="xs" c="dimmed" fs="italic">
+                <Trans>
+                  Pro tip: You can search by vibe, amenities, capacity, or specific location
+                  details.
+                </Trans>
+              </Text>
+            </motion.div>
+          )}
         </Stack>
       </Paper>
     </motion.div>

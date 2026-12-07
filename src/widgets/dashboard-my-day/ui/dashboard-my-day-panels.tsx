@@ -46,20 +46,15 @@ export function VenueIntelligencePanel({ tenantKey }: { tenantKey: string }) {
   });
 
   return (
-    <Card withBorder radius="lg" p="lg" className={classes.intelligenceCard}>
-      <Group justify="space-between" align="flex-start" mb="md" gap="md">
+    <Card withBorder radius="lg" p="md" className={classes.intelligenceCard}>
+      <Group justify="space-between" align="center" mb="sm" gap="md">
         <Group gap="sm" wrap="nowrap">
-          <ThemeIcon size="lg" variant="light" color="violet" radius="md">
-            <IconSparkles size={20} />
+          <ThemeIcon size="md" variant="light" color="violet" radius="md">
+            <IconSparkles size={18} />
           </ThemeIcon>
-          <Stack gap={2}>
-            <Text fw={700}>
-              <Trans>Venue intelligence</Trans>
-            </Text>
-            <Text size="sm" c="dimmed">
-              <Trans>Search your catalog by event needs, atmosphere, or must-have details.</Trans>
-            </Text>
-          </Stack>
+          <Text fw={700}>
+            <Trans>Venue intelligence</Trans>
+          </Text>
         </Group>
         <Button
           component={Link}
@@ -73,6 +68,7 @@ export function VenueIntelligencePanel({ tenantKey }: { tenantKey: string }) {
       </Group>
 
       <VenueSemanticSearchWidget
+        compact
         onSearch={setSubmittedQuery}
         onClear={() => setSubmittedQuery("")}
         isSearching={isFetching}

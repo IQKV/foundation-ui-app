@@ -41,6 +41,17 @@ msgstr "{0} – {1}"
 msgid "{0} Days Left"
 msgstr "{0} Days Left"
 
+#. placeholder {0}: memberLimit.toLocaleString()
+#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
+msgid "{0} included"
+msgstr "{0} included"
+
+#. placeholder {0}: used.toLocaleString()
+#. placeholder {1}: memberLimit.toLocaleString()
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "{0} of {1}"
+msgstr "{0} of {1}"
+
 #. placeholder {0}: sectionsWithGaps.length
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
 msgid "{0} sections with empty fields"
@@ -55,6 +66,11 @@ msgstr "{0} sections with empty fields"
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "{0} trial days remaining"
 msgstr "{0} trial days remaining"
+
+#. placeholder {0}: used.toLocaleString()
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "{0} used"
+msgstr "{0} used"
 
 #. placeholder {0}: Math.round(venue.similarity * 100)
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
@@ -435,7 +451,7 @@ msgstr "Apply accepted ({acceptedCount})"
 msgid "Apply all ({totalFound})"
 msgstr "Apply all ({totalFound})"
 
-#: src/widgets/dashboard-salesroom-stats/ui/dashboard-salesroom-stats.tsx
+#: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
 msgid "Approved boards"
 msgstr "Approved boards"
 
@@ -636,7 +652,7 @@ msgstr "Billing Portal"
 msgid "Billing Portal Unavailable"
 msgstr "Billing Portal Unavailable"
 
-#: src/widgets/dashboard-salesroom-stats/ui/dashboard-salesroom-stats.tsx
+#: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
 msgid "Boards"
 msgstr "Boards"
 
@@ -2202,6 +2218,10 @@ msgstr "Manage"
 msgid "Manage files"
 msgstr "Manage files"
 
+#: src/pages/_app/index.tsx
+msgid "Manage organization"
+msgstr "Manage organization"
+
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "Manage subscription"
 msgstr "Manage subscription"
@@ -2290,11 +2310,16 @@ msgstr "Member removed"
 msgid "Member Signups"
 msgstr "Member Signups"
 
+#: src/features/manage-billing/ui/usage-section.tsx
 #: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 #: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Members"
 msgstr "Members"
+
+#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
+msgid "Members in your workspace"
+msgstr "Members in your workspace"
 
 #: src/addons/platform-ai-chat/ui/chat-window.tsx
 msgid "Message exceeds {MAX_INPUT_CHARS} character limit"
@@ -3336,6 +3361,10 @@ msgstr "Reset Password"
 msgid "Reset your password"
 msgstr "Reset your password"
 
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "Resource consumption for the current billing period."
+msgstr "Resource consumption for the current billing period."
+
 #: src/features/ban-user/ui/unban-member-modal.tsx
 msgid "Restore access"
 msgstr "Restore access"
@@ -3469,12 +3498,16 @@ msgid "Search teams…"
 msgstr "Search teams…"
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Search your catalog by event needs, atmosphere, or must-have details."
-msgstr "Search your catalog by event needs, atmosphere, or must-have details."
+#~ msgid "Search your catalog by event needs, atmosphere, or must-have details."
+#~ msgstr "Search your catalog by event needs, atmosphere, or must-have details."
 
 #: src/shared/ui/app-layout/app-nav.tsx
 msgid "Search…"
 msgstr "Search…"
+
+#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
+msgid "Seats"
+msgstr "Seats"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Secure your account with a strong password and notifications"
@@ -3631,7 +3664,7 @@ msgstr "Share"
 msgid "Share with a workspace member"
 msgstr "Share with a workspace member"
 
-#: src/pages/_app/index.tsx
+#: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
 msgid "Shared Catalog and Salesroom activity across this workspace."
 msgstr "Shared Catalog and Salesroom activity across this workspace."
 
@@ -4202,6 +4235,7 @@ msgid "Unique identifier for this SSO provider"
 msgstr "Unique identifier for this SSO provider"
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
+#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
 msgid "Unlimited"
 msgstr "Unlimited"
 
@@ -4282,6 +4316,15 @@ msgstr "Uppercase letter"
 msgid "URL path, e.g. about-us or blog/post"
 msgstr "URL path, e.g. about-us or blog/post"
 
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "Usage"
+msgstr "Usage"
+
+#: src/features/manage-billing/ui/usage-section.tsx
+#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
+msgid "Usage data is not available yet."
+msgstr "Usage data is not available yet."
+
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Use the address you want invoices and receipts sent to."
 msgstr "Use the address you want invoices and receipts sent to."
@@ -4336,7 +4379,7 @@ msgstr "Venue notes"
 #: src/pages/_app/venues.create.tsx
 #: src/pages/_app/venues.index.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
-#: src/widgets/dashboard-catalog-stats/ui/dashboard-catalog-stats.tsx
+#: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
 msgid "Venues"
 msgstr "Venues"
 
@@ -4530,7 +4573,7 @@ msgstr "Workspace members"
 msgid "Workspace members who can access this venue."
 msgstr "Workspace members who can access this venue."
 
-#: src/pages/_app/index.tsx
+#: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
 msgid "Workspace pulse"
 msgstr "Workspace pulse"
 

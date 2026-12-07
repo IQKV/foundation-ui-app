@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import {
+  Anchor,
   Button,
   Container,
   Group,
@@ -13,6 +14,7 @@ import {
   Title,
 } from "@mantine/core";
 import {
+  IconBuilding,
   IconCalendarEvent,
   IconPlus,
   IconSparkles,
@@ -34,13 +36,11 @@ import {
   DashboardSubscriptionCard,
   DashboardStatCard,
   DashboardSignupChart,
-  DashboardCatalogStats,
-  DashboardSalesroomStats,
   DashboardUsage,
+  DashboardWorkspacePulse,
   PersonalWorkspaceCard,
   RecentCatalogCard,
   VenueIntelligencePanel,
-  WorkspaceCard,
 } from "@/widgets";
 import { widgetExtension } from "@/app/addons";
 import classes from "./index.module.css";
@@ -96,14 +96,6 @@ function DashboardPage() {
     retry: false,
   });
 
-  // Fetch member count — not relevant for personal workspaces or single-tenant mode.
-  const { data: membersPage, isLoading: membersLoading } = useQuery({
-    queryKey: ["tenant", tenantKey, "members"],
-    queryFn: () => iamApi.listMembers(tenantKey!, { size: 1 }),
-    enabled: !!tenantKey && !isPersonalWorkspace && isMultiTenantMode,
-    retry: false,
-  });
-
   // Fetch aggregate stats snapshot (counts only, no series) — TENANT_OWNER only, requires advanced_analytics.
   // Uses the same query key root as DashboardSignupChart so TanStack Query deduplicates
   // requests when both run with the same granularity.
@@ -126,7 +118,6 @@ function DashboardPage() {
     retry: false,
   });
 
-  const memberCount = membersPage?.totalElements;
   const canManageSubscription = isPersonalWorkspace || isTenantOwner;
   const today = new Intl.DateTimeFormat(undefined, {
     weekday: "long",
@@ -190,6 +181,14 @@ function DashboardPage() {
                 <Trans>Explore venues with AI</Trans>
               </Button>
               <AskAiButton />
+              {isMultiTenantMode && !isPersonalWorkspace && (
+                <Anchor component={Link} to="/account/settings/organization" size="sm" fw={500}>
+                  <Group gap={6} wrap="nowrap" component="span">
+                    <IconBuilding size={16} />
+                    <Trans>Manage organization</Trans>
+                  </Group>
+                </Anchor>
+              )}
             </Group>
           </Group>
         </Paper>
@@ -202,16 +201,6 @@ function DashboardPage() {
           </Stack>
 
           <Stack gap="md" className={classes.sideColumn}>
-            {isMultiTenantMode && !isPersonalWorkspace && (
-              <WorkspaceCard
-                tenantName={tenant?.name}
-                tenantLoading={tenantLoading}
-                membersLoading={membersLoading}
-                memberCount={memberCount}
-                canManageMembers={isTenantOwner}
-              />
-            )}
-
             {/* Seat usage vs plan quota — tenant scope */}
             {isMultiTenantMode && !isPersonalWorkspace && tenantKey && <DashboardUsage />}
 
@@ -223,20 +212,7 @@ function DashboardPage() {
           </Stack>
         </div>
 
-        {tenantKey && (
-          <Stack gap="md">
-            <Stack gap={2}>
-              <Text fw={600}>
-                <Trans>Workspace pulse</Trans>
-              </Text>
-              <Text size="sm" c="dimmed">
-                <Trans>Shared Catalog and Salesroom activity across this workspace.</Trans>
-              </Text>
-            </Stack>
-            <DashboardCatalogStats tenantKey={tenantKey} />
-            <DashboardSalesroomStats tenantKey={tenantKey} />
-          </Stack>
-        )}
+        {tenantKey && <DashboardWorkspacePulse tenantKey={tenantKey} />}
 
         {isMultiTenantMode && isTenantOwner && tenantKey && (
           <FeatureGate feature={BILLING_FEATURES.ADVANCED_ANALYTICS}>

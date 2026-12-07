@@ -3,6 +3,9 @@ import type { SubjectUsage, UsageEntry, UsageMetricUnit } from "../types";
 /** Metric key backing a plan's `maxUsers` quota (see billing catalog `iqkv.usage.metrics`). */
 export const PLATFORM_MEMBERS_METRIC = "platform.members";
 
+/** Metric key counting a tenant's venues; backs the per-plan venue allowance. */
+export const CATALOG_VENUES_METRIC = "catalog.venues";
+
 /** Returns the recorded entry for a metric, if the subject has consumed it. */
 export function findUsageEntry(
   usage: SubjectUsage | undefined,
