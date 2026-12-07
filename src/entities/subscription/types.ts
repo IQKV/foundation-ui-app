@@ -69,6 +69,16 @@ export interface PlanFeature {
   description?: string;
 }
 
+/** Per-plan allowance for a single metered metric (plan catalog `entitlement.meters.<metricKey>`). */
+export interface MeterAllowance {
+  /** Metric unit: BYTES | COUNT | DURATION_MS | CURRENCY_MINOR | RATIO. */
+  unit: string;
+  /** Allowance per period; 0 means unlimited. */
+  limit: number;
+  /** Allowance window: MONTH | DAY | TOTAL; null means the plan's billing period. */
+  period: string | null;
+}
+
 export interface PlanEntitlement {
   maxUsers: number;
   maxProjects: number;
@@ -76,13 +86,23 @@ export interface PlanEntitlement {
   /** Pricing mode carried from the billing catalog. Null for plans predating per-seat support —
    *  treat as FLAT. */
   pricingModel?: PricingModel | null;
+  /** Per-metric allowances keyed by metric key (e.g. "platform.members"). */
+  meters?: Record<string, MeterAllowance>;
+  /** Derived by the backend from `pricingModel`; true when the plan is priced per seat. */
+  perSeat?: boolean;
+  /** Derived by the backend from `pricingModel`; true when the plan uses flat pricing. */
+  flatPricing?: boolean;
 }
 
 export interface Entitlements {
   planCode: string;
-  status: "active" | "canceled" | "incomplete" | "incomplete_expired" | "past_due" | "unpaid";
-  currentPeriodEnd: string;
-  features: PlanEntitlement;
+  status: SubscriptionStatus;
+  /** End of the current billing period; null when the subject has no recurring period. */
+  currentPeriodEnd: string | null;
+  /** Resolved feature set for the active plan. Backend field name: `planEntitlement`. */
+  planEntitlement: PlanEntitlement;
+  /** Recorded consumption keyed by metric, for quota display. */
+  consumed?: Record<string, number>;
 }
 
 // ─── Checkout ─────────────────────────────────────────────────────────────────

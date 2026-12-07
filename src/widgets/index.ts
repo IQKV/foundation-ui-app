@@ -5,3 +5,4 @@ export * from "./dashboard-personal-welcome";
 export * from "./dashboard-salesroom-stats";
 export * from "./dashboard-catalog-stats";
 export * from "./dashboard-my-day";
+export * from "./dashboard-usage";
