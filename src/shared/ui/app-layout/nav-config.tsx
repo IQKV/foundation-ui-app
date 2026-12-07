@@ -79,9 +79,13 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
   ];
 
   const accountItems: NavItem[] = [
-    { label: <Trans>Settings</Trans>, icon: IconUserCircle, to: "/account/settings/general",
+    {
+      label: <Trans>Settings</Trans>,
+      icon: IconUserCircle,
+      to: "/account/settings/general",
       // Active on any settings-layout page, not just the general tab.
-      activePathPrefixes: ["/account/settings", "/members", "/billing"] },
+      activePathPrefixes: ["/account/settings", "/members", "/billing"],
+    },
     // CMS Pages: visible only to users with TENANT_OWNER or ADMIN authority
     ...(canManagePages
       ? [{ label: <Trans>CMS Pages</Trans>, icon: IconFileText, to: "/cms-pages" }]

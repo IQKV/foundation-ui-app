@@ -277,7 +277,12 @@ function SecuritySettingsPage() {
   return (
     <SettingsLayout>
       <PageTitle segments={[t`Security Settings`]} />
-      <Group justify="space-between" align="flex-end" className={classes.pageHeader} data-testid={TestSelectors.SECURITY_SETTINGS_PAGE}>
+      <Group
+        justify="space-between"
+        align="flex-end"
+        className={classes.pageHeader}
+        data-testid={TestSelectors.SECURITY_SETTINGS_PAGE}
+      >
         <Box>
           <Title order={2} size="h3" fw={700}>
             <Trans>Account security</Trans>

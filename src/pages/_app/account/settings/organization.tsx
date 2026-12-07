@@ -107,7 +107,12 @@ function OrganizationsPage() {
   return (
     <SettingsLayout>
       <PageTitle segments={[t`Organizations`]} />
-      <Group justify="space-between" align="flex-end" mb="lg" data-testid={TestSelectors.ORGANIZATION_SETTINGS_PAGE}>
+      <Group
+        justify="space-between"
+        align="flex-end"
+        mb="lg"
+        data-testid={TestSelectors.ORGANIZATION_SETTINGS_PAGE}
+      >
         <Box>
           <Title order={2} size="h3" fw={700}>
             <Trans>Organizations</Trans>

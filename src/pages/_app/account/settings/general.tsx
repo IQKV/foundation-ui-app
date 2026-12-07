@@ -149,7 +149,12 @@ function GeneralSettingsPage() {
   return (
     <SettingsLayout>
       <PageTitle segments={[t`General Settings`]} />
-      <Group justify="space-between" align="flex-end" className={classes.pageHeader} data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_PAGE}>
+      <Group
+        justify="space-between"
+        align="flex-end"
+        className={classes.pageHeader}
+        data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_PAGE}
+      >
         <Box>
           <Title order={2} size="h3" fw={700}>
             <Trans>My profile</Trans>

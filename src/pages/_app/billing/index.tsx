@@ -1,14 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  Stack,
-  Text,
-  Paper,
-  Group,
-  ThemeIcon,
-  Title,
-  Divider,
-  Alert,
-} from "@mantine/core";
+import { Stack, Text, Paper, Group, ThemeIcon, Title, Divider, Alert } from "@mantine/core";
 import { IconCreditCard, IconInfoCircle, IconPackage } from "@tabler/icons-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 

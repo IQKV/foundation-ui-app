@@ -225,6 +225,10 @@ msgstr "Access ends {0}"
 msgid "Accessible with proper keyboard handling"
 msgstr "Accessible with proper keyboard handling"
 
+#: src/shared/ui/settings-layout/settings-nav-config.tsx
+msgid "Account"
+msgstr "Account"
+
 #: src/pages/auth.callback.tsx
 msgid "Account linked"
 msgstr "Account linked"
@@ -238,7 +242,6 @@ msgid "Account security"
 msgstr "Account security"
 
 #: src/pages/_app/account/settings/notifications.tsx
-#: src/pages/_app/account/settings/organization.tsx
 msgid "Account Settings"
 msgstr "Account Settings"
 
@@ -545,6 +548,7 @@ msgstr "Automatic router integration via <0>router.subscribe()</0>"
 msgid "Available Plans"
 msgstr "Available Plans"
 
+#: src/features/onboarding/ui/onboarding-modal.tsx
 #: src/pages/_app/venues.create.tsx
 #: src/pages/create-organization.tsx
 msgid "Back"
@@ -602,10 +606,15 @@ msgstr "Best matches"
 msgid "Beta"
 msgstr "Beta"
 
+#: src/features/onboarding/ui/onboarding-modal.tsx
 #: src/pages/_app/billing/index.tsx
-#: src/shared/ui/app-layout/nav-config.tsx
+#: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Billing"
 msgstr "Billing"
+
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Billing email"
+msgstr "Billing email"
 
 #: src/features/manage-billing/ui/billing-info.tsx
 msgid "Billing Email"
@@ -665,6 +674,10 @@ msgstr "Cancels on"
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "Canonical URL"
 msgstr "Canonical URL"
+
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Capabilities"
+msgstr "Capabilities"
 
 #: src/features/venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
 msgid "Catering: {policy}"
@@ -838,6 +851,10 @@ msgstr "Configuring settings"
 msgid "Confirm new password"
 msgstr "Confirm new password"
 
+#: src/features/signup/ui/signup-form.tsx
+msgid "Confirm password"
+msgstr "Confirm password"
+
 #: src/pages/verify-email.tsx
 msgid "Confirm your"
 msgstr "Confirm your"
@@ -895,7 +912,6 @@ msgstr "Continue with SSO"
 
 #: src/features/manage-venue/ui/venue-fields.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.index.tsx
 msgid "Coordinates"
 msgstr "Coordinates"
 
@@ -1772,6 +1788,10 @@ msgid "General Settings"
 msgstr "General Settings"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Get started"
+msgstr "Get started"
+
+#: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Get Started"
 msgstr "Get Started"
 
@@ -1844,14 +1864,16 @@ msgstr "Hide raw JSON"
 msgid "Hierarchy"
 msgstr "Hierarchy"
 
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Highlights"
+msgstr "Highlights"
+
 #: src/pages/_app/account/settings/notifications.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/addons/$addonPath.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
-#: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -2200,6 +2222,10 @@ msgstr "Manage your billing information, view order history, and update your pay
 msgid "Manage your password and connected sign-in methods."
 msgstr "Manage your password and connected sign-in methods."
 
+#: src/shared/ui/settings-layout/settings-layout.tsx
+msgid "Manage your profile and workspace."
+msgstr "Manage your profile and workspace."
+
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Manage your subscription and billing when you are ready"
 msgstr "Manage your subscription and billing when you are ready"
@@ -2214,7 +2240,6 @@ msgstr "Manage your team"
 
 #: src/pages/_app/venues_.$venueId.research.tsx
 #: src/pages/_app/venues.$venueId.tsx
-#: src/pages/_app/venues.index.tsx
 msgid "Maps"
 msgstr "Maps"
 
@@ -2267,6 +2292,7 @@ msgstr "Member Signups"
 
 #: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
+#: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Members"
 msgstr "Members"
 
@@ -2425,6 +2451,10 @@ msgstr "Newest first"
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Newest first — click for oldest first"
 msgstr "Newest first — click for oldest first"
+
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Next"
+msgstr "Next"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
 msgid "Next Billing Date"
@@ -2713,6 +2743,10 @@ msgstr "Operate"
 msgid "Optional — makes this a child page"
 msgstr "Optional — makes this a child page"
 
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Optional — nothing is charged here. You can change or add this later under Billing settings."
+msgstr "Optional — nothing is charged here. You can change or add this later under Billing settings."
+
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Optional layout key"
@@ -2773,6 +2807,7 @@ msgstr "Organization Settings"
 #: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/account/settings/organization.tsx
 #: src/shared/ui/app-layout/app-header.tsx
+#: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Organizations"
 msgstr "Organizations"
 
@@ -2888,6 +2923,7 @@ msgstr "password."
 
 #: src/features/change-password/model/types.ts
 #: src/features/reset-password/model/use-reset-password.ts
+#: src/features/signup/model/use-signup.ts
 #: src/pages/_app/account/settings/security.tsx
 msgid "Passwords do not match"
 msgstr "Passwords do not match"
@@ -2991,6 +3027,7 @@ msgid "Please check the form and try again."
 msgstr "Please check the form and try again."
 
 #: src/features/reset-password/model/use-reset-password.ts
+#: src/features/signup/model/use-signup.ts
 msgid "Please confirm your password"
 msgstr "Please confirm your password"
 
@@ -3052,6 +3089,10 @@ msgstr "Private"
 #: src/features/venue-semantic-search/ui/VenueSemanticSearchWidget.tsx
 msgid "Pro tip: You can search by vibe, amenities, capacity, or specific location details."
 msgstr "Pro tip: You can search by vibe, amenities, capacity, or specific location details."
+
+#: src/shared/ui/settings-layout/settings-nav-config.tsx
+msgid "Profile"
+msgstr "Profile"
 
 #: src/pages/_app/venues.$venueId.tsx
 #~ msgid "Profile {percent}% completed"
@@ -3245,6 +3286,10 @@ msgstr "Repeat new password"
 msgid "Repeat your new password"
 msgstr "Repeat your new password"
 
+#: src/features/signup/ui/signup-form.tsx
+msgid "Repeat your password"
+msgstr "Repeat your password"
+
 #: src/features/magic-link/ui/magic-link-exchange-form.tsx
 msgid "Request a new magic link"
 msgstr "Request a new magic link"
@@ -3435,9 +3480,9 @@ msgstr "Search…"
 msgid "Secure your account with a strong password and notifications"
 msgstr "Secure your account with a strong password and notifications"
 
-#: src/shared/ui/app-layout/nav-config.tsx
-#~ msgid "Security"
-#~ msgstr "Security"
+#: src/shared/ui/settings-layout/settings-nav-config.tsx
+msgid "Security"
+msgstr "Security"
 
 #: src/pages/_app/account/settings/security.tsx
 msgid "Security Settings"
@@ -3574,6 +3619,7 @@ msgid "Setting up your workspace"
 msgstr "Setting up your workspace"
 
 #: src/shared/ui/app-layout/nav-config.tsx
+#: src/shared/ui/settings-layout/settings-layout.tsx
 msgid "Settings"
 msgstr "Settings"
 
@@ -3776,7 +3822,6 @@ msgid "SSO configuration updated."
 msgstr "SSO configuration updated."
 
 #: src/pages/_app/members.tsx
-#: src/shared/ui/app-layout/nav-config.tsx
 msgid "Staff"
 msgstr "Staff"
 
@@ -4034,6 +4079,10 @@ msgid "This verification link has expired or has already been used. Request a ne
 msgstr "This verification link has expired or has already been used. Request a new one from your account settings."
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Tip"
+msgstr "Tip"
+
+#: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Tips"
 msgstr "Tips"
 
@@ -4233,6 +4282,10 @@ msgstr "Uppercase letter"
 msgid "URL path, e.g. about-us or blog/post"
 msgstr "URL path, e.g. about-us or blog/post"
 
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Use the address you want invoices and receipts sent to."
+msgstr "Use the address you want invoices and receipts sent to."
+
 #: src/shared/ui/app-layout/app-header.tsx
 msgid "User menu"
 msgstr "User menu"
@@ -4327,6 +4380,10 @@ msgstr "View venue"
 msgid "Visibility"
 msgstr "Visibility"
 
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "We pre-filled this with the email you just signed up with ({suggestedEmail}). Feel free to change it."
+msgstr "We pre-filled this with the email you just signed up with ({suggestedEmail}). Feel free to change it."
+
 #: src/features/signup/ui/verify-email-prompt.tsx
 msgid "We sent a verification link to <0>{email}</0>. Click it to confirm your email address."
 msgstr "We sent a verification link to <0>{email}</0>. Click it to confirm your email address."
@@ -4350,6 +4407,10 @@ msgstr "Weak"
 #: src/features/manage-billing/ui/webhook-log-list.tsx
 msgid "Webhook Logs"
 msgstr "Webhook Logs"
+
+#: src/features/onboarding/ui/onboarding-modal.tsx
+msgid "Welcome"
+msgstr "Welcome"
 
 #: src/pages/invite.$token.tsx
 msgid "Welcome aboard"
@@ -4453,6 +4514,7 @@ msgid "Work email"
 msgstr "Work email"
 
 #: src/shared/ui/app-layout/nav-config.tsx
+#: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Workspace"
 msgstr "Workspace"
 
