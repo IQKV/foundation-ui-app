@@ -2,7 +2,11 @@ import { Stack, Group, Text, ThemeIcon, Badge } from "@mantine/core";
 import { Check, X, Users, Folder } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import type { PlanEntitlement as PlanEntitlementType } from "@/shared/api";
-import { PLATFORM_MEMBERS_METRIC, formatUsageValue } from "@/entities/usage";
+import {
+  PLATFORM_MEMBERS_METRIC,
+  formatUsageValue,
+  metricDisplayLabel,
+} from "@/entities/usage";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 
 interface PlanEntitlementProps {
@@ -115,7 +119,7 @@ export function PlanEntitlement({
         {Object.entries(features.meters ?? {})
           .filter(([metricKey]) => metricKey !== PLATFORM_MEMBERS_METRIC)
           .map(([metricKey, meter]) => {
-            const label = metricKey.split(".").pop() ?? metricKey;
+            const label = metricDisplayLabel(metricKey, meter.unit);
             const formatted =
               meter.limit === 0 ? null : formatUsageValue(meter.limit, meter.unit as any);
             return (

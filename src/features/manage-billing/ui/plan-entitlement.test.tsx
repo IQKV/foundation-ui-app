@@ -43,4 +43,22 @@ describe("PlanEntitlement", () => {
     expect(screen.queryByText("members")).not.toBeInTheDocument();
     expect(screen.getByText("venues")).toBeInTheDocument();
   });
+
+  it("renders a BYTES meter as a Files row", async () => {
+    await renderWithProviders(
+      <PlanEntitlement
+        features={{
+          maxUsers: 5,
+          maxProjects: 0,
+          features: {},
+          meters: {
+            "platform.storage.bytes": { unit: "BYTES", limit: 10737418240, period: "MONTH" },
+          },
+        }}
+      />,
+    );
+
+    expect(screen.getByText("Files")).toBeInTheDocument();
+    expect(screen.getByText("10.00 GiB")).toBeInTheDocument();
+  });
 });
