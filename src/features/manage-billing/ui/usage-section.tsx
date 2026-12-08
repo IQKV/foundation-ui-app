@@ -86,7 +86,12 @@ export function UsageSection() {
                 </Text>
               </Group>
               {!unlimited && (
-                <Progress value={memberPct} size="md" radius="xl" color={memberPct >= 90 ? "red" : "teal"} />
+                <Progress
+                  value={memberPct}
+                  size="md"
+                  radius="xl"
+                  color={memberPct >= 90 ? "red" : "teal"}
+                />
               )}
             </Stack>
 
@@ -108,12 +113,19 @@ export function UsageSection() {
                       {isUnlimited ? (
                         <Trans>{usedFormatted} used</Trans>
                       ) : (
-                        <Trans>{usedFormatted} of {limitFormatted}</Trans>
+                        <Trans>
+                          {usedFormatted} of {limitFormatted}
+                        </Trans>
                       )}
                     </Text>
                   </Group>
                   {!isUnlimited && (
-                    <Progress value={pct} size="md" radius="xl" color={pct >= 90 ? "red" : "teal"} />
+                    <Progress
+                      value={pct}
+                      size="md"
+                      radius="xl"
+                      color={pct >= 90 ? "red" : "teal"}
+                    />
                   )}
                 </Stack>
               );

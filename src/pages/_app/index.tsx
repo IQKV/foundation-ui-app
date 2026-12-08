@@ -29,7 +29,6 @@ import {
   DashboardSubscriptionCard,
   DashboardStatCard,
   DashboardSignupChart,
-  DashboardUsage,
   DashboardWorkspacePulse,
   PersonalWorkspaceCard,
   RecentCatalogCard,
@@ -204,11 +203,14 @@ function DashboardPage() {
           </Stack>
 
           <Stack gap="md" className={classes.sideColumn}>
-            {/* Seat usage vs plan quota — tenant scope */}
-            {isMultiTenantMode && !isPersonalWorkspace && tenantKey && <DashboardUsage />}
-
-            {canManageSubscription && (
-              <DashboardSubscriptionCard tenantKey={tenantKey} personal={isPersonalWorkspace} />
+            {/* Subscription + seat/file usage vs plan allowance — visible to all tenant members */}
+            {(tenantKey || isPersonalWorkspace) && (
+              <DashboardSubscriptionCard
+                tenantKey={tenantKey}
+                personal={isPersonalWorkspace}
+                canManage={canManageSubscription}
+                showUsage={isMultiTenantMode && !isPersonalWorkspace}
+              />
             )}
 
             {isMultiTenantMode && isPersonalWorkspace && <PersonalWorkspaceCard />}

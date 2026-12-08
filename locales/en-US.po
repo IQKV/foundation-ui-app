@@ -43,12 +43,13 @@ msgstr "{0} Days Left"
 
 #. placeholder {0}: memberLimit.toLocaleString()
 #: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
-msgid "{0} included"
-msgstr "{0} included"
+#~ msgid "{0} included"
+#~ msgstr "{0} included"
 
 #. placeholder {0}: membersUsed.toLocaleString()
 #. placeholder {1}: memberLimit.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "{0} of {1}"
 msgstr "{0} of {1}"
 
@@ -69,6 +70,7 @@ msgstr "{0} trial days remaining"
 
 #. placeholder {0}: membersUsed.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "{0} used"
 msgstr "{0} used"
 
@@ -118,6 +120,10 @@ msgstr "{min}+ guests"
 #: src/pages/_app/venues.index.tsx
 msgid "{selectedCount} selected"
 msgstr "{selectedCount} selected"
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "{storageUsedFormatted} of {storageLimitFormatted}"
+msgstr "{storageUsedFormatted} of {storageLimitFormatted}"
 
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
 msgid "{totalFound} suggestions — accept individually or apply all"
@@ -1711,6 +1717,7 @@ msgstr "File"
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
 #: src/pages/_app/venues.$venueId.tsx
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "Files"
 msgstr "Files"
 
@@ -2331,8 +2338,8 @@ msgid "Members"
 msgstr "Members"
 
 #: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
-msgid "Members in your workspace"
-msgstr "Members in your workspace"
+#~ msgid "Members in your workspace"
+#~ msgstr "Members in your workspace"
 
 #: src/addons/platform-ai-chat/ui/chat-window.tsx
 msgid "Message exceeds {MAX_INPUT_CHARS} character limit"
@@ -3522,7 +3529,7 @@ msgstr "Search teams…"
 msgid "Search…"
 msgstr "Search…"
 
-#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "Seats"
 msgstr "Seats"
 
@@ -4260,7 +4267,6 @@ msgid "Unique identifier for this SSO provider"
 msgstr "Unique identifier for this SSO provider"
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
-#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
 msgid "Unlimited"
 msgstr "Unlimited"
 
@@ -4347,7 +4353,7 @@ msgid "Usage"
 msgstr "Usage"
 
 #: src/features/manage-billing/ui/usage-section.tsx
-#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "Usage data is not available yet."
 msgstr "Usage data is not available yet."
 

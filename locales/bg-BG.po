@@ -43,12 +43,13 @@ msgstr "{0} дни остават"
 
 #. placeholder {0}: memberLimit.toLocaleString()
 #: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
-msgid "{0} included"
-msgstr ""
+#~ msgid "{0} included"
+#~ msgstr ""
 
 #. placeholder {0}: membersUsed.toLocaleString()
 #. placeholder {1}: memberLimit.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "{0} of {1}"
 msgstr ""
 
@@ -69,6 +70,7 @@ msgstr ""
 
 #. placeholder {0}: membersUsed.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "{0} used"
 msgstr ""
 
@@ -117,6 +119,10 @@ msgstr ""
 
 #: src/pages/_app/venues.index.tsx
 msgid "{selectedCount} selected"
+msgstr ""
+
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
+msgid "{storageUsedFormatted} of {storageLimitFormatted}"
 msgstr ""
 
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
@@ -1711,6 +1717,7 @@ msgstr ""
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
 #: src/pages/_app/venues.$venueId.tsx
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "Files"
 msgstr ""
 
@@ -2331,8 +2338,8 @@ msgid "Members"
 msgstr "Членове"
 
 #: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
-msgid "Members in your workspace"
-msgstr ""
+#~ msgid "Members in your workspace"
+#~ msgstr ""
 
 #: src/addons/platform-ai-chat/ui/chat-window.tsx
 msgid "Message exceeds {MAX_INPUT_CHARS} character limit"
@@ -3522,7 +3529,7 @@ msgstr ""
 msgid "Search…"
 msgstr "Търсете…"
 
-#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "Seats"
 msgstr ""
 
@@ -4260,7 +4267,6 @@ msgid "Unique identifier for this SSO provider"
 msgstr ""
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
-#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
 msgid "Unlimited"
 msgstr "Неограничено"
 
@@ -4347,7 +4353,7 @@ msgid "Usage"
 msgstr ""
 
 #: src/features/manage-billing/ui/usage-section.tsx
-#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
+#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "Usage data is not available yet."
 msgstr ""
 

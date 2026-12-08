@@ -133,7 +133,9 @@ export function VenueSemanticSearchWidget({
               </motion.div>
               {!compact && (
                 <Text size="sm" fw={500} c="dimmed">
-                  <Trans>Semantic Search — Ask anything about your venues in natural language</Trans>
+                  <Trans>
+                    Semantic Search — Ask anything about your venues in natural language
+                  </Trans>
                 </Text>
               )}
             </Group>
@@ -171,9 +173,7 @@ export function VenueSemanticSearchWidget({
             <TextInput
               size={compact ? "sm" : "md"}
               placeholder={t`e.g. "Find venues in Berlin with a rooftop terrace and space for 200 guests"`}
-              leftSection={
-                <IconSearch size={compact ? 18 : 20} className={classes.searchIcon} />
-              }
+              leftSection={<IconSearch size={compact ? 18 : 20} className={classes.searchIcon} />}
               value={value}
               data-testid={TestSelectors.VENUES_AI_SEARCH_INPUT}
               onChange={(e) => setValue(e.currentTarget.value)}
