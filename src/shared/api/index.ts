@@ -209,4 +209,9 @@ export type {
 // ─── Salesroom ────────────────────────────────────────────────────────────────
 
 export { salesroomApi } from "./salesroom";
-export type { BoardCountResponse } from "./salesroom";
+export type {
+  BoardCountResponse,
+  BoardResponse,
+  BoardListResponse,
+  ListBoardsParams,
+} from "./salesroom";

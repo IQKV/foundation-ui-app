@@ -81,6 +81,7 @@ import {
   venueAssetApi,
   venueSmartNoteApi,
   iamApi,
+  salesroomApi,
   uploadFileToPresignedUrl,
 } from "@/shared/api";
 import type { VenueSmartNote, UserPublicProfile } from "@/shared/api";
@@ -625,9 +626,9 @@ function VenueOverviewPage() {
             <DashboardCard
               icon={<IconFocus size={18} />}
               title={<Trans>Today's focus</Trans>}
-              subtitle={<Trans>Items that need attention for this venue</Trans>}
+              subtitle={<Trans>Sales rooms that feature this venue</Trans>}
             >
-              <FocusListPlaceholder />
+              <VenueSalesroomFocus venueId={venueId} />
             </DashboardCard>
 
             <DashboardCard
@@ -796,28 +797,105 @@ function DashboardCard({ icon, title, subtitle, children }: DashboardCardProps) 
   );
 }
 
-function FocusListPlaceholder() {
+function boardStatusColor(status: string): string {
+  switch (status) {
+    case "SHARED":
+      return "blue";
+    case "APPROVED":
+      return "green";
+    case "ARCHIVED":
+      return "gray";
+    default:
+      return "yellow"; // DRAFT
+  }
+}
+
+/** Latest sales rooms (boards) this catalog venue appears in, newest first. */
+function VenueSalesroomFocus({ venueId }: { venueId: string }) {
+  const { data, isLoading } = useQuery({
+    queryKey: ["tenant", "venue", venueId, "salesroom", "boards"],
+    queryFn: () => salesroomApi.listBoards({ venueId, limit: 3 }),
+  });
+
+  if (isLoading) {
+    return (
+      <Stack gap="sm">
+        {[0, 1, 2].map((i) => (
+          <Group
+            key={i}
+            gap="sm"
+            align="flex-start"
+            p="sm"
+            style={{
+              border: "1px solid var(--mantine-color-default-border)",
+              borderRadius: "var(--mantine-radius-sm)",
+            }}
+          >
+            <Skeleton height={20} width={20} radius="sm" />
+            <Stack gap={4} style={{ flex: 1 }}>
+              <Skeleton height={14} width="60%" radius="sm" />
+              <Skeleton height={12} width="40%" radius="sm" />
+            </Stack>
+            <Skeleton height={20} width={56} radius="sm" />
+          </Group>
+        ))}
+      </Stack>
+    );
+  }
+
+  const boards = data?.items ?? [];
+  const total = data?.totalElements ?? 0;
+
+  if (boards.length === 0) {
+    return (
+      <Text size="sm" c="dimmed" fs="italic" py="sm">
+        <Trans>This venue is not part of any sales room yet.</Trans>
+      </Text>
+    );
+  }
+
   return (
     <Stack gap="sm">
-      {[0, 1, 2].map((i) => (
+      {boards.map((board) => (
         <Group
-          key={i}
+          key={board.id}
           gap="sm"
           align="flex-start"
           p="sm"
+          wrap="nowrap"
           style={{
             border: "1px solid var(--mantine-color-default-border)",
             borderRadius: "var(--mantine-radius-sm)",
           }}
         >
-          <Skeleton height={20} width={20} radius="sm" />
-          <Stack gap={4} style={{ flex: 1 }}>
-            <Skeleton height={14} width="60%" radius="sm" />
-            <Skeleton height={12} width="40%" radius="sm" />
+          <ThemeIcon size={20} radius="sm" variant="light" color="gray">
+            <IconFocus size={12} />
+          </ThemeIcon>
+          <Stack gap={2} style={{ flex: 1, minWidth: 0 }}>
+            <Group gap={6} wrap="nowrap">
+              <Text fw={600} size="sm" lineClamp={1}>
+                {board.title}
+              </Text>
+              {board.selectedVenueId === venueId && (
+                <Badge size="xs" radius="sm" variant="light" color="teal">
+                  <Trans>Selected venue</Trans>
+                </Badge>
+              )}
+            </Group>
+            <Text size="xs" c="dimmed">
+              <Trans>Updated</Trans> {dayjs(board.updatedAt).fromNow()}
+            </Text>
           </Stack>
-          <Skeleton height={20} width={56} radius="sm" />
+          <Badge size="sm" radius="sm" variant="light" color={boardStatusColor(board.status)}>
+            {board.status}
+          </Badge>
         </Group>
       ))}
+      {total > boards.length && (
+        <Text size="xs" c="dimmed">
+          <Trans>and {total - boards.length} more</Trans>
+        </Text>
+      )}
     </Stack>
   );
 }

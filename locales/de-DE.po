@@ -46,7 +46,7 @@ msgstr "{0} Tage verbleibend"
 msgid "{0} included"
 msgstr ""
 
-#. placeholder {0}: used.toLocaleString()
+#. placeholder {0}: membersUsed.toLocaleString()
 #. placeholder {1}: memberLimit.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
 msgid "{0} of {1}"
@@ -67,7 +67,7 @@ msgstr ""
 msgid "{0} trial days remaining"
 msgstr ""
 
-#. placeholder {0}: used.toLocaleString()
+#. placeholder {0}: membersUsed.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
 msgid "{0} used"
 msgstr ""
@@ -126,6 +126,14 @@ msgstr ""
 #: src/features/manage-billing/ui/plan-card.tsx
 msgid "{trialDays} Days Free Trial"
 msgstr "{trialDays} Tage kostenlose Testversion"
+
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "{usedFormatted} of {limitFormatted}"
+msgstr ""
+
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "{usedFormatted} used"
+msgstr ""
 
 #. placeholder {0}: plan.billingPeriod.toLowerCase()
 #: src/features/manage-billing/ui/plan-card.tsx
@@ -363,8 +371,8 @@ msgid "Admin"
 msgstr "Administrator"
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
-msgid "Advanced Analytics"
-msgstr "Erweiterte Analysen"
+#~ msgid "Advanced Analytics"
+#~ msgstr "Erweiterte Analysen"
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "AI Assistant"
@@ -434,6 +442,11 @@ msgstr "Ein Konto mit dieser E-Mail-Adresse existiert bereits."
 #: src/features/create-organization/model/use-create-organization.ts
 msgid "An organization with this name already exists."
 msgstr "Eine Organisation mit diesem Namen existiert bereits."
+
+#. placeholder {0}: total - boards.length
+#: src/pages/_app/venues.$venueId.tsx
+msgid "and {0} more"
+msgstr ""
 
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 msgid "Apply"
@@ -2025,8 +2038,8 @@ msgid "Issuer URI is required"
 msgstr "Aussteller-URI ist erforderlich"
 
 #: src/pages/_app/venues.$venueId.tsx
-msgid "Items that need attention for this venue"
-msgstr ""
+#~ msgid "Items that need attention for this venue"
+#~ msgstr ""
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/signup/ui/signup-form.tsx
@@ -3091,8 +3104,8 @@ msgid "Preview"
 msgstr ""
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
-msgid "Priority Support"
-msgstr "Prioritätssupport"
+#~ msgid "Priority Support"
+#~ msgstr "Prioritätssupport"
 
 #: src/pages/-billing-example.tsx
 msgid "Priority Support (Upgrade Required)"
@@ -3430,6 +3443,10 @@ msgstr ""
 msgid "Run"
 msgstr ""
 
+#: src/pages/_app/venues.$venueId.tsx
+msgid "Sales rooms that feature this venue"
+msgstr ""
+
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/team.tsx
@@ -3567,6 +3584,10 @@ msgstr ""
 
 #: src/pages/_app/team.tsx
 msgid "Selected"
+msgstr ""
+
+#: src/pages/_app/venues.$venueId.tsx
+msgid "Selected venue"
 msgstr ""
 
 #: src/features/venue-semantic-search/ui/VenueSemanticSearchWidget.tsx
@@ -4103,6 +4124,10 @@ msgstr "Dieser Link zum Zurücksetzen ist ungültig oder abgelaufen. Bitte forde
 msgid "This template uses Mantine's official loading components for optimal UX."
 msgstr "Diese Vorlage verwendet die offiziellen Ladekomponenten von Mantine für optimale Benutzererfahrung."
 
+#: src/pages/_app/venues.$venueId.tsx
+msgid "This venue is not part of any sales room yet."
+msgstr ""
+
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
 msgid "This venue is not shared with anyone yet."
 msgstr ""
@@ -4273,6 +4298,7 @@ msgstr "Aktualisieren Sie Ihr Profil und Ihre Einstellungen in den Kontoeinstell
 
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
+#: src/pages/_app/venues.$venueId.tsx
 #: src/pages/_app/venues.index.tsx
 msgid "Updated"
 msgstr "Aktualisiert"
