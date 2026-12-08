@@ -44,9 +44,9 @@ function FeatureItem({ icon, label, value, isUnlimited, testId }: FeatureItemPro
     }
 
     return (
-      <Badge color="gray" variant="outline" size="sm">
+      <Text size="sm" fw={500}>
         {value.toLocaleString()}
-      </Badge>
+      </Text>
     );
   };
 
@@ -133,9 +133,9 @@ export function PlanEntitlement({
                     <Trans>Unlimited</Trans>
                   </Badge>
                 ) : (
-                  <Badge color="gray" variant="outline" size="sm">
+                  <Text size="sm" fw={500}>
                     {formatted}
-                  </Badge>
+                  </Text>
                 )}
               </Group>
             );
