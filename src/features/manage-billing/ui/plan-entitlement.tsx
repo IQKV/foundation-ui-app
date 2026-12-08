@@ -1,8 +1,8 @@
 import { Stack, Group, Text, ThemeIcon, Badge } from "@mantine/core";
-import { Check, X, Users, Folder, Headset, ChartBar } from "lucide-react";
+import { Check, X, Users, Folder } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import type { PlanEntitlement as PlanEntitlementType } from "@/shared/api";
-import { BILLING_FEATURES } from "@/app/config";
+import { formatUsageValue } from "@/entities/usage";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 
 interface PlanEntitlementProps {
@@ -62,14 +62,6 @@ function FeatureItem({ icon, label, value, isUnlimited, testId }: FeatureItemPro
 }
 
 export function PlanEntitlement({ features, showTitle = true }: PlanEntitlementProps) {
-  const prioritySupportEntry = features.features[BILLING_FEATURES.PRIORITY_SUPPORT];
-  const hasPrioritySupport =
-    prioritySupportEntry !== undefined && prioritySupportEntry.value.toLowerCase() === "true";
-
-  const advancedAnalyticsEntry = features.features[BILLING_FEATURES.ADVANCED_ANALYTICS];
-  const hasAdvancedAnalytics =
-    advancedAnalyticsEntry !== undefined && advancedAnalyticsEntry.value.toLowerCase() === "true";
-
   return (
     <Stack gap="md" data-testid={TestSelectors.PLAN_FEATURES}>
       {showTitle && (
@@ -79,20 +71,6 @@ export function PlanEntitlement({ features, showTitle = true }: PlanEntitlementP
       )}
 
       <Stack gap="sm">
-        <FeatureItem
-          icon={<Headset size={14} />}
-          label={<Trans>Priority Support</Trans>}
-          value={hasPrioritySupport}
-          testId={TestSelectors.PLAN_FEATURE_PRIORITY_SUPPORT}
-        />
-
-        <FeatureItem
-          icon={<ChartBar size={14} />}
-          label={<Trans>Advanced Analytics</Trans>}
-          value={hasAdvancedAnalytics}
-          testId={TestSelectors.PLAN_FEATURE_ADVANCED_ANALYTICS}
-        />
-
         <FeatureItem
           icon={<Users size={14} />}
           label={<Trans>Team Members</Trans>}
@@ -108,6 +86,37 @@ export function PlanEntitlement({ features, showTitle = true }: PlanEntitlementP
           isUnlimited={features.maxProjects === 0}
           testId={TestSelectors.PLAN_FEATURE_MAX_PROJECTS}
         />
+
+        {Object.entries(features.features ?? {}).map(([code, feature]) => (
+          <FeatureItem
+            key={code}
+            icon={<Check size={14} />}
+            label={feature.title}
+            value={feature.value?.toLowerCase() === "true"}
+            testId={code === "priority_support" ? TestSelectors.PLAN_FEATURE_PRIORITY_SUPPORT
+              : code === "advanced_analytics" ? TestSelectors.PLAN_FEATURE_ADVANCED_ANALYTICS
+              : undefined}
+          />
+        ))}
+
+        {Object.entries(features.meters ?? {}).map(([metricKey, meter]) => {
+          const label = metricKey.split(".").pop() ?? metricKey;
+          const formatted = meter.limit === 0 ? null : formatUsageValue(meter.limit, meter.unit as any);
+          return (
+            <Group key={metricKey} justify="space-between" align="center">
+              <Group gap="xs">
+                <ThemeIcon size="sm" radius="xl" variant="light" color="blue">
+                  <Check size={14} />
+                </ThemeIcon>
+                <Text size="sm" style={{ textTransform: "capitalize" }}>{label}</Text>
+              </Group>
+              {formatted == null
+                ? <Badge color="blue" variant="light" size="sm"><Trans>Unlimited</Trans></Badge>
+                : <Badge color="gray" variant="outline" size="sm">{formatted}</Badge>
+              }
+            </Group>
+          );
+        })}
       </Stack>
     </Stack>
   );

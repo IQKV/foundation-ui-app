@@ -2,8 +2,8 @@ import { Paper, Text, Title, Button, List, ThemeIcon, Stack, Group, Badge } from
 import { Check } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import type { Plan, PlanEntitlement as PlanEntitlementType } from "@/shared/api";
-import { BILLING_FEATURES } from "@/app/config";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import { formatUsageValue } from "@/entities/usage";
 import classes from "./plan-card.module.css";
 
 interface PlanCardProps {
@@ -13,31 +13,35 @@ interface PlanCardProps {
   loading?: boolean;
 }
 
-function getDisplayFeatures(planEntitlement: PlanEntitlementType): string[] {
+function getDisplayFeatures(entitlement: PlanEntitlementType): string[] {
   const display: string[] = [];
   display.push(
-    `Max users: ${planEntitlement.maxUsers === 0 ? "Unlimited" : planEntitlement.maxUsers}`,
+    `Max users: ${entitlement.maxUsers === 0 ? "Unlimited" : entitlement.maxUsers}`,
   );
   display.push(
-    `Max projects: ${planEntitlement.maxProjects === 0 ? "Unlimited" : planEntitlement.maxProjects}`,
+    `Max projects: ${entitlement.maxProjects === 0 ? "Unlimited" : entitlement.maxProjects}`,
   );
-  const prioritySupport = planEntitlement.features[BILLING_FEATURES.PRIORITY_SUPPORT];
-  if (prioritySupport && prioritySupport.value.toLowerCase() === "true") {
-    display.push("Priority support");
+  for (const [, feature] of Object.entries(entitlement.features ?? {})) {
+    if (feature.value?.toLowerCase() === "true") {
+      display.push(feature.title);
+    }
   }
-  const advancedAnalytics = planEntitlement.features[BILLING_FEATURES.ADVANCED_ANALYTICS];
-  if (advancedAnalytics && advancedAnalytics.value.toLowerCase() === "true") {
-    display.push("Advanced analytics");
+  for (const [metricKey, meter] of Object.entries(entitlement.meters ?? {})) {
+    const label = metricKey.split(".").pop() ?? metricKey;
+    const value = meter.limit === 0 ? "Unlimited" : formatUsageValue(meter.limit, meter.unit as any);
+    display.push(`${label}: ${value}`);
   }
   return display;
 }
 
 export function PlanCard({ plan, isCurrent, onSelect, loading }: PlanCardProps) {
-  const planEntitlement = plan.entitlement
-    ? (JSON.parse(plan.entitlement) as PlanEntitlementType)
-    : { maxUsers: 1, maxProjects: 1, features: {}, pricingModel: null };
+  const entitlement: PlanEntitlementType = plan.entitlement ?? {
+    maxUsers: 1,
+    maxProjects: 1,
+    features: {},
+  };
 
-  const displayFeatures = getDisplayFeatures(planEntitlement);
+  const displayFeatures = getDisplayFeatures(entitlement);
 
   return (
     <Paper
