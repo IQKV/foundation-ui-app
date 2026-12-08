@@ -56,8 +56,8 @@ function BillingPage() {
 
     createCheckout({
       planCode: plan.planCode,
-      successUrl: `${window.location.origin}/_app/billing/success`,
-      cancelUrl: `${window.location.origin}/_app/billing/failure`,
+      successUrl: `${window.location.origin}/billing/success`,
+      cancelUrl: `${window.location.origin}/billing/failure`,
     });
   };
 
