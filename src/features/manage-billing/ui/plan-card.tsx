@@ -1,9 +1,8 @@
-import { Paper, Text, Title, Button, List, ThemeIcon, Stack, Group, Badge } from "@mantine/core";
-import { Check } from "lucide-react";
+import { Paper, Text, Title, Button, Stack, Group, Badge } from "@mantine/core";
 import { Trans } from "@lingui/react/macro";
 import type { Plan, PlanEntitlement as PlanEntitlementType } from "@/shared/api";
 import { TestSelectors } from "@/shared/lib/test-selectors";
-import { formatUsageValue } from "@/entities/usage";
+import { PlanEntitlement } from "./plan-entitlement";
 import classes from "./plan-card.module.css";
 
 interface PlanCardProps {
@@ -13,35 +12,12 @@ interface PlanCardProps {
   loading?: boolean;
 }
 
-function getDisplayFeatures(entitlement: PlanEntitlementType): string[] {
-  const display: string[] = [];
-  display.push(
-    `Max users: ${entitlement.maxUsers === 0 ? "Unlimited" : entitlement.maxUsers}`,
-  );
-  display.push(
-    `Max projects: ${entitlement.maxProjects === 0 ? "Unlimited" : entitlement.maxProjects}`,
-  );
-  for (const [, feature] of Object.entries(entitlement.features ?? {})) {
-    if (feature.value?.toLowerCase() === "true") {
-      display.push(feature.title);
-    }
-  }
-  for (const [metricKey, meter] of Object.entries(entitlement.meters ?? {})) {
-    const label = metricKey.split(".").pop() ?? metricKey;
-    const value = meter.limit === 0 ? "Unlimited" : formatUsageValue(meter.limit, meter.unit as any);
-    display.push(`${label}: ${value}`);
-  }
-  return display;
-}
-
 export function PlanCard({ plan, isCurrent, onSelect, loading }: PlanCardProps) {
   const entitlement: PlanEntitlementType = plan.entitlement ?? {
     maxUsers: 1,
     maxProjects: 1,
     features: {},
   };
-
-  const displayFeatures = getDisplayFeatures(entitlement);
 
   return (
     <Paper
@@ -96,25 +72,7 @@ export function PlanCard({ plan, isCurrent, onSelect, loading }: PlanCardProps) 
             </Text>
           </Group>
 
-          <List
-            spacing="xs"
-            size="sm"
-            center
-            icon={
-              <ThemeIcon color="teal" size={20} radius="xl">
-                <Check size={12} />
-              </ThemeIcon>
-            }
-          >
-            {displayFeatures.map((feature, index) => (
-              <List.Item
-                key={index}
-                data-testid={TestSelectors.PLAN_CARD_FEATURE(plan.planCode, index)}
-              >
-                {feature}
-              </List.Item>
-            ))}
-          </List>
+          <PlanEntitlement features={entitlement} showTitle={false} showProjects={false} />
         </Stack>
 
         <Button
