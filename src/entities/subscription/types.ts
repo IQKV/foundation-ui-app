@@ -48,7 +48,7 @@ export interface Plan {
   billingPeriod: "MONTHLY" | "ANNUAL";
   priceMinor: number;
   currency: string;
-  entitlement: string;
+  entitlement: PlanEntitlement;
   scope: "TENANT" | "USER";
   externalProductId?: string | null;
   externalPriceId?: string | null;

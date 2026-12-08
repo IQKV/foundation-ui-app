@@ -12,9 +12,8 @@ import {
 import { ChartBar } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 
-import { PLATFORM_MEMBERS_METRIC, findUsageEntry, formatUsageValue } from "@/entities/usage";
-import { useUsage } from "../model/use-usage";
-import { useQuota } from "../model/entitlements-context";
+import { PLATFORM_MEMBERS_METRIC, formatUsageValue } from "@/entities/usage";
+import { useEntitlementsContext } from "../model/entitlements-context";
 
 /** Last dotted segment of a metric key, e.g. "platform.storage.bytes" → "bytes". */
 function metricLabel(metric: string): string {
@@ -24,19 +23,28 @@ function metricLabel(metric: string): string {
 /**
  * Consumption-vs-allowance view for the current billing subject.
  *
- * Members are measured against the plan's `maxUsers` quota; every other metered metric is
- * listed as a raw total (its per-plan allowance is not exposed to the UI yet).
+ * Uses the `consumed` map and `planEntitlement.meters` from the entitlements response so
+ * every metered metric with a declared limit gets a progress bar — no second API call needed.
  */
 export function UsageSection() {
-  const { data: usage, isLoading, isError } = useUsage();
-  const memberLimit = useQuota("maxUsers");
+  const { entitlements, getQuota } = useEntitlementsContext();
+  const { data, isLoading, isError } = entitlements;
 
-  const used = findUsageEntry(usage, PLATFORM_MEMBERS_METRIC)?.value;
-  const others = (usage?.metrics ?? []).filter((entry) => entry.metric !== PLATFORM_MEMBERS_METRIC);
+  const consumed = data?.consumed ?? {};
+  const meters = data?.planEntitlement?.meters ?? {};
+
+  // platform.members is backed by the typed maxUsers quota, not necessarily in meters
+  const memberLimit = getQuota("maxUsers");
+  const membersUsed = consumed[PLATFORM_MEMBERS_METRIC];
+
+  // All metrics that have an allowance declared in the plan's meters map
+  const meteredEntries = Object.entries(meters);
 
   const unlimited = memberLimit === 0;
-  const pct =
-    !unlimited && memberLimit > 0 && used != null ? Math.min(100, (used / memberLimit) * 100) : 0;
+  const memberPct =
+    !unlimited && memberLimit > 0 && membersUsed != null
+      ? Math.min(100, (membersUsed / memberLimit) * 100)
+      : 0;
 
   return (
     <Paper withBorder p="xl" radius="md" data-testid="usage-section">
@@ -60,46 +68,62 @@ export function UsageSection() {
 
         {isLoading ? (
           <Skeleton height={48} radius="sm" />
-        ) : isError || used == null ? (
+        ) : isError || membersUsed == null ? (
           <Text size="sm" c="dimmed">
             <Trans>Usage data is not available yet.</Trans>
           </Text>
         ) : (
-          <Stack gap="xs">
-            <Group justify="space-between">
-              <Text size="sm" fw={500}>
-                <Trans>Members</Trans>
-              </Text>
-              <Text size="sm" data-testid="usage-members-count">
-                {unlimited ? (
-                  <Trans>{used.toLocaleString()} used</Trans>
-                ) : (
-                  <Trans>
-                    {used.toLocaleString()} of {memberLimit.toLocaleString()}
-                  </Trans>
-                )}
-              </Text>
-            </Group>
-            {!unlimited && (
-              <Progress value={pct} size="md" radius="xl" color={pct >= 90 ? "red" : "teal"} />
-            )}
-          </Stack>
-        )}
-
-        {others.length > 0 && (
-          <>
-            <Divider />
-            <Stack gap="sm">
-              {others.map((entry) => (
-                <Group key={entry.metric} justify="space-between">
-                  <Text size="sm">{metricLabel(entry.metric)}</Text>
-                  <Text size="sm" c="dimmed">
-                    {formatUsageValue(entry.value, entry.unit)}
-                  </Text>
-                </Group>
-              ))}
+          <Stack gap="lg">
+            {/* Members — backed by maxUsers quota */}
+            <Stack gap="xs">
+              <Group justify="space-between">
+                <Text size="sm" fw={500}>
+                  <Trans>Members</Trans>
+                </Text>
+                <Text size="sm" data-testid="usage-members-count">
+                  {unlimited ? (
+                    <Trans>{membersUsed.toLocaleString()} used</Trans>
+                  ) : (
+                    <Trans>
+                      {membersUsed.toLocaleString()} of {memberLimit.toLocaleString()}
+                    </Trans>
+                  )}
+                </Text>
+              </Group>
+              {!unlimited && (
+                <Progress value={memberPct} size="md" radius="xl" color={memberPct >= 90 ? "red" : "teal"} />
+              )}
             </Stack>
-          </>
+
+            {/* Per-plan metered allowances */}
+            {meteredEntries.map(([metricKey, meter]) => {
+              const used = consumed[metricKey] ?? 0;
+              const isUnlimited = meter.limit === 0;
+              const pct = !isUnlimited ? Math.min(100, (used / meter.limit) * 100) : 0;
+              const label = metricLabel(metricKey);
+              const usedFormatted = formatUsageValue(used, meter.unit as any);
+              const limitFormatted = formatUsageValue(meter.limit, meter.unit as any);
+              return (
+                <Stack key={metricKey} gap="xs">
+                  <Group justify="space-between">
+                    <Text size="sm" fw={500} style={{ textTransform: "capitalize" }}>
+                      {label}
+                    </Text>
+                    <Text size="sm" data-testid={`usage-${label}-count`}>
+                      {isUnlimited ? (
+                        <Trans>{usedFormatted} used</Trans>
+                      ) : (
+                        <Trans>{usedFormatted} of {limitFormatted}</Trans>
+                      )}
+                    </Text>
+                  </Group>
+                  {!isUnlimited && (
+                    <Progress value={pct} size="md" radius="xl" color={pct >= 90 ? "red" : "teal"} />
+                  )}
+                </Stack>
+              );
+            })}
+          </Stack>
         )}
       </Stack>
     </Paper>

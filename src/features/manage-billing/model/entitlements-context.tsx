@@ -59,7 +59,9 @@ export function EntitlementsProvider({ children }: EntitlementsProviderProps) {
   // kept for backwards compatibility
   const getFeatureValue = (feature: "maxUsers" | "maxProjects"): number => getQuota(feature);
 
-  const isActive = true; // Free plan is always active
+  const isActive = entitlements.data
+    ? entitlements.data.status === "active" || entitlements.data.status === "trialing"
+    : true; // no subscription yet — free/personal plan is always accessible
   const planCode =
     entitlements.data?.planCode ?? (usesPersonalWorkspaceEntitlements ? "personal" : "free");
 

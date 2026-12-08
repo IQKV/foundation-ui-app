@@ -16,7 +16,7 @@ const makePlan = (planCode: string, scope: "TENANT" | "USER"): Plan => ({
   billingPeriod: "MONTHLY",
   priceMinor: 1000,
   currency: "USD",
-  entitlement: JSON.stringify({ maxUsers: 5, maxProjects: 5, features: {} }),
+  entitlement: { maxUsers: 5, maxProjects: 5, features: {} },
   scope,
   active: true,
 });
