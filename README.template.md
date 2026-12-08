@@ -33,7 +33,7 @@ Describe the purpose of the app, the platform surface it covers, and the primary
 ## Tech Stack
 
 - React 19 · TypeScript · Vite 8 (SWC)
-- Mantine UI 9 · mantine-datatable · Tabler Icons
+- Mantine UI 9 · mantine-datatable · Lucide React
 - TanStack Router · TanStack Query · Zustand
 - Lingui 6 · Axios · Zod · MSW · Framer Motion
 - Vitest · Playwright · OxLint · OxFmt

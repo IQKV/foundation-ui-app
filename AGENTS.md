@@ -29,7 +29,7 @@
 - **Mantine UI v9** - React components library with comprehensive theming
 - **Mantine Extensions** - Carousel, Charts, Dates, Dropzone, Form, Hooks, Modals, Notifications, NProgress, Tiptap
 - **mantine-datatable** - Data table with sorting, filtering, pagination
-- **Tabler Icons** - SVG icons (`@tabler/icons-react`)
+- **Lucide React** - SVG icons (`lucide-react`); `@tabler/icons-react` retained only for brand logos (GitHub, Google, Windows)
 - **PostCSS** - CSS processing with Mantine preset and simple vars
 - **XYFlow React** - Node-based UI and flow diagrams
 - **Lottie Web** - High-quality animations
@@ -335,7 +335,7 @@ Wait for: "Yes, go ahead", "Proceed", "Apply the changes", "Do it", "Looks good"
 
 ```tsx
 import { TextInput, PasswordInput, Button, Stack, Alert } from "@mantine/core";
-import { IconAlertCircle } from "@tabler/icons-react";
+import { CircleAlert } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useSignIn } from "../model/use-sign-in";
 import type { SignInFormValues } from "../model/use-sign-in";

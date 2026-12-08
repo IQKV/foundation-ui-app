@@ -244,13 +244,13 @@ A floating pill fixed at the bottom-center of the viewport.
 
 ```tsx
 import { useCommandBarActions } from "@/features/command-bar";
-import { IconPlus } from "@tabler/icons-react";
+import { Plus } from "lucide-react";
 
 useCommandBarActions([
   {
     id: "new-page",
     label: "New page",
-    icon: IconPlus,
+    icon: Plus,
     onClick: () => navigate({ to: "/cms-pages/create" }),
   },
 ]);
@@ -264,7 +264,7 @@ useCommandBarActions([], { hidden: true });
 ## Tech stack
 
 - React 19, TypeScript 6, Vite 8 (SWC)
-- Mantine UI 9, Tabler Icons, mantine-datatable
+- Mantine UI 9, Lucide React (+ Tabler for brand icons), mantine-datatable
 - TanStack Router (file-based routes) + TanStack Query
 - Zustand (session + theme), React Hook Form + Zod
 - Lingui 6 (PO catalogs, lazy locale load)
