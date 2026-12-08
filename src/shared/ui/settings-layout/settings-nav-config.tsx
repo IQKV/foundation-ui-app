@@ -12,13 +12,7 @@
 
 import type { ComponentType } from "react";
 import { Trans } from "@lingui/react/macro";
-import {
-  IconUserCircle,
-  IconShieldHalf,
-  IconBuilding,
-  IconUsers,
-  IconCreditCard,
-} from "@tabler/icons-react";
+import { CircleUserRound, ShieldHalf, Building, Users, CreditCard } from "lucide-react";
 
 // ΓöÇΓöÇΓöÇ Types ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 
@@ -26,7 +20,7 @@ export interface SettingsNavItem {
   /** Stable machine key ΓÇö used for data-testid and active-item matching. */
   id: string;
   label: React.ReactNode;
-  /** Tabler icon component ΓÇö callers size it themselves. */
+  /** Icon component ΓÇö callers size it themselves. */
   icon: ComponentType<{ size?: number }>;
   /** Absolute route path, e.g. "/account/settings/general". */
   to: string;
@@ -59,13 +53,13 @@ export function buildSettingsNavSections(flags: SettingsNavFlags): SettingsNavSe
     {
       id: "general",
       label: <Trans>Profile</Trans>,
-      icon: IconUserCircle,
+      icon: CircleUserRound,
       to: "/account/settings/general",
     },
     {
       id: "security",
       label: <Trans>Security</Trans>,
-      icon: IconShieldHalf,
+      icon: ShieldHalf,
       to: "/account/settings/security",
     },
     // Organizations: only meaningful when multiple tenants exist
@@ -74,7 +68,7 @@ export function buildSettingsNavSections(flags: SettingsNavFlags): SettingsNavSe
           {
             id: "organization",
             label: <Trans>Organizations</Trans>,
-            icon: IconBuilding,
+            icon: Building,
             to: "/account/settings/organization",
           } satisfies SettingsNavItem,
         ]
@@ -88,7 +82,7 @@ export function buildSettingsNavSections(flags: SettingsNavFlags): SettingsNavSe
           {
             id: "members",
             label: <Trans>Members</Trans>,
-            icon: IconUsers,
+            icon: Users,
             to: "/members",
           } satisfies SettingsNavItem,
         ]
@@ -96,7 +90,7 @@ export function buildSettingsNavSections(flags: SettingsNavFlags): SettingsNavSe
     {
       id: "billing",
       label: <Trans>Billing</Trans>,
-      icon: IconCreditCard,
+      icon: CreditCard,
       to: "/billing",
     },
   ];

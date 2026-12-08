@@ -13,7 +13,7 @@ import {
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import type { UseFormReturnType } from "@mantine/form";
-import { IconPlus, IconTrash, IconChevronDown, IconChevronUp } from "@tabler/icons-react";
+import { Plus, Trash2, ChevronDown, ChevronUp } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { EMPTY_TRANSLATION } from "../model";
 import type { PageFormValues } from "../model";
@@ -50,11 +50,7 @@ function SeoSection({
         <Text size="xs" c="dimmed" fw={500}>
           <Trans>SEO fields</Trans>
         </Text>
-        {opened ? (
-          <IconChevronUp size={12} color="gray" />
-        ) : (
-          <IconChevronDown size={12} color="gray" />
-        )}
+        {opened ? <ChevronUp size={12} color="gray" /> : <ChevronDown size={12} color="gray" />}
       </UnstyledButton>
       <Collapse expanded={opened}>
         <Stack gap="xs">
@@ -133,7 +129,7 @@ export function PageTranslationFields({
           <Button
             size="xs"
             variant="light"
-            leftSection={<IconPlus size={13} />}
+            leftSection={<Plus size={13} />}
             onClick={handleAddTranslation}
             disabled={availableLocales.length === 0}
           >
@@ -176,7 +172,7 @@ export function PageTranslationFields({
                     size="sm"
                     onClick={() => handleRemoveTranslation(index)}
                   >
-                    <IconTrash size={14} />
+                    <Trash2 size={14} />
                   </ActionIcon>
                 )}
               </Group>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Card, Group, ThemeIcon, Text, Box, Skeleton, SegmentedControl } from "@mantine/core";
 import { AreaChart } from "@mantine/charts";
-import { IconChartLine } from "@tabler/icons-react";
+import { ChartLine } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 
@@ -62,7 +62,7 @@ export function DashboardSignupChart({
         <Group justify="space-between" wrap="nowrap">
           <Group gap="sm">
             <ThemeIcon size="lg" radius="md" variant="light" color="violet">
-              <IconChartLine size={18} />
+              <ChartLine size={18} />
             </ThemeIcon>
             <Box>
               <Text fw={600} size="sm">

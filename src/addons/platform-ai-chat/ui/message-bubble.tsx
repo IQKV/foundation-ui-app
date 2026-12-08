@@ -1,5 +1,5 @@
 import { Group, Paper, Text } from "@mantine/core";
-import { IconRobot } from "@tabler/icons-react";
+import { Bot } from "lucide-react";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import type { ChatMessage } from "../api/ai-chat-api";
@@ -107,7 +107,7 @@ export function MessageBubble({ message }: MessageBubbleProps) {
           radius="xl"
           className={classes.assistantAvatar}
         >
-          <IconRobot size={16} />
+          <Bot size={16} />
         </Paper>
         <Paper
           bg="var(--mantine-color-default-hover)"

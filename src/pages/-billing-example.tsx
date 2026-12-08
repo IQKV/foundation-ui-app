@@ -1,5 +1,5 @@
 import { Container, Stack, Grid, Card, Text, Button, Group, Title } from "@mantine/core";
-import { IconHeadset, IconUsers, IconFolder } from "@tabler/icons-react";
+import { Headset, Users, Folder } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import {
   EntitlementsProvider,
@@ -59,7 +59,7 @@ function ExampleFeatureGates() {
         fallback={
           <Card withBorder p="md" className={classes.fallbackCard}>
             <Group>
-              <IconHeadset size={20} />
+              <Headset size={20} />
               <Text c="dimmed">
                 <Trans>Priority Support (Upgrade Required)</Trans>
               </Text>
@@ -69,7 +69,7 @@ function ExampleFeatureGates() {
       >
         <Card withBorder p="md" className={classes.availableCard}>
           <Group>
-            <IconHeadset size={20} />
+            <Headset size={20} />
             <Text fw={500}>
               <Trans>Priority Support Available</Trans>
             </Text>
@@ -84,7 +84,7 @@ function ExampleFeatureGates() {
       <Card withBorder p="md">
         <Group justify="space-between">
           <Group>
-            <IconUsers size={20} />
+            <Users size={20} />
             <Text>
               <Trans>Team Management</Trans>
             </Text>
@@ -99,7 +99,7 @@ function ExampleFeatureGates() {
       <Card withBorder p="md">
         <Group justify="space-between">
           <Group>
-            <IconFolder size={20} />
+            <Folder size={20} />
             <Text>
               <Trans>Project Management</Trans>
             </Text>

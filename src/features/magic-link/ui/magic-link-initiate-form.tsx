@@ -1,5 +1,5 @@
 import { Alert, Button, Group, Stack, Text, TextInput } from "@mantine/core";
-import { IconAlertCircle, IconMail } from "@tabler/icons-react";
+import { CircleAlert, Mail } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { useMagicLinkInitiate } from "../model";
@@ -14,7 +14,7 @@ export function MagicLinkInitiateForm() {
     return (
       <Stack gap="md">
         <Text ta="center">
-          <IconMail size={48} color="var(--mantine-color-blue-6)" />
+          <Mail size={48} color="var(--mantine-color-blue-6)" />
         </Text>
         <Text ta="center" fw={500}>
           <Trans>Check your email</Trans>
@@ -39,7 +39,7 @@ export function MagicLinkInitiateForm() {
       <Stack gap="md">
         <div aria-live="polite" aria-atomic="true">
           {errorMessage && (
-            <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" role="alert">
+            <Alert icon={<CircleAlert size={16} />} color="red" variant="light" role="alert">
               {errorMessage}
             </Alert>
           )}

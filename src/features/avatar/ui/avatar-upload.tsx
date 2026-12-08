@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Avatar, Button, Group, Stack, ActionIcon } from "@mantine/core";
-import { IconUpload, IconTrash } from "@tabler/icons-react";
+import { Upload, Trash2 } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useAvatarUpload } from "../model/use-avatar-upload";
 import type { UserProfile } from "@/shared/api";
@@ -59,7 +59,7 @@ export function AvatarUpload({ profile }: AvatarUploadProps) {
           variant="outline"
           color="violet"
           size="sm"
-          leftSection={<IconUpload size={14} />}
+          leftSection={<Upload size={14} />}
           loading={isUploading}
           onClick={() => fileInputRef.current?.click()}
           data-testid={TestSelectors.AVATAR_UPLOAD_UPLOAD_BUTTON}
@@ -75,7 +75,7 @@ export function AvatarUpload({ profile }: AvatarUploadProps) {
             onClick={deleteAvatar}
             data-testid={TestSelectors.AVATAR_UPLOAD_DELETE_BUTTON}
           >
-            <IconTrash size={16} />
+            <Trash2 size={16} />
           </ActionIcon>
         )}
       </Group>

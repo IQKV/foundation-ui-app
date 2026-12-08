@@ -19,13 +19,7 @@ import {
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { useQuery } from "@tanstack/react-query";
-import {
-  IconAlertCircle,
-  IconArrowLeft,
-  IconDeviceFloppy,
-  IconFileText,
-  IconLock,
-} from "@tabler/icons-react";
+import { CircleAlert, ArrowLeft, Save, FileText, Lock } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
@@ -169,7 +163,7 @@ function EditCmsPagePage() {
   if (!canManage) {
     return (
       <Container size="xl" py={0}>
-        <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light">
+        <Alert icon={<CircleAlert size={16} />} color="red" variant="light">
           <Trans>You do not have permission to manage CMS pages.</Trans>
         </Alert>
       </Container>
@@ -221,7 +215,7 @@ function EditCmsPagePage() {
           ]}
         />
         <Alert
-          icon={<IconAlertCircle size={16} />}
+          icon={<CircleAlert size={16} />}
           title={<Trans>Failed to load page</Trans>}
           color="red"
           variant="light"
@@ -243,7 +237,7 @@ function EditCmsPagePage() {
         title={
           <Group gap="sm" align="center">
             <ThemeIcon variant="light" color="indigo" size="md" radius="sm">
-              <IconFileText size={16} />
+              <FileText size={16} />
             </ThemeIcon>
             <Text fw={600} size="h4">
               {defaultTitle || <Trans>Edit Page</Trans>}
@@ -268,7 +262,7 @@ function EditCmsPagePage() {
             variant="subtle"
             color="gray"
             size="sm"
-            leftSection={<IconArrowLeft size={14} />}
+            leftSection={<ArrowLeft size={14} />}
             component={Link}
             to="/cms-pages"
           >
@@ -279,7 +273,7 @@ function EditCmsPagePage() {
 
       {!isEditable && (
         <Alert
-          icon={<IconLock size={15} />}
+          icon={<Lock size={15} />}
           color="blue"
           variant="light"
           mb="md"
@@ -298,7 +292,7 @@ function EditCmsPagePage() {
             <Paper p="lg" withBorder={false} shadow="xs">
               {mutation.isError && (
                 <Alert
-                  icon={<IconAlertCircle size={16} />}
+                  icon={<CircleAlert size={16} />}
                   color="red"
                   variant="light"
                   title={<Trans>Save failed</Trans>}
@@ -309,7 +303,7 @@ function EditCmsPagePage() {
               )}
 
               {!hasDefaultLocale && isEditable && (
-                <Alert icon={<IconAlertCircle size={16} />} color="orange" variant="light" mb="md">
+                <Alert icon={<CircleAlert size={16} />} color="orange" variant="light" mb="md">
                   <Trans>
                     A translation for the default locale ({defaultLocale ?? "default"}) is required.
                   </Trans>
@@ -418,7 +412,7 @@ function EditCmsPagePage() {
                 {isEditable && (
                   <Button
                     type="submit"
-                    leftSection={<IconDeviceFloppy size={15} />}
+                    leftSection={<Save size={15} />}
                     loading={mutation.isPending}
                     disabled={!hasDefaultLocale}
                     fullWidth

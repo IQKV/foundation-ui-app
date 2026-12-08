@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Container, Stack, Text, Paper, Button, Group, ThemeIcon, Title } from "@mantine/core";
-import { IconAlertCircle } from "@tabler/icons-react";
+import { CircleAlert } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
@@ -21,7 +21,7 @@ function BillingFailurePage() {
         <Paper withBorder p="xl" radius="md" className={classes.card}>
           <Stack align="center" gap="lg">
             <ThemeIcon size={80} radius="xl" color="red" variant="light">
-              <IconAlertCircle size={40} />
+              <CircleAlert size={40} />
             </ThemeIcon>
 
             <Stack gap="xs" align="center">

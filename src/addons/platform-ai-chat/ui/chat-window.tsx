@@ -10,7 +10,7 @@ import {
   Text,
   Paper,
 } from "@mantine/core";
-import { IconSend, IconAlertCircle } from "@tabler/icons-react";
+import { Send, CircleAlert } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { MoodBlob } from "mood-blobs";
 import { useMessages, useSendMessage, useChatInputHistory } from "../model";
@@ -111,7 +111,7 @@ export function ChatWindow({ sessionId, onSessionCreated }: ChatWindowProps) {
 
       <Paper p="md" radius="xl" className={classes.composer}>
         {sendMutation.error && (
-          <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" mb="sm">
+          <Alert icon={<CircleAlert size={16} />} color="red" variant="light" mb="sm">
             <Trans>Failed to send message. Please try again.</Trans>
           </Alert>
         )}
@@ -161,7 +161,7 @@ export function ChatWindow({ sessionId, onSessionCreated }: ChatWindowProps) {
             disabled={!content.trim() || isOverLimit || sendMutation.isPending}
             data-testid="send-btn"
           >
-            {sendMutation.isPending ? <Loader size="xs" color="white" /> : <IconSend size={18} />}
+            {sendMutation.isPending ? <Loader size="xs" color="white" /> : <Send size={18} />}
           </Button>
         </Group>
       </Paper>

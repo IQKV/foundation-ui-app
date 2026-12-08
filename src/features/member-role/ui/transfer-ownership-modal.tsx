@@ -1,7 +1,7 @@
 import { Modal, Stack, Group, Button, Text, Divider, Alert } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { Trans } from "@lingui/react/macro";
-import { IconAlertTriangle } from "@tabler/icons-react";
+import { TriangleAlert } from "lucide-react";
 import type { TenantMember } from "@/shared/api";
 import { useTransferOwnership } from "../model";
 
@@ -63,7 +63,7 @@ export function TransferOwnershipModal({
       <form onSubmit={handleSubmit}>
         <Stack gap="md">
           <Alert
-            icon={<IconAlertTriangle size={16} />}
+            icon={<TriangleAlert size={16} />}
             color="yellow"
             variant="light"
             title={<Trans>Are you sure?</Trans>}

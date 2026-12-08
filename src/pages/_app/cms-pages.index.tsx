@@ -20,15 +20,15 @@ import { useDisclosure } from "@mantine/hooks";
 import { useQuery } from "@tanstack/react-query";
 import { DataTable } from "mantine-datatable";
 import {
-  IconRefresh,
-  IconAlertCircle,
-  IconFilter,
-  IconPlus,
-  IconTrash,
-  IconDots,
-  IconFileText,
-  IconEdit,
-} from "@tabler/icons-react";
+  RefreshCw,
+  CircleAlert,
+  Filter,
+  Plus,
+  Trash2,
+  Ellipsis,
+  FileText,
+  Pencil,
+} from "lucide-react";
 import { dayjs } from "@/shared/lib/date-utils";
 import { getCmsPageStatusColor } from "@/shared/lib/color-utils";
 import { Trans, useLingui } from "@lingui/react/macro";
@@ -61,7 +61,7 @@ function CmsPagesPage() {
       {
         id: "new-cms-page",
         label: t`New page`,
-        icon: IconPlus,
+        icon: Plus,
         onClick: () => void navigate({ to: "/cms-pages/create" }),
       },
     ],
@@ -114,7 +114,7 @@ function CmsPagesPage() {
   if (!canManage) {
     return (
       <Container size="xl" py={0}>
-        <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light">
+        <Alert icon={<CircleAlert size={16} />} color="red" variant="light">
           <Trans>You do not have permission to manage CMS pages.</Trans>
         </Alert>
       </Container>
@@ -134,7 +134,7 @@ function CmsPagesPage() {
         ]}
         toolbar={
           <Button
-            leftSection={<IconPlus size={16} />}
+            leftSection={<Plus size={16} />}
             size="sm"
             component={Link}
             to="/cms-pages/create"
@@ -160,7 +160,7 @@ function CmsPagesPage() {
       <Stack gap="md">
         {isError && (
           <Alert
-            icon={<IconAlertCircle size={16} />}
+            icon={<CircleAlert size={16} />}
             title={<Trans>Failed to load pages</Trans>}
             color="red"
             variant="light"
@@ -200,7 +200,7 @@ function CmsPagesPage() {
             <Group gap="xs">
               <Select
                 placeholder={t`All statuses`}
-                leftSection={<IconFilter size={14} />}
+                leftSection={<Filter size={14} />}
                 data={statusOptions}
                 value={statusFilter}
                 onChange={handleStatusChange}
@@ -218,7 +218,7 @@ function CmsPagesPage() {
                   loading={isFetching}
                   data-testid={TestSelectors.CMS_PAGES_REFRESH_BUTTON}
                 >
-                  <IconRefresh size={15} />
+                  <RefreshCw size={15} />
                 </ActionIcon>
               </Tooltip>
             </Group>
@@ -264,7 +264,7 @@ function CmsPagesPage() {
                   render: (p) => (
                     <Group gap="sm" wrap="nowrap">
                       <Box className={classes.pageIcon}>
-                        <IconFileText size={16} color="var(--mantine-color-indigo-6)" />
+                        <FileText size={16} color="var(--mantine-color-indigo-6)" />
                       </Box>
                       <Stack gap={1}>
                         <Text size="sm" fw={500} className={classes.lineTight}>
@@ -330,12 +330,12 @@ function CmsPagesPage() {
                           size="sm"
                           data-testid={TestSelectors.CMS_PAGE_ACTIONS_MENU_TRIGGER(p.id)}
                         >
-                          <IconDots size={15} />
+                          <Ellipsis size={15} />
                         </ActionIcon>
                       </Menu.Target>
                       <Menu.Dropdown>
                         <Menu.Item
-                          leftSection={<IconEdit size={14} />}
+                          leftSection={<Pencil size={14} />}
                           component={Link}
                           to={`/cms-pages/${p.id}`}
                           data-testid={TestSelectors.CMS_PAGE_EDIT_BUTTON(p.id)}
@@ -343,7 +343,7 @@ function CmsPagesPage() {
                           <Trans>Edit</Trans>
                         </Menu.Item>
                         <Menu.Item
-                          leftSection={<IconTrash size={14} />}
+                          leftSection={<Trash2 size={14} />}
                           color="red"
                           disabled={p.status === "PUBLISHED"}
                           onClick={() => handleDelete(p)}

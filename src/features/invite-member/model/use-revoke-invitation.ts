@@ -1,6 +1,6 @@
 import { notifications } from "@mantine/notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
+import { Check, X } from "lucide-react";
 import { createElement } from "react";
 import { iamApi } from "@/shared/api";
 
@@ -31,7 +31,7 @@ export function useRevokeInvitation({
         title: "Invitation revoked",
         message: `Invitation for ${email} has been revoked.`,
         color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
+        icon: createElement(Check, { size: 16 }),
       });
       void queryClient.invalidateQueries({ queryKey: ["invitations", tenantKey] });
       onSuccess();
@@ -41,7 +41,7 @@ export function useRevokeInvitation({
         title: "Revoke failed",
         message: "Could not revoke the invitation. Please try again.",
         color: "red",
-        icon: createElement(IconX, { size: 16 }),
+        icon: createElement(X, { size: 16 }),
       });
     },
   });

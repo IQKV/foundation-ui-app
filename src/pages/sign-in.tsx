@@ -11,14 +11,8 @@ import {
   TextInput,
   Title,
 } from "@mantine/core";
-import {
-  IconAlertCircle,
-  IconBrandGithub,
-  IconBrandGoogle,
-  IconBrandWindows,
-  IconInfoCircle,
-  IconLock,
-} from "@tabler/icons-react";
+import { CircleAlert, Info, Lock } from "lucide-react";
+import { IconBrandGithub, IconBrandGoogle, IconBrandWindows } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import { z } from "zod";
 import { Trans, useLingui } from "@lingui/react/macro";
@@ -139,7 +133,7 @@ function SignInPage() {
       {/* Reason-based contextual alerts */}
       {reason === "timeout" && (
         <Alert
-          icon={<IconInfoCircle size={16} />}
+          icon={<Info size={16} />}
           color="blue"
           variant="light"
           aria-live="polite"
@@ -151,7 +145,7 @@ function SignInPage() {
 
       {reason === "forbidden" && (
         <Alert
-          icon={<IconAlertCircle size={16} />}
+          icon={<CircleAlert size={16} />}
           color="orange"
           variant="light"
           aria-live="polite"
@@ -210,7 +204,7 @@ function SignInPage() {
             <Button
               variant="default"
               fullWidth
-              leftSection={<IconLock size={18} />}
+              leftSection={<Lock size={18} />}
               disabled={!ssoTenantKey.trim()}
               onClick={() => startOAuth2(`oidc:${ssoTenantKey.trim()}`, ssoTenantKey.trim())}
               data-testid="sign-in-sso-submit"

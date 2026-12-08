@@ -1,5 +1,5 @@
 import { Box, Loader, Stack, Text, ThemeIcon } from "@mantine/core";
-import { IconAlertTriangle } from "@tabler/icons-react";
+import { TriangleAlert } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import classes from "./provisioning-wait.module.css";
 
@@ -20,7 +20,7 @@ export function ProvisioningWait({ isTimeout }: ProvisioningWaitProps) {
     <Stack gap="lg" align="center" ta="center">
       {isTimeout ? (
         <ThemeIcon size={56} radius="xl" color="orange" variant="light">
-          <IconAlertTriangle size={28} />
+          <TriangleAlert size={28} />
         </ThemeIcon>
       ) : (
         <Box className={classes.spinnerBox}>

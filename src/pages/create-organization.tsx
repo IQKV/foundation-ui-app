@@ -1,6 +1,6 @@
 import { createFileRoute, redirect, useRouter } from "@tanstack/react-router";
 import { Avatar, Box, Button, Divider, Group, Stack, Text, Title } from "@mantine/core";
-import { IconArrowLeft } from "@tabler/icons-react";
+import { ArrowLeft } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 
@@ -69,7 +69,7 @@ function OwnerCard() {
           variant="subtle"
           color="gray"
           size="xs"
-          leftSection={<IconArrowLeft size={13} />}
+          leftSection={<ArrowLeft size={13} />}
           onClick={() => router.history.back()}
         >
           <Trans>Back</Trans>

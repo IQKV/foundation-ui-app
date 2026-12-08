@@ -1,5 +1,5 @@
 import { Group, Burger, Avatar, Menu, Text, UnstyledButton, Stack } from "@mantine/core";
-import { IconLogout, IconUser, IconBuilding, IconChevronDown } from "@tabler/icons-react";
+import { LogOut, User, Building, ChevronDown } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useSignOut } from "@/features/sign-out";
@@ -71,7 +71,7 @@ function AppHeaderUserMenu() {
                 )}
               </Stack>
             )}
-            <IconChevronDown size={14} className={classes.userMenuChevron} />
+            <ChevronDown size={14} className={classes.userMenuChevron} />
           </Group>
         </UnstyledButton>
       </Menu.Target>
@@ -84,7 +84,7 @@ function AppHeaderUserMenu() {
           </>
         )}
         <Menu.Item
-          leftSection={<IconUser size={14} />}
+          leftSection={<User size={14} />}
           onClick={() => void navigate({ to: "/account/settings/general" })}
           data-testid={TestSelectors.HEADER_USER_MENU_PROFILE_BUTTON}
         >
@@ -92,7 +92,7 @@ function AppHeaderUserMenu() {
         </Menu.Item>
         {isMultiTenantMode && (
           <Menu.Item
-            leftSection={<IconBuilding size={14} />}
+            leftSection={<Building size={14} />}
             onClick={() => void navigate({ to: "/account/settings/organization" })}
             data-testid={TestSelectors.HEADER_USER_MENU_ORGANIZATIONS_BUTTON}
           >
@@ -102,7 +102,7 @@ function AppHeaderUserMenu() {
         <Menu.Divider />
         <Menu.Item
           color="red"
-          leftSection={<IconLogout size={14} />}
+          leftSection={<LogOut size={14} />}
           disabled={isLoading}
           onClick={() => void signOut()}
           data-testid="button--sign-out"

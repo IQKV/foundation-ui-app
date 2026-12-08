@@ -1,5 +1,5 @@
 import { Stack, Text, Box, TextInput, Divider } from "@mantine/core";
-import { IconSearch } from "@tabler/icons-react";
+import { Search } from "lucide-react";
 import { useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
@@ -66,7 +66,7 @@ export function AppNav() {
         <TextInput
           placeholder={t`Search…`}
           size="xs"
-          leftSection={<IconSearch size={13} color="var(--app-nav-search-placeholder)" />}
+          leftSection={<Search size={13} color="var(--app-nav-search-placeholder)" />}
           value={search}
           onChange={(e) => setSearch(e.currentTarget.value)}
           classNames={{ input: classes.searchInput }}

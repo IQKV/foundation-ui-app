@@ -1,5 +1,5 @@
 import { ActionIcon, Group, Stack, Text, Tooltip } from "@mantine/core";
-import { IconTrash } from "@tabler/icons-react";
+import { Trash2 } from "lucide-react";
 import type { CSSProperties } from "react";
 import type { UserNotification } from "@/shared/api";
 import { getNotificationSeverityColor } from "@/shared/lib/color-utils";
@@ -57,7 +57,7 @@ export function NotificationItem({ notification, onMarkAsRead, onDelete }: Notif
           }}
           data-testid={`notification-delete-${id}`}
         >
-          <IconTrash size={14} />
+          <Trash2 size={14} />
         </ActionIcon>
       </Tooltip>
     </Group>

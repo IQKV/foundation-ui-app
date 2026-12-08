@@ -1,6 +1,6 @@
 import { Modal, Stack, Text, Group, Button, Alert } from "@mantine/core";
 import { Trans } from "@lingui/react/macro";
-import { IconAlertCircle } from "@tabler/icons-react";
+import { CircleAlert } from "lucide-react";
 import type { CmsPageSummary } from "@/shared/api";
 import { useDeletePage } from "../model";
 
@@ -39,7 +39,7 @@ export function DeletePageModal({ page, opened, onClose }: DeletePageModalProps)
       <Stack gap="md" data-testid="modal--delete-page">
         {mutation.isError && (
           <Alert
-            icon={<IconAlertCircle size={16} />}
+            icon={<CircleAlert size={16} />}
             color="red"
             variant="light"
             title={<Trans>Delete failed</Trans>}

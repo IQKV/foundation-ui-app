@@ -1,5 +1,5 @@
 import { Paper, Stack, Title, Text, Table, Badge, Skeleton, Alert, Group } from "@mantine/core";
-import { IconAlertCircle, IconReceiptRefund } from "@tabler/icons-react";
+import { CircleAlert, Receipt } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { dayjs } from "@/shared/lib/date-utils";
 import { getRefundStatusColor } from "@/shared/lib/color-utils";
@@ -21,7 +21,7 @@ export function RefundList({ tenantKey, personal }: RefundListProps) {
   if (isError) {
     return (
       <Alert
-        icon={<IconAlertCircle size={16} />}
+        icon={<CircleAlert size={16} />}
         title={<Trans>Error</Trans>}
         color="red"
         data-testid={TestSelectors.REFUND_LIST_ERROR}
@@ -39,7 +39,7 @@ export function RefundList({ tenantKey, personal }: RefundListProps) {
     <Paper withBorder p="xl" radius="md" data-testid={TestSelectors.REFUND_LIST}>
       <Stack gap="md">
         <Group gap="xs">
-          <IconReceiptRefund size={20} />
+          <Receipt size={20} />
           <Title order={3}>
             <Trans>Refund History</Trans>
           </Title>

@@ -1,5 +1,5 @@
 import { ActionIcon, Box, Code, CopyButton, Group, Stack, Text, Tooltip } from "@mantine/core";
-import { IconCheck, IconCopy, IconFlask } from "@tabler/icons-react";
+import { Check, Copy, FlaskConical } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import classes from "./demo-credentials-hint.module.css";
 
@@ -40,7 +40,7 @@ function CopyRow({ label, value, testId }: CopyRowProps) {
               data-testid={`${testId}-copy-btn`}
               className={classes.copyButton}
             >
-              {copied ? <IconCheck size={13} /> : <IconCopy size={13} />}
+              {copied ? <Check size={13} /> : <Copy size={13} />}
             </ActionIcon>
           </Tooltip>
         )}
@@ -69,7 +69,7 @@ export function DemoCredentialsHint() {
       <Stack gap="xs">
         {/* Header */}
         <Group gap={6}>
-          <IconFlask size={14} color="var(--mantine-color-violet-5)" aria-hidden="true" />
+          <FlaskConical size={14} color="var(--mantine-color-violet-5)" aria-hidden="true" />
           <Text size="xs" fw={600} c="violet.4" className={classes.hintTitle}>
             <Trans>Demo environment</Trans>
           </Text>

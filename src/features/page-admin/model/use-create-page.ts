@@ -1,6 +1,6 @@
 import { notifications } from "@mantine/notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
+import { Check, X } from "lucide-react";
 import { createElement } from "react";
 import { cmsApi } from "@/shared/api";
 import type { PageFormValues } from "./types";
@@ -35,7 +35,7 @@ export function useCreatePage({ onSuccess }: UseCreatePageOptions) {
         title: "Page created",
         message: "The CMS page has been created successfully.",
         color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
+        icon: createElement(Check, { size: 16 }),
       });
       void queryClient.invalidateQueries({ queryKey: ["tenant", "cms-pages"] });
       onSuccess();
@@ -45,7 +45,7 @@ export function useCreatePage({ onSuccess }: UseCreatePageOptions) {
         title: "Creation failed",
         message: "Could not create the page. Please try again.",
         color: "red",
-        icon: createElement(IconX, { size: 16 }),
+        icon: createElement(X, { size: 16 }),
       });
     },
   });

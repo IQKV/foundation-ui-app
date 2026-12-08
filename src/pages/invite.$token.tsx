@@ -14,14 +14,7 @@ import {
   ThemeIcon,
   Title,
 } from "@mantine/core";
-import {
-  IconAlertTriangle,
-  IconBuilding,
-  IconCheck,
-  IconCircleCheck,
-  IconMail,
-  IconShieldHalf,
-} from "@tabler/icons-react";
+import { TriangleAlert, Building, Check, CircleCheck, Mail, ShieldHalf } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { Link } from "@tanstack/react-router";
@@ -94,7 +87,7 @@ function InvitePage() {
       {phase === "invalid" && (
         <Stack gap="lg" align="center" ta="center">
           <ThemeIcon size={64} radius="xl" color="red" variant="light">
-            <IconAlertTriangle size={32} />
+            <TriangleAlert size={32} />
           </ThemeIcon>
           <Box>
             <Title order={3} fw={700} mb={6}>
@@ -117,7 +110,7 @@ function InvitePage() {
       {phase === "success" && (
         <Stack gap="lg" align="center" ta="center">
           <ThemeIcon size={64} radius="xl" color="green" variant="light">
-            <IconCircleCheck size={32} />
+            <CircleCheck size={32} />
           </ThemeIcon>
           <Box>
             <Title order={3} fw={700} mb={6}>
@@ -152,7 +145,7 @@ function InvitePage() {
             <Stack gap="xs">
               <Group gap="sm">
                 <ThemeIcon size="sm" variant="light" color="blue" radius="xl">
-                  <IconBuilding size={13} />
+                  <Building size={13} />
                 </ThemeIcon>
                 <Text size="sm" fw={500}>
                   {preview.tenantName}
@@ -160,7 +153,7 @@ function InvitePage() {
               </Group>
               <Group gap="sm">
                 <ThemeIcon size="sm" variant="light" color="gray" radius="xl">
-                  <IconMail size={13} />
+                  <Mail size={13} />
                 </ThemeIcon>
                 <Text size="sm" c="dimmed">
                   {preview.email}
@@ -168,7 +161,7 @@ function InvitePage() {
               </Group>
               <Group gap="sm">
                 <ThemeIcon size="sm" variant="light" color="violet" radius="xl">
-                  <IconShieldHalf size={13} />
+                  <ShieldHalf size={13} />
                 </ThemeIcon>
                 <Text size="sm" c="dimmed">
                   {preview.authority}
@@ -188,7 +181,7 @@ function InvitePage() {
               <div aria-live="polite" aria-atomic="true">
                 {errorMessage && (
                   <Alert
-                    icon={<IconAlertTriangle size={16} />}
+                    icon={<TriangleAlert size={16} />}
                     color="red"
                     variant="light"
                     role="alert"
@@ -246,7 +239,7 @@ function InvitePage() {
                 type="submit"
                 fullWidth
                 loading={isSubmitting}
-                leftSection={<IconCheck size={16} />}
+                leftSection={<Check size={16} />}
                 mt={4}
               >
                 {preview.requiresSignup ? (

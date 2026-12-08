@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { notifications } from "@mantine/notifications";
 import { createElement } from "react";
-import { IconX } from "@tabler/icons-react";
+import { X } from "lucide-react";
 import { useLingui } from "@lingui/react/macro";
 import { billingApi } from "@/shared/api";
 
@@ -28,7 +28,7 @@ export function useBillingPortal(tenantKey: string | null, personal: boolean) {
         title: t`Portal error`,
         message: t`Could not open the billing portal. Please try again.`,
         color: "red",
-        icon: createElement(IconX, { size: 16 }),
+        icon: createElement(X, { size: 16 }),
       });
     },
   });

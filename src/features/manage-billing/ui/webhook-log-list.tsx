@@ -16,7 +16,7 @@ import {
   Code,
 } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
-import { IconAlertCircle, IconWebhook, IconSearch } from "@tabler/icons-react";
+import { CircleAlert, Webhook, Search } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { dayjs } from "@/shared/lib/date-utils";
 import { getWebhookLogStatusColor } from "@/shared/lib/color-utils";
@@ -69,7 +69,7 @@ export function WebhookLogList() {
   if (isError) {
     return (
       <Alert
-        icon={<IconAlertCircle size={16} />}
+        icon={<CircleAlert size={16} />}
         title={<Trans>Error</Trans>}
         color="red"
         data-testid={TestSelectors.WEBHOOK_LOG_LIST_ERROR}
@@ -91,7 +91,7 @@ export function WebhookLogList() {
       <Stack gap="md">
         <Group justify="space-between" align="center">
           <Group gap="xs">
-            <IconWebhook size={20} />
+            <Webhook size={20} />
             <Title order={3}>
               <Trans>Webhook Logs</Trans>
             </Title>
@@ -100,7 +100,7 @@ export function WebhookLogList() {
           <Group gap="xs">
             <TextInput
               placeholder={t`Search event type…`}
-              leftSection={<IconSearch size={14} />}
+              leftSection={<Search size={14} />}
               value={search}
               onChange={(e) => handleSearchChange(e.currentTarget.value)}
               size="xs"

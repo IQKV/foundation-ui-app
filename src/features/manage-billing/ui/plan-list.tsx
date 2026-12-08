@@ -1,5 +1,5 @@
 import { SimpleGrid, Skeleton, Text, Alert, SegmentedControl, Stack } from "@mantine/core";
-import { IconAlertCircle } from "@tabler/icons-react";
+import { CircleAlert } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { useState } from "react";
 import { usePlans } from "../model/use-plans";
@@ -52,7 +52,7 @@ export function PlanList({ currentPlanId, onSelect, selectingPlanId, personal }:
   if (isError) {
     return (
       <Alert
-        icon={<IconAlertCircle size={16} />}
+        icon={<CircleAlert size={16} />}
         title={<Trans>Error</Trans>}
         color="red"
         data-testid={TestSelectors.PLAN_LIST_ERROR}

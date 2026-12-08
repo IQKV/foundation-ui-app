@@ -10,7 +10,7 @@ import {
   Text,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
-import { IconAlertCircle, IconDeviceFloppy, IconCreditCard } from "@tabler/icons-react";
+import { CircleAlert, Save, CreditCard } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useEffect } from "react";
 import {
@@ -76,7 +76,7 @@ export function BillingInfo({ tenantKey, personal }: BillingInfoProps) {
       <Paper withBorder p="xl" radius="md" data-testid={TestSelectors.BILLING_INFO_SETUP}>
         <Stack gap="md">
           <Group gap="xs">
-            <IconCreditCard size={20} />
+            <CreditCard size={20} />
             <Title order={3}>
               <Trans>Set Up Billing Information</Trans>
             </Title>
@@ -122,7 +122,7 @@ export function BillingInfo({ tenantKey, personal }: BillingInfoProps) {
                 <Button
                   type="submit"
                   loading={isCreating}
-                  leftSection={<IconDeviceFloppy size={16} />}
+                  leftSection={<Save size={16} />}
                   data-testid={TestSelectors.BILLING_INFO_SAVE_BUTTON}
                 >
                   <Trans>Save Billing Information</Trans>
@@ -139,7 +139,7 @@ export function BillingInfo({ tenantKey, personal }: BillingInfoProps) {
   if (isError) {
     return (
       <Alert
-        icon={<IconAlertCircle size={16} />}
+        icon={<CircleAlert size={16} />}
         title={<Trans>Error</Trans>}
         color="red"
         data-testid={TestSelectors.BILLING_INFO_ERROR}
@@ -183,7 +183,7 @@ export function BillingInfo({ tenantKey, personal }: BillingInfoProps) {
               <Button
                 type="submit"
                 loading={isUpdating}
-                leftSection={<IconDeviceFloppy size={16} />}
+                leftSection={<Save size={16} />}
                 data-testid={TestSelectors.BILLING_INFO_SAVE_BUTTON}
               >
                 <Trans>Save Changes</Trans>

@@ -1,5 +1,5 @@
 import { Paper, Group, Stack, Title, Text, ThemeIcon, Badge, Skeleton, List } from "@mantine/core";
-import { IconCreditCard, IconCalendar, IconCheck } from "@tabler/icons-react";
+import { CreditCard, Calendar, Check } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { dayjs } from "@/shared/lib/date-utils";
 import { getSubscriptionStatusColor } from "@/shared/lib/color-utils";
@@ -31,7 +31,7 @@ export function CurrentSubscription({ tenantKey, personal }: CurrentSubscription
       <Paper withBorder p="xl" radius="md" data-testid={TestSelectors.CURRENT_SUBSCRIPTION}>
         <Group align="flex-start" wrap="nowrap" gap="lg">
           <ThemeIcon size={48} radius="md" variant="light" color="blue">
-            <IconCreditCard size={28} />
+            <CreditCard size={28} />
           </ThemeIcon>
 
           <Stack gap="xs" className={classes.headerStack}>
@@ -62,7 +62,7 @@ export function CurrentSubscription({ tenantKey, personal }: CurrentSubscription
                 <Text size="sm" c="dimmed">
                   <Trans>Features</Trans>
                 </Text>
-                <List spacing="xs" size="sm" center icon={<IconCheck size={12} />}>
+                <List spacing="xs" size="sm" center icon={<Check size={12} />}>
                   <List.Item>
                     <Trans>Limited support</Trans>
                   </List.Item>
@@ -82,7 +82,7 @@ export function CurrentSubscription({ tenantKey, personal }: CurrentSubscription
     <Paper withBorder p="xl" radius="md" data-testid={TestSelectors.CURRENT_SUBSCRIPTION}>
       <Group align="flex-start" wrap="nowrap" gap="lg">
         <ThemeIcon size={48} radius="md" variant="light" color="blue">
-          <IconCreditCard size={28} />
+          <CreditCard size={28} />
         </ThemeIcon>
 
         <Stack gap="xs" className={classes.headerStack}>
@@ -129,7 +129,7 @@ export function CurrentSubscription({ tenantKey, personal }: CurrentSubscription
                 <Trans>Next Billing Date</Trans>
               </Text>
               <Group gap="xs">
-                <IconCalendar size={14} />
+                <Calendar size={14} />
                 <Text fw={500} data-testid={TestSelectors.CURRENT_SUBSCRIPTION_NEXT_BILLING_DATE}>
                   {dayjs(subscription.currentPeriodEnd).format("MMMM D, YYYY")}
                 </Text>

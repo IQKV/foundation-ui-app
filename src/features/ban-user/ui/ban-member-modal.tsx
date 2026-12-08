@@ -3,7 +3,7 @@ import { Modal, Stack, Textarea, Group, Button, Text, Divider, Alert } from "@ma
 import { DateTimePicker } from "@mantine/dates";
 import { useForm } from "@mantine/form";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { IconAlertTriangle } from "@tabler/icons-react";
+import { TriangleAlert } from "lucide-react";
 import type { TenantMember } from "@/shared/api";
 import { useBanMember } from "../model";
 
@@ -76,7 +76,7 @@ export function BanMemberModal({ member, tenantKey, opened, onClose }: BanMember
       <form onSubmit={handleSubmit}>
         <Stack gap="md">
           <Alert
-            icon={<IconAlertTriangle size={16} />}
+            icon={<TriangleAlert size={16} />}
             color="red"
             variant="light"
             title={<Trans>Are you sure?</Trans>}

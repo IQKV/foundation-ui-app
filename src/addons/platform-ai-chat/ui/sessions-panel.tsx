@@ -8,7 +8,7 @@ import {
   ActionIcon,
   UnstyledButton,
 } from "@mantine/core";
-import { IconPlus, IconTrash } from "@tabler/icons-react";
+import { Plus, Trash2 } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSessions, useDeleteSession } from "../model";
@@ -40,7 +40,7 @@ export function SessionsPanel({ selectedSessionId, onSelect }: SessionsPanelProp
         data-testid="new-chat-btn"
         className={classes.newChatButton}
       >
-        <IconPlus size={14} />
+        <Plus size={14} />
         <Trans>New Chat</Trans>
       </UnstyledButton>
 
@@ -105,7 +105,7 @@ export function SessionsPanel({ selectedSessionId, onSelect }: SessionsPanelProp
                         deleteSession.mutate(session.id);
                       }}
                     >
-                      <IconTrash size={14} />
+                      <Trash2 size={14} />
                     </ActionIcon>
                   </Group>
                 </UnstyledButton>

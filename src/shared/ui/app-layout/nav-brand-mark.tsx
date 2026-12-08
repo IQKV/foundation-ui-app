@@ -9,7 +9,7 @@
  */
 
 import { Group, Text, Box } from "@mantine/core";
-import { IconShieldHalf } from "@tabler/icons-react";
+import { ShieldHalf } from "lucide-react";
 import { appBrandName, appBrandTagline } from "@/app/config/runtime-env";
 import type { CSSProperties } from "react";
 import classes from "./nav-brand-mark.module.css";
@@ -26,7 +26,7 @@ export function NavBrandMark({ style }: NavBrandMarkProps) {
   return (
     <Group gap={10} className={classes.root} style={style} wrap="nowrap">
       <Box className={classes.mark} data-testid="nav-logo-mark">
-        <IconShieldHalf size={16} color="white" strokeWidth={1.8} />
+        <ShieldHalf size={16} color="white" strokeWidth={1.8} />
       </Box>
 
       <Box className={classes.textStack}>

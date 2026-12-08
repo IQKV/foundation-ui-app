@@ -13,7 +13,7 @@ import {
   Alert,
   ThemeIcon,
 } from "@mantine/core";
-import { IconSparkles, IconArrowUp, IconAlertCircle, IconArrowLeft } from "@tabler/icons-react";
+import { Sparkles, ArrowUp, CircleAlert, ArrowLeft } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { motion, AnimatePresence } from "framer-motion";
 import { useMessages, useSendMessage, useChatInputHistory } from "@/addons/platform-ai-chat/model";
@@ -225,7 +225,7 @@ export function AskAiDrawer() {
         <Group justify="space-between" align="flex-start">
           <Group gap="xs" align="center">
             <ThemeIcon size={32} radius="md" className={classes.icon}>
-              <IconSparkles size={16} color="white" />
+              <Sparkles size={16} color="white" />
             </ThemeIcon>
             <Box>
               <Text size="sm" fw={600} className={classes.headerTitle}>
@@ -251,7 +251,7 @@ export function AskAiDrawer() {
                 aria-label={t`Back to suggestions`}
                 data-testid="ask-ai-back"
               >
-                <IconArrowLeft size={14} />
+                <ArrowLeft size={14} />
               </ActionIcon>
             )}
             <ActionIcon
@@ -370,7 +370,7 @@ export function AskAiDrawer() {
       <Box px="md" pt="sm" pb="md" className={classes.inputArea}>
         {sendError && (
           <Alert
-            icon={<IconAlertCircle size={14} />}
+            icon={<CircleAlert size={14} />}
             color="red"
             variant="light"
             mb="xs"
@@ -440,7 +440,7 @@ export function AskAiDrawer() {
                   exit={{ opacity: 0, scale: 0.7 }}
                   transition={{ duration: 0.12 }}
                 >
-                  <IconArrowUp size={16} />
+                  <ArrowUp size={16} />
                 </motion.div>
               )}
             </AnimatePresence>

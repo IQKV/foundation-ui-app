@@ -13,14 +13,7 @@ import {
   ThemeIcon,
   Title,
 } from "@mantine/core";
-import {
-  IconBuilding,
-  IconCalendarEvent,
-  IconPlus,
-  IconSparkles,
-  IconUserCheck,
-  IconUserX,
-} from "@tabler/icons-react";
+import { Building, CalendarDays, Plus, Sparkles, UserCheck, UserX } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 
@@ -140,7 +133,7 @@ function DashboardPage() {
             <Stack gap="xs">
               <Group gap="xs">
                 <ThemeIcon size="sm" variant="light" color="blue" radius="sm">
-                  <IconCalendarEvent size={14} />
+                  <CalendarDays size={14} />
                 </ThemeIcon>
                 <Text size="sm" fw={500} c="dimmed">
                   {today}
@@ -163,7 +156,7 @@ function DashboardPage() {
               {isMultiTenantMode && !isPersonalWorkspace && (
                 <Anchor component={Link} to="/account/settings/organization" size="sm" fw={500}>
                   <Group gap={6} wrap="nowrap" component="span">
-                    <IconBuilding size={16} />
+                    <Building size={16} />
                     <Trans>Manage organization</Trans>
                   </Group>
                 </Anchor>
@@ -174,7 +167,7 @@ function DashboardPage() {
               <Button
                 component={Link}
                 to="/venues/add"
-                leftSection={<IconPlus size={16} />}
+                leftSection={<Plus size={16} />}
                 radius="sm"
               >
                 <Trans>Add or import a venue</Trans>
@@ -183,7 +176,7 @@ function DashboardPage() {
                 component={Link}
                 to="/venues"
                 variant="light"
-                leftSection={<IconSparkles size={16} />}
+                leftSection={<Sparkles size={16} />}
                 radius="sm"
               >
                 <Trans>Explore venues with AI</Trans>
@@ -226,7 +219,7 @@ function DashboardPage() {
           <FeatureGate feature={BILLING_FEATURES.ADVANCED_ANALYTICS}>
             <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
               <DashboardStatCard
-                icon={<IconUserCheck size={20} />}
+                icon={<UserCheck size={20} />}
                 color="green"
                 value={
                   statsLoading ? (
@@ -238,7 +231,7 @@ function DashboardPage() {
                 label={<Trans>Active members</Trans>}
               />
               <DashboardStatCard
-                icon={<IconUserX size={20} />}
+                icon={<UserX size={20} />}
                 color="orange"
                 value={
                   statsLoading ? (

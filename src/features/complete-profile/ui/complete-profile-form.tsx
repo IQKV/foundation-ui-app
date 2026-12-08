@@ -1,5 +1,5 @@
 import { Alert, Button, Group, Loader, Select, Stack, Text, TextInput } from "@mantine/core";
-import { IconAlertCircle } from "@tabler/icons-react";
+import { CircleAlert } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
@@ -38,7 +38,7 @@ export function CompleteProfileForm() {
         <div aria-live="polite" aria-atomic="true">
           {errorMessage && (
             <Alert
-              icon={<IconAlertCircle size={16} />}
+              icon={<CircleAlert size={16} />}
               color="red"
               variant="light"
               role="alert"

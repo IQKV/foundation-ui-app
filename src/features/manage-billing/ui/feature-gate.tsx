@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Alert } from "@mantine/core";
-import { IconLock } from "@tabler/icons-react";
+import { Lock } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { useEntitlementsContext } from "../model/entitlements-context";
 
@@ -32,7 +32,7 @@ export function FeatureGate({
   if (!isActive && showUpgradePrompt) {
     return (
       fallback || (
-        <Alert icon={<IconLock size={16} />} color="blue" variant="light">
+        <Alert icon={<Lock size={16} />} color="blue" variant="light">
           <Trans>
             This feature requires an active subscription. Please upgrade your plan to access this
             functionality.

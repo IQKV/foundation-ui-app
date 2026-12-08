@@ -1,5 +1,5 @@
 import { Alert, Button, Stack, Text, TextInput } from "@mantine/core";
-import { IconAlertCircle } from "@tabler/icons-react";
+import { CircleAlert } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import type { UseFormReturnType } from "@mantine/form";
 import type { CreateOrganizationFormValues } from "../model/use-create-organization";
@@ -33,7 +33,7 @@ export function CreateOrganizationForm({
         <div aria-live="polite" aria-atomic="true">
           {errorMessage && (
             <Alert
-              icon={<IconAlertCircle size={16} />}
+              icon={<CircleAlert size={16} />}
               color="red"
               variant="light"
               role="alert"

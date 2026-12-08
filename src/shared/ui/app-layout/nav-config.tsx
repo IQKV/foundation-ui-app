@@ -16,19 +16,13 @@
 
 import type { ComponentType } from "react";
 import { Trans } from "@lingui/react/macro";
-import {
-  IconDashboard,
-  IconUsers,
-  IconUserCircle,
-  IconFileText,
-  IconBuildingStore,
-} from "@tabler/icons-react";
+import { LayoutDashboard, Users, CircleUserRound, FileText, Store } from "lucide-react";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export interface NavItem {
   label: React.ReactNode;
-  /** Tabler icon component — callers size it themselves. */
+  /** Icon component — callers size it themselves. */
   icon: ComponentType<{ size?: number }>;
   to: string;
   /**
@@ -73,26 +67,26 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
   const { isMultiTenantMode, isPersonalWorkspace, isTenantOwner, canManagePages } = flags;
 
   const workspaceItems: NavItem[] = [
-    { label: <Trans>Dashboard</Trans>, icon: IconDashboard, to: "/" },
+    { label: <Trans>Dashboard</Trans>, icon: LayoutDashboard, to: "/" },
     // Venues: read-only tenant venue catalog — visible to all tenant members.
-    { label: <Trans>Venues</Trans>, icon: IconBuildingStore, to: "/venues" },
+    { label: <Trans>Venues</Trans>, icon: Store, to: "/venues" },
   ];
 
   const accountItems: NavItem[] = [
     {
       label: <Trans>Settings</Trans>,
-      icon: IconUserCircle,
+      icon: CircleUserRound,
       to: "/account/settings/general",
       // Active on any settings-layout page, not just the general tab.
       activePathPrefixes: ["/account/settings", "/members", "/billing"],
     },
     // CMS Pages: visible only to users with TENANT_OWNER or ADMIN authority
     ...(canManagePages
-      ? [{ label: <Trans>CMS Pages</Trans>, icon: IconFileText, to: "/cms-pages" }]
+      ? [{ label: <Trans>CMS Pages</Trans>, icon: FileText, to: "/cms-pages" }]
       : []),
     // Team: personal squad — visible only in personal workspace
     ...(isMultiTenantMode && isPersonalWorkspace
-      ? [{ label: <Trans>Team</Trans>, icon: IconUsers, to: "/team" }]
+      ? [{ label: <Trans>Team</Trans>, icon: Users, to: "/team" }]
       : []),
   ];
 

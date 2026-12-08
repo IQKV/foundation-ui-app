@@ -1,6 +1,6 @@
 import { notifications } from "@mantine/notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
+import { Check, X } from "lucide-react";
 import { createElement } from "react";
 import { cmsApi } from "@/shared/api";
 import type { PageFormValues } from "./types";
@@ -36,7 +36,7 @@ export function useUpdatePage({ pageId, onSuccess }: UseUpdatePageOptions) {
         title: "Page saved",
         message: "The CMS page has been updated successfully.",
         color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
+        icon: createElement(Check, { size: 16 }),
       });
       void queryClient.invalidateQueries({ queryKey: ["tenant", "cms-pages"] });
       void queryClient.invalidateQueries({ queryKey: ["tenant", "cms-page", pageId] });
@@ -47,7 +47,7 @@ export function useUpdatePage({ pageId, onSuccess }: UseUpdatePageOptions) {
         title: "Save failed",
         message: "Could not save the page. Please try again.",
         color: "red",
-        icon: createElement(IconX, { size: 16 }),
+        icon: createElement(X, { size: 16 }),
       });
     },
   });
