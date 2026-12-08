@@ -9,7 +9,7 @@ import {
   PasswordInput,
   UnstyledButton,
 } from "@mantine/core";
-import { IconAlertCircle, IconBuilding, IconUser, IconShieldHalf } from "@tabler/icons-react";
+import { CircleAlert, Building, User, ShieldHalf } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { isDemoMode, isMagicLinkEnabled } from "@/app/config/runtime-env";
@@ -41,7 +41,7 @@ export function SignInForm({ redirectTo }: SignInFormProps) {
       <Stack gap="md" data-testid="sign-in-tenant-picker">
         <div aria-live="polite" aria-atomic="true">
           {errorMessage && (
-            <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" role="alert">
+            <Alert icon={<CircleAlert size={16} />} color="red" variant="light" role="alert">
               {errorMessage}
             </Alert>
           )}
@@ -55,11 +55,11 @@ export function SignInForm({ redirectTo }: SignInFormProps) {
           {tenants.map((tenant) => {
             const { isPersonal, isInternal } = tenant;
             const icon = isInternal ? (
-              <IconShieldHalf size={18} color="var(--mantine-color-red-6)" />
+              <ShieldHalf size={18} color="var(--mantine-color-red-6)" />
             ) : isPersonal ? (
-              <IconUser size={18} color="var(--mantine-color-green-6)" />
+              <User size={18} color="var(--mantine-color-green-6)" />
             ) : (
-              <IconBuilding size={18} color="var(--mantine-color-blue-6)" />
+              <Building size={18} color="var(--mantine-color-blue-6)" />
             );
             return (
               <UnstyledButton
@@ -101,7 +101,7 @@ export function SignInForm({ redirectTo }: SignInFormProps) {
 
         <div aria-live="polite" aria-atomic="true">
           {errorMessage && (
-            <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" role="alert">
+            <Alert icon={<CircleAlert size={16} />} color="red" variant="light" role="alert">
               {errorMessage}
             </Alert>
           )}

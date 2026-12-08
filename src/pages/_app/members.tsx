@@ -19,15 +19,7 @@ import {
 } from "@mantine/core";
 import { useDisclosure, useDebouncedValue } from "@mantine/hooks";
 import { useQuery } from "@tanstack/react-query";
-import {
-  IconSearch,
-  IconRefresh,
-  IconAlertCircle,
-  IconMail,
-  IconPlus,
-  IconEye,
-  IconLock,
-} from "@tabler/icons-react";
+import { Search, RefreshCw, CircleAlert, Mail, Plus, Eye, Lock } from "lucide-react";
 import { dayjs } from "@/shared/lib/date-utils";
 import { Trans, useLingui } from "@lingui/react/macro";
 
@@ -108,7 +100,7 @@ function MembersPanel({ tenantKey }: MembersPanelProps) {
         <Group gap="xs">
           <TextInput
             placeholder={t`Search by name or email…`}
-            leftSection={<IconSearch size={14} />}
+            leftSection={<Search size={14} />}
             value={search}
             onChange={(e) => setSearch(e.currentTarget.value)}
             size="xs"
@@ -123,14 +115,14 @@ function MembersPanel({ tenantKey }: MembersPanelProps) {
               onClick={() => void refetch()}
               loading={isFetching}
             >
-              <IconRefresh size={15} />
+              <RefreshCw size={15} />
             </ActionIcon>
           </Tooltip>
         </Group>
       </Group>
 
       {isError && (
-        <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" m="md">
+        <Alert icon={<CircleAlert size={16} />} color="red" variant="light" m="md">
           <Trans>Could not load members.</Trans>{" "}
           <Text
             component="span"
@@ -272,13 +264,13 @@ function InvitationsPanel({ tenantKey }: InvitationsPanelProps) {
               onClick={() => void refetch()}
               loading={isFetching}
             >
-              <IconRefresh size={15} />
+              <RefreshCw size={15} />
             </ActionIcon>
           </Tooltip>
         </Group>
 
         {isError && (
-          <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" m="md">
+          <Alert icon={<CircleAlert size={16} />} color="red" variant="light" m="md">
             <Trans>Could not load invitations.</Trans>{" "}
             <Text
               component="span"
@@ -315,7 +307,7 @@ function InvitationsPanel({ tenantKey }: InvitationsPanelProps) {
                 <Group justify="space-between" wrap="nowrap">
                   <Group gap="sm" wrap="nowrap">
                     <Box className={classes.mailCircle}>
-                      <IconMail size={15} color="var(--mantine-color-violet-6)" />
+                      <Mail size={15} color="var(--mantine-color-violet-6)" />
                     </Box>
                     <Stack gap={1}>
                       <Text size="sm" fw={500} className={classes.lineTight}>
@@ -335,7 +327,7 @@ function InvitationsPanel({ tenantKey }: InvitationsPanelProps) {
                         size="sm"
                         onClick={() => handleViewDetails(inv)}
                       >
-                        <IconEye size={15} />
+                        <Eye size={15} />
                       </ActionIcon>
                     </Tooltip>
                   </Group>
@@ -396,7 +388,7 @@ function TeamPage() {
             disabled={!isAtLimit}
           >
             <Button
-              leftSection={isAtLimit ? <IconLock size={16} /> : <IconPlus size={16} />}
+              leftSection={isAtLimit ? <Lock size={16} /> : <Plus size={16} />}
               size="sm"
               onClick={openInvite}
               disabled={isAtLimit}

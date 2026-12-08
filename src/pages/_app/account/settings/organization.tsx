@@ -19,15 +19,7 @@ import {
 } from "@mantine/core";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { notifications } from "@mantine/notifications";
-import {
-  IconBuilding,
-  IconArrowRight,
-  IconRefresh,
-  IconSearch,
-  IconX,
-  IconAlertCircle,
-  IconPlus,
-} from "@tabler/icons-react";
+import { Building, ArrowRight, RefreshCw, Search, X, CircleAlert, Plus } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
@@ -76,7 +68,7 @@ function OrganizationsPage() {
         title: t`Switch failed`,
         message: t`Could not switch organization.`,
         color: "red",
-        icon: createElement(IconX, { size: 16 }),
+        icon: createElement(X, { size: 16 }),
       });
     },
     onSettled: () => {
@@ -107,7 +99,12 @@ function OrganizationsPage() {
   return (
     <SettingsLayout>
       <PageTitle segments={[t`Organizations`]} />
-      <Group justify="space-between" align="flex-end" mb="lg" data-testid={TestSelectors.ORGANIZATION_SETTINGS_PAGE}>
+      <Group
+        justify="space-between"
+        align="flex-end"
+        mb="lg"
+        data-testid={TestSelectors.ORGANIZATION_SETTINGS_PAGE}
+      >
         <Box>
           <Title order={2} size="h3" fw={700}>
             <Trans>Organizations</Trans>
@@ -120,7 +117,7 @@ function OrganizationsPage() {
         <Paper withBorder radius="md" p="xl">
           <Stack align="center" gap="md" py="xl">
             <ThemeIcon size={56} radius="xl" variant="light" color="blue">
-              <IconBuilding size={28} />
+              <Building size={28} />
             </ThemeIcon>
             <Stack align="center" gap={4}>
               <Title order={4}>
@@ -134,7 +131,7 @@ function OrganizationsPage() {
               </Text>
             </Stack>
             <Button
-              leftSection={<IconPlus size={16} />}
+              leftSection={<Plus size={16} />}
               onClick={() => void navigate({ to: "/create-organization" })}
               data-testid={TestSelectors.ORGANIZATION_SETTINGS_PAGE_CREATE_ORG_BUTTON}
             >
@@ -169,7 +166,7 @@ function OrganizationsPage() {
             <Group gap="xs" className={classes.panelControls}>
               <TextInput
                 placeholder={t`Search organizations…`}
-                leftSection={<IconSearch size={14} />}
+                leftSection={<Search size={14} />}
                 value={search}
                 onChange={(e) => setSearch(e.currentTarget.value)}
                 size="xs"
@@ -189,14 +186,14 @@ function OrganizationsPage() {
                   loading={isFetching}
                   data-testid={TestSelectors.ORGANIZATION_SETTINGS_PAGE_REFRESH_BUTTON}
                 >
-                  <IconRefresh size={15} />
+                  <RefreshCw size={15} />
                 </ActionIcon>
               </Tooltip>
             </Group>
           </Group>
 
           {isError && records.length > 0 && (
-            <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" m="md">
+            <Alert icon={<CircleAlert size={16} />} color="red" variant="light" m="md">
               <Trans>Could not load organizations.</Trans>{" "}
               <Text
                 component="span"
@@ -226,7 +223,7 @@ function OrganizationsPage() {
               ))}
             </Stack>
           ) : isError && records.length === 0 ? (
-            <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" m="md">
+            <Alert icon={<CircleAlert size={16} />} color="red" variant="light" m="md">
               <Trans>Could not load organizations.</Trans>{" "}
               <Text
                 component="span"
@@ -252,7 +249,7 @@ function OrganizationsPage() {
                     <Group justify="space-between" className={classes.organizationRow}>
                       <Group gap="sm" wrap="nowrap" className={classes.organizationIdentity}>
                         <Box className={classes.organizationIcon}>
-                          <IconBuilding size={16} />
+                          <Building size={16} />
                         </Box>
                         <Stack gap={1} className={classes.organizationText}>
                           <Text size="sm" fw={500} className={classes.lineTight}>
@@ -301,7 +298,7 @@ function OrganizationsPage() {
                               }
                               aria-label={t`Switch to organization`}
                             >
-                              <IconArrowRight size={16} />
+                              <ArrowRight size={16} />
                             </ActionIcon>
                           </Tooltip>
                         )}

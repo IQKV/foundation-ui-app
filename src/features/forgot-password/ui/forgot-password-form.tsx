@@ -1,5 +1,5 @@
 import { Alert, Box, Button, Stack, Text, TextInput, ThemeIcon } from "@mantine/core";
-import { IconAlertCircle, IconMailCheck } from "@tabler/icons-react";
+import { CircleAlert, MailCheck } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { useForgotPassword } from "../model/use-forgot-password";
@@ -24,7 +24,7 @@ export function ForgotPasswordForm() {
     return (
       <Stack gap="md" align="center" ta="center" data-testid="forgot-password-success">
         <ThemeIcon size={56} radius="xl" color="green" variant="light">
-          <IconMailCheck size={28} />
+          <MailCheck size={28} />
         </ThemeIcon>
 
         <Box>
@@ -65,7 +65,7 @@ export function ForgotPasswordForm() {
         <div aria-live="polite" aria-atomic="true">
           {errorMessage && (
             <Alert
-              icon={<IconAlertCircle size={16} />}
+              icon={<CircleAlert size={16} />}
               color="red"
               variant="light"
               role="alert"

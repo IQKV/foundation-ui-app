@@ -1,12 +1,5 @@
 import { Box, Group, Loader, Menu, Skeleton, Text, UnstyledButton } from "@mantine/core";
-import {
-  IconBuilding,
-  IconChevronDown,
-  IconCheck,
-  IconPlus,
-  IconUser,
-  IconShieldHalf,
-} from "@tabler/icons-react";
+import { Building, ChevronDown, Check, Plus, User, ShieldHalf } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useTenantSwitcher } from "../model/use-tenant-switcher";
@@ -28,10 +21,10 @@ function WorkspaceIcon({
   size?: number;
 }) {
   if (membership.isInternal)
-    return <IconShieldHalf size={size} className={`${classes.icon} ${classes.iconRed}`} />;
+    return <ShieldHalf size={size} className={`${classes.icon} ${classes.iconRed}`} />;
   if (membership.isPersonal)
-    return <IconUser size={size} className={`${classes.icon} ${classes.iconGreen}`} />;
-  return <IconBuilding size={size} className={`${classes.icon} ${classes.iconBlue}`} />;
+    return <User size={size} className={`${classes.icon} ${classes.iconGreen}`} />;
+  return <Building size={size} className={`${classes.icon} ${classes.iconBlue}`} />;
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -84,7 +77,7 @@ export function TenantSwitcher() {
               {isSwitching ? (
                 <Loader size={12} />
               ) : (
-                <IconChevronDown size={12} className={classes.chevron} />
+                <ChevronDown size={12} className={classes.chevron} />
               )}
             </Group>
           </UnstyledButton>
@@ -98,7 +91,7 @@ export function TenantSwitcher() {
                 <Trans>Current workspace</Trans>
               </Menu.Label>
               <Menu.Item
-                leftSection={<IconCheck size={13} />}
+                leftSection={<Check size={13} />}
                 disabled
                 classNames={{ item: classes.currentItem }}
               >
@@ -144,7 +137,7 @@ export function TenantSwitcher() {
 
           {/* New workspace shortcut */}
           <Menu.Item
-            leftSection={<IconPlus size={13} />}
+            leftSection={<Plus size={13} />}
             onClick={() => void navigate({ to: "/create-organization" })}
             data-testid="tenant-switcher-new-org"
           >

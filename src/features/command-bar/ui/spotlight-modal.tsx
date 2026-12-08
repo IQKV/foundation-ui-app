@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { Modal, Box, Group, Text, TextInput, UnstyledButton } from "@mantine/core";
-import { IconSearch, IconCornerDownLeft } from "@tabler/icons-react";
+import { Search, CornerDownLeft } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { motion, AnimatePresence } from "framer-motion";
@@ -203,11 +203,7 @@ export function SpotlightModal() {
         {/* Search input */}
         <Box px="lg" py="md" className={classes.searchBar}>
           <Group gap="sm">
-            <IconSearch
-              size={16}
-              color="var(--mantine-color-gray-5)"
-              className={classes.searchIcon}
-            />
+            <Search size={16} color="var(--mantine-color-gray-5)" className={classes.searchIcon} />
             <TextInput
               ref={inputRef}
               variant="unstyled"
@@ -292,7 +288,7 @@ export function SpotlightModal() {
         <Box px="lg" py="sm" className={classes.footer}>
           <Group gap="lg">
             <Group gap={4}>
-              <IconCornerDownLeft size={12} color="var(--mantine-color-gray-5)" />
+              <CornerDownLeft size={12} color="var(--mantine-color-gray-5)" />
               <Text size="xs" c="dimmed">
                 <Trans>open</Trans>
               </Text>

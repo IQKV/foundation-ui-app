@@ -54,7 +54,7 @@ function SettingsNavItemRenderer({
           borderRadius: 0,
           margin: 0,
           paddingBlock: 10,
-          paddingLeft: 13,  // 16px indent ╬ô├¬├å 3px border
+          paddingLeft: 13, // 16px indent ╬ô├¬├å 3px border
           paddingRight: 16,
           borderLeft: isActive
             ? "3px solid var(--mantine-color-violet-6)"

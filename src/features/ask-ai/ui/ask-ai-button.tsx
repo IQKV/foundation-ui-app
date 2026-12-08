@@ -1,5 +1,5 @@
 import { Button } from "@mantine/core";
-import { IconSparkles } from "@tabler/icons-react";
+import { Sparkles } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { useAskAiPanelStore } from "../model/ask-ai-panel.store";
 import classes from "./ask-ai-button.module.css";
@@ -15,7 +15,7 @@ export function AskAiButton() {
     <Button
       variant="filled"
       size="sm"
-      leftSection={<IconSparkles size={15} />}
+      leftSection={<Sparkles size={15} />}
       onClick={open}
       data-testid="ask-ai-button"
       className={classes.root}

@@ -1,15 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  Stack,
-  Text,
-  Paper,
-  Group,
-  ThemeIcon,
-  Title,
-  Divider,
-  Alert,
-} from "@mantine/core";
-import { IconCreditCard, IconInfoCircle, IconPackage } from "@tabler/icons-react";
+import { Stack, Text, Paper, Group, ThemeIcon, Title, Divider, Alert } from "@mantine/core";
+import { CreditCard, Info, Package } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
@@ -85,7 +76,7 @@ function BillingPage() {
             <Divider
               label={
                 <Group gap="xs">
-                  <IconPackage size={16} />
+                  <Package size={16} />
                   <Text fw={500}>
                     <Trans>Available Plans</Trans>
                   </Text>
@@ -119,7 +110,7 @@ function BillingPage() {
               <Paper withBorder p="xl" radius="md">
                 <Group align="flex-start" wrap="nowrap" gap="lg">
                   <ThemeIcon size={48} radius="md" variant="light" color="blue">
-                    <IconCreditCard size={28} />
+                    <CreditCard size={28} />
                   </ThemeIcon>
 
                   <Stack gap="xs" className={classes.flexOne}>
@@ -154,7 +145,7 @@ function BillingPage() {
 
             {!isBillingSettingsLoading &&
               (isBillingSettingsNotFound(billingSettingsError) || !billingSettings) && (
-                <Alert icon={<IconInfoCircle size={16} />} color="blue" variant="light">
+                <Alert icon={<Info size={16} />} color="blue" variant="light">
                   <Stack gap="sm">
                     <Text fw={500}>
                       <Trans>Billing Portal Unavailable</Trans>
@@ -170,7 +161,7 @@ function BillingPage() {
 
             <Paper withBorder p="md" radius="md" bg="var(--mantine-color-blue-light)">
               <Group gap="sm" wrap="nowrap" align="flex-start">
-                <IconInfoCircle size={18} color="var(--mantine-color-blue-filled)" />
+                <Info size={18} color="var(--mantine-color-blue-filled)" />
                 <Text size="xs" c="blue">
                   <Trans>
                     Your payment information is securely processed by our payment provider. We do

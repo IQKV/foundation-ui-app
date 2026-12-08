@@ -1,5 +1,5 @@
 import type { Addon } from "@/app/addons/types";
-import { IconMessageChatbot } from "@tabler/icons-react";
+import { BotMessageSquare } from "lucide-react";
 import { aiChatApi } from "./api/ai-chat-api";
 import { AiChatPage } from "./ui/ai-chat-page";
 
@@ -16,7 +16,7 @@ export default {
       id: "platform-ai-chat-nav",
       label: "AI Chat",
       to: "/addons/platform-ai-chat",
-      icon: ({ size }) => <IconMessageChatbot size={size} />,
+      icon: ({ size }) => <BotMessageSquare size={size} />,
       section: "misc",
       order: 80,
     });

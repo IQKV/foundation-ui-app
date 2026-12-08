@@ -1,5 +1,5 @@
 import { Box, Button, Stack, Text, ThemeIcon } from "@mantine/core";
-import { IconMailCheck } from "@tabler/icons-react";
+import { MailCheck } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 
 interface VerifyEmailPromptProps {
@@ -29,7 +29,7 @@ export function VerifyEmailPrompt({
   return (
     <Stack gap="lg" align="center" ta="center">
       <ThemeIcon size={64} radius="xl" color="blue" variant="light">
-        <IconMailCheck size={32} />
+        <MailCheck size={32} />
       </ThemeIcon>
 
       <Box>

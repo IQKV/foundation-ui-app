@@ -1,5 +1,5 @@
 import { Menu, ActionIcon, Text, Group, Tooltip } from "@mantine/core";
-import { IconLanguage } from "@tabler/icons-react";
+import { Languages } from "lucide-react";
 import { i18n } from "@lingui/core";
 import { useLingui } from "@lingui/react/macro";
 import {

@@ -1,5 +1,5 @@
 import { ActionIcon, Tooltip, useMantineColorScheme } from "@mantine/core";
-import { IconMoon, IconSun } from "@tabler/icons-react";
+import { Moon, Sun } from "lucide-react";
 import { useLingui } from "@lingui/react/macro";
 import { useThemeStore } from "@/processes/theme";
 
@@ -33,7 +33,7 @@ export function ColorSchemeToggle() {
         aria-label={isDark ? t`Switch to light mode` : t`Switch to dark mode`}
         data-testid="header-color-scheme-toggle"
       >
-        {isDark ? <IconSun size={18} /> : <IconMoon size={18} />}
+        {isDark ? <Sun size={18} /> : <Moon size={18} />}
       </ActionIcon>
     </Tooltip>
   );

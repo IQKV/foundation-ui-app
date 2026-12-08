@@ -1,6 +1,6 @@
 import React, { Component, type ErrorInfo, type ReactNode } from "react";
 import { Container, Title, Text, Button, Stack, Alert, Code } from "@mantine/core";
-import { IconAlertTriangle, IconRefresh } from "@tabler/icons-react";
+import { TriangleAlert, RefreshCw } from "lucide-react";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { TestSelectors } from "@/shared/lib/test-selectors";
@@ -51,7 +51,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         <Container size="sm" py="xl" data-testid={TestSelectors.ERROR_BOUNDARY}>
           <Stack gap="lg" align="center">
-            <IconAlertTriangle size={64} color="var(--mantine-color-red-6)" />
+            <TriangleAlert size={64} color="var(--mantine-color-red-6)" />
             <Stack gap="sm" align="center">
               <Title order={2} ta="center">
                 <Trans>Something went wrong</Trans>
@@ -61,7 +61,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               </Text>
             </Stack>
             <Button
-              leftSection={<IconRefresh size="1rem" />}
+              leftSection={<RefreshCw size="1rem" />}
               onClick={this.handleRetry}
               data-testid={TestSelectors.ERROR_BOUNDARY_TRY_AGAIN_BUTTON}
             >

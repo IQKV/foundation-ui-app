@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Alert, Box, Center, Loader, Stack, Text, Title } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { IconAlertCircle, IconCheck } from "@tabler/icons-react";
+import { CircleAlert, Check } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
@@ -65,7 +65,7 @@ function OAuth2CallbackPage() {
           title: t`Signed in`,
           message: t`Welcome back.`,
           color: "green",
-          icon: <IconCheck size={16} />,
+          icon: <Check size={16} />,
         });
 
         await navigate({ to: redirectTarget });
@@ -77,7 +77,7 @@ function OAuth2CallbackPage() {
           title: t`Account linked`,
           message: provider ? `${t`Connected`} ${provider}.` : t`Account linked successfully.`,
           color: "green",
-          icon: <IconCheck size={16} />,
+          icon: <Check size={16} />,
         });
         await navigate({ to: redirectTarget || "/_app/account/settings/security" });
         return;
@@ -110,7 +110,7 @@ function OAuth2CallbackPage() {
 
         {error ? (
           <Alert
-            icon={<IconAlertCircle size={16} />}
+            icon={<CircleAlert size={16} />}
             color="red"
             variant="light"
             title={t`Authentication failed`}

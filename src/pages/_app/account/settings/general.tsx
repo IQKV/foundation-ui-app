@@ -16,7 +16,7 @@ import {
   SimpleGrid,
   Title,
 } from "@mantine/core";
-import { IconBuilding, IconCheck, IconAlertCircle } from "@tabler/icons-react";
+import { Building, Check, CircleAlert } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useForm } from "@mantine/form";
 import { useEffect } from "react";
@@ -122,7 +122,7 @@ function GeneralSettingsPage() {
     return (
       <SettingsLayout>
         <Alert
-          icon={<IconAlertCircle size={16} />}
+          icon={<CircleAlert size={16} />}
           title={t`Failed to load profile`}
           color="red"
           variant="light"
@@ -149,7 +149,12 @@ function GeneralSettingsPage() {
   return (
     <SettingsLayout>
       <PageTitle segments={[t`General Settings`]} />
-      <Group justify="space-between" align="flex-end" className={classes.pageHeader} data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_PAGE}>
+      <Group
+        justify="space-between"
+        align="flex-end"
+        className={classes.pageHeader}
+        data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_PAGE}
+      >
         <Box>
           <Title order={2} size="h3" fw={700}>
             <Trans>My profile</Trans>
@@ -235,7 +240,7 @@ function GeneralSettingsPage() {
                   </Button>
                   <Button
                     type="submit"
-                    leftSection={<IconCheck size={16} />}
+                    leftSection={<Check size={16} />}
                     loading={mutation.isPending}
                     disabled={profileLoading || !form.isDirty()}
                     data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_SAVE_BUTTON}
@@ -257,7 +262,7 @@ function GeneralSettingsPage() {
             data-testid={TestSelectors.GENERAL_ACCOUNT_SETTINGS_ORGANIZATIONS_SECTION}
           >
             <Group px="md" py="sm" className={classes.panelHeader}>
-              <IconBuilding size={15} color="var(--mantine-color-gray-6)" />
+              <Building size={15} color="var(--mantine-color-gray-6)" />
               <Text fw={600} size="sm">
                 <Trans>Organizations</Trans>
               </Text>
@@ -295,7 +300,7 @@ function GeneralSettingsPage() {
                   >
                     <Group gap="sm">
                       <Box className={classes.orgIcon}>
-                        <IconBuilding size={16} color="var(--mantine-color-blue-6)" />
+                        <Building size={16} color="var(--mantine-color-blue-6)" />
                       </Box>
                       <Text size="sm" fw={500}>
                         {orgName}

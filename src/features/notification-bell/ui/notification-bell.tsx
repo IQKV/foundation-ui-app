@@ -18,7 +18,7 @@ import {
   Tooltip,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { IconBell } from "@tabler/icons-react";
+import { Bell } from "lucide-react";
 import { t } from "@lingui/core/macro";
 import {
   useNotificationList,
@@ -82,7 +82,7 @@ export function NotificationBell() {
               data-testid={TestSelectors.NOTIFICATION_BELL_BUTTON}
               aria-label={t`Notifications${hasUnread ? `, ${unreadCount} unread` : ""}`}
             >
-              <IconBell size={18} />
+              <Bell size={18} />
             </ActionIcon>
           </Indicator>
         </Tooltip>
@@ -135,7 +135,7 @@ export function NotificationBell() {
             </Center>
           ) : notifications.length === 0 ? (
             <Stack align="center" py="xl" gap="xs">
-              <IconBell size={32} color="var(--mantine-color-dimmed)" />
+              <Bell size={32} color="var(--mantine-color-dimmed)" />
               <Text size="sm" c="dimmed">
                 {t`No notifications yet`}
               </Text>

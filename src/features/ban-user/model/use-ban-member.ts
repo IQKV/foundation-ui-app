@@ -1,6 +1,6 @@
 import { notifications } from "@mantine/notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
+import { Check, X } from "lucide-react";
 import { createElement } from "react";
 import { iamApi } from "@/shared/api";
 
@@ -25,7 +25,7 @@ export function useBanMember({ userId, tenantKey, displayName, onSuccess }: UseB
         title: "Member banned",
         message: `${displayName} has been banned from this tenant. All their sessions have been invalidated.`,
         color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
+        icon: createElement(Check, { size: 16 }),
       });
       void queryClient.invalidateQueries({ queryKey: ["members", tenantKey] });
       onSuccess();
@@ -35,7 +35,7 @@ export function useBanMember({ userId, tenantKey, displayName, onSuccess }: UseB
         title: "Ban failed",
         message: "Could not ban the member. Please try again.",
         color: "red",
-        icon: createElement(IconX, { size: 16 }),
+        icon: createElement(X, { size: 16 }),
       });
     },
   });

@@ -12,7 +12,7 @@ import {
   TextInput,
   Alert,
 } from "@mantine/core";
-import { IconCheck, IconBulb, IconInfoCircle } from "@tabler/icons-react";
+import { Check, Lightbulb, Info } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -54,7 +54,7 @@ function MultiTenantHighlightsStep() {
         size="sm"
         icon={
           <ThemeIcon color="violet" size={20} radius="xl">
-            <IconCheck size={14} />
+            <Check size={14} />
           </ThemeIcon>
         }
       >
@@ -135,7 +135,7 @@ function SingleTenantCapabilitiesStep() {
         size="sm"
         icon={
           <ThemeIcon color="blue" size={20} radius="xl">
-            <IconCheck size={14} />
+            <Check size={14} />
           </ThemeIcon>
         }
       >
@@ -200,7 +200,7 @@ function BillingStep({ value, suggestedEmail, onChange }: BillingStepProps) {
       <Alert
         color="yellow"
         variant="light"
-        icon={<IconBulb size={16} />}
+        icon={<Lightbulb size={16} />}
         title={<Trans>Tip</Trans>}
       >
         {suggestedEmail ? (
@@ -214,7 +214,7 @@ function BillingStep({ value, suggestedEmail, onChange }: BillingStepProps) {
       </Alert>
       <Group gap="xs" wrap="nowrap" align="flex-start">
         <ThemeIcon color="gray" size={16} radius="xl" variant="light">
-          <IconInfoCircle size={12} />
+          <Info size={12} />
         </ThemeIcon>
         <Text size="xs" c="dimmed">
           <Trans>

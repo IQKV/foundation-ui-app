@@ -1,6 +1,6 @@
 import { notifications } from "@mantine/notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
+import { Check, X } from "lucide-react";
 import { createElement } from "react";
 import { iamApi } from "@/shared/api";
 import { dynamicActivateLocale } from "@/shared/locales";
@@ -40,7 +40,7 @@ export function useEditProfile({ onSuccess }: UseEditProfileOptions) {
         title: "Profile updated",
         message: "Your profile has been saved.",
         color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
+        icon: createElement(Check, { size: 16 }),
       });
       void queryClient.invalidateQueries({ queryKey: ["me"] });
       onSuccess();
@@ -50,7 +50,7 @@ export function useEditProfile({ onSuccess }: UseEditProfileOptions) {
         title: "Update failed",
         message: "Could not update your profile. Please try again.",
         color: "red",
-        icon: createElement(IconX, { size: 16 }),
+        icon: createElement(X, { size: 16 }),
       });
     },
   });

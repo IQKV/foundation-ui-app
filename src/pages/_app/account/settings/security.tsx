@@ -20,18 +20,8 @@ import {
   Title,
   SimpleGrid,
 } from "@mantine/core";
-import {
-  IconAlertCircle,
-  IconBrandGithub,
-  IconBrandGoogle,
-  IconBrandWindows,
-  IconCheck,
-  IconCircleCheck,
-  IconKey,
-  IconLink,
-  IconShieldHalf,
-  IconTrash,
-} from "@tabler/icons-react";
+import { CircleAlert, Check, CircleCheck, Key, Link, ShieldHalf, Trash2 } from "lucide-react";
+import { IconBrandGithub, IconBrandGoogle, IconBrandWindows } from "@tabler/icons-react";
 import { notifications } from "@mantine/notifications";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "@mantine/form";
@@ -92,7 +82,7 @@ function SecuritySettingsPage() {
         title: t`Link failed`,
         message: t`Could not start the linking flow.`,
         color: "red",
-        icon: <IconAlertCircle size={16} />,
+        icon: <CircleAlert size={16} />,
       });
     },
   });
@@ -105,7 +95,7 @@ function SecuritySettingsPage() {
         title: t`Account unlinked`,
         message: t`The provider was disconnected.`,
         color: "green",
-        icon: <IconCheck size={16} />,
+        icon: <Check size={16} />,
       });
     },
     onError: () => {
@@ -113,7 +103,7 @@ function SecuritySettingsPage() {
         title: t`Unlink failed`,
         message: t`Could not unlink this provider.`,
         color: "red",
-        icon: <IconAlertCircle size={16} />,
+        icon: <CircleAlert size={16} />,
       });
     },
   });
@@ -203,7 +193,7 @@ function SecuritySettingsPage() {
         title: t`Saved`,
         message: t`SSO configuration updated.`,
         color: "green",
-        icon: <IconCheck size={16} />,
+        icon: <Check size={16} />,
       });
     },
     onError: () => {
@@ -211,7 +201,7 @@ function SecuritySettingsPage() {
         title: t`Save failed`,
         message: t`Could not update SSO configuration.`,
         color: "red",
-        icon: <IconAlertCircle size={16} />,
+        icon: <CircleAlert size={16} />,
       });
     },
   });
@@ -224,7 +214,7 @@ function SecuritySettingsPage() {
         title: t`Deleted`,
         message: t`SSO configuration removed.`,
         color: "green",
-        icon: <IconCheck size={16} />,
+        icon: <Check size={16} />,
       });
     },
     onError: () => {
@@ -232,7 +222,7 @@ function SecuritySettingsPage() {
         title: t`Delete failed`,
         message: t`Could not delete SSO configuration.`,
         color: "red",
-        icon: <IconAlertCircle size={16} />,
+        icon: <CircleAlert size={16} />,
       });
     },
   });
@@ -254,7 +244,7 @@ function SecuritySettingsPage() {
     return (
       <SettingsLayout>
         <Alert
-          icon={<IconAlertCircle size={16} />}
+          icon={<CircleAlert size={16} />}
           title={t`Failed to load profile`}
           color="red"
           variant="light"
@@ -277,7 +267,12 @@ function SecuritySettingsPage() {
   return (
     <SettingsLayout>
       <PageTitle segments={[t`Security Settings`]} />
-      <Group justify="space-between" align="flex-end" className={classes.pageHeader} data-testid={TestSelectors.SECURITY_SETTINGS_PAGE}>
+      <Group
+        justify="space-between"
+        align="flex-end"
+        className={classes.pageHeader}
+        data-testid={TestSelectors.SECURITY_SETTINGS_PAGE}
+      >
         <Box>
           <Title order={2} size="h3" fw={700}>
             <Trans>Account security</Trans>
@@ -300,7 +295,7 @@ function SecuritySettingsPage() {
           <Box className={classes.passwordBody}>
             <Group gap="md" mb="lg" className={classes.passwordHeading}>
               <Box className={classes.keyIcon}>
-                <IconKey size={22} />
+                <Key size={22} />
               </Box>
               <div>
                 <Text fw={600} size="lg">
@@ -346,7 +341,7 @@ function SecuritySettingsPage() {
                       spacing={2}
                       icon={
                         <ThemeIcon size={12} radius="xl" color="gray" variant="transparent">
-                          <IconCircleCheck size={12} />
+                          <CircleCheck size={12} />
                         </ThemeIcon>
                       }
                     >
@@ -390,7 +385,7 @@ function SecuritySettingsPage() {
           data-testid={TestSelectors.SECURITY_SETTINGS_ROLES_SECTION}
         >
           <Group px="md" py="md" className={classes.panelHeader}>
-            <IconShieldHalf size={18} color="var(--mantine-color-gray-6)" />
+            <ShieldHalf size={18} color="var(--mantine-color-gray-6)" />
             <div className={classes.flexOne}>
               <Text fw={600} size="sm">
                 <Trans>Your Roles</Trans>
@@ -430,7 +425,7 @@ function SecuritySettingsPage() {
                 >
                   <Group gap="sm">
                     <Box className={classes.roleIcon}>
-                      <IconShieldHalf size={16} color="var(--mantine-color-violet-6)" />
+                      <ShieldHalf size={16} color="var(--mantine-color-violet-6)" />
                     </Box>
                     <Text size="sm" fw={500} ff="monospace">
                       {authority}
@@ -454,7 +449,7 @@ function SecuritySettingsPage() {
           }}
         >
           <Accordion.Item value="connected-accounts">
-            <Accordion.Control icon={<IconLink size={18} />}>
+            <Accordion.Control icon={<Link size={18} />}>
               <Group gap="xs">
                 <Text fw={500}>
                   <Trans>Connected Accounts</Trans>
@@ -492,7 +487,7 @@ function SecuritySettingsPage() {
                       ) : provider === "microsoft" ? (
                         <IconBrandWindows size={20} />
                       ) : (
-                        <IconLink size={20} />
+                        <Link size={20} />
                       );
 
                     const label =
@@ -543,7 +538,7 @@ function SecuritySettingsPage() {
                                 variant="light"
                                 color="red"
                                 size="sm"
-                                leftSection={<IconTrash size={16} />}
+                                leftSection={<Trash2 size={16} />}
                                 loading={unlinkMutation.isPending}
                                 onClick={() => unlinkMutation.mutate(provider)}
                                 data-testid={`security-settings-oauth2-unlink-${provider}`}
@@ -554,7 +549,7 @@ function SecuritySettingsPage() {
                               <Button
                                 variant="light"
                                 size="sm"
-                                leftSection={<IconLink size={16} />}
+                                leftSection={<Link size={16} />}
                                 loading={linkMutation.isPending}
                                 onClick={() => linkMutation.mutate(provider)}
                                 data-testid={`security-settings-oauth2-link-${provider}`}
@@ -574,7 +569,7 @@ function SecuritySettingsPage() {
 
           {canManageTenantSso && (
             <Accordion.Item value="tenant-sso">
-              <Accordion.Control icon={<IconShieldHalf size={18} />}>
+              <Accordion.Control icon={<ShieldHalf size={18} />}>
                 <Text fw={500}>
                   <Trans>Tenant SSO Configuration</Trans>
                 </Text>
@@ -660,7 +655,7 @@ function SecuritySettingsPage() {
                             color="red"
                             onClick={() => deleteSsoMutation.mutate()}
                             loading={deleteSsoMutation.isPending}
-                            leftSection={<IconTrash size={16} />}
+                            leftSection={<Trash2 size={16} />}
                           >
                             <Trans>Delete</Trans>
                           </Button>

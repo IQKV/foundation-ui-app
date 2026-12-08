@@ -11,7 +11,7 @@ import {
   Badge,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
-import { IconAlertCircle, IconDeviceFloppy, IconBuilding, IconRefresh } from "@tabler/icons-react";
+import { CircleAlert, Save, Building, RefreshCw } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useEffect } from "react";
 import { useTenant, useUpdateTenant, useRetryProvisioning } from "../model/use-tenant";
@@ -57,7 +57,7 @@ export function OrganizationSettings({ tenantKey }: OrganizationSettingsProps) {
   if (isError) {
     return (
       <Alert
-        icon={<IconAlertCircle size={16} />}
+        icon={<CircleAlert size={16} />}
         title={<Trans>Error</Trans>}
         color="red"
         data-testid={TestSelectors.ORGANIZATION_SETTINGS_ERROR}
@@ -74,7 +74,7 @@ export function OrganizationSettings({ tenantKey }: OrganizationSettingsProps) {
       <Stack gap="md">
         <Group justify="space-between">
           <Group gap="xs">
-            <IconBuilding size={24} />
+            <Building size={24} />
             <Title order={3}>
               <Trans>Organization Settings</Trans>
             </Title>
@@ -85,7 +85,7 @@ export function OrganizationSettings({ tenantKey }: OrganizationSettingsProps) {
                 variant="light"
                 color="orange"
                 size="xs"
-                leftSection={<IconRefresh size={14} />}
+                leftSection={<RefreshCw size={14} />}
                 onClick={() => retryProvisioning.mutate()}
                 loading={retryProvisioning.isPending}
                 data-testid={TestSelectors.ORGANIZATION_SETTINGS_RETRY_PROVISIONING_BUTTON}
@@ -126,7 +126,7 @@ export function OrganizationSettings({ tenantKey }: OrganizationSettingsProps) {
               <Button
                 type="submit"
                 loading={isUpdating}
-                leftSection={<IconDeviceFloppy size={16} />}
+                leftSection={<Save size={16} />}
                 data-testid={TestSelectors.ORGANIZATION_SETTINGS_SAVE_BUTTON}
               >
                 <Trans>Save Changes</Trans>

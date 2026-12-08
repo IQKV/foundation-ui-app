@@ -1,5 +1,5 @@
 import { Button } from "@mantine/core";
-import { IconLogout } from "@tabler/icons-react";
+import { LogOut } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { useSignOut } from "../model/use-sign-out";
 
@@ -17,7 +17,7 @@ export function SignOutButton() {
       variant="subtle"
       color="gray"
       size="sm"
-      leftSection={<IconLogout size={16} />}
+      leftSection={<LogOut size={16} />}
       loading={isLoading}
       disabled={isLoading}
       onClick={() => void signOut()}

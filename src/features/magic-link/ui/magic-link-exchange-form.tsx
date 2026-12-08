@@ -1,5 +1,5 @@
 import { Alert, Button, Group, Stack, Text } from "@mantine/core";
-import { IconAlertCircle, IconCheck, IconLoader2 } from "@tabler/icons-react";
+import { CircleAlert, Check, LoaderCircle } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { useEffect } from "react";
@@ -22,7 +22,7 @@ export function MagicLinkExchangeForm({ token, redirectTo }: MagicLinkExchangeFo
   if (isSuccess) {
     return (
       <Stack gap="md" align="center">
-        <IconCheck size={48} color="var(--mantine-color-green-6)" />
+        <Check size={48} color="var(--mantine-color-green-6)" />
         <Text ta="center" fw={500}>
           <Trans>Signed in successfully!</Trans>
         </Text>
@@ -36,7 +36,7 @@ export function MagicLinkExchangeForm({ token, redirectTo }: MagicLinkExchangeFo
   if (errorMessage) {
     return (
       <Stack gap="md" align="center">
-        <IconAlertCircle size={48} color="var(--mantine-color-red-6)" />
+        <CircleAlert size={48} color="var(--mantine-color-red-6)" />
         <Alert color="red" variant="light" role="alert" w="100%">
           {errorMessage}
         </Alert>
@@ -54,7 +54,7 @@ export function MagicLinkExchangeForm({ token, redirectTo }: MagicLinkExchangeFo
 
   return (
     <Stack gap="md" align="center">
-      <IconLoader2 size={48} color="var(--mantine-color-blue-6)" />
+      <LoaderCircle size={48} color="var(--mantine-color-blue-6)" />
       <Text ta="center" fw={500}>
         <Trans>Signing you in...</Trans>
       </Text>

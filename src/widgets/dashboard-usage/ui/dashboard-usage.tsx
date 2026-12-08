@@ -1,5 +1,5 @@
 import { Box, Card, Group, Progress, Skeleton, Stack, Text, ThemeIcon } from "@mantine/core";
-import { IconUsers } from "@tabler/icons-react";
+import { Users } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 
 import { PLATFORM_MEMBERS_METRIC, findUsageEntry } from "@/entities/usage";
@@ -24,7 +24,7 @@ export function DashboardUsage() {
     <Card p="lg" radius="lg" data-testid="dashboard-usage">
       <Group gap="sm" mb="md">
         <ThemeIcon size="lg" radius="md" variant="light" color="indigo">
-          <IconUsers size={18} />
+          <Users size={18} />
         </ThemeIcon>
         <Box>
           <Text fw={600} size="sm">

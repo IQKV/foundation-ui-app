@@ -17,7 +17,7 @@ import classes from "./nav-item-renderer.module.css";
 export interface NavItemRendererProps {
   item: NavItem;
   currentPath: string;
-  /** Icon size passed to the Tabler icon component. Defaults to 16. */
+  /** Icon size passed to the icon component. Defaults to 16. */
   iconSize?: number;
 }
 

@@ -10,13 +10,7 @@ import {
   List,
   ThemeIcon,
 } from "@mantine/core";
-import {
-  IconBuilding,
-  IconUser,
-  IconSettings,
-  IconBell,
-  IconArrowRight,
-} from "@tabler/icons-react";
+import { Building, User, Settings, Bell, ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Trans } from "@lingui/react/macro";
 
@@ -70,7 +64,7 @@ export function DashboardPersonalWelcome({
             <List.Item
               icon={
                 <ThemeIcon size={24} radius="xl" variant="light" color="blue">
-                  <IconBuilding size={14} />
+                  <Building size={14} />
                 </ThemeIcon>
               }
             >
@@ -87,7 +81,7 @@ export function DashboardPersonalWelcome({
             <List.Item
               icon={
                 <ThemeIcon size={24} radius="xl" variant="light" color="violet">
-                  <IconUser size={14} />
+                  <User size={14} />
                 </ThemeIcon>
               }
             >
@@ -110,7 +104,7 @@ export function DashboardPersonalWelcome({
             <List.Item
               icon={
                 <ThemeIcon size={24} radius="xl" variant="light" color="teal">
-                  <IconSettings size={14} />
+                  <Settings size={14} />
                 </ThemeIcon>
               }
             >
@@ -133,7 +127,7 @@ export function DashboardPersonalWelcome({
             <List.Item
               icon={
                 <ThemeIcon size={24} radius="xl" variant="light" color="orange">
-                  <IconBell size={14} />
+                  <Bell size={14} />
                 </ThemeIcon>
               }
             >
@@ -156,7 +150,7 @@ export function DashboardPersonalWelcome({
         </Stack>
 
         <Group gap="xs" c="dimmed">
-          <IconArrowRight size={14} />
+          <ArrowRight size={14} />
           <Text size="xs">
             <Trans>
               Switch between workspaces anytime using the workspace switcher in the sidebar.

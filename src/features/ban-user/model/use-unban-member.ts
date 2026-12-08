@@ -1,6 +1,6 @@
 import { notifications } from "@mantine/notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
+import { Check, X } from "lucide-react";
 import { createElement } from "react";
 import { iamApi } from "@/shared/api";
 
@@ -26,7 +26,7 @@ export function useUnbanMember({
         title: "Member unbanned",
         message: `${displayName} has been unbanned and can now access this tenant again.`,
         color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
+        icon: createElement(Check, { size: 16 }),
       });
       void queryClient.invalidateQueries({ queryKey: ["members", tenantKey] });
       onSuccess();
@@ -36,7 +36,7 @@ export function useUnbanMember({
         title: "Unban failed",
         message: "Could not unban the member. Please try again.",
         color: "red",
-        icon: createElement(IconX, { size: 16 }),
+        icon: createElement(X, { size: 16 }),
       });
     },
   });

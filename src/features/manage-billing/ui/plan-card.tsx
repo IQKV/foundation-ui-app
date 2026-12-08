@@ -1,5 +1,5 @@
 import { Paper, Text, Title, Button, List, ThemeIcon, Stack, Group, Badge } from "@mantine/core";
-import { IconCheck } from "@tabler/icons-react";
+import { Check } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import type { Plan, PlanEntitlement as PlanEntitlementType } from "@/shared/api";
 import { BILLING_FEATURES } from "@/app/config";
@@ -98,7 +98,7 @@ export function PlanCard({ plan, isCurrent, onSelect, loading }: PlanCardProps) 
             center
             icon={
               <ThemeIcon color="teal" size={20} radius="xl">
-                <IconCheck size={12} />
+                <Check size={12} />
               </ThemeIcon>
             }
           >

@@ -1,13 +1,6 @@
 import { ActionIcon, Menu, Modal, Stack, Button, Group } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import {
-  IconDotsVertical,
-  IconUserMinus,
-  IconShieldCheck,
-  IconBan,
-  IconUserCheck,
-  IconUserStar,
-} from "@tabler/icons-react";
+import { EllipsisVertical, UserMinus, ShieldCheck, Ban, UserCheck, UserStar } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { useRemoveMember } from "../model/use-members";
 import type { TenantMember } from "@/shared/api";
@@ -57,7 +50,7 @@ export function MemberActions({ tenantKey, member, isSelf }: MemberActionsProps)
             color="gray"
             data-testid={TestSelectors.MEMBER_ACTIONS_MENU_BUTTON}
           >
-            <IconDotsVertical size={16} />
+            <EllipsisVertical size={16} />
           </ActionIcon>
         </Menu.Target>
 
@@ -66,14 +59,14 @@ export function MemberActions({ tenantKey, member, isSelf }: MemberActionsProps)
             <Trans>Actions</Trans>
           </Menu.Label>
           <Menu.Item
-            leftSection={<IconShieldCheck size={14} />}
+            leftSection={<ShieldCheck size={14} />}
             onClick={openUpdateRoleModal}
             data-testid={TestSelectors.MEMBER_ACTIONS_CHANGE_ROLE}
           >
             <Trans>Change Role</Trans>
           </Menu.Item>
           <Menu.Item
-            leftSection={<IconUserStar size={14} />}
+            leftSection={<UserStar size={14} />}
             onClick={openTransferOwnershipModal}
             data-testid={TestSelectors.MEMBER_ACTIONS_TRANSFER_OWNERSHIP}
           >
@@ -82,7 +75,7 @@ export function MemberActions({ tenantKey, member, isSelf }: MemberActionsProps)
           <Menu.Divider />
           <Menu.Item
             color="red"
-            leftSection={<IconBan size={14} />}
+            leftSection={<Ban size={14} />}
             onClick={openBanModal}
             data-testid={TestSelectors.MEMBER_ACTIONS_BAN}
           >
@@ -90,7 +83,7 @@ export function MemberActions({ tenantKey, member, isSelf }: MemberActionsProps)
           </Menu.Item>
           <Menu.Item
             color="green"
-            leftSection={<IconUserCheck size={14} />}
+            leftSection={<UserCheck size={14} />}
             onClick={openUnbanModal}
             data-testid={TestSelectors.MEMBER_ACTIONS_UNBAN}
           >
@@ -99,7 +92,7 @@ export function MemberActions({ tenantKey, member, isSelf }: MemberActionsProps)
           <Menu.Divider />
           <Menu.Item
             color="red"
-            leftSection={<IconUserMinus size={14} />}
+            leftSection={<UserMinus size={14} />}
             onClick={openRemoveModal}
             data-testid={TestSelectors.MEMBER_ACTIONS_REMOVE}
           >

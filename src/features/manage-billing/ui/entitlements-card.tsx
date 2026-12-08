@@ -10,7 +10,7 @@ import {
   Alert,
   Divider,
 } from "@mantine/core";
-import { IconUser, IconAlertCircle, IconInfoCircle } from "@tabler/icons-react";
+import { User, CircleAlert, Info } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { dayjs } from "@/shared/lib/date-utils";
 import { getSubscriptionStatusColor } from "@/shared/lib/color-utils";
@@ -42,7 +42,7 @@ export function EntitlementsCard() {
           {/* Header */}
           <Group align="flex-start" wrap="nowrap" gap="lg">
             <ThemeIcon size={48} radius="md" variant="light" color="green">
-              <IconUser size={28} />
+              <User size={28} />
             </ThemeIcon>
 
             <Stack gap="xs" className={classes.headerStack}>
@@ -90,7 +90,7 @@ export function EntitlementsCard() {
     if (error && (error as any)?.response?.status === 404) {
       return (
         <Alert
-          icon={<IconInfoCircle size={16} />}
+          icon={<Info size={16} />}
           color="blue"
           variant="light"
           data-testid={TestSelectors.ENTITLEMENTS_NO_SUBSCRIPTION}
@@ -105,7 +105,7 @@ export function EntitlementsCard() {
     // Other errors
     return (
       <Alert
-        icon={<IconAlertCircle size={16} />}
+        icon={<CircleAlert size={16} />}
         color="red"
         variant="light"
         data-testid={TestSelectors.ENTITLEMENTS_ERROR}
@@ -128,7 +128,7 @@ export function EntitlementsCard() {
         {/* Header */}
         <Group align="flex-start" wrap="nowrap" gap="lg">
           <ThemeIcon size={48} radius="md" variant="light" color="violet">
-            <IconUser size={28} />
+            <User size={28} />
           </ThemeIcon>
 
           <Stack gap="xs" className={classes.headerStack}>
@@ -161,7 +161,7 @@ export function EntitlementsCard() {
                     <Trans>Renews On</Trans>
                   </Text>
                   <Group gap="xs">
-                    <IconUser size={14} />
+                    <User size={14} />
                     <Text fw={500} data-testid={TestSelectors.ENTITLEMENTS_PERIOD_END}>
                       {dayjs(entitlements.currentPeriodEnd).format("MMMM D, YYYY")}
                     </Text>

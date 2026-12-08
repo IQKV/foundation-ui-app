@@ -1,6 +1,6 @@
 import { notifications } from "@mantine/notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
+import { Check, X } from "lucide-react";
 import { createElement } from "react";
 import { iamApi } from "@/shared/api";
 import type { SendInvitationFormValues } from "./types";
@@ -29,7 +29,7 @@ export function useSendInvitation({ tenantKey, onSuccess }: UseSendInvitationOpt
         title: "Invitation sent",
         message: `Invitation sent to ${invitation.email}.`,
         color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
+        icon: createElement(Check, { size: 16 }),
       });
       void queryClient.invalidateQueries({ queryKey: ["invitations", tenantKey] });
       onSuccess();
@@ -39,7 +39,7 @@ export function useSendInvitation({ tenantKey, onSuccess }: UseSendInvitationOpt
         title: "Failed to send invitation",
         message: "Could not send the invitation. Please try again.",
         color: "red",
-        icon: createElement(IconX, { size: 16 }),
+        icon: createElement(X, { size: 16 }),
       });
     },
   });

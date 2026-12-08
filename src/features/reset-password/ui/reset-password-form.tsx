@@ -1,5 +1,5 @@
 import { Alert, Box, Button, Stack, Text, PasswordInput, ThemeIcon } from "@mantine/core";
-import { IconAlertCircle, IconAlertTriangle, IconCircleCheck } from "@tabler/icons-react";
+import { CircleAlert, TriangleAlert, CircleCheck } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { useResetPassword } from "../model/use-reset-password";
@@ -30,7 +30,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
     return (
       <Stack gap="md" align="center" ta="center" data-testid="reset-password-no-token">
         <ThemeIcon size={56} radius="xl" color="orange" variant="light">
-          <IconAlertTriangle size={28} />
+          <TriangleAlert size={28} />
         </ThemeIcon>
         <Box>
           <Text fw={600} size="md" mb={4}>
@@ -60,7 +60,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
     return (
       <Stack gap="md" align="center" ta="center" data-testid="reset-password-success">
         <ThemeIcon size={56} radius="xl" color="green" variant="light">
-          <IconCircleCheck size={28} />
+          <CircleCheck size={28} />
         </ThemeIcon>
         <Box>
           <Text fw={600} size="md" mb={4}>
@@ -97,7 +97,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
         <div aria-live="polite" aria-atomic="true">
           {errorMessage && (
             <Alert
-              icon={<IconAlertCircle size={16} />}
+              icon={<CircleAlert size={16} />}
               color="red"
               variant="light"
               role="alert"

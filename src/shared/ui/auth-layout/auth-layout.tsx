@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Box, Flex, Group, Stack, Text, Title, useMantineColorScheme } from "@mantine/core";
-import { IconShieldHalf } from "@tabler/icons-react";
+import { ShieldHalf } from "lucide-react";
 import { APP_TITLE } from "@/shared/lib/page-title";
 import { ColorSchemeToggle } from "@/shared/ui/color-scheme-toggle/color-scheme-toggle";
 import { LocaleSwitcher } from "@/shared/ui/locale-switcher/locale-switcher";
@@ -57,7 +57,7 @@ function BrandPanel({ headline, tagline }: BrandPanelProps) {
       <Box className={classes.relative}>
         <Flex align="center" gap={10}>
           <Box className={classes.logoMark}>
-            <IconShieldHalf size={20} color="#93c5fd" />
+            <ShieldHalf size={20} color="#93c5fd" />
           </Box>
           <Text fw={700} size="lg" c="white" className={classes.logoTitle}>
             {APP_TITLE}
@@ -148,7 +148,7 @@ function FormPanel({ children }: { children: ReactNode }) {
         {/* Mobile-only logo */}
         <Flex align="center" gap={10} hiddenFrom="md" mb="xl">
           <Box className={classes.mobileLogoMark}>
-            <IconShieldHalf size={18} color={isDark ? "#93c5fd" : "var(--mantine-color-blue-6)"} />
+            <ShieldHalf size={18} color={isDark ? "#93c5fd" : "var(--mantine-color-blue-6)"} />
           </Box>
           <Text fw={700} size="md" c={isDark ? "white" : "dark.8"}>
             {APP_TITLE}

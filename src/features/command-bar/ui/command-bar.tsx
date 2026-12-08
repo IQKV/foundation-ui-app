@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Group, Text, UnstyledButton, Box, Kbd } from "@mantine/core";
-import { IconSearch, IconSparkles } from "@tabler/icons-react";
+import { Search, Sparkles } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAskAiPanelStore } from "@/features/ask-ai/model/ask-ai-panel.store";
@@ -51,7 +51,7 @@ export function CommandBar() {
                   data-testid="command-bar-search"
                   className={classes.searchZone}
                 >
-                  <IconSearch size={14} color="var(--mantine-color-gray-5)" />
+                  <Search size={14} color="var(--mantine-color-gray-5)" />
                   <Text size="sm" c="dimmed" className={classes.nowrap}>
                     <Trans>Go…</Trans>
                   </Text>
@@ -75,7 +75,7 @@ export function CommandBar() {
                   data-testid="command-bar-ask-ai"
                   className={`${classes.askAiZone} ${aiIsOpen ? classes.askAiZoneActive : ""}`}
                 >
-                  <IconSparkles size={14} className={classes.aiIcon} />
+                  <Sparkles size={14} className={classes.aiIcon} />
                   <Text size="sm" fw={500} className={classes.aiLabel}>
                     <Trans>Ask AI</Trans>
                   </Text>

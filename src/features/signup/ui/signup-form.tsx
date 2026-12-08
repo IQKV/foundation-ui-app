@@ -1,5 +1,5 @@
 import { Alert, Button, Stack, Text, TextInput, PasswordInput } from "@mantine/core";
-import { IconAlertCircle } from "@tabler/icons-react";
+import { CircleAlert } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import type { UseFormReturnType } from "@mantine/form";
@@ -32,7 +32,7 @@ export function SignupForm({ form, isLoading, errorMessage, onSubmit }: SignupFo
         <div aria-live="polite" aria-atomic="true">
           {errorMessage && (
             <Alert
-              icon={<IconAlertCircle size={16} />}
+              icon={<CircleAlert size={16} />}
               color="red"
               variant="light"
               role="alert"

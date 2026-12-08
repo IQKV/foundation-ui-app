@@ -5,7 +5,9 @@ import type { SubjectUsage } from "../types";
 const usage: SubjectUsage = {
   subjectType: "TENANT",
   subjectKey: "acme",
-  metrics: [{ metric: "platform.members", unit: "COUNT", value: 4, updatedAt: "2026-01-01T00:00:00" }],
+  metrics: [
+    { metric: "platform.members", unit: "COUNT", value: 4, updatedAt: "2026-01-01T00:00:00" },
+  ],
 };
 
 describe("findUsageEntry", () => {

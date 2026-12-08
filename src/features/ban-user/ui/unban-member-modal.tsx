@@ -1,6 +1,6 @@
 import { Modal, Stack, Group, Button, Text, Divider, Alert } from "@mantine/core";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { IconUserCheck } from "@tabler/icons-react";
+import { UserCheck } from "lucide-react";
 import type { TenantMember } from "@/shared/api";
 import { useUnbanMember } from "../model";
 
@@ -53,7 +53,7 @@ export function UnbanMemberModal({ member, tenantKey, opened, onClose }: UnbanMe
     >
       <Stack gap="md">
         <Alert
-          icon={<IconUserCheck size={16} />}
+          icon={<UserCheck size={16} />}
           color="blue"
           variant="light"
           title={<Trans>Restore access</Trans>}

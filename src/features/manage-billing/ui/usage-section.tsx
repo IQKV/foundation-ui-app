@@ -9,7 +9,7 @@ import {
   ThemeIcon,
   Title,
 } from "@mantine/core";
-import { IconChartBar } from "@tabler/icons-react";
+import { ChartBar } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 
 import { PLATFORM_MEMBERS_METRIC, findUsageEntry, formatUsageValue } from "@/entities/usage";
@@ -43,7 +43,7 @@ export function UsageSection() {
       <Stack gap="lg">
         <Group align="flex-start" wrap="nowrap" gap="lg">
           <ThemeIcon size={48} radius="md" variant="light" color="teal">
-            <IconChartBar size={28} />
+            <ChartBar size={28} />
           </ThemeIcon>
 
           <Stack gap={4}>

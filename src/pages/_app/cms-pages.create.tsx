@@ -16,7 +16,7 @@ import {
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { useQuery } from "@tanstack/react-query";
-import { IconAlertCircle, IconArrowLeft, IconPlus, IconFileText } from "@tabler/icons-react";
+import { CircleAlert, ArrowLeft, Plus, FileText } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
@@ -99,7 +99,7 @@ function CreateCmsPagePage() {
   if (!canManage) {
     return (
       <Container size="xl" py={0}>
-        <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light">
+        <Alert icon={<CircleAlert size={16} />} color="red" variant="light">
           <Trans>You do not have permission to manage CMS pages.</Trans>
         </Alert>
       </Container>
@@ -114,7 +114,7 @@ function CreateCmsPagePage() {
         title={
           <Group gap="sm" align="center">
             <ThemeIcon variant="light" color="indigo" size="md" radius="sm">
-              <IconFileText size={16} />
+              <FileText size={16} />
             </ThemeIcon>
             <Trans>New Page</Trans>
           </Group>
@@ -129,7 +129,7 @@ function CreateCmsPagePage() {
             variant="subtle"
             color="gray"
             size="sm"
-            leftSection={<IconArrowLeft size={14} />}
+            leftSection={<ArrowLeft size={14} />}
             component={Link}
             to="/cms-pages"
           >
@@ -145,7 +145,7 @@ function CreateCmsPagePage() {
             <Paper p="lg" withBorder={false} shadow="xs">
               {mutation.isError && (
                 <Alert
-                  icon={<IconAlertCircle size={16} />}
+                  icon={<CircleAlert size={16} />}
                   color="red"
                   variant="light"
                   title={<Trans>Creation failed</Trans>}
@@ -156,7 +156,7 @@ function CreateCmsPagePage() {
               )}
 
               {!hasDefaultLocale && (
-                <Alert icon={<IconAlertCircle size={16} />} color="orange" variant="light" mb="md">
+                <Alert icon={<CircleAlert size={16} />} color="orange" variant="light" mb="md">
                   <Trans>
                     A translation for the default locale ({defaultLocale ?? "default"}) is required.
                   </Trans>
@@ -249,7 +249,7 @@ function CreateCmsPagePage() {
               <Stack gap="sm">
                 <Button
                   type="submit"
-                  leftSection={<IconPlus size={15} />}
+                  leftSection={<Plus size={15} />}
                   loading={mutation.isPending}
                   disabled={!hasDefaultLocale}
                   fullWidth

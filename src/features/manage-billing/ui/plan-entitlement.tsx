@@ -1,12 +1,5 @@
 import { Stack, Group, Text, ThemeIcon, Badge } from "@mantine/core";
-import {
-  IconCheck,
-  IconX,
-  IconUsers,
-  IconFolder,
-  IconHeadset,
-  IconChartBar,
-} from "@tabler/icons-react";
+import { Check, X, Users, Folder, Headset, ChartBar } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import type { PlanEntitlement as PlanEntitlementType } from "@/shared/api";
 import { BILLING_FEATURES } from "@/app/config";
@@ -35,7 +28,7 @@ function FeatureItem({ icon, label, value, isUnlimited, testId }: FeatureItemPro
           color={value ? "green" : "gray"}
           variant={value ? "filled" : "outline"}
         >
-          {value ? <IconCheck size={12} /> : <IconX size={12} />}
+          {value ? <Check size={12} /> : <X size={12} />}
         </ThemeIcon>
       );
     }
@@ -87,21 +80,21 @@ export function PlanEntitlement({ features, showTitle = true }: PlanEntitlementP
 
       <Stack gap="sm">
         <FeatureItem
-          icon={<IconHeadset size={14} />}
+          icon={<Headset size={14} />}
           label={<Trans>Priority Support</Trans>}
           value={hasPrioritySupport}
           testId={TestSelectors.PLAN_FEATURE_PRIORITY_SUPPORT}
         />
 
         <FeatureItem
-          icon={<IconChartBar size={14} />}
+          icon={<ChartBar size={14} />}
           label={<Trans>Advanced Analytics</Trans>}
           value={hasAdvancedAnalytics}
           testId={TestSelectors.PLAN_FEATURE_ADVANCED_ANALYTICS}
         />
 
         <FeatureItem
-          icon={<IconUsers size={14} />}
+          icon={<Users size={14} />}
           label={<Trans>Team Members</Trans>}
           value={features.maxUsers}
           isUnlimited={features.maxUsers === 0}
@@ -109,7 +102,7 @@ export function PlanEntitlement({ features, showTitle = true }: PlanEntitlementP
         />
 
         <FeatureItem
-          icon={<IconFolder size={14} />}
+          icon={<Folder size={14} />}
           label={<Trans>Projects</Trans>}
           value={features.maxProjects}
           isUnlimited={features.maxProjects === 0}

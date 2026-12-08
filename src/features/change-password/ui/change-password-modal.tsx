@@ -12,7 +12,7 @@ import {
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { IconCircleCheck } from "@tabler/icons-react";
+import { CircleCheck } from "lucide-react";
 import { useChangePassword, buildChangePasswordSchema } from "../model";
 import type { ChangePasswordFormValues } from "../model";
 import { validateWithZod } from "@/shared/lib/zod-form-validation";
@@ -100,7 +100,7 @@ export function ChangePasswordModal({ opened, onClose }: ChangePasswordModalProp
               spacing={2}
               icon={
                 <ThemeIcon size={12} radius="xl" color="gray" variant="transparent">
-                  <IconCircleCheck size={12} />
+                  <CircleCheck size={12} />
                 </ThemeIcon>
               }
             >

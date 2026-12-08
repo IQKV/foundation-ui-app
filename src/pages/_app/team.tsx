@@ -28,17 +28,17 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { notifications } from "@mantine/notifications";
 import { useForm } from "@mantine/form";
 import {
-  IconSearch,
-  IconRefresh,
-  IconAlertCircle,
-  IconMail,
-  IconPlus,
-  IconTrash,
-  IconUserCog,
-  IconDots,
-  IconCheck,
-  IconX,
-} from "@tabler/icons-react";
+  Search,
+  RefreshCw,
+  CircleAlert,
+  Mail,
+  Plus,
+  Trash2,
+  UserCog,
+  Ellipsis,
+  Check,
+  X,
+} from "lucide-react";
 import { z } from "zod";
 import { t } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
@@ -139,7 +139,7 @@ function TeamsPanel({
         <Group gap="xs">
           <TextInput
             placeholder={t`Search teams…`}
-            leftSection={<IconSearch size={14} />}
+            leftSection={<Search size={14} />}
             value={search}
             onChange={(e) => setSearch(e.currentTarget.value)}
             size="xs"
@@ -154,14 +154,14 @@ function TeamsPanel({
               onClick={onRefresh}
               loading={isFetching}
             >
-              <IconRefresh size={15} />
+              <RefreshCw size={15} />
             </ActionIcon>
           </Tooltip>
         </Group>
       </Group>
 
       {isError && (
-        <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light">
+        <Alert icon={<CircleAlert size={16} />} color="red" variant="light">
           <Trans>Could not load teams.</Trans>{" "}
           <Text
             component="span"
@@ -346,7 +346,7 @@ function TeamMembersPanel({
           <Group gap="xs">
             <TextInput
               placeholder={t`Search by name or email…`}
-              leftSection={<IconSearch size={14} />}
+              leftSection={<Search size={14} />}
               value={search}
               onChange={(e) => setSearch(e.currentTarget.value)}
               size="xs"
@@ -354,7 +354,7 @@ function TeamMembersPanel({
               rightSection={search ? <CloseButton size="xs" onClick={() => setSearch("")} /> : null}
             />
             {canManage && (
-              <Button leftSection={<IconPlus size={14} />} size="xs" onClick={onInvite}>
+              <Button leftSection={<Plus size={14} />} size="xs" onClick={onInvite}>
                 <Trans>Invite</Trans>
               </Button>
             )}
@@ -366,14 +366,14 @@ function TeamMembersPanel({
                 onClick={onRefresh}
                 loading={isFetching}
               >
-                <IconRefresh size={15} />
+                <RefreshCw size={15} />
               </ActionIcon>
             </Tooltip>
           </Group>
         </Group>
 
         {isError && (
-          <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" m="md">
+          <Alert icon={<CircleAlert size={16} />} color="red" variant="light" m="md">
             <Trans>Could not load members.</Trans>{" "}
             <Text
               component="span"
@@ -450,19 +450,19 @@ function TeamMembersPanel({
                       <Menu position="bottom-end" withArrow>
                         <Menu.Target>
                           <ActionIcon variant="subtle" color="gray" size="sm">
-                            <IconDots size={15} />
+                            <Ellipsis size={15} />
                           </ActionIcon>
                         </Menu.Target>
                         <Menu.Dropdown>
                           <Menu.Item
-                            leftSection={<IconUserCog size={14} />}
+                            leftSection={<UserCog size={14} />}
                             onClick={() => setRoleMember(member)}
                           >
                             <Trans>Change role</Trans>
                           </Menu.Item>
                           <Menu.Item
                             color="red"
-                            leftSection={<IconTrash size={14} />}
+                            leftSection={<Trash2 size={14} />}
                             disabled={member.userId === currentUserId}
                             onClick={() => setRemoveTarget(member)}
                           >
@@ -525,7 +525,7 @@ function TeamInvitationsPanel({ teamId, canManage }: TeamInvitationsPanelProps) 
         title: t`Invitation revoked`,
         message: t`The invitation has been revoked.`,
         color: "green",
-        icon: <IconCheck size={16} />,
+        icon: <Check size={16} />,
       });
       void queryClient.invalidateQueries({ queryKey: ["teamInvitations", teamId] });
     },
@@ -534,7 +534,7 @@ function TeamInvitationsPanel({ teamId, canManage }: TeamInvitationsPanelProps) 
         title: t`Failed to revoke invitation`,
         message: t`Could not revoke the invitation. Please try again.`,
         color: "red",
-        icon: <IconX size={16} />,
+        icon: <X size={16} />,
       });
     },
   });
@@ -560,13 +560,13 @@ function TeamInvitationsPanel({ teamId, canManage }: TeamInvitationsPanelProps) 
             onClick={() => void refetch()}
             loading={isFetching}
           >
-            <IconRefresh size={15} />
+            <RefreshCw size={15} />
           </ActionIcon>
         </Tooltip>
       </Group>
 
       {isError && (
-        <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light" m="md">
+        <Alert icon={<CircleAlert size={16} />} color="red" variant="light" m="md">
           <Trans>Could not load invitations.</Trans>{" "}
           <Text
             component="span"
@@ -603,7 +603,7 @@ function TeamInvitationsPanel({ teamId, canManage }: TeamInvitationsPanelProps) 
               <Group justify="space-between" wrap="nowrap">
                 <Group gap="sm" wrap="nowrap">
                   <Box className={classes.mailCircle}>
-                    <IconMail size={15} color="var(--mantine-color-violet-6)" />
+                    <Mail size={15} color="var(--mantine-color-violet-6)" />
                   </Box>
                   <Stack gap={1}>
                     <Text size="sm" fw={500} className={classes.lineTight}>
@@ -631,7 +631,7 @@ function TeamInvitationsPanel({ teamId, canManage }: TeamInvitationsPanelProps) 
                         }
                         onClick={() => revokeMutation.mutate(invitation.invitationId)}
                       >
-                        <IconTrash size={15} />
+                        <Trash2 size={15} />
                       </ActionIcon>
                     </Tooltip>
                   )}
@@ -680,7 +680,7 @@ function CreateTeamModal({ opened, onClose, onCreated }: CreateTeamModalProps) {
         title: t`Team created`,
         message: t`Team "${team.name}" is ready.`,
         color: "green",
-        icon: <IconCheck size={16} />,
+        icon: <Check size={16} />,
       });
       void queryClient.invalidateQueries({ queryKey: ["teams"] });
       onCreated(team);
@@ -691,7 +691,7 @@ function CreateTeamModal({ opened, onClose, onCreated }: CreateTeamModalProps) {
         title: t`Failed to create team`,
         message: t`Could not create the team. Please try again.`,
         color: "red",
-        icon: <IconX size={16} />,
+        icon: <X size={16} />,
       });
     },
   });
@@ -777,7 +777,7 @@ function SendTeamInvitationModal({ teamId, opened, onClose }: SendTeamInvitation
         title: t`Invitation sent`,
         message: t`Invitation sent to ${invitation.email}.`,
         color: "green",
-        icon: <IconCheck size={16} />,
+        icon: <Check size={16} />,
       });
       void queryClient.invalidateQueries({ queryKey: ["teamInvitations", teamId] });
       handleClose();
@@ -787,7 +787,7 @@ function SendTeamInvitationModal({ teamId, opened, onClose }: SendTeamInvitation
         title: t`Failed to send invitation`,
         message: t`Could not send the invitation. The user may already be a member.`,
         color: "red",
-        icon: <IconX size={16} />,
+        icon: <X size={16} />,
       });
     },
   });
@@ -887,7 +887,7 @@ function ChangeTeamMemberRoleModal({
         title: t`Role updated`,
         message: t`Role updated for ${displayName}.`,
         color: "green",
-        icon: <IconCheck size={16} />,
+        icon: <Check size={16} />,
       });
       void queryClient.invalidateQueries({ queryKey: ["team", teamId] });
       handleClose();
@@ -897,7 +897,7 @@ function ChangeTeamMemberRoleModal({
         title: t`Failed to update role`,
         message: t`Could not update the role. You may not have permission, or this is the last owner.`,
         color: "red",
-        icon: <IconX size={16} />,
+        icon: <X size={16} />,
       });
     },
   });
@@ -979,7 +979,7 @@ function RemoveTeamMemberModal({ teamId, member, opened, onClose }: RemoveTeamMe
         title: t`Member removed`,
         message: t`${displayName} was removed from the team.`,
         color: "green",
-        icon: <IconCheck size={16} />,
+        icon: <Check size={16} />,
       });
       void queryClient.invalidateQueries({ queryKey: ["team", teamId] });
       handleClose();
@@ -989,7 +989,7 @@ function RemoveTeamMemberModal({ teamId, member, opened, onClose }: RemoveTeamMe
         title: t`Failed to remove member`,
         message: t`Could not remove the member. You may not have permission, or this is the last owner.`,
         color: "red",
-        icon: <IconX size={16} />,
+        icon: <X size={16} />,
       });
     },
   });
@@ -1061,7 +1061,7 @@ function TeamPage() {
         title={<Trans>Team</Trans>}
         breadcrumbs={[{ label: <Trans>Home</Trans>, to: "/" }, { label: <Trans>Team</Trans> }]}
         toolbar={
-          <Button leftSection={<IconPlus size={16} />} size="sm" onClick={openCreate}>
+          <Button leftSection={<Plus size={16} />} size="sm" onClick={openCreate}>
             <Trans>New team</Trans>
           </Button>
         }

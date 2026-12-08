@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Box, Button, Loader, Stack, Text, ThemeIcon, Title } from "@mantine/core";
-import { IconAlertTriangle, IconCircleCheck } from "@tabler/icons-react";
+import { TriangleAlert, CircleCheck } from "lucide-react";
 import { z } from "zod";
 import { Trans, useLingui } from "@lingui/react/macro";
 
@@ -90,7 +90,7 @@ function VerifyEmailPage() {
       {state === "success" && (
         <Stack gap="lg" align="center" ta="center">
           <ThemeIcon size={64} radius="xl" color="green" variant="light">
-            <IconCircleCheck size={32} />
+            <CircleCheck size={32} />
           </ThemeIcon>
           <Box>
             <Text fw={600} size="md" mb={4}>
@@ -110,7 +110,7 @@ function VerifyEmailPage() {
       {state === "invalid" && (
         <Stack gap="lg" align="center" ta="center">
           <ThemeIcon size={64} radius="xl" color="red" variant="light">
-            <IconAlertTriangle size={32} />
+            <TriangleAlert size={32} />
           </ThemeIcon>
           <Box>
             <Text fw={600} size="md" mb={4}>
@@ -133,7 +133,7 @@ function VerifyEmailPage() {
       {state === "no-token" && (
         <Stack gap="lg" align="center" ta="center">
           <ThemeIcon size={64} radius="xl" color="orange" variant="light">
-            <IconAlertTriangle size={32} />
+            <TriangleAlert size={32} />
           </ThemeIcon>
           <Box>
             <Text fw={600} size="md" mb={4}>

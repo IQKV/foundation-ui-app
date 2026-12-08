@@ -1,6 +1,6 @@
 import { notifications } from "@mantine/notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
+import { Check, X } from "lucide-react";
 import { createElement } from "react";
 import { iamApi, type UpdateMemberAuthoritiesRequest } from "@/shared/api";
 
@@ -27,7 +27,7 @@ export function useUpdateMemberAuthorities({
         title: "Role updated",
         message: `${displayName}'s role has been updated successfully.`,
         color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
+        icon: createElement(Check, { size: 16 }),
       });
       void queryClient.invalidateQueries({ queryKey: ["members", tenantKey] });
       onSuccess();
@@ -37,7 +37,7 @@ export function useUpdateMemberAuthorities({
         title: "Update failed",
         message: "Could not update the member's role. Please try again.",
         color: "red",
-        icon: createElement(IconX, { size: 16 }),
+        icon: createElement(X, { size: 16 }),
       });
     },
   });

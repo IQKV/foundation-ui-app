@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Container, SimpleGrid, Skeleton, Stack, Text } from "@mantine/core";
-import { IconUsers, IconUserCheck, IconUserX } from "@tabler/icons-react";
+import { Users, UserCheck, UserX } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 
@@ -104,7 +104,7 @@ function DashboardPage() {
           <SimpleGrid cols={{ base: 1, sm: 2, lg: isTenantOwner ? 3 : 1 }} spacing="md">
             {isMultiTenantMode && (
               <DashboardStatCard
-                icon={<IconUsers size={20} />}
+                icon={<Users size={20} />}
                 color="blue"
                 value={
                   membersLoading ? (
@@ -122,7 +122,7 @@ function DashboardPage() {
               <FeatureGate feature={BILLING_FEATURES.ADVANCED_ANALYTICS}>
                 <>
                   <DashboardStatCard
-                    icon={<IconUserCheck size={20} />}
+                    icon={<UserCheck size={20} />}
                     color="green"
                     value={
                       statsLoading ? (
@@ -134,7 +134,7 @@ function DashboardPage() {
                     label={<Trans>Active members</Trans>}
                   />
                   <DashboardStatCard
-                    icon={<IconUserX size={20} />}
+                    icon={<UserX size={20} />}
                     color="orange"
                     value={
                       statsLoading ? (
