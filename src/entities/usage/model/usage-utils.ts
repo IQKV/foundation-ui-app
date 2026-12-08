@@ -3,6 +3,19 @@ import type { SubjectUsage, UsageEntry, UsageMetricUnit } from "../types";
 /** Metric key backing a plan's `maxUsers` quota (see billing catalog `iqkv.usage.metrics`). */
 export const PLATFORM_MEMBERS_METRIC = "platform.members";
 
+/**
+ * Human-readable label for a metric row.
+ *
+ * Storage metrics report `BYTES` and are surfaced as "Files"; every other metric falls back
+ * to the last dotted segment of its key (e.g. "platform.members" → "members").
+ */
+export function metricDisplayLabel(metric: string, unit: string | null): string {
+  if (unit === "BYTES") {
+    return "Files";
+  }
+  return metric.split(".").pop() ?? metric;
+}
+
 /** Returns the recorded entry for a metric, if the subject has consumed it. */
 export function findUsageEntry(
   usage: SubjectUsage | undefined,

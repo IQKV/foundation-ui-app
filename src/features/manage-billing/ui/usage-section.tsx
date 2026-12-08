@@ -12,13 +12,8 @@ import {
 import { ChartBar } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 
-import { PLATFORM_MEMBERS_METRIC, formatUsageValue } from "@/entities/usage";
+import { PLATFORM_MEMBERS_METRIC, formatUsageValue, metricDisplayLabel } from "@/entities/usage";
 import { useEntitlementsContext } from "../model/entitlements-context";
-
-/** Last dotted segment of a metric key, e.g. "platform.storage.bytes" → "bytes". */
-function metricLabel(metric: string): string {
-  return metric.split(".").pop() ?? metric;
-}
 
 /**
  * Consumption-vs-allowance view for the current billing subject.
@@ -100,7 +95,7 @@ export function UsageSection() {
               const used = consumed[metricKey] ?? 0;
               const isUnlimited = meter.limit === 0;
               const pct = !isUnlimited ? Math.min(100, (used / meter.limit) * 100) : 0;
-              const label = metricLabel(metricKey);
+              const label = metricDisplayLabel(metricKey, meter.unit);
               const usedFormatted = formatUsageValue(used, meter.unit as any);
               const limitFormatted = formatUsageValue(meter.limit, meter.unit as any);
               return (
