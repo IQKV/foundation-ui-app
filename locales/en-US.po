@@ -2611,6 +2611,7 @@ msgstr "No pending invitations."
 
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
+#: src/pages/_app/venues.$venueId.tsx
 msgid "No photos for this venue."
 msgstr "No photos for this venue."
 
@@ -3018,9 +3019,9 @@ msgstr "Photo"
 msgid "photos"
 msgstr "photos"
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-#~ msgid "Photos"
-#~ msgstr "Photos"
+#: src/pages/_app/venues.$venueId.tsx
+msgid "Photos"
+msgstr "Photos"
 
 #: src/features/ban-user/ui/ban-member-modal.tsx
 msgid "Pick a date and time"

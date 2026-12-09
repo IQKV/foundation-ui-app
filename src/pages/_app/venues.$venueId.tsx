@@ -19,6 +19,7 @@ import {
   Divider,
   Collapse,
   UnstyledButton,
+  SimpleGrid,
   Badge,
   Avatar,
   TextInput as MantineTextInput,
@@ -82,7 +83,7 @@ import {
   salesroomApi,
   uploadFileToPresignedUrl,
 } from "@/shared/api";
-import type { VenueSmartNote, UserPublicProfile } from "@/shared/api";
+import type { VenueSmartNote, UserPublicProfile, VenueAssetPublic } from "@/shared/api";
 import { dayjs } from "@/shared/lib/date-utils";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import { useAiContextActions } from "@/features/ask-ai";
@@ -149,6 +150,7 @@ function VenueOverviewPage() {
   const [uploadingAsset, setUploadingAsset] = useState(false);
   const assetFileInputRef = useRef<HTMLInputElement>(null);
   const [metaExpanded, { toggle: toggleMeta }] = useDisclosure(false);
+  const [photosExpanded, { toggle: togglePhotos }] = useDisclosure(false);
   const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false);
 
   const handleUploadAsset = async (file: File) => {
@@ -197,6 +199,14 @@ function VenueOverviewPage() {
   const sourceCount = sourceCountData?.total ?? 0;
   const assetCount = assetCountData?.total ?? 0;
   const countsLoading = !assetCountData || !sourceCountData;
+
+  // Fetched only once the Photos section is expanded (lazy).
+  const { data: photosData, isLoading: photosLoading } = useQuery({
+    queryKey: ["tenant", "venue", venueId, "photos"],
+    queryFn: () => catalogApi.listVenueAssetPhotos(venueId),
+    enabled: photosExpanded,
+  });
+  const photos = photosData?.items ?? [];
 
   const hasPhoto = Boolean(venue?.primaryPhotoUrl);
   const isMasterLinked = Boolean(venue?.masterVenueId);
@@ -532,31 +542,45 @@ function VenueOverviewPage() {
 
           {/* ── Expandable metadata section ──────────────────────────────── */}
           <Divider />
-          <UnstyledButton
-            onClick={toggleMeta}
+          <ExpandableHeader
+            label={<Trans>All metadata</Trans>}
+            expanded={metaExpanded}
+            onToggle={toggleMeta}
             disabled={!venue}
-            style={{
-              width: "100%",
-              padding: "var(--mantine-spacing-xs) var(--mantine-spacing-md)",
-            }}
-          >
-            <Group justify="space-between" align="center">
-              <Text size="sm" fw={600} c="dimmed">
-                <Trans>All metadata</Trans>
-              </Text>
-              <IconChevronDown
-                size={16}
-                color="var(--mantine-color-dimmed)"
-                style={{
-                  transform: metaExpanded ? "rotate(180deg)" : "rotate(0deg)",
-                  transition: "transform 200ms ease",
-                }}
-              />
-            </Group>
-          </UnstyledButton>
+          />
           <Collapse expanded={metaExpanded}>
             <Box p="md" pt={0}>
               <VenueMetadataReadOnly metadata={parseMetadata(venue?.metadata ?? null)} />
+            </Box>
+          </Collapse>
+
+          {/* ── Expandable photos section (loaded lazily) ────────────────── */}
+          <Divider />
+          <ExpandableHeader
+            label={<Trans>Photos</Trans>}
+            expanded={photosExpanded}
+            onToggle={togglePhotos}
+            disabled={!venue}
+          />
+          <Collapse expanded={photosExpanded}>
+            <Box p="md" pt={0}>
+              {photosLoading ? (
+                <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }} spacing="sm">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <Skeleton key={i} height={140} radius="md" />
+                  ))}
+                </SimpleGrid>
+              ) : photos.length === 0 ? (
+                <Text size="sm" c="dimmed">
+                  <Trans>No photos for this venue.</Trans>
+                </Text>
+              ) : (
+                <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }} spacing="sm">
+                  {photos.map((photo, i) => (
+                    <PhotoTile key={photo.id} photo={photo} index={i} />
+                  ))}
+                </SimpleGrid>
+              )}
             </Box>
           </Collapse>
         </Paper>
@@ -616,6 +640,96 @@ function VenueOverviewPage() {
         )}
       </Container>
     </motion.div>
+  );
+}
+
+// ─── Collapsible section header ───────────────────────────────────────────────
+
+function ExpandableHeader({
+  label,
+  expanded,
+  onToggle,
+  disabled,
+}: {
+  label: ReactNode;
+  expanded: boolean;
+  onToggle: () => void;
+  disabled?: boolean;
+}) {
+  return (
+    <UnstyledButton
+      onClick={onToggle}
+      disabled={disabled}
+      style={{
+        width: "100%",
+        padding: "var(--mantine-spacing-xs) var(--mantine-spacing-md)",
+      }}
+    >
+      <Group gap="xs" align="center">
+        <IconChevronDown
+          size={16}
+          color="var(--mantine-color-dimmed)"
+          style={{
+            transform: expanded ? "rotate(180deg)" : "rotate(0deg)",
+            transition: "transform 200ms ease",
+          }}
+        />
+        <Text size="sm" fw={600} c="dimmed">
+          {label}
+        </Text>
+      </Group>
+    </UnstyledButton>
+  );
+}
+
+// ─── Photo tile ───────────────────────────────────────────────────────────────
+
+function PhotoTile({ photo, index }: { photo: VenueAssetPublic; index: number }) {
+  return (
+    <Paper withBorder radius="md" p="xs" shadow="sm" style={{ overflow: "hidden" }}>
+      <Box style={{ position: "relative" }}>
+        {photo.sourceUrl ? (
+          <img
+            src={photo.sourceUrl}
+            alt={photo.label ?? photo.fileName ?? ""}
+            loading="lazy"
+            style={{
+              width: "100%",
+              height: 140,
+              objectFit: "cover",
+              display: "block",
+              borderRadius: "var(--mantine-radius-sm)",
+            }}
+          />
+        ) : (
+          <Group
+            justify="center"
+            align="center"
+            style={{
+              height: 140,
+              background: "var(--mantine-color-gray-1)",
+              borderRadius: "var(--mantine-radius-sm)",
+            }}
+          >
+            <IconPhoto size={24} color="var(--mantine-color-gray-4)" />
+          </Group>
+        )}
+        <Badge
+          variant="filled"
+          color="dark"
+          size="xs"
+          radius="sm"
+          style={{ position: "absolute", top: 6, left: 6, opacity: 0.75 }}
+        >
+          #{index + 1}
+        </Badge>
+      </Box>
+      {photo.label && (
+        <Text size="xs" c="dimmed" lineClamp={1} mt={6}>
+          {photo.label}
+        </Text>
+      )}
+    </Paper>
   );
 }
 
