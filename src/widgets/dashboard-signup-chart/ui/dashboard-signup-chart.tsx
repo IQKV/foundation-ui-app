@@ -117,7 +117,7 @@ export function DashboardSignupChart({
       </div>
 
       {/* Summary row */}
-      <Card.Section className={classes.footer}>
+      <Card.Section px="xl" py="lg" withBorder>
         <Group gap="xl" justify="center">
           <Box ta="center">
             <Text size="xs" c="dimmed">
