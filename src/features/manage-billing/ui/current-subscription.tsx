@@ -10,9 +10,11 @@ import classes from "./current-subscription.module.css";
 interface CurrentSubscriptionProps {
   tenantKey?: string;
   personal: boolean;
+  /** Resolved display name from the plan catalog. Falls back to planId when absent. */
+  planDisplayName?: string;
 }
 
-export function CurrentSubscription({ tenantKey, personal }: CurrentSubscriptionProps) {
+export function CurrentSubscription({ tenantKey, personal, planDisplayName }: CurrentSubscriptionProps) {
   const {
     data: subscription,
     isLoading,
@@ -105,7 +107,7 @@ export function CurrentSubscription({ tenantKey, personal }: CurrentSubscription
                 <Trans>Plan</Trans>
               </Text>
               <Text fw={500} data-testid={TestSelectors.CURRENT_SUBSCRIPTION_PLAN}>
-                {subscription.planId}
+                {planDisplayName ?? subscription.planId}
               </Text>
             </Stack>
 
