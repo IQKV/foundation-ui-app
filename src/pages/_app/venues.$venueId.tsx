@@ -151,6 +151,7 @@ function VenueOverviewPage() {
   const assetFileInputRef = useRef<HTMLInputElement>(null);
   const [metaExpanded, { toggle: toggleMeta }] = useDisclosure(false);
   const [photosExpanded, { toggle: togglePhotos }] = useDisclosure(false);
+  const [sharingExpanded, { toggle: toggleSharing }] = useDisclosure(false);
   const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false);
 
   const handleUploadAsset = async (file: File) => {
@@ -583,6 +584,26 @@ function VenueOverviewPage() {
               )}
             </Box>
           </Collapse>
+
+          {/* ── Expandable team-sharing section (loaded lazily) ──────────── */}
+          <Divider />
+          <ExpandableHeader
+            label={<Trans>Team Sharing</Trans>}
+            expanded={sharingExpanded}
+            onToggle={toggleSharing}
+            disabled={!venue}
+          />
+          <Collapse expanded={sharingExpanded}>
+            <Box p="md" pt={0}>
+              {sharingExpanded && (
+                <VenueSharingPanel
+                  venueId={venueId}
+                  tenantKey={tenantKey}
+                  canManage={canManageShares}
+                />
+              )}
+            </Box>
+          </Collapse>
         </Paper>
 
         {/* ── Dashboard: main stream + right rail ──────────────────────────── */}
@@ -611,12 +632,6 @@ function VenueOverviewPage() {
             >
               <VenueSmartNotesCard venueId={venueId} />
             </DashboardCard>
-
-            <VenueSharingPanel
-              venueId={venueId}
-              tenantKey={tenantKey}
-              canManage={canManageShares}
-            />
           </Stack>
 
           {/* Right rail */}

@@ -4026,6 +4026,10 @@ msgstr "Teammitglieder"
 msgid "Team name"
 msgstr ""
 
+#: src/pages/_app/venues.$venueId.tsx
+msgid "Team Sharing"
+msgstr ""
+
 #: src/pages/complete-profile.tsx
 msgid "Tell us your name so your teammates know who you are."
 msgstr "Teilen Sie uns Ihren Namen mit, damit Ihre Teammitglieder wissen, wer Sie sind."
