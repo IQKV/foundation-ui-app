@@ -4439,6 +4439,10 @@ msgstr ""
 msgid "View details"
 msgstr "Вижте детайлите"
 
+#: src/features/manage-billing/ui/webhook-log-list.tsx
+msgid "View error details"
+msgstr ""
+
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "View plans"
 msgstr ""
@@ -4478,6 +4482,10 @@ msgstr "Изпратихме магическа връзка в пощата в�
 #: src/features/signup/ui/password-strength.tsx
 msgid "Weak"
 msgstr "Слаба"
+
+#: src/features/manage-billing/ui/webhook-log-list.tsx
+msgid "Webhook error"
+msgstr ""
 
 #: src/features/manage-billing/ui/webhook-log-list.tsx
 msgid "Webhook Logs"

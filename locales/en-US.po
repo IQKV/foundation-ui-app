@@ -4439,6 +4439,10 @@ msgstr "View all"
 msgid "View details"
 msgstr "View details"
 
+#: src/features/manage-billing/ui/webhook-log-list.tsx
+msgid "View error details"
+msgstr "View error details"
+
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "View plans"
 msgstr "View plans"
@@ -4478,6 +4482,10 @@ msgstr "We've sent a magic link to your inbox. Click it to sign in!"
 #: src/features/signup/ui/password-strength.tsx
 msgid "Weak"
 msgstr "Weak"
+
+#: src/features/manage-billing/ui/webhook-log-list.tsx
+msgid "Webhook error"
+msgstr "Webhook error"
 
 #: src/features/manage-billing/ui/webhook-log-list.tsx
 msgid "Webhook Logs"
