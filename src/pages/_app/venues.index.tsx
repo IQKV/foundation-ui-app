@@ -54,6 +54,7 @@ import {
   formatUsageValue,
 } from "@/entities/usage";
 import { useUsage } from "@/features/manage-billing";
+import { useTenantSwitcher } from "@/features/tenant-switcher";
 import { PageHeader } from "@/shared/ui";
 import { useSession } from "@/processes/session";
 import { dayjs } from "@/shared/lib/date-utils";
@@ -553,6 +554,7 @@ function VenuesPage() {
   const { data: usage } = useUsage();
   const filesUsed = findUsageEntry(usage, CATALOG_OBJECTS_METRIC);
   const storageUsed = findUsageEntry(usage, CATALOG_STORAGE_BYTES_METRIC);
+  const { activeMembership } = useTenantSwitcher();
 
   const VENUE_CHAT_ENDPOINTS: ChatEndpoints = useMemo(
     () => ({
@@ -754,15 +756,20 @@ function VenuesPage() {
               <Trans>Personal Workspace</Trans>
             </Badge>
           ) : (
-            <Badge variant="outline" color="indigo" size="sm" ff="monospace" radius="sm">
-              {tenantKey}
+            <Badge variant="outline" color="indigo" size="sm" radius="sm">
+              {activeMembership?.tenantName ?? tenantKey}
             </Badge>
           )}
+          <Text size="xs" c="dimmed">
+            <Trans>Files:</Trans>
+          </Text>
           <Badge variant="outline" color="gray" size="sm" radius="sm">
-            <Trans>Files:</Trans> {filesUsed?.value.toLocaleString() ?? "—"}
+            {filesUsed?.value.toLocaleString() ?? "—"}
           </Badge>
+          <Text size="xs" c="dimmed">
+            <Trans>Storage used:</Trans>
+          </Text>
           <Badge variant="outline" color="gray" size="sm" radius="sm">
-            <Trans>Storage used:</Trans>{" "}
             {storageUsed ? formatUsageValue(storageUsed.value, storageUsed.unit) : "—"}
           </Badge>
         </Group>
