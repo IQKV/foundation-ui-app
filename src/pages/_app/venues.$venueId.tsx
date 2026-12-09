@@ -41,6 +41,7 @@ import {
   IconLink,
   IconFolder,
   IconLayoutDashboard,
+  IconEdit,
   IconPencil,
   IconFileText,
   IconPhoto,
@@ -72,6 +73,7 @@ import {
   METADATA_SECTIONS,
   resolveFieldValue,
   isFieldEmpty,
+  EditVenueModal,
   VenueSharingPanel,
   VenueVisibilityBadge,
 } from "@/features/manage-venue";
@@ -112,6 +114,11 @@ function VenueOverviewPage() {
   const canManageShares = Boolean(
     payload?.authorities.some((a) => a === "MEMBER" || a === "TENANT_OWNER" || a === "ADMIN"),
   );
+  // Any tenant member may edit the initial venue fields; gating mirrors the
+  // Research page so the Edit action stays consistent across both views.
+  const canEdit = Boolean(
+    payload?.authorities.some((a) => a === "MEMBER" || a === "TENANT_OWNER" || a === "ADMIN"),
+  );
 
   const VENUE_CHAT_ENDPOINTS: ChatEndpoints = useMemo(
     () => ({
@@ -146,6 +153,7 @@ function VenueOverviewPage() {
   const [uploadingAsset, setUploadingAsset] = useState(false);
   const assetFileInputRef = useRef<HTMLInputElement>(null);
   const [metaExpanded, { toggle: toggleMeta }] = useDisclosure(false);
+  const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false);
 
   const handleUploadAsset = async (file: File) => {
     setUploadingAsset(true);
@@ -482,6 +490,23 @@ function VenueOverviewPage() {
                         overflow: "hidden",
                       }}
                     >
+                      {canEdit && (
+                        <>
+                          <Button
+                            variant="subtle"
+                            color="gray"
+                            size="sm"
+                            radius={0}
+                            leftSection={<IconEdit size={15} />}
+                            disabled={!venue}
+                            data-testid={TestSelectors.VENUE_DETAIL_EDIT_BUTTON}
+                            onClick={openEdit}
+                          >
+                            <Trans>Edit</Trans>
+                          </Button>
+                          <Divider orientation="vertical" />
+                        </>
+                      )}
                       <Button
                         variant="subtle"
                         color="gray"
@@ -661,6 +686,10 @@ function VenueOverviewPage() {
             </DashboardCard>
           </Stack>
         </Box>
+
+        {canEdit && (
+          <EditVenueModal venue={venue ?? null} opened={editOpened} onClose={closeEdit} />
+        )}
       </Container>
     </motion.div>
   );
