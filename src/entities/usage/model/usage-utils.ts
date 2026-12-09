@@ -45,3 +45,16 @@ export function formatUsageValue(value: number, unit: UsageMetricUnit | null): s
   }
   return value.toLocaleString();
 }
+
+const BYTE_UNITS = ["B", "KB", "MB", "GB", "TB", "PB"] as const;
+
+/** Renders a byte count into a human-readable string, scaling through KB/MB/GB/TB (base 1024). */
+export function formatBytes(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) {
+    return "0 B";
+  }
+  const exponent = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), BYTE_UNITS.length - 1);
+  const value = bytes / 1024 ** exponent;
+  const fractionDigits = exponent === 0 ? 0 : value < 10 ? 2 : value < 100 ? 1 : 0;
+  return `${value.toFixed(fractionDigits)} ${BYTE_UNITS[exponent]}`;
+}

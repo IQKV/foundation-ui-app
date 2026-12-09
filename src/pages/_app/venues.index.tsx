@@ -51,7 +51,7 @@ import {
   CATALOG_OBJECTS_METRIC,
   CATALOG_STORAGE_BYTES_METRIC,
   findUsageEntry,
-  formatUsageValue,
+  formatBytes,
 } from "@/entities/usage";
 import { useUsage } from "@/features/manage-billing";
 import { useTenantSwitcher } from "@/features/tenant-switcher";
@@ -770,7 +770,7 @@ function VenuesPage() {
             <Trans>Storage used:</Trans>
           </Text>
           <Badge variant="outline" color="gray" size="sm" radius="sm">
-            {storageUsed ? formatUsageValue(storageUsed.value, storageUsed.unit) : "—"}
+            {storageUsed ? formatBytes(storageUsed.value) : "—"}
           </Badge>
         </Group>
       )}
