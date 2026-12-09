@@ -1,14 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
-  Badge,
   Box,
   Button,
   Card,
   Divider,
   Group,
-  Progress,
-  RingProgress,
   Skeleton,
   Stack,
   Text,
@@ -19,7 +16,6 @@ import {
   IconArrowRight,
   IconBuilding,
   IconBuildingStore,
-  IconCreditCard,
   IconFolder,
   IconPencil,
   IconSparkles,
@@ -28,22 +24,14 @@ import {
 } from "@tabler/icons-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
-import { isAxiosError } from "axios";
 
 import { catalogApi } from "@/shared/api";
 import { dayjs } from "@/shared/lib/date-utils";
-import { getSubscriptionStatusColor } from "@/shared/lib/color-utils";
 import {
-  CATALOG_STORAGE_BYTES_METRIC,
-  PLATFORM_MEMBERS_METRIC,
-  findUsageEntry,
-  formatUsageValue,
-} from "@/entities/usage";
-import {
+  CurrentSubscription,
+  UsageSection,
   useActiveSubscription,
-  useEntitlements,
-  useQuota,
-  useUsage,
+  usePlans,
 } from "@/features/manage-billing";
 import { VenueSemanticSearchWidget } from "@/features/venue-semantic-search";
 import classes from "./dashboard-my-day-panels.module.css";
@@ -337,10 +325,6 @@ export function WorkspaceCard({
   );
 }
 
-function meterColor(pct: number): string {
-  return pct >= 90 ? "red" : pct >= 75 ? "orange" : "indigo";
-}
-
 export function DashboardSubscriptionCard({
   tenantKey,
   personal,
@@ -352,177 +336,32 @@ export function DashboardSubscriptionCard({
   canManage: boolean;
   showUsage: boolean;
 }) {
-  const {
-    data: subscription,
-    isLoading,
-    isError,
-    error,
-  } = useActiveSubscription(tenantKey, personal);
-  const hasNoSubscription = isAxiosError(error) && error.response?.status === 404;
+  const { data: subscription } = useActiveSubscription(tenantKey, personal);
+  const { data: plans } = usePlans();
 
-  // Tenant-scope consumption meters (seats + storage files) vs the plan allowances.
-  const { data: usage, isLoading: usageLoading, isError: usageError } = useUsage();
-  const memberLimit = useQuota("maxUsers");
-  const { data: entitlements } = useEntitlements();
-
-  const membersUsed = findUsageEntry(usage, PLATFORM_MEMBERS_METRIC)?.value;
-  const membersUnlimited = memberLimit === 0;
-  const memberPct =
-    !membersUnlimited && memberLimit > 0 && membersUsed != null
-      ? Math.min(100, (membersUsed / memberLimit) * 100)
-      : 0;
-
-  const storageMeter = entitlements?.planEntitlement.meters?.[CATALOG_STORAGE_BYTES_METRIC];
-  const storageUsed = findUsageEntry(usage, CATALOG_STORAGE_BYTES_METRIC)?.value ?? 0;
-  const showStorageGauge = showUsage && !!storageMeter && storageMeter.limit > 0;
-  const storagePct = showStorageGauge ? Math.min(100, (storageUsed / storageMeter.limit) * 100) : 0;
-  const storageUsedFormatted = formatUsageValue(storageUsed, "BYTES");
-  const storageLimitFormatted = formatUsageValue(storageMeter?.limit ?? 0, "BYTES");
+  const activePlan = subscription
+    ? (plans ?? []).find(
+        (p) =>
+          p.planCode === subscription.planCode ||
+          (p.externalPriceId && p.externalPriceId === subscription.planId) ||
+          p.planCode === subscription.planId,
+      )
+    : undefined;
 
   return (
-    <Card withBorder radius="lg" p={0} data-testid="dashboard-subscription">
-      <Card.Section px="xl" py="lg">
-        <Group justify="space-between" align="center">
-          <Group gap="sm">
-            <ThemeIcon size="lg" variant="light" color="violet" radius="md">
-              <IconCreditCard size={19} />
-            </ThemeIcon>
-            <Text fw={600}>
-              <Trans>Active subscription</Trans>
-            </Text>
-          </Group>
-          {!isLoading && subscription && (
-            <Badge
-              color={getSubscriptionStatusColor(subscription.status)}
-              variant="light"
-              radius="sm"
-            >
-              {subscription.status}
-            </Badge>
-          )}
-        </Group>
-      </Card.Section>
-
-      <Divider />
-
-      <Box px="xl" py="lg">
-        {isLoading ? (
-          <Stack gap="sm">
-            <Skeleton height={24} width="52%" />
-            <Skeleton height={14} width="72%" />
-          </Stack>
-        ) : isError && !hasNoSubscription ? (
-          <Text size="sm" c="dimmed" opacity={0.75}>
-            <Trans>Subscription details could not be loaded.</Trans>
-          </Text>
-        ) : subscription ? (
-          <Stack gap="xs">
-            <Text size="lg" fw={700}>
-              {subscription.planId}
-            </Text>
-            {subscription.isInTrial ? (
-              <Text size="sm" c="dimmed" opacity={0.75}>
-                {subscription.trialDaysLeft && subscription.trialDaysLeft > 0 ? (
-                  <Trans>{subscription.trialDaysLeft} trial days remaining</Trans>
-                ) : (
-                  <Trans>Trial period is active</Trans>
-                )}
-              </Text>
-            ) : (
-              <Text size="sm" c="dimmed" opacity={0.75}>
-                {subscription.cancelAtPeriodEnd ? (
-                  <Trans>
-                    Access ends {dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")}
-                  </Trans>
-                ) : (
-                  <Trans>Renews {dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")}</Trans>
-                )}
-              </Text>
-            )}
-          </Stack>
-        ) : (
-          <Stack gap="xs">
-            <Text size="md" fw={600}>
-              <Trans>No active subscription</Trans>
-            </Text>
-            <Text size="sm" c="dimmed" opacity={0.75}>
-              <Trans>Explore plans to unlock more workspace capacity and features.</Trans>
-            </Text>
-          </Stack>
-        )}
-
-        {showUsage && (
-          <>
-            <Divider my="lg" />
-            {usageLoading ? (
-              <Skeleton height={56} radius="sm" />
-            ) : usageError || membersUsed == null ? (
-              <Text size="sm" c="dimmed" opacity={0.75}>
-                <Trans>Usage data is not available yet.</Trans>
-              </Text>
-            ) : (
-              <Stack gap="lg">
-                <Stack gap="xs">
-                  <Group justify="space-between">
-                    <Text size="sm" fw={500}>
-                      <Trans>Seats</Trans>
-                    </Text>
-                    <Text size="sm" fw={600} data-testid="dashboard-usage-count">
-                      {membersUnlimited ? (
-                        <Trans>{membersUsed.toLocaleString()} used</Trans>
-                      ) : (
-                        <Trans>
-                          {membersUsed.toLocaleString()} of {memberLimit.toLocaleString()}
-                        </Trans>
-                      )}
-                    </Text>
-                  </Group>
-                  {!membersUnlimited && (
-                    <Progress
-                      value={memberPct}
-                      size="md"
-                      radius="xl"
-                      color={meterColor(memberPct)}
-                      data-testid="dashboard-seats-progress"
-                    />
-                  )}
-                </Stack>
-
-                {showStorageGauge && (
-                  <Stack gap={4} align="center" data-testid="dashboard-storage-gauge">
-                    <RingProgress
-                      size={96}
-                      thickness={10}
-                      roundCaps
-                      sections={[{ value: storagePct, color: meterColor(storagePct) }]}
-                      label={
-                        <Text size="xs" fw={600} ta="center">
-                          {Math.round(storagePct)}%
-                        </Text>
-                      }
-                    />
-                    <Text size="sm" fw={500}>
-                      <Trans>Files</Trans>
-                    </Text>
-                    <Text size="xs" c="dimmed">
-                      <Trans>
-                        {storageUsedFormatted} of {storageLimitFormatted}
-                      </Trans>
-                    </Text>
-                  </Stack>
-                )}
-              </Stack>
-            )}
-          </>
-        )}
-
-        {canManage && (
-          <Button component={Link} to="/billing" variant="light" size="sm" fullWidth mt="lg">
-            {subscription ? <Trans>Manage subscription</Trans> : <Trans>View plans</Trans>}
-          </Button>
-        )}
-      </Box>
-    </Card>
+    <Stack gap="md" data-testid="dashboard-subscription">
+      <CurrentSubscription
+        tenantKey={tenantKey ?? undefined}
+        personal={personal}
+        planDisplayName={activePlan?.displayName}
+      />
+      {showUsage && <UsageSection />}
+      {canManage && (
+        <Button component={Link} to="/billing" variant="light" size="sm" fullWidth>
+          {subscription ? <Trans>Manage subscription</Trans> : <Trans>View plans</Trans>}
+        </Button>
+      )}
+    </Stack>
   );
 }
 
