@@ -23,13 +23,11 @@ import {
   Grid,
   TextInput,
   Select,
-  SegmentedControl,
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   IconAlertCircle,
-  IconRefresh,
   IconBuildingStore,
   IconMapPin,
   IconExternalLink,
@@ -44,18 +42,14 @@ import {
   IconFolder,
   IconSearch,
   IconMaximize,
-  IconArrowLeft,
-  IconLayoutDashboard,
-  IconPencil,
 } from "@tabler/icons-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { z } from "zod";
 import { PageTitle } from "@/shared/lib/page-title";
 import type { Venue, VenueAsset, VenueAssetPublic, VenueTextContent } from "@/entities/venue";
-import { PageHeader } from "@/shared/ui";
 import { useSession } from "@/processes/session";
 import { catalogApi, venueAssetApi, uploadFileToPresignedUrl } from "@/shared/api";
-import { useVenue } from "@/features/manage-venue";
+import { VenueDetailHeader, useVenue } from "@/features/manage-venue";
 import { dayjs } from "@/shared/lib/date-utils";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import { useAiContextActions } from "@/features/ask-ai";
@@ -1021,130 +1015,61 @@ function VenueFilesPage() {
           t`Files`,
         ]}
       />
-      <PageHeader
+      <VenueDetailHeader
         title={venue ? [venue.name, venue.city].filter(Boolean).join(", ") : <Trans>Venue</Trans>}
-        rightSection={
+        titleExtra={
           isPersonalWorkspace ? (
             <Badge variant="outline" color="indigo" size="sm" radius="sm">
               <Trans>Personal Workspace</Trans>
             </Badge>
           ) : undefined
         }
-        breadcrumbs={[
-          { label: <Trans>Home</Trans>, to: "/" },
-          { label: <Trans>Venues</Trans>, to: "/venues" },
-          { label: venue ? [venue.name, venue.city].filter(Boolean).join(", ") : t`Venue` },
-        ]}
-        toolbar={
-          <Group gap="xs" justify="space-between" wrap="nowrap" style={{ width: "100%" }}>
-            <Group gap="xs" wrap="nowrap" style={{ flex: 1, minWidth: 0 }}>
-              <Tooltip label={t`Back to list`} withArrow>
-                <ActionIcon
-                  data-testid={TestSelectors.VENUE_DETAIL_BACK_BUTTON}
-                  variant="subtle"
-                  color="gray"
-                  size="sm"
-                  aria-label={t`Back to list`}
-                  onClick={() => void navigate({ to: "/venues" })}
-                >
-                  <IconArrowLeft size={15} />
-                </ActionIcon>
-              </Tooltip>
-              <Tooltip label={t`Refresh`} withArrow>
-                <ActionIcon
-                  variant="subtle"
-                  color="gray"
-                  size="sm"
-                  onClick={() =>
-                    void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] })
-                  }
-                  loading={isFetching}
-                >
-                  <IconRefresh size={15} />
-                </ActionIcon>
-              </Tooltip>
-              <TextInput
-                placeholder={t`Search files…`}
-                leftSection={<IconSearch size={14} />}
-                value={search}
-                onChange={(e) => setSearch(e.currentTarget.value)}
-                size="sm"
-                style={{ maxWidth: 320, flex: 1 }}
-                data-testid={TestSelectors.VENUE_FILES_SEARCH_INPUT}
-              />
-              <Select
-                value={sort}
-                onChange={(v) => setSort((v as SortOption) ?? "newest")}
-                data={SORT_OPTIONS as unknown as { value: string; label: string }[]}
-                size="sm"
-                w={160}
-                allowDeselect={false}
-                comboboxProps={{ withinPortal: true }}
-              />
-              {canManage && (
-                <Button
-                  variant="light"
-                  size="sm"
-                  leftSection={<IconUpload size={15} />}
-                  loading={uploading}
-                  onClick={() => assetFileInputRef.current?.click()}
-                  data-testid={TestSelectors.VENUE_FILES_UPLOAD_BUTTON}
-                >
-                  <Trans>Upload file</Trans>
-                </Button>
-              )}
-              <input
-                ref={assetFileInputRef}
-                type="file"
-                hidden
-                onChange={(e) => {
-                  const file = e.currentTarget.files?.[0];
-                  if (file) void handleUploadAsset(file);
-                }}
-              />
-            </Group>
-            <SegmentedControl
+        activeView="files"
+        venueId={venueId}
+        isRefreshing={isFetching}
+        onRefresh={() => void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] })}
+        actions={
+          <>
+            <TextInput
+              placeholder={t`Search files…`}
+              leftSection={<IconSearch size={14} />}
+              value={search}
+              onChange={(e) => setSearch(e.currentTarget.value)}
               size="sm"
-              value="files"
-              data-testid={TestSelectors.VENUE_VIEW_MODE_SWITCHER}
-              onChange={(v) => {
-                if (v === "overview") {
-                  void navigate({ to: "/venues/$venueId", params: { venueId } });
-                } else if (v === "research") {
-                  void navigate({ to: "/venues/$venueId/research", params: { venueId } });
-                }
-              }}
-              data={[
-                {
-                  value: "overview",
-                  label: (
-                    <Group gap={6} wrap="nowrap">
-                      <IconLayoutDashboard size={14} />
-                      <Trans>Overview</Trans>
-                    </Group>
-                  ),
-                },
-                {
-                  value: "research",
-                  label: (
-                    <Group gap={6} wrap="nowrap">
-                      <IconPencil size={14} />
-                      <Trans>Research</Trans>
-                    </Group>
-                  ),
-                },
-                {
-                  value: "files",
-                  label: (
-                    <Group gap={6} wrap="nowrap">
-                      <IconFolder size={14} />
-                      <Trans>Files</Trans>
-                    </Group>
-                  ),
-                },
-              ]}
+              style={{ maxWidth: 320, flex: 1 }}
+              data-testid={TestSelectors.VENUE_FILES_SEARCH_INPUT}
             />
-          </Group>
+            <Select
+              value={sort}
+              onChange={(v) => setSort((v as SortOption) ?? "newest")}
+              data={SORT_OPTIONS as unknown as { value: string; label: string }[]}
+              size="sm"
+              w={160}
+              allowDeselect={false}
+              comboboxProps={{ withinPortal: true }}
+            />
+            {canManage && (
+              <Button
+                variant="light"
+                size="sm"
+                leftSection={<IconUpload size={15} />}
+                loading={uploading}
+                onClick={() => assetFileInputRef.current?.click()}
+                data-testid={TestSelectors.VENUE_FILES_UPLOAD_BUTTON}
+              >
+                <Trans>Upload file</Trans>
+              </Button>
+            )}
+            <input
+              ref={assetFileInputRef}
+              type="file"
+              hidden
+              onChange={(e) => {
+                const file = e.currentTarget.files?.[0];
+                if (file) void handleUploadAsset(file);
+              }}
+            />
+          </>
         }
       />
 

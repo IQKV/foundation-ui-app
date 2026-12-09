@@ -9,3 +9,5 @@ export { VenueSharingPanel } from "./venue-sharing-panel";
 export { VenueVisibilityBadge } from "./venue-visibility-badge";
 export { CompletenessRing, VenueCompletenessCard, completenessColor } from "./venue-completeness";
 export { VenueAiEnrichModal } from "./venue-ai-enrich-modal";
+export { VenueDetailHeader } from "./venue-detail-header";
+export type { VenueDetailView } from "./venue-detail-header";

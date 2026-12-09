@@ -17,7 +17,6 @@ import {
   Anchor,
   ThemeIcon,
   Divider,
-  SegmentedControl,
   Collapse,
   UnstyledButton,
   Badge,
@@ -33,14 +32,11 @@ import Underline from "@tiptap/extension-underline";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   IconAlertCircle,
-  IconArrowLeft,
-  IconRefresh,
   IconBuildingStore,
   IconMapPin,
   IconExternalLink,
   IconLink,
   IconFolder,
-  IconLayoutDashboard,
   IconEdit,
   IconPencil,
   IconFileText,
@@ -64,9 +60,9 @@ import {
 } from "@tabler/icons-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
-import { PageHeader } from "@/shared/ui";
 import {
   useVenue,
+  VenueDetailHeader,
   CompletenessRing,
   overallCompleteness,
   parseMetadata,
@@ -255,85 +251,13 @@ function VenueOverviewPage() {
     >
       <Container size="100%" px="md" py={0} style={{ maxWidth: 1600 }}>
         <PageTitle segments={[t`Venues`, venueLabel]} />
-        <PageHeader
+        <VenueDetailHeader
           title={venue ? [venue.name, venue.city].filter(Boolean).join(", ") : <Trans>Venue</Trans>}
-          breadcrumbs={[
-            { label: <Trans>Home</Trans>, to: "/" },
-            { label: <Trans>Venues</Trans>, to: "/venues" },
-            { label: venueLabel },
-          ]}
-          toolbar={
-            <Group gap="xs" justify="space-between" wrap="nowrap" style={{ width: "100%" }}>
-              <Group gap="xs" wrap="nowrap">
-                <Tooltip label={t`Back to list`} withArrow>
-                  <ActionIcon
-                    data-testid={TestSelectors.VENUE_DETAIL_BACK_BUTTON}
-                    variant="subtle"
-                    color="gray"
-                    size="sm"
-                    aria-label={t`Back to list`}
-                    onClick={() => void navigate({ to: "/venues" })}
-                  >
-                    <IconArrowLeft size={15} />
-                  </ActionIcon>
-                </Tooltip>
-                <Tooltip label={t`Refresh`} withArrow>
-                  <ActionIcon
-                    data-testid={TestSelectors.VENUE_DETAIL_REFRESH_BUTTON}
-                    variant="subtle"
-                    color="gray"
-                    size="sm"
-                    onClick={() =>
-                      void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] })
-                    }
-                    loading={isFetching}
-                  >
-                    <IconRefresh size={15} />
-                  </ActionIcon>
-                </Tooltip>
-              </Group>
-              <SegmentedControl
-                size="sm"
-                value="overview"
-                data-testid={TestSelectors.VENUE_VIEW_MODE_SWITCHER}
-                onChange={(v) => {
-                  if (v === "research") {
-                    void navigate({ to: "/venues/$venueId/research", params: { venueId } });
-                  } else if (v === "files") {
-                    void navigate({ to: "/venues/$venueId/files", params: { venueId } });
-                  }
-                }}
-                data={[
-                  {
-                    value: "overview",
-                    label: (
-                      <Group gap={6} wrap="nowrap">
-                        <IconLayoutDashboard size={14} />
-                        <Trans>Overview</Trans>
-                      </Group>
-                    ),
-                  },
-                  {
-                    value: "research",
-                    label: (
-                      <Group gap={6} wrap="nowrap">
-                        <IconPencil size={14} />
-                        <Trans>Research</Trans>
-                      </Group>
-                    ),
-                  },
-                  {
-                    value: "files",
-                    label: (
-                      <Group gap={6} wrap="nowrap">
-                        <IconFolder size={14} />
-                        <Trans>Files</Trans>
-                      </Group>
-                    ),
-                  },
-                ]}
-              />
-            </Group>
+          activeView="overview"
+          venueId={venueId}
+          isRefreshing={isFetching}
+          onRefresh={() =>
+            void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] })
           }
         />
 

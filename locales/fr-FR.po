@@ -591,6 +591,7 @@ msgstr "Retour"
 msgid "Back to <0>Sign in</0>"
 msgstr "Retour à <0>Se connecter</0>"
 
+#: src/features/manage-venue/ui/venue-detail-header.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
@@ -1716,9 +1717,8 @@ msgstr ""
 #~ msgid "File Manager"
 #~ msgstr ""
 
+#: src/features/manage-venue/ui/venue-detail-header.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
 msgid "Files"
 msgstr ""
 
@@ -1916,9 +1916,6 @@ msgstr ""
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
 #: src/pages/_app/team.tsx
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
 #: src/pages/_app/venues.index.tsx
 msgid "Home"
 msgstr "Accueil"
@@ -2865,10 +2862,8 @@ msgstr "Organisations"
 msgid "Override page title for search engines"
 msgstr "Remplacer le titre de la page pour les moteurs de recherche"
 
+#: src/features/manage-venue/ui/venue-detail-header.tsx
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
 msgid "Overview"
 msgstr ""
 
@@ -3261,13 +3256,11 @@ msgstr ""
 msgid "Redirecting to your workspace..."
 msgstr "Redirection vers votre espace de travail..."
 
+#: src/features/manage-venue/ui/venue-detail-header.tsx
 #: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
 #: src/pages/_app/venues.index.tsx
 msgid "Refresh"
 msgstr "Actualiser"
@@ -3352,9 +3345,7 @@ msgstr "Demander un nouveau lien de réinitialisation"
 msgid "Required for new configuration"
 msgstr "Requis pour la nouvelle configuration"
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
+#: src/features/manage-venue/ui/venue-detail-header.tsx
 msgid "Research"
 msgstr ""
 

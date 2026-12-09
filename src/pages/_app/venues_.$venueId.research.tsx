@@ -26,15 +26,12 @@ import {
   Modal,
   ScrollArea,
   Grid,
-  SegmentedControl,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   IconAlertCircle,
-  IconArrowLeft,
-  IconRefresh,
   IconBuildingStore,
   IconMapPin,
   IconExternalLink,
@@ -51,18 +48,15 @@ import {
   IconSparkles,
   IconMaximize,
   IconLink,
-  IconFolder,
-  IconLayoutDashboard,
-  IconPencil,
 } from "@tabler/icons-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
 import type { Venue, VenueAsset, VenueAssetPublic, VenueTextContent } from "@/entities/venue";
-import { PageHeader } from "@/shared/ui";
 import { useSession } from "@/processes/session";
 import { catalogApi, venueAssetApi, uploadFileToPresignedUrl } from "@/shared/api";
 import {
   useVenue,
+  VenueDetailHeader,
   EditVenueModal,
   DeleteVenueModal,
   VenueCompletenessCard,
@@ -1110,154 +1104,84 @@ function VenueResearchPage() {
             venue ? [venue.name, venue.city].filter(Boolean).join(", ") : t`Venue`,
           ]}
         />
-        <PageHeader
+        <VenueDetailHeader
           title={venue ? [venue.name, venue.city].filter(Boolean).join(", ") : <Trans>Venue</Trans>}
-          rightSection={
+          titleExtra={
             isPersonalWorkspace ? (
               <Badge variant="outline" color="indigo" size="sm" radius="sm">
                 <Trans>Personal Workspace</Trans>
               </Badge>
             ) : undefined
           }
-          breadcrumbs={[
-            { label: <Trans>Home</Trans>, to: "/" },
-            { label: <Trans>Venues</Trans>, to: "/venues" },
-            { label: venue ? [venue.name, venue.city].filter(Boolean).join(", ") : t`Venue` },
-          ]}
-          toolbar={
-            <Group gap="xs" justify="space-between" wrap="nowrap" style={{ width: "100%" }}>
-              <Group gap="xs" wrap="nowrap">
-                <Tooltip label={t`Back to list`} withArrow>
-                  <ActionIcon
-                    data-testid={TestSelectors.VENUE_DETAIL_BACK_BUTTON}
-                    variant="subtle"
-                    color="gray"
+          activeView="research"
+          venueId={venueId}
+          isRefreshing={isFetching}
+          onRefresh={() =>
+            void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] })
+          }
+          actions={
+            canEdit ? (
+              <>
+                <Button
+                  variant="filled"
+                  size="sm"
+                  leftSection={<IconEdit size={15} />}
+                  disabled={!venue}
+                  data-testid={TestSelectors.VENUE_DETAIL_EDIT_BUTTON}
+                  onClick={openEdit}
+                >
+                  <Trans>Edit Manually</Trans>
+                </Button>
+                {sources.length > 0 && completeness.percent < 100 && (
+                  <Button
+                    variant="light"
+                    color="violet"
                     size="sm"
-                    aria-label={t`Back to list`}
-                    onClick={() => void navigate({ to: "/venues" })}
+                    leftSection={<IconSparkles size={15} />}
+                    disabled={!venue}
+                    onClick={openAiEnrich}
                   >
-                    <IconArrowLeft size={15} />
-                  </ActionIcon>
-                </Tooltip>
-                <Tooltip label={t`Refresh`} withArrow>
-                  <ActionIcon
-                    data-testid={TestSelectors.VENUE_DETAIL_REFRESH_BUTTON}
-                    variant="subtle"
-                    color="gray"
-                    size="sm"
-                    onClick={() =>
-                      void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] })
-                    }
-                    loading={isFetching}
-                  >
-                    <IconRefresh size={15} />
-                  </ActionIcon>
-                </Tooltip>
-                {canEdit && (
-                  <>
-                    <Button
-                      variant="light"
-                      size="sm"
-                      leftSection={<IconEdit size={15} />}
-                      disabled={!venue}
-                      data-testid={TestSelectors.VENUE_DETAIL_EDIT_BUTTON}
-                      onClick={openEdit}
-                    >
-                      <Trans>Edit Manually</Trans>
-                    </Button>
-                    {sources.length > 0 && completeness.percent < 100 && (
-                      <Button
-                        variant="light"
-                        color="violet"
-                        size="sm"
-                        leftSection={<IconSparkles size={15} />}
-                        disabled={!venue}
-                        onClick={openAiEnrich}
-                      >
-                        <Trans>Fill empty fields</Trans>
-                      </Button>
-                    )}
-                    <Button
-                      variant="light"
-                      size="sm"
-                      leftSection={<IconUpload size={15} />}
-                      disabled={!venue}
-                      loading={uploadingAsset}
-                      data-testid={TestSelectors.VENUE_DETAIL_ASSET_UPLOAD_BUTTON}
-                      onClick={() => assetFileInputRef.current?.click()}
-                    >
-                      <Trans>Upload asset</Trans>
-                    </Button>
-                    <input
-                      ref={assetFileInputRef}
-                      type="file"
-                      hidden
-                      onChange={(e) => {
-                        const file = e.currentTarget.files?.[0];
-                        if (file) void handleUploadAsset(file);
-                      }}
-                    />
-                    {canDelete && (
-                      <Button
-                        variant="light"
-                        color="red"
-                        size="sm"
-                        leftSection={<IconTrash size={15} />}
-                        disabled={!venue}
-                        data-testid={TestSelectors.VENUE_DETAIL_DELETE_BUTTON}
-                        onClick={() => {
-                          setDeletedVenue(venue ?? null);
-                          openDelete();
-                        }}
-                      >
-                        <Trans>Delete</Trans>
-                      </Button>
-                    )}
-                  </>
+                    <Trans>Fill empty fields</Trans>
+                  </Button>
                 )}
-              </Group>
-              <SegmentedControl
-                size="sm"
-                value="research"
-                data-testid={TestSelectors.VENUE_VIEW_MODE_SWITCHER}
-                onChange={(v) => {
-                  if (v === "overview") {
-                    void navigate({ to: "/venues/$venueId", params: { venueId } });
-                  } else if (v === "files") {
-                    void navigate({ to: "/venues/$venueId/files", params: { venueId } });
-                  }
-                }}
-                data={[
-                  {
-                    value: "overview",
-                    label: (
-                      <Group gap={6} wrap="nowrap">
-                        <IconLayoutDashboard size={14} />
-                        <Trans>Overview</Trans>
-                      </Group>
-                    ),
-                  },
-                  {
-                    value: "research",
-                    label: (
-                      <Group gap={6} wrap="nowrap">
-                        <IconPencil size={14} />
-                        <Trans>Research</Trans>
-                      </Group>
-                    ),
-                  },
-                  {
-                    value: "files",
-                    label: (
-                      <Group gap={6} wrap="nowrap">
-                        <IconFolder size={14} />
-                        <Trans>Files</Trans>
-                      </Group>
-                    ),
-                  },
-                ]}
-              />
-            </Group>
+                <Button
+                  variant="light"
+                  size="sm"
+                  leftSection={<IconUpload size={15} />}
+                  disabled={!venue}
+                  loading={uploadingAsset}
+                  data-testid={TestSelectors.VENUE_DETAIL_ASSET_UPLOAD_BUTTON}
+                  onClick={() => assetFileInputRef.current?.click()}
+                >
+                  <Trans>Upload asset</Trans>
+                </Button>
+                <input
+                  ref={assetFileInputRef}
+                  type="file"
+                  hidden
+                  onChange={(e) => {
+                    const file = e.currentTarget.files?.[0];
+                    if (file) void handleUploadAsset(file);
+                  }}
+                />
+                {canDelete && (
+                  <Button
+                    variant="light"
+                    color="red"
+                    size="sm"
+                    leftSection={<IconTrash size={15} />}
+                    disabled={!venue}
+                    data-testid={TestSelectors.VENUE_DETAIL_DELETE_BUTTON}
+                    onClick={() => {
+                      setDeletedVenue(venue ?? null);
+                      openDelete();
+                    }}
+                  >
+                    <Trans>Delete</Trans>
+                  </Button>
+                )}
+              </>
+            ) : undefined
           }
         />
 

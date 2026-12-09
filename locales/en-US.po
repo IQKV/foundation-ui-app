@@ -591,6 +591,7 @@ msgstr "Back"
 msgid "Back to <0>Sign in</0>"
 msgstr "Back to <0>Sign in</0>"
 
+#: src/features/manage-venue/ui/venue-detail-header.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
@@ -1716,9 +1717,8 @@ msgstr "File"
 #~ msgid "File Manager"
 #~ msgstr "File Manager"
 
+#: src/features/manage-venue/ui/venue-detail-header.tsx
 #: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
 msgid "Files"
 msgstr "Files"
 
@@ -1916,9 +1916,6 @@ msgstr "Highlights"
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
 #: src/pages/_app/team.tsx
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
 #: src/pages/_app/venues.index.tsx
 msgid "Home"
 msgstr "Home"
@@ -2865,10 +2862,8 @@ msgstr "Organizations"
 msgid "Override page title for search engines"
 msgstr "Override page title for search engines"
 
+#: src/features/manage-venue/ui/venue-detail-header.tsx
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
 msgid "Overview"
 msgstr "Overview"
 
@@ -3261,13 +3256,11 @@ msgstr "Recently Added"
 msgid "Redirecting to your workspace..."
 msgstr "Redirecting to your workspace..."
 
+#: src/features/manage-venue/ui/venue-detail-header.tsx
 #: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
 #: src/pages/_app/venues.index.tsx
 msgid "Refresh"
 msgstr "Refresh"
@@ -3352,9 +3345,7 @@ msgstr "Request a new reset link"
 msgid "Required for new configuration"
 msgstr "Required for new configuration"
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
+#: src/features/manage-venue/ui/venue-detail-header.tsx
 msgid "Research"
 msgstr "Research"
 
