@@ -731,6 +731,34 @@ function VenuesPage() {
       <PageHeader
         title={<Trans>Venues</Trans>}
         breadcrumbs={[{ label: <Trans>Home</Trans>, to: "/" }, { label: <Trans>Venues</Trans> }]}
+        rightSection={
+          tenantKey ? (
+            <Group gap="xs" align="center">
+              <Text size="xs" c="dimmed">
+                <Trans>Workspace:</Trans>
+              </Text>
+              <Badge variant="outline" color="indigo" size="sm" radius="sm">
+                {isPersonalWorkspace ? (
+                  <Trans>Personal Workspace</Trans>
+                ) : (
+                  (activeMembership?.tenantName ?? tenantKey)
+                )}
+              </Badge>
+              <Text size="xs" c="dimmed">
+                <Trans>Files:</Trans>
+              </Text>
+              <Badge variant="outline" color="gray" size="sm" radius="sm">
+                {filesUsed?.value.toLocaleString() ?? "—"}
+              </Badge>
+              <Text size="xs" c="dimmed">
+                <Trans>Storage used:</Trans>
+              </Text>
+              <Badge variant="outline" color="gray" size="sm" radius="sm">
+                {storageUsed ? formatBytes(storageUsed.value) : "—"}
+              </Badge>
+            </Group>
+          ) : undefined
+        }
         toolbar={
           canEdit ? (
             <Button
@@ -745,35 +773,6 @@ function VenuesPage() {
           ) : undefined
         }
       />
-
-      {tenantKey && (
-        <Group gap="xs" mb={isPersonalWorkspace ? 4 : "md"}>
-          <Text size="xs" c="dimmed">
-            <Trans>Workspace:</Trans>
-          </Text>
-          {isPersonalWorkspace ? (
-            <Badge variant="outline" color="indigo" size="sm" radius="sm">
-              <Trans>Personal Workspace</Trans>
-            </Badge>
-          ) : (
-            <Badge variant="outline" color="indigo" size="sm" radius="sm">
-              {activeMembership?.tenantName ?? tenantKey}
-            </Badge>
-          )}
-          <Text size="xs" c="dimmed">
-            <Trans>Files:</Trans>
-          </Text>
-          <Badge variant="outline" color="gray" size="sm" radius="sm">
-            {filesUsed?.value.toLocaleString() ?? "—"}
-          </Badge>
-          <Text size="xs" c="dimmed">
-            <Trans>Storage used:</Trans>
-          </Text>
-          <Badge variant="outline" color="gray" size="sm" radius="sm">
-            {storageUsed ? formatBytes(storageUsed.value) : "—"}
-          </Badge>
-        </Group>
-      )}
 
       {isPersonalWorkspace && (
         <Text size="xs" c="dimmed" mb="md">
