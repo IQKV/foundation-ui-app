@@ -136,6 +136,7 @@ function CmsPagesPage() {
           <Button
             leftSection={<Plus size={16} />}
             size="sm"
+            ml="auto"
             component={Link}
             to="/cms-pages/create"
             data-testid={TestSelectors.CMS_PAGES_CREATE_NEW_PAGE_BUTTON}
