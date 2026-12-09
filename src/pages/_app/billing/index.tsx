@@ -54,16 +54,18 @@ function BillingPage() {
 
   const { data: plans } = usePlans();
 
-  // Match active subscription's planId (Stripe price ID or planCode) against the catalog.
-  // externalPriceId takes priority; planCode is the fallback for gateway-agnostic plans.
+  // Match active subscription against the catalog.
+  // Backend now resolves planCode server-side; fall back to client-side catalog lookup
+  // only for older cached responses that predate the planCode field.
   const activePlan = subscription
     ? (plans ?? []).find(
         (p) =>
+          p.planCode === subscription.planCode ||
           (p.externalPriceId && p.externalPriceId === subscription.planId) ||
           p.planCode === subscription.planId,
       )
     : undefined;
-  const currentPlanCode = activePlan?.planCode ?? subscription?.planId;
+  const currentPlanCode = activePlan?.planCode ?? subscription?.planCode ?? subscription?.planId;
   const currentPlanDisplayName = activePlan?.displayName;
 
   const handleSelectPlan = (plan: Plan) => {

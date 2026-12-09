@@ -17,6 +17,8 @@ export interface Subscription {
   externalCustomerId?: string | null;
   status: SubscriptionStatus;
   planId: string;
+  /** Resolved planCode from the billing catalog; null when the plan is no longer in the catalog. */
+  planCode?: string | null;
   quantity: number;
   trialStart: string | null;
   trialEnd: string | null;
