@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Stack, Text, Paper, Group, ThemeIcon, Title, Divider, Alert } from "@mantine/core";
-import { CreditCard, Info, Package } from "lucide-react";
+import { CreditCard, Info, Package, RefreshCw } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
@@ -18,6 +18,7 @@ import {
   useActiveSubscription,
   useCreateCheckoutSession,
   useBillingSettings,
+  usePlans,
   isBillingSettingsNotFound,
 } from "@/features/manage-billing";
 import type { Plan } from "@/shared/api";
@@ -51,6 +52,20 @@ function BillingPage() {
     isLoading: isBillingSettingsLoading,
   } = useBillingSettings(tenantKey, personal);
 
+  const { data: plans } = usePlans();
+
+  // Match active subscription's planId (Stripe price ID or planCode) against the catalog.
+  // externalPriceId takes priority; planCode is the fallback for gateway-agnostic plans.
+  const activePlan = subscription
+    ? (plans ?? []).find(
+        (p) =>
+          (p.externalPriceId && p.externalPriceId === subscription.planId) ||
+          p.planCode === subscription.planId,
+      )
+    : undefined;
+  const currentPlanCode = activePlan?.planCode ?? subscription?.planId;
+  const currentPlanDisplayName = activePlan?.displayName;
+
   const handleSelectPlan = (plan: Plan) => {
     if (!canManageBilling) return;
 
@@ -66,7 +81,7 @@ function BillingPage() {
       <PageTitle segments={[t`Billing`]} />
 
       <Stack gap="xl" data-testid={TestSelectors.PAGE("billing")}>
-        <CurrentSubscription tenantKey={tenantKey ?? undefined} personal={personal} />
+        <CurrentSubscription tenantKey={tenantKey ?? undefined} personal={personal} planDisplayName={currentPlanDisplayName} />
 
         {/* Resource consumption vs plan allowance — tenant subjects only */}
         {!personal && <UsageSection />}
@@ -86,11 +101,35 @@ function BillingPage() {
             />
 
             <PlanList
-              currentPlanId={subscription?.planId}
+              currentPlanId={currentPlanCode}
               onSelect={handleSelectPlan}
               selectingPlanId={isCreatingCheckout ? "all" : undefined} // Simplification
               personal={personal}
             />
+
+            {subscription && subscription.status !== "canceled" && (
+              <Alert icon={<RefreshCw size={16} />} color="blue" variant="light">
+                <Stack gap={4}>
+                  <Text fw={500} size="sm">
+                    <Trans>Changing your plan</Trans>
+                  </Text>
+                  <Text size="sm">
+                    {paymentGatewayType === "STRIPE" ? (
+                      <Trans>
+                        Selecting a new plan will redirect you to Stripe Checkout. Any unused time
+                        on your current plan is prorated and credited automatically. Your new plan
+                        takes effect immediately.
+                      </Trans>
+                    ) : (
+                      <Trans>
+                        Selecting a new plan will redirect you to the checkout page. Your new plan
+                        takes effect immediately after payment.
+                      </Trans>
+                    )}
+                  </Text>
+                </Stack>
+              </Alert>
+            )}
 
             <BillingInfo tenantKey={tenantKey ?? undefined} personal={personal} />
 
