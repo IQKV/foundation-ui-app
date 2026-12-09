@@ -13,7 +13,7 @@ import {
   ThemeIcon,
   Title,
 } from "@mantine/core";
-import { Building, CalendarDays, Plus, Sparkles, UserCheck, UserX } from "lucide-react";
+import { Building, CalendarDays, Plus, Sparkles } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 
@@ -27,7 +27,6 @@ import { FeatureGate, useEntitlementsContext } from "@/features/manage-billing";
 import { BILLING_FEATURES, isMultiTenantMode } from "@/app/config";
 import {
   DashboardSubscriptionCard,
-  DashboardStatCard,
   DashboardSignupChart,
   DashboardWorkspacePulse,
   PersonalWorkspaceCard,
@@ -217,38 +216,6 @@ function DashboardPage() {
           </Stack>
         </div>
 
-        {isMultiTenantMode && isTenantOwner && tenantKey && (
-          <FeatureGate feature={BILLING_FEATURES.ADVANCED_ANALYTICS}>
-            <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
-              <DashboardStatCard
-                icon={<UserCheck size={20} />}
-                color="green"
-                value={
-                  statsLoading ? (
-                    <Skeleton height={28} width={48} radius="sm" />
-                  ) : (
-                    (statsSnapshot?.activeMembers.toLocaleString() ?? "—")
-                  )
-                }
-                label={<Trans>Active members</Trans>}
-              />
-              <DashboardStatCard
-                icon={<UserX size={20} />}
-                color="orange"
-                value={
-                  statsLoading ? (
-                    <Skeleton height={28} width={48} radius="sm" />
-                  ) : statsSnapshot != null ? (
-                    (statsSnapshot.lockedMembers + statsSnapshot.suspendedMembers).toLocaleString()
-                  ) : (
-                    "—"
-                  )
-                }
-                label={<Trans>Locked / Suspended</Trans>}
-              />
-            </SimpleGrid>
-          </FeatureGate>
-        )}
 
         {isMultiTenantMode && isTenantOwner && tenantKey && (
           <FeatureGate feature={BILLING_FEATURES.ADVANCED_ANALYTICS} showUpgradePrompt>
