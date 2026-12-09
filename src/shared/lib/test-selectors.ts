@@ -172,6 +172,8 @@ export const TestSelectors = {
   WEBHOOK_LOG_LIST_ROW_STATUS_BADGE: (id: string) => `webhook-log-list-row-${id}-status-badge`,
   WEBHOOK_LOG_LIST_ROW_RECEIVED_AT: (id: string) => `webhook-log-list-row-${id}-received-at`,
   WEBHOOK_LOG_LIST_ROW_ERROR: (id: string) => `webhook-log-list-row-${id}-error`,
+  WEBHOOK_LOG_LIST_ROW_ERROR_ICON: (id: string) => `webhook-log-list-row-${id}-error-icon`,
+  WEBHOOK_LOG_ERROR_MODAL: "webhook-log-error-modal",
 
   // Organization
   ORGANIZATION_SETTINGS: "organization-settings",

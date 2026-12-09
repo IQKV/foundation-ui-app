@@ -44,13 +44,13 @@ msgstr "{0} Tage verbleibend"
 msgid "{0} included"
 msgstr ""
 
-#. placeholder {0}: used.toLocaleString()
+#. placeholder {0}: membersUsed.toLocaleString()
 #. placeholder {1}: memberLimit.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
 msgid "{0} of {1}"
 msgstr ""
 
-#. placeholder {0}: used.toLocaleString()
+#. placeholder {0}: membersUsed.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
 msgid "{0} used"
 msgstr ""
@@ -62,6 +62,14 @@ msgstr ""
 #: src/features/manage-billing/ui/plan-card.tsx
 msgid "{trialDays} Days Free Trial"
 msgstr "{trialDays} Tage kostenlose Testversion"
+
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "{usedFormatted} of {limitFormatted}"
+msgstr ""
+
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "{usedFormatted} used"
+msgstr ""
 
 #. placeholder {0}: plan.billingPeriod.toLowerCase()
 #: src/features/manage-billing/ui/plan-card.tsx
@@ -235,8 +243,8 @@ msgid "Admin"
 msgstr "Administrator"
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
-msgid "Advanced Analytics"
-msgstr "Erweiterte Analysen"
+#~ msgid "Advanced Analytics"
+#~ msgstr "Erweiterte Analysen"
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "AI Assistant"
@@ -2071,8 +2079,8 @@ msgid "Portal error"
 msgstr "Portalfehler"
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
-msgid "Priority Support"
-msgstr "Prioritätssupport"
+#~ msgid "Priority Support"
+#~ msgstr "Prioritätssupport"
 
 #: src/pages/-billing-example.tsx
 msgid "Priority Support (Upgrade Required)"
@@ -2994,6 +3002,10 @@ msgstr "Ihre E-Mail-Adresse wird verifiziert…"
 msgid "View details"
 msgstr "Details anzeigen"
 
+#: src/features/manage-billing/ui/webhook-log-list.tsx
+msgid "View error details"
+msgstr ""
+
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "We pre-filled this with the email you just signed up with ({suggestedEmail}). Feel free to change it."
 msgstr ""
@@ -3017,6 +3029,10 @@ msgstr "Wir haben einen Magic-Link an Ihren Posteingang gesendet. Klicken Sie da
 #: src/features/signup/ui/password-strength.tsx
 msgid "Weak"
 msgstr "Schwach"
+
+#: src/features/manage-billing/ui/webhook-log-list.tsx
+msgid "Webhook error"
+msgstr ""
 
 #: src/features/manage-billing/ui/webhook-log-list.tsx
 msgid "Webhook Logs"

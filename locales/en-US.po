@@ -44,13 +44,13 @@ msgstr "{0} Days Left"
 msgid "{0} included"
 msgstr "{0} included"
 
-#. placeholder {0}: used.toLocaleString()
+#. placeholder {0}: membersUsed.toLocaleString()
 #. placeholder {1}: memberLimit.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
 msgid "{0} of {1}"
 msgstr "{0} of {1}"
 
-#. placeholder {0}: used.toLocaleString()
+#. placeholder {0}: membersUsed.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
 msgid "{0} used"
 msgstr "{0} used"
@@ -62,6 +62,14 @@ msgstr "{displayName} was removed from the team."
 #: src/features/manage-billing/ui/plan-card.tsx
 msgid "{trialDays} Days Free Trial"
 msgstr "{trialDays} Days Free Trial"
+
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "{usedFormatted} of {limitFormatted}"
+msgstr "{usedFormatted} of {limitFormatted}"
+
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "{usedFormatted} used"
+msgstr "{usedFormatted} used"
 
 #. placeholder {0}: plan.billingPeriod.toLowerCase()
 #: src/features/manage-billing/ui/plan-card.tsx
@@ -235,8 +243,8 @@ msgid "Admin"
 msgstr "Admin"
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
-msgid "Advanced Analytics"
-msgstr "Advanced Analytics"
+#~ msgid "Advanced Analytics"
+#~ msgstr "Advanced Analytics"
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "AI Assistant"
@@ -2071,8 +2079,8 @@ msgid "Portal error"
 msgstr "Portal error"
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
-msgid "Priority Support"
-msgstr "Priority Support"
+#~ msgid "Priority Support"
+#~ msgstr "Priority Support"
 
 #: src/pages/-billing-example.tsx
 msgid "Priority Support (Upgrade Required)"
@@ -2994,6 +3002,10 @@ msgstr "Verifying your email address…"
 msgid "View details"
 msgstr "View details"
 
+#: src/features/manage-billing/ui/webhook-log-list.tsx
+msgid "View error details"
+msgstr "View error details"
+
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "We pre-filled this with the email you just signed up with ({suggestedEmail}). Feel free to change it."
 msgstr "We pre-filled this with the email you just signed up with ({suggestedEmail}). Feel free to change it."
@@ -3017,6 +3029,10 @@ msgstr "We've sent a magic link to your inbox. Click it to sign in!"
 #: src/features/signup/ui/password-strength.tsx
 msgid "Weak"
 msgstr "Weak"
+
+#: src/features/manage-billing/ui/webhook-log-list.tsx
+msgid "Webhook error"
+msgstr "Webhook error"
 
 #: src/features/manage-billing/ui/webhook-log-list.tsx
 msgid "Webhook Logs"

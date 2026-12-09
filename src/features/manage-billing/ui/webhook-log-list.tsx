@@ -14,6 +14,9 @@ import {
   Pagination,
   Tooltip,
   Code,
+  ActionIcon,
+  Modal,
+  ScrollArea,
 } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { CircleAlert, Webhook, Search } from "lucide-react";
@@ -25,6 +28,14 @@ import { TestSelectors } from "@/shared/lib/test-selectors";
 import classes from "./webhook-log-list.module.css";
 
 const PAGE_SIZE = 10;
+
+const CITATION_MAX = 120;
+
+/** One-line excerpt for the tooltip; the full text lives in the details modal. */
+const errorCitation = (message: string): string => {
+  const oneLine = message.replace(/\s+/g, " ").trim();
+  return oneLine.length > CITATION_MAX ? `${oneLine.slice(0, CITATION_MAX)}…` : oneLine;
+};
 
 const STATUS_OPTIONS = [
   { value: "", label: "All statuses" },
@@ -40,6 +51,7 @@ export function WebhookLogList() {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [debouncedSearch] = useDebouncedValue(search, 300);
+  const [selectedError, setSelectedError] = useState<string | null>(null);
 
   const { data, isLoading, isError } = useWebhookLogs({
     page: page - 1,
@@ -162,10 +174,17 @@ export function WebhookLogList() {
                     </Table.Td>
                     <Table.Td data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_ERROR(log.id)}>
                       {log.errorMessage ? (
-                        <Tooltip label={log.errorMessage} multiline maw={320} withArrow>
-                          <Code color="red" className={classes.errorCode}>
-                            {log.errorMessage}
-                          </Code>
+                        <Tooltip label={errorCitation(log.errorMessage)} multiline maw={320} withArrow>
+                          <ActionIcon
+                            variant="subtle"
+                            color="red"
+                            size="sm"
+                            aria-label={t`View error details`}
+                            data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_ERROR_ICON(log.id)}
+                            onClick={() => setSelectedError(log.errorMessage)}
+                          >
+                            <CircleAlert size={16} />
+                          </ActionIcon>
                         </Tooltip>
                       ) : (
                         <Text size="sm" c="dimmed">
@@ -186,6 +205,20 @@ export function WebhookLogList() {
           </>
         )}
       </Stack>
+
+      <Modal
+        opened={selectedError !== null}
+        onClose={() => setSelectedError(null)}
+        title={<Trans>Webhook error</Trans>}
+        size="lg"
+        data-testid={TestSelectors.WEBHOOK_LOG_ERROR_MODAL}
+      >
+        <ScrollArea h={400}>
+          <Code block color="red" className={classes.errorBlock}>
+            {selectedError}
+          </Code>
+        </ScrollArea>
+      </Modal>
     </Paper>
   );
 }
