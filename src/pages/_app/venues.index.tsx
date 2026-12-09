@@ -47,6 +47,13 @@ import {
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
 import type { Venue } from "@/entities/venue";
+import {
+  CATALOG_OBJECTS_METRIC,
+  CATALOG_STORAGE_BYTES_METRIC,
+  findUsageEntry,
+  formatUsageValue,
+} from "@/entities/usage";
+import { useUsage } from "@/features/manage-billing";
 import { PageHeader } from "@/shared/ui";
 import { useSession } from "@/processes/session";
 import { dayjs } from "@/shared/lib/date-utils";
@@ -542,6 +549,11 @@ function VenuesPage() {
     authorities.includes("ADMIN");
   const canDelete = authorities.includes("TENANT_OWNER") || authorities.includes("ADMIN");
 
+  // Workspace catalog totals for the header badges (files + storage).
+  const { data: usage } = useUsage();
+  const filesUsed = findUsageEntry(usage, CATALOG_OBJECTS_METRIC);
+  const storageUsed = findUsageEntry(usage, CATALOG_STORAGE_BYTES_METRIC);
+
   const VENUE_CHAT_ENDPOINTS: ChatEndpoints = useMemo(
     () => ({
       send: "/v1/catalog/chat",
@@ -722,6 +734,7 @@ function VenuesPage() {
             <Button
               leftSection={<IconPlus size={14} />}
               size="sm"
+              ml="auto"
               data-testid={TestSelectors.VENUES_NEW_BUTTON}
               onClick={() => void navigate({ to: "/venues/add" })}
             >
@@ -745,6 +758,13 @@ function VenuesPage() {
               {tenantKey}
             </Badge>
           )}
+          <Badge variant="outline" color="gray" size="sm" radius="sm">
+            <Trans>Files:</Trans> {filesUsed?.value.toLocaleString() ?? "—"}
+          </Badge>
+          <Badge variant="outline" color="gray" size="sm" radius="sm">
+            <Trans>Storage used:</Trans>{" "}
+            {storageUsed ? formatUsageValue(storageUsed.value, storageUsed.unit) : "—"}
+          </Badge>
         </Group>
       )}
 

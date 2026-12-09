@@ -6,6 +6,9 @@ export const PLATFORM_MEMBERS_METRIC = "platform.members";
 /** Metric key counting a tenant's venues; backs the per-plan venue allowance. */
 export const CATALOG_VENUES_METRIC = "catalog.venues";
 
+/** Metric key counting a tenant's stored assets (files). */
+export const CATALOG_OBJECTS_METRIC = "catalog.objects";
+
 /** Metric key for stored bytes; the per-plan allowance lives in the entitlement's `meters`. */
 export const CATALOG_STORAGE_BYTES_METRIC = "catalog.storage.bytes";
 

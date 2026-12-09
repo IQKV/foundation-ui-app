@@ -49,7 +49,6 @@ msgstr "{0} Days Left"
 #. placeholder {0}: membersUsed.toLocaleString()
 #. placeholder {1}: memberLimit.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "{0} of {1}"
 msgstr "{0} of {1}"
 
@@ -65,12 +64,11 @@ msgstr "{0} sections with empty fields"
 
 #. placeholder {0}: subscription.trialDaysLeft
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "{0} trial days remaining"
-msgstr "{0} trial days remaining"
+#~ msgid "{0} trial days remaining"
+#~ msgstr "{0} trial days remaining"
 
 #. placeholder {0}: membersUsed.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "{0} used"
 msgstr "{0} used"
 
@@ -122,8 +120,8 @@ msgid "{selectedCount} selected"
 msgstr "{selectedCount} selected"
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "{storageUsedFormatted} of {storageLimitFormatted}"
-msgstr "{storageUsedFormatted} of {storageLimitFormatted}"
+#~ msgid "{storageUsedFormatted} of {storageLimitFormatted}"
+#~ msgstr "{storageUsedFormatted} of {storageLimitFormatted}"
 
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
 msgid "{totalFound} suggestions — accept individually or apply all"
@@ -248,8 +246,8 @@ msgstr "Access Denied"
 
 #. placeholder {0}: dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Access ends {0}"
-msgstr "Access ends {0}"
+#~ msgid "Access ends {0}"
+#~ msgstr "Access ends {0}"
 
 #: src/pages/loading-demo.tsx
 msgid "Accessible with proper keyboard handling"
@@ -305,12 +303,12 @@ msgid "ACTIVE"
 msgstr "ACTIVE"
 
 #: src/pages/_app/index.tsx
-msgid "Active members"
-msgstr "Active members"
+#~ msgid "Active members"
+#~ msgstr "Active members"
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Active subscription"
-msgstr "Active subscription"
+#~ msgid "Active subscription"
+#~ msgstr "Active subscription"
 
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Add a new note"
@@ -743,6 +741,10 @@ msgstr "Change role"
 #: src/features/manage-organization/ui/member-actions.tsx
 msgid "Change Role"
 msgstr "Change Role"
+
+#: src/pages/_app/billing/index.tsx
+msgid "Changing your plan"
+msgstr "Changing your plan"
 
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -1580,8 +1582,8 @@ msgid "Expires at (optional)"
 msgstr "Expires at (optional)"
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Explore plans to unlock more workspace capacity and features."
-msgstr "Explore plans to unlock more workspace capacity and features."
+#~ msgid "Explore plans to unlock more workspace capacity and features."
+#~ msgstr "Explore plans to unlock more workspace capacity and features."
 
 #: src/pages/_app/index.tsx
 msgid "Explore venues with AI"
@@ -1717,9 +1719,12 @@ msgstr "File"
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
 #: src/pages/_app/venues.$venueId.tsx
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "Files"
 msgstr "Files"
+
+#: src/pages/_app/venues.index.tsx
+msgid "Files:"
+msgstr "Files:"
 
 #: src/pages/_app/venues_.$venueId.research.tsx
 msgid "Fill empty fields"
@@ -2207,8 +2212,8 @@ msgid "Locked"
 msgstr "Locked"
 
 #: src/pages/_app/index.tsx
-msgid "Locked / Suspended"
-msgstr "Locked / Suspended"
+#~ msgid "Locked / Suspended"
+#~ msgstr "Locked / Suspended"
 
 #: src/features/manage-venue/ui/venue-fields.tsx
 msgid "Longitude"
@@ -2506,8 +2511,8 @@ msgid "Next Billing Date"
 msgstr "Next Billing Date"
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "No active subscription"
-msgstr "No active subscription"
+#~ msgid "No active subscription"
+#~ msgstr "No active subscription"
 
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "No active subscription found. Subscribe to a plan to access platform features."
@@ -3315,8 +3320,8 @@ msgstr "Remove team member"
 
 #. placeholder {0}: dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Renews {0}"
-msgstr "Renews {0}"
+#~ msgid "Renews {0}"
+#~ msgstr "Renews {0}"
 
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "Renews On"
@@ -3530,8 +3535,8 @@ msgid "Search…"
 msgstr "Search…"
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Seats"
-msgstr "Seats"
+#~ msgid "Seats"
+#~ msgstr "Seats"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Secure your account with a strong password and notifications"
@@ -3596,6 +3601,14 @@ msgstr "Selected"
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Selected venue"
 msgstr "Selected venue"
+
+#: src/pages/_app/billing/index.tsx
+msgid "Selecting a new plan will redirect you to Stripe Checkout. Any unused time on your current plan is prorated and credited automatically. Your new plan takes effect immediately."
+msgstr "Selecting a new plan will redirect you to Stripe Checkout. Any unused time on your current plan is prorated and credited automatically. Your new plan takes effect immediately."
+
+#: src/pages/_app/billing/index.tsx
+msgid "Selecting a new plan will redirect you to the checkout page. Your new plan takes effect immediately after payment."
+msgstr "Selecting a new plan will redirect you to the checkout page. Your new plan takes effect immediately after payment."
 
 #: src/features/venue-semantic-search/ui/VenueSemanticSearchWidget.tsx
 msgid "Semantic Search — Ask anything about your venues in natural language"
@@ -3915,13 +3928,17 @@ msgstr "Status"
 msgid "Still setting up…"
 msgstr "Still setting up…"
 
+#: src/pages/_app/venues.index.tsx
+msgid "Storage used:"
+msgstr "Storage used:"
+
 #: src/features/signup/ui/password-strength.tsx
 msgid "Strong"
 msgstr "Strong"
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Subscription details could not be loaded."
-msgstr "Subscription details could not be loaded."
+#~ msgid "Subscription details could not be loaded."
+#~ msgstr "Subscription details could not be loaded."
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Suggested"
@@ -4213,8 +4230,8 @@ msgid "Trial Active"
 msgstr "Trial Active"
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Trial period is active"
-msgstr "Trial period is active"
+#~ msgid "Trial period is active"
+#~ msgstr "Trial period is active"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
 msgid "Trial Status"
@@ -4353,7 +4370,6 @@ msgid "Usage"
 msgstr "Usage"
 
 #: src/features/manage-billing/ui/usage-section.tsx
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "Usage data is not available yet."
 msgstr "Usage data is not available yet."
 

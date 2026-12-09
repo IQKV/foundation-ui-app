@@ -49,7 +49,6 @@ msgstr "{0} дни остават"
 #. placeholder {0}: membersUsed.toLocaleString()
 #. placeholder {1}: memberLimit.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "{0} of {1}"
 msgstr ""
 
@@ -65,12 +64,11 @@ msgstr ""
 
 #. placeholder {0}: subscription.trialDaysLeft
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "{0} trial days remaining"
-msgstr ""
+#~ msgid "{0} trial days remaining"
+#~ msgstr ""
 
 #. placeholder {0}: membersUsed.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "{0} used"
 msgstr ""
 
@@ -122,8 +120,8 @@ msgid "{selectedCount} selected"
 msgstr ""
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "{storageUsedFormatted} of {storageLimitFormatted}"
-msgstr ""
+#~ msgid "{storageUsedFormatted} of {storageLimitFormatted}"
+#~ msgstr ""
 
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
 msgid "{totalFound} suggestions — accept individually or apply all"
@@ -248,8 +246,8 @@ msgstr "Достъпът е отказан"
 
 #. placeholder {0}: dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Access ends {0}"
-msgstr ""
+#~ msgid "Access ends {0}"
+#~ msgstr ""
 
 #: src/pages/loading-demo.tsx
 msgid "Accessible with proper keyboard handling"
@@ -305,12 +303,12 @@ msgid "ACTIVE"
 msgstr "АКТИВЕН"
 
 #: src/pages/_app/index.tsx
-msgid "Active members"
-msgstr "Активни членове"
+#~ msgid "Active members"
+#~ msgstr "Активни членове"
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Active subscription"
-msgstr ""
+#~ msgid "Active subscription"
+#~ msgstr ""
 
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Add a new note"
@@ -743,6 +741,10 @@ msgstr ""
 #: src/features/manage-organization/ui/member-actions.tsx
 msgid "Change Role"
 msgstr "Промяна на роля"
+
+#: src/pages/_app/billing/index.tsx
+msgid "Changing your plan"
+msgstr ""
 
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -1580,8 +1582,8 @@ msgid "Expires at (optional)"
 msgstr "Изтича на (по избор)"
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Explore plans to unlock more workspace capacity and features."
-msgstr ""
+#~ msgid "Explore plans to unlock more workspace capacity and features."
+#~ msgstr ""
 
 #: src/pages/_app/index.tsx
 msgid "Explore venues with AI"
@@ -1717,8 +1719,11 @@ msgstr ""
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
 #: src/pages/_app/venues.$venueId.tsx
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "Files"
+msgstr ""
+
+#: src/pages/_app/venues.index.tsx
+msgid "Files:"
 msgstr ""
 
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -2207,8 +2212,8 @@ msgid "Locked"
 msgstr "Заключен"
 
 #: src/pages/_app/index.tsx
-msgid "Locked / Suspended"
-msgstr "Заключен / Спрян"
+#~ msgid "Locked / Suspended"
+#~ msgstr "Заключен / Спрян"
 
 #: src/features/manage-venue/ui/venue-fields.tsx
 msgid "Longitude"
@@ -2506,8 +2511,8 @@ msgid "Next Billing Date"
 msgstr "Следваща дата за фактуриране"
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "No active subscription"
-msgstr ""
+#~ msgid "No active subscription"
+#~ msgstr ""
 
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "No active subscription found. Subscribe to a plan to access platform features."
@@ -3315,8 +3320,8 @@ msgstr ""
 
 #. placeholder {0}: dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Renews {0}"
-msgstr ""
+#~ msgid "Renews {0}"
+#~ msgstr ""
 
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "Renews On"
@@ -3530,8 +3535,8 @@ msgid "Search…"
 msgstr "Търсете…"
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Seats"
-msgstr ""
+#~ msgid "Seats"
+#~ msgstr ""
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Secure your account with a strong password and notifications"
@@ -3595,6 +3600,14 @@ msgstr ""
 
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Selected venue"
+msgstr ""
+
+#: src/pages/_app/billing/index.tsx
+msgid "Selecting a new plan will redirect you to Stripe Checkout. Any unused time on your current plan is prorated and credited automatically. Your new plan takes effect immediately."
+msgstr ""
+
+#: src/pages/_app/billing/index.tsx
+msgid "Selecting a new plan will redirect you to the checkout page. Your new plan takes effect immediately after payment."
 msgstr ""
 
 #: src/features/venue-semantic-search/ui/VenueSemanticSearchWidget.tsx
@@ -3915,13 +3928,17 @@ msgstr "Статус"
 msgid "Still setting up…"
 msgstr "Все още се настройва…"
 
+#: src/pages/_app/venues.index.tsx
+msgid "Storage used:"
+msgstr ""
+
 #: src/features/signup/ui/password-strength.tsx
 msgid "Strong"
 msgstr "Силна"
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Subscription details could not be loaded."
-msgstr ""
+#~ msgid "Subscription details could not be loaded."
+#~ msgstr ""
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Suggested"
@@ -4213,8 +4230,8 @@ msgid "Trial Active"
 msgstr "Пробният период е активен"
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Trial period is active"
-msgstr ""
+#~ msgid "Trial period is active"
+#~ msgstr ""
 
 #: src/features/manage-billing/ui/current-subscription.tsx
 msgid "Trial Status"
@@ -4353,7 +4370,6 @@ msgid "Usage"
 msgstr ""
 
 #: src/features/manage-billing/ui/usage-section.tsx
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "Usage data is not available yet."
 msgstr ""
 
