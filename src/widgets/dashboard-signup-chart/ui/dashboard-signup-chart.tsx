@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { iamApi } from "@/shared/api";
 import type { TenantUserStatsParams } from "@/shared/api/iam";
+import classes from "./dashboard-signup-chart.module.css";
 
 export interface DashboardSignupChartProps {
   tenantKey: string;
