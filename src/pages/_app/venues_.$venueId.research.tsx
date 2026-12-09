@@ -31,24 +31,24 @@ import { useDisclosure } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
-  IconAlertCircle,
-  IconBuildingStore,
-  IconMapPin,
-  IconExternalLink,
-  IconAdjustments,
-  IconCheck,
-  IconAlertTriangle,
-  IconEdit,
-  IconTrash,
-  IconPhoto,
-  IconPaperclip,
-  IconEye,
-  IconUpload,
-  IconFileText,
-  IconSparkles,
-  IconMaximize,
-  IconLink,
-} from "@tabler/icons-react";
+  Check,
+  CircleAlert,
+  ExternalLink,
+  Eye,
+  FileText,
+  Image,
+  Link2,
+  MapPin,
+  Maximize,
+  Paperclip,
+  SlidersHorizontal,
+  Sparkles,
+  SquarePen,
+  Store,
+  Trash2,
+  TriangleAlert,
+  Upload,
+} from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
 import type { Venue, VenueAsset, VenueAssetPublic, VenueTextContent } from "@/entities/venue";
@@ -124,9 +124,9 @@ function InfoSectionCard({
             size="xs"
             leftSection={
               allFilled ? (
-                <IconCheck size={10} style={{ marginTop: 1 }} />
+                <Check size={10} style={{ marginTop: 1 }} />
               ) : (
-                <IconAlertTriangle size={10} style={{ marginTop: 1 }} />
+                <TriangleAlert size={10} style={{ marginTop: 1 }} />
               )
             }
           >
@@ -204,7 +204,7 @@ function PhotoGrid({
                 borderRadius: "var(--mantine-radius-sm)",
               }}
             >
-              <IconPhoto size={24} color="var(--mantine-color-gray-4)" />
+              <Image size={24} color="var(--mantine-color-gray-4)" />
             </Group>
           )}
           <Group gap={4} wrap="nowrap" style={{ position: "absolute", top: 6, right: 6 }}>
@@ -218,7 +218,7 @@ function PhotoGrid({
                 onClick={() => onPreview(photo)}
                 style={{ opacity: 0.85 }}
               >
-                <IconMaximize size={14} />
+                <Maximize size={14} />
               </ActionIcon>
             )}
             <Badge variant="filled" color="dark" size="xs" radius="sm" style={{ opacity: 0.75 }}>
@@ -269,7 +269,7 @@ function PhotosTab({
         style={{ textAlign: "center", background: "var(--mantine-color-gray-0)" }}
       >
         <Stack align="center" gap="sm">
-          <IconPhoto size={40} color="var(--mantine-color-gray-4)" />
+          <Image size={40} color="var(--mantine-color-gray-4)" />
           <Text size="sm" c="dimmed">
             <Trans>No photos for this venue.</Trans>
           </Text>
@@ -389,14 +389,14 @@ function AssetsTab({
       notifications.show({
         message: t`Asset deleted.`,
         color: "green",
-        icon: <IconCheck size={16} />,
+        icon: <Check size={16} />,
       });
     },
     onError: (err) => {
       notifications.show({
         message: err instanceof Error ? err.message : t`Could not delete the asset.`,
         color: "red",
-        icon: <IconAlertTriangle size={16} />,
+        icon: <TriangleAlert size={16} />,
       });
     },
   });
@@ -413,7 +413,7 @@ function AssetsTab({
       notifications.show({
         message: t`Could not load the preview.`,
         color: "red",
-        icon: <IconAlertTriangle size={16} />,
+        icon: <TriangleAlert size={16} />,
       });
     }
   };
@@ -430,7 +430,7 @@ function AssetsTab({
           style={{ textAlign: "center", background: "var(--mantine-color-gray-0)" }}
         >
           <Stack align="center" gap="sm">
-            <IconPaperclip size={40} color="var(--mantine-color-gray-4)" />
+            <Paperclip size={40} color="var(--mantine-color-gray-4)" />
             <Text size="sm" c="dimmed">{t`No assets for this venue.`}</Text>
           </Stack>
         </Paper>
@@ -455,7 +455,7 @@ function AssetsTab({
                       color="gray"
                       style={{ flexShrink: 0 }}
                     >
-                      <IconPaperclip size={16} />
+                      <Paperclip size={16} />
                     </ThemeIcon>
                     <Stack gap={0} style={{ minWidth: 0 }}>
                       <Text size="sm" fw={500} lineClamp={1}>
@@ -486,7 +486,7 @@ function AssetsTab({
                       <Button
                         size="compact-sm"
                         variant="subtle"
-                        leftSection={<IconEye size={14} />}
+                        leftSection={<Eye size={14} />}
                         onClick={() => void openPreview(asset, name)}
                       >
                         <Trans>Preview</Trans>
@@ -511,7 +511,7 @@ function AssetsTab({
                               loading={deleteMutation.isPending && deletingId === asset.id}
                               onClick={() => setDeletingId(asset.id)}
                             >
-                              <IconTrash size={14} />
+                              <Trash2 size={14} />
                             </ActionIcon>
                           </Tooltip>
                         </Popover.Target>
@@ -612,7 +612,7 @@ function AssetsTab({
                     flexShrink: 0,
                   }}
                 >
-                  <IconExternalLink size={13} />
+                  <ExternalLink size={13} />
                   <Trans>Open</Trans>
                 </Anchor>
               )}
@@ -630,7 +630,7 @@ function AssetsTab({
                         color: PREVIEW_TOKENS.accentText,
                       }}
                     >
-                      <IconPhoto size={26} />
+                      <Image size={26} />
                     </Box>
                     <Loader size="sm" />
                     <Text size="xs" c="dimmed">
@@ -700,7 +700,7 @@ function SourcesTab({
           style={{ textAlign: "center", background: "var(--mantine-color-gray-0)" }}
         >
           <Stack align="center" gap="sm">
-            <IconFileText size={40} color="var(--mantine-color-gray-4)" />
+            <FileText size={40} color="var(--mantine-color-gray-4)" />
             <Text size="sm" c="dimmed">{t`No sources for this venue.`}</Text>
           </Stack>
         </Paper>
@@ -738,7 +738,7 @@ function SourcesTab({
                     color="gray"
                     style={{ flexShrink: 0 }}
                   >
-                    <IconFileText size={16} />
+                    <FileText size={16} />
                   </ThemeIcon>
                   <Stack gap={0} style={{ minWidth: 0 }}>
                     <Text size="sm" fw={500} lineClamp={1}>
@@ -754,7 +754,7 @@ function SourcesTab({
                   <Button
                     size="compact-sm"
                     variant="subtle"
-                    leftSection={<IconEye size={14} />}
+                    leftSection={<Eye size={14} />}
                     onClick={() => onPreview(source)}
                   >
                     <Trans>Preview</Trans>
@@ -985,7 +985,7 @@ function VenueResearchPage() {
           notifications.show({
             message: t`Text extraction is taking longer than expected — refresh the Sources tab shortly.`,
             color: "orange",
-            icon: <IconAlertTriangle size={16} />,
+            icon: <TriangleAlert size={16} />,
           });
           return;
         }
@@ -999,7 +999,7 @@ function VenueResearchPage() {
             notifications.show({
               message: t`Source text extracted.`,
               color: "green",
-              icon: <IconCheck size={16} />,
+              icon: <Check size={16} />,
             });
           }
         } catch {
@@ -1033,7 +1033,7 @@ function VenueResearchPage() {
       notifications.show({
         message: t`Asset uploaded.`,
         color: "green",
-        icon: <IconCheck size={16} />,
+        icon: <Check size={16} />,
       });
       // Photos produce no text; documents are mined in the background.
       if (isDocument) setExtracting({ assetId: init.assetId, fileName: file.name });
@@ -1042,7 +1042,7 @@ function VenueResearchPage() {
         message:
           err instanceof Error ? err.message : t`Could not upload the asset. Please try again.`,
         color: "red",
-        icon: <IconAlertTriangle size={16} />,
+        icon: <TriangleAlert size={16} />,
       });
     } finally {
       setUploadingAsset(false);
@@ -1060,7 +1060,7 @@ function VenueResearchPage() {
       <Container size="xl" py={0}>
         <PageTitle segments={[t`Venues`, t`Venue`]} />
         <Alert
-          icon={<IconAlertCircle size={16} />}
+          icon={<CircleAlert size={16} />}
           title={<Trans>Failed to load the venue</Trans>}
           color="red"
           variant="light"
@@ -1125,7 +1125,7 @@ function VenueResearchPage() {
                 <Button
                   variant="filled"
                   size="sm"
-                  leftSection={<IconEdit size={15} />}
+                  leftSection={<SquarePen size={15} />}
                   disabled={!venue}
                   data-testid={TestSelectors.VENUE_DETAIL_EDIT_BUTTON}
                   onClick={openEdit}
@@ -1137,7 +1137,7 @@ function VenueResearchPage() {
                     variant="light"
                     color="violet"
                     size="sm"
-                    leftSection={<IconSparkles size={15} />}
+                    leftSection={<Sparkles size={15} />}
                     disabled={!venue}
                     onClick={openAiEnrich}
                   >
@@ -1147,7 +1147,7 @@ function VenueResearchPage() {
                 <Button
                   variant="light"
                   size="sm"
-                  leftSection={<IconUpload size={15} />}
+                  leftSection={<Upload size={15} />}
                   disabled={!venue}
                   loading={uploadingAsset}
                   data-testid={TestSelectors.VENUE_DETAIL_ASSET_UPLOAD_BUTTON}
@@ -1169,7 +1169,7 @@ function VenueResearchPage() {
                     variant="light"
                     color="red"
                     size="sm"
-                    leftSection={<IconTrash size={15} />}
+                    leftSection={<Trash2 size={15} />}
                     disabled={!venue}
                     data-testid={TestSelectors.VENUE_DETAIL_DELETE_BUTTON}
                     onClick={() => {
@@ -1217,7 +1217,7 @@ function VenueResearchPage() {
                         opacity: 0.2,
                       }}
                     >
-                      <IconBuildingStore size={64} color="var(--mantine-color-gray-7)" />
+                      <Store size={64} color="var(--mantine-color-gray-7)" />
                     </Group>
                   )}
                   {!isLoading && (
@@ -1236,7 +1236,7 @@ function VenueResearchPage() {
                         variant={isMasterLinked ? "filled" : "light"}
                         color={isMasterLinked ? "blue" : "gray"}
                       >
-                        <IconLink size={12} />
+                        <Link2 size={12} />
                       </ThemeIcon>
                     </Box>
                   )}
@@ -1249,7 +1249,7 @@ function VenueResearchPage() {
               {/* Map coordinates */}
               <InfoSectionCard
                 title={<Trans>Coordinates</Trans>}
-                icon={<IconMapPin size={14} />}
+                icon={<MapPin size={14} />}
                 filled={locationFilled}
                 total={2}
                 isLoading={isLoading}
@@ -1271,7 +1271,7 @@ function VenueResearchPage() {
                               size="sm"
                             >
                               <Group gap={3} wrap="nowrap">
-                                <IconExternalLink size={11} />
+                                <ExternalLink size={11} />
                                 <Trans>Maps</Trans>
                               </Group>
                             </Anchor>
@@ -1286,7 +1286,7 @@ function VenueResearchPage() {
               {/* Record */}
               <InfoSectionCard
                 title={<Trans>Identifiers & timestamps</Trans>}
-                icon={<IconAdjustments size={14} />}
+                icon={<SlidersHorizontal size={14} />}
                 isLoading={isLoading}
               >
                 <Stack gap={6}>
@@ -1325,7 +1325,7 @@ function VenueResearchPage() {
                 <Tabs.List classNames={{ list: classes.tabsList }}>
                   <Tabs.Tab
                     value="details"
-                    leftSection={<IconAdjustments size={15} />}
+                    leftSection={<SlidersHorizontal size={15} />}
                     classNames={{ tab: classes.tab }}
                   >
                     <Trans>Details</Trans>
@@ -1333,7 +1333,7 @@ function VenueResearchPage() {
                   {venue && (
                     <Tabs.Tab
                       value="photos"
-                      leftSection={<IconPhoto size={15} />}
+                      leftSection={<Image size={15} />}
                       classNames={{ tab: classes.tab }}
                       rightSection={
                         !photosLoading && photoCount > 0 ? (
@@ -1349,7 +1349,7 @@ function VenueResearchPage() {
                   {venue && (
                     <Tabs.Tab
                       value="assets"
-                      leftSection={<IconPaperclip size={15} />}
+                      leftSection={<Paperclip size={15} />}
                       classNames={{ tab: classes.tab }}
                       rightSection={
                         !assetsLoading && assets.length > 0 ? (
@@ -1365,7 +1365,7 @@ function VenueResearchPage() {
                   {venue && (
                     <Tabs.Tab
                       value="sources"
-                      leftSection={<IconFileText size={15} />}
+                      leftSection={<FileText size={15} />}
                       classNames={{ tab: classes.tab }}
                       rightSection={
                         !sourcesLoading && sources.length > 0 ? (
@@ -1434,7 +1434,7 @@ function VenueResearchPage() {
                             >
                               <Group gap={8}>
                                 <ThemeIcon size={28} radius="sm" variant="light" color="gray">
-                                  <IconPaperclip size={14} />
+                                  <Paperclip size={14} />
                                 </ThemeIcon>
                                 <Stack gap={0}>
                                   <Text size="md" fw={700}>

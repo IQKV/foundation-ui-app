@@ -27,22 +27,22 @@ import {
 import { notifications } from "@mantine/notifications";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
-  IconAlertCircle,
-  IconBuildingStore,
-  IconMapPin,
-  IconExternalLink,
-  IconCheck,
-  IconAlertTriangle,
-  IconTrash,
-  IconPhoto,
-  IconPaperclip,
-  IconEye,
-  IconUpload,
-  IconFileText,
-  IconFolder,
-  IconSearch,
-  IconMaximize,
-} from "@tabler/icons-react";
+  Check,
+  CircleAlert,
+  ExternalLink,
+  Eye,
+  FileText,
+  Folder,
+  Image,
+  MapPin,
+  Maximize,
+  Paperclip,
+  Search,
+  Store,
+  Trash2,
+  TriangleAlert,
+  Upload,
+} from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { z } from "zod";
 import { PageTitle } from "@/shared/lib/page-title";
@@ -188,7 +188,7 @@ function VenueBrief({ venue, isLoading }: { venue: Venue | undefined; isLoading:
                 align="center"
                 style={{ position: "absolute", inset: 0, opacity: 0.2 }}
               >
-                <IconBuildingStore size={48} color="var(--mantine-color-gray-7)" />
+                <Store size={48} color="var(--mantine-color-gray-7)" />
               </Group>
             )}
             <Box
@@ -205,7 +205,7 @@ function VenueBrief({ venue, isLoading }: { venue: Venue | undefined; isLoading:
               </Text>
               {(venue?.address || venue?.city) && (
                 <Group gap={4} wrap="nowrap" mt={2}>
-                  <IconMapPin size={12} color="rgba(255,255,255,0.8)" />
+                  <MapPin size={12} color="rgba(255,255,255,0.8)" />
                   <Text size="xs" style={{ color: "rgba(255,255,255,0.85)" }} lineClamp={1}>
                     {[venue?.address, venue?.city].filter(Boolean).join(", ")}
                   </Text>
@@ -234,10 +234,10 @@ function VenueBrief({ venue, isLoading }: { venue: Venue | undefined; isLoading:
 // ─── File type navigation ────────────────────────────────────────────────────
 
 const FILE_TYPE_OPTIONS: { value: FileTypeFilter; label: string; icon: React.ReactNode }[] = [
-  { value: "all", label: "All files", icon: <IconFolder size={16} /> },
-  { value: "sources", label: "Sources", icon: <IconFileText size={16} /> },
-  { value: "documents", label: "Documents", icon: <IconPaperclip size={16} /> },
-  { value: "photos", label: "Gallery", icon: <IconPhoto size={16} /> },
+  { value: "all", label: "All files", icon: <Folder size={16} /> },
+  { value: "sources", label: "Sources", icon: <FileText size={16} /> },
+  { value: "documents", label: "Documents", icon: <Paperclip size={16} /> },
+  { value: "photos", label: "Gallery", icon: <Image size={16} /> },
 ];
 
 function FileTypeNav({
@@ -367,7 +367,7 @@ function PhotosSection({
         style={{ textAlign: "center", background: "var(--mantine-color-gray-0)" }}
       >
         <Stack align="center" gap="sm">
-          <IconPhoto size={40} color="var(--mantine-color-gray-4)" />
+          <Image size={40} color="var(--mantine-color-gray-4)" />
           <Text size="sm" c="dimmed">
             <Trans>No photos for this venue.</Trans>
           </Text>
@@ -435,7 +435,7 @@ function PhotoCard({
               borderRadius: "var(--mantine-radius-sm)",
             }}
           >
-            <IconPhoto size={24} color="var(--mantine-color-gray-4)" />
+            <Image size={24} color="var(--mantine-color-gray-4)" />
           </Group>
         )}
         {photo.sourceUrl && (
@@ -448,7 +448,7 @@ function PhotoCard({
             onClick={() => onPreview(photo)}
             style={{ position: "absolute", top: 6, right: 6, opacity: 0.85 }}
           >
-            <IconMaximize size={14} />
+            <Maximize size={14} />
           </ActionIcon>
         )}
         <Badge
@@ -508,7 +508,7 @@ function DocumentsSection({
         style={{ textAlign: "center", background: "var(--mantine-color-gray-0)" }}
       >
         <Stack align="center" gap="sm">
-          <IconPaperclip size={40} color="var(--mantine-color-gray-4)" />
+          <Paperclip size={40} color="var(--mantine-color-gray-4)" />
           <Text size="sm" c="dimmed">{t`No documents for this venue.`}</Text>
         </Stack>
       </Paper>
@@ -537,7 +537,7 @@ function DocumentsSection({
                   color="blue"
                   style={{ flexShrink: 0 }}
                 >
-                  <IconPaperclip size={18} />
+                  <Paperclip size={18} />
                 </ThemeIcon>
                 <Stack gap={2} style={{ minWidth: 0 }}>
                   <Text size="sm" fw={600} lineClamp={1}>
@@ -562,7 +562,7 @@ function DocumentsSection({
                 <Button
                   size="compact-sm"
                   variant="subtle"
-                  leftSection={<IconEye size={14} />}
+                  leftSection={<Eye size={14} />}
                   onClick={() => onPreview(asset)}
                 >
                   <Trans>Preview</Trans>
@@ -577,7 +577,7 @@ function DocumentsSection({
                   loading={isDeleting && deletingId === asset.id}
                   onClick={() => onDelete(asset)}
                 >
-                  <IconTrash size={14} />
+                  <Trash2 size={14} />
                 </ActionIcon>
               </Tooltip>
             </Group>
@@ -622,7 +622,7 @@ function SourcesSection({
         style={{ textAlign: "center", background: "var(--mantine-color-gray-0)" }}
       >
         <Stack align="center" gap="sm">
-          <IconFileText size={40} color="var(--mantine-color-gray-4)" />
+          <FileText size={40} color="var(--mantine-color-gray-4)" />
           <Text size="sm" c="dimmed">{t`No text sources for this venue.`}</Text>
         </Stack>
       </Paper>
@@ -646,7 +646,7 @@ function SourcesSection({
                   color="violet"
                   style={{ flexShrink: 0 }}
                 >
-                  <IconFileText size={16} />
+                  <FileText size={16} />
                 </ThemeIcon>
                 <Stack gap={0} style={{ minWidth: 0 }}>
                   <Text size="sm" fw={600} lineClamp={1}>
@@ -665,7 +665,7 @@ function SourcesSection({
               <Button
                 size="compact-sm"
                 variant="subtle"
-                leftSection={<IconEye size={14} />}
+                leftSection={<Eye size={14} />}
                 onClick={() => onPreview(source)}
                 style={{ flexShrink: 0 }}
               >
@@ -846,14 +846,14 @@ function VenueFilesPage() {
       notifications.show({
         message: t`Document deleted.`,
         color: "green",
-        icon: <IconCheck size={16} />,
+        icon: <Check size={16} />,
       });
     },
     onError: (err) => {
       notifications.show({
         message: err instanceof Error ? err.message : t`Could not delete the document.`,
         color: "red",
-        icon: <IconAlertTriangle size={16} />,
+        icon: <TriangleAlert size={16} />,
       });
     },
   });
@@ -876,7 +876,7 @@ function VenueFilesPage() {
       notifications.show({
         message: t`Could not load the preview.`,
         color: "red",
-        icon: <IconAlertTriangle size={16} />,
+        icon: <TriangleAlert size={16} />,
       });
     }
   };
@@ -900,14 +900,14 @@ function VenueFilesPage() {
       notifications.show({
         message: t`Asset uploaded.`,
         color: "green",
-        icon: <IconCheck size={16} />,
+        icon: <Check size={16} />,
       });
     } catch (err) {
       notifications.show({
         message:
           err instanceof Error ? err.message : t`Could not upload the asset. Please try again.`,
         color: "red",
-        icon: <IconAlertTriangle size={16} />,
+        icon: <TriangleAlert size={16} />,
       });
     } finally {
       setUploading(false);
@@ -975,7 +975,7 @@ function VenueFilesPage() {
       <Container size="xl" py={0}>
         <PageTitle segments={[t`Venues`, t`Files`]} />
         <Alert
-          icon={<IconAlertCircle size={16} />}
+          icon={<CircleAlert size={16} />}
           title={<Trans>Failed to load the venue</Trans>}
           color="red"
           variant="light"
@@ -1032,7 +1032,7 @@ function VenueFilesPage() {
           <>
             <TextInput
               placeholder={t`Search files…`}
-              leftSection={<IconSearch size={14} />}
+              leftSection={<Search size={14} />}
               value={search}
               onChange={(e) => setSearch(e.currentTarget.value)}
               size="sm"
@@ -1052,7 +1052,7 @@ function VenueFilesPage() {
               <Button
                 variant="light"
                 size="sm"
-                leftSection={<IconUpload size={15} />}
+                leftSection={<Upload size={15} />}
                 loading={uploading}
                 onClick={() => assetFileInputRef.current?.click()}
                 data-testid={TestSelectors.VENUE_FILES_UPLOAD_BUTTON}
@@ -1090,27 +1090,27 @@ function VenueFilesPage() {
               <StatCard
                 label={t`Total files`}
                 value={counts.all}
-                icon={<IconFolder size={20} />}
+                icon={<Folder size={20} />}
                 color="gray"
               />
               {counts.sources > 0 && (
                 <StatCard
                   label={t`Sources`}
                   value={counts.sources}
-                  icon={<IconFileText size={20} />}
+                  icon={<FileText size={20} />}
                   color="green"
                 />
               )}
               <StatCard
                 label={t`Documents`}
                 value={counts.documents}
-                icon={<IconPaperclip size={20} />}
+                icon={<Paperclip size={20} />}
                 color="violet"
               />
               <StatCard
                 label={t`Gallery`}
                 value={counts.photos}
-                icon={<IconPhoto size={20} />}
+                icon={<Image size={20} />}
                 color="blue"
               />
             </SimpleGrid>
@@ -1119,7 +1119,7 @@ function VenueFilesPage() {
             {counts.sources > 0 && (activeType === "all" || activeType === "sources") && (
               <FileSection
                 title={t`Sources`}
-                icon={<IconFileText size={16} />}
+                icon={<FileText size={16} />}
                 count={visibleSources.length}
                 color="green"
               >
@@ -1134,7 +1134,7 @@ function VenueFilesPage() {
             {(activeType === "all" || activeType === "documents") && (
               <FileSection
                 title={t`Documents`}
-                icon={<IconPaperclip size={16} />}
+                icon={<Paperclip size={16} />}
                 count={visibleDocuments.length}
                 color="violet"
               >
@@ -1152,7 +1152,7 @@ function VenueFilesPage() {
             {(activeType === "all" || activeType === "photos") && (
               <FileSection
                 title={t`Gallery`}
-                icon={<IconPhoto size={16} />}
+                icon={<Image size={16} />}
                 count={visiblePhotos.length + visibleMasterPhotos.length}
                 color="blue"
               >
@@ -1250,7 +1250,7 @@ function VenueFilesPage() {
                     flexShrink: 0,
                   }}
                 >
-                  <IconExternalLink size={13} />
+                  <ExternalLink size={13} />
                   <Trans>Open</Trans>
                 </Anchor>
               )}
@@ -1271,7 +1271,7 @@ function VenueFilesPage() {
                         color: PREVIEW_TOKENS.accentText,
                       }}
                     >
-                      <IconPhoto size={26} />
+                      <Image size={26} />
                     </Box>
                     <Loader size="sm" />
                     <Text size="xs" c="dimmed">
@@ -1375,7 +1375,7 @@ function VenueFilesPage() {
         <Stack gap="md">
           <Group gap="sm">
             <ThemeIcon color="red" variant="light" size="lg">
-              <IconTrash size={20} />
+              <Trash2 size={20} />
             </ThemeIcon>
             <Text fw={700}>
               <Trans>Delete this document?</Trans>

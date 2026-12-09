@@ -1,13 +1,7 @@
 import type { ReactNode } from "react";
 import { ActionIcon, Group, SegmentedControl, Stack, Title, Tooltip } from "@mantine/core";
 import { useNavigate } from "@tanstack/react-router";
-import {
-  IconArrowLeft,
-  IconFolder,
-  IconLayoutDashboard,
-  IconPencil,
-  IconRefresh,
-} from "@tabler/icons-react";
+import { ArrowLeft, Folder, LayoutDashboard, Pencil, RefreshCw } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 
@@ -63,7 +57,7 @@ export function VenueDetailHeader({
               aria-label={t`Back to list`}
               onClick={() => void navigate({ to: "/venues" })}
             >
-              <IconArrowLeft size={15} />
+              <ArrowLeft size={15} />
             </ActionIcon>
           </Tooltip>
           <Tooltip label={t`Refresh`} withArrow>
@@ -76,7 +70,7 @@ export function VenueDetailHeader({
               loading={isRefreshing}
               onClick={onRefresh}
             >
-              <IconRefresh size={15} />
+              <RefreshCw size={15} />
             </ActionIcon>
           </Tooltip>
           {actions}
@@ -101,7 +95,7 @@ export function VenueDetailHeader({
             value: "overview",
             label: (
               <Group gap={6} wrap="nowrap">
-                <IconLayoutDashboard size={16} />
+                <LayoutDashboard size={16} />
                 <Trans>Overview</Trans>
               </Group>
             ),
@@ -110,7 +104,7 @@ export function VenueDetailHeader({
             value: "research",
             label: (
               <Group gap={6} wrap="nowrap">
-                <IconPencil size={16} />
+                <Pencil size={16} />
                 <Trans>Research</Trans>
               </Group>
             ),
@@ -119,7 +113,7 @@ export function VenueDetailHeader({
             value: "files",
             label: (
               <Group gap={6} wrap="nowrap">
-                <IconFolder size={16} />
+                <Folder size={16} />
                 <Trans>Files</Trans>
               </Group>
             ),

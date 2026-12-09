@@ -32,33 +32,34 @@ import StarterKit from "@tiptap/starter-kit";
 import Underline from "@tiptap/extension-underline";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
-  IconAlertCircle,
-  IconBuildingStore,
-  IconMapPin,
-  IconExternalLink,
-  IconLink,
-  IconFolder,
-  IconEdit,
-  IconPencil,
-  IconFileText,
-  IconPhoto,
-  IconPaperclip,
-  IconFocus,
-  IconActivity,
-  IconBolt,
-  IconSparkles,
-  IconUpload,
-  IconCheck,
-  IconAlertTriangle,
-  IconChevronDown,
-  IconPin,
-  IconPinFilled,
-  IconTrash,
-  IconPlus,
-  IconX,
-  IconSortAscending,
-  IconSortDescending,
-} from "@tabler/icons-react";
+  Activity,
+  ArrowDownWideNarrow,
+  ArrowUpNarrowWide,
+  Check,
+  ChevronDown,
+  CircleAlert,
+  ExternalLink,
+  FileText,
+  Focus,
+  Folder,
+  Image,
+  Link2,
+  ListTree,
+  MapPin,
+  Paperclip,
+  Pencil,
+  Pin,
+  Plus,
+  Sparkles,
+  SquarePen,
+  Store,
+  Trash2,
+  TriangleAlert,
+  Upload,
+  Users,
+  X,
+  Zap,
+} from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
 import {
@@ -172,13 +173,13 @@ function VenueOverviewPage() {
       notifications.show({
         message: t`Asset uploaded.`,
         color: "green",
-        icon: <IconCheck size={16} />,
+        icon: <Check size={16} />,
       });
     } catch (err) {
       notifications.show({
         message: err instanceof Error ? err.message : t`Could not upload the asset.`,
         color: "red",
-        icon: <IconAlertTriangle size={16} />,
+        icon: <TriangleAlert size={16} />,
       });
     } finally {
       setUploadingAsset(false);
@@ -223,7 +224,7 @@ function VenueOverviewPage() {
       <Container size="xl" py={0}>
         <PageTitle segments={[t`Venues`, t`Venue`]} />
         <Alert
-          icon={<IconAlertCircle size={16} />}
+          icon={<CircleAlert size={16} />}
           title={<Trans>Failed to load the venue</Trans>}
           color="red"
           variant="light"
@@ -309,7 +310,7 @@ function VenueOverviewPage() {
                       align="center"
                       style={{ position: "absolute", inset: 0, opacity: 0.25 }}
                     >
-                      <IconBuildingStore size={64} color="var(--mantine-color-gray-7)" />
+                      <Store size={64} color="var(--mantine-color-gray-7)" />
                     </Group>
                   )}
                   <Box
@@ -327,7 +328,7 @@ function VenueOverviewPage() {
                       variant={isMasterLinked ? "filled" : "light"}
                       color={isMasterLinked ? "blue" : "gray"}
                     >
-                      <IconLink size={13} />
+                      <Link2 size={13} />
                     </ThemeIcon>
                   </Box>
                 </>
@@ -360,7 +361,7 @@ function VenueOverviewPage() {
                     <Skeleton height={14} width={280} radius="sm" />
                   ) : locationLine ? (
                     <Group gap={6} wrap="nowrap">
-                      <IconMapPin size={14} color="var(--mantine-color-gray-5)" />
+                      <MapPin size={14} color="var(--mantine-color-gray-5)" />
                       <Text size="sm" c="dimmed" lineClamp={1}>
                         {locationLine}
                       </Text>
@@ -373,7 +374,7 @@ function VenueOverviewPage() {
                           style={{ flexShrink: 0 }}
                         >
                           <Group gap={3} wrap="nowrap">
-                            <IconExternalLink size={11} />
+                            <ExternalLink size={11} />
                             <Trans>Maps</Trans>
                           </Group>
                         </Anchor>
@@ -432,7 +433,7 @@ function VenueOverviewPage() {
                             color="gray"
                             size="sm"
                             radius={0}
-                            leftSection={<IconEdit size={15} />}
+                            leftSection={<SquarePen size={15} />}
                             disabled={!venue}
                             data-testid={TestSelectors.VENUE_DETAIL_EDIT_BUTTON}
                             onClick={openEdit}
@@ -447,7 +448,7 @@ function VenueOverviewPage() {
                         color="gray"
                         size="sm"
                         radius={0}
-                        leftSection={<IconSparkles size={15} />}
+                        leftSection={<Sparkles size={15} />}
                         disabled={!venue}
                         onClick={() =>
                           void navigate({ to: "/venues/$venueId/research", params: { venueId } })
@@ -461,7 +462,7 @@ function VenueOverviewPage() {
                         color="gray"
                         size="sm"
                         radius={0}
-                        leftSection={<IconUpload size={15} />}
+                        leftSection={<Upload size={15} />}
                         disabled={!venue}
                         loading={uploadingAsset}
                         data-testid={TestSelectors.VENUE_DETAIL_ASSET_UPLOAD_BUTTON}
@@ -483,7 +484,7 @@ function VenueOverviewPage() {
                   <Group gap="lg" wrap="wrap">
                     <Group gap={6} wrap="nowrap">
                       <ThemeIcon size={20} radius="sm" variant="light" color="blue">
-                        <IconFileText size={12} />
+                        <FileText size={12} />
                       </ThemeIcon>
                       {countsLoading ? (
                         <Skeleton height={14} width={40} radius="sm" />
@@ -495,7 +496,7 @@ function VenueOverviewPage() {
                     </Group>
                     <Group gap={6} wrap="nowrap">
                       <ThemeIcon size={20} radius="sm" variant="light" color="violet">
-                        <IconPhoto size={12} />
+                        <Image size={12} />
                       </ThemeIcon>
                       {countsLoading ? (
                         <Skeleton height={14} width={40} radius="sm" />
@@ -507,7 +508,7 @@ function VenueOverviewPage() {
                     </Group>
                     <Group gap={6} wrap="nowrap">
                       <ThemeIcon size={20} radius="sm" variant="light" color="teal">
-                        <IconPaperclip size={12} />
+                        <Paperclip size={12} />
                       </ThemeIcon>
                       {countsLoading ? (
                         <Skeleton height={14} width={40} radius="sm" />
@@ -519,7 +520,7 @@ function VenueOverviewPage() {
                     </Group>
                     <Group gap={6} wrap="nowrap">
                       <ThemeIcon size={20} radius="sm" variant="light" color="green">
-                        <IconFocus size={12} />
+                        <Focus size={12} />
                       </ThemeIcon>
                       {isLoading ? (
                         <Skeleton height={14} width={40} radius="sm" />
@@ -544,6 +545,7 @@ function VenueOverviewPage() {
           {/* ── Expandable metadata section ──────────────────────────────── */}
           <Divider />
           <ExpandableHeader
+            icon={<ListTree size={16} color="var(--mantine-color-dimmed)" />}
             label={<Trans>All metadata</Trans>}
             expanded={metaExpanded}
             onToggle={toggleMeta}
@@ -558,6 +560,7 @@ function VenueOverviewPage() {
           {/* ── Expandable photos section (loaded lazily) ────────────────── */}
           <Divider />
           <ExpandableHeader
+            icon={<Image size={16} color="var(--mantine-color-dimmed)" />}
             label={<Trans>Photos</Trans>}
             expanded={photosExpanded}
             onToggle={togglePhotos}
@@ -588,6 +591,7 @@ function VenueOverviewPage() {
           {/* ── Expandable team-sharing section (loaded lazily) ──────────── */}
           <Divider />
           <ExpandableHeader
+            icon={<Users size={16} color="var(--mantine-color-dimmed)" />}
             label={<Trans>Team Sharing</Trans>}
             expanded={sharingExpanded}
             onToggle={toggleSharing}
@@ -618,7 +622,7 @@ function VenueOverviewPage() {
           {/* Main column */}
           <Stack gap="md">
             <DashboardCard
-              icon={<IconFocus size={18} />}
+              icon={<Focus size={18} />}
               title={<Trans>Today's focus</Trans>}
               subtitle={<Trans>Sales rooms that feature this venue</Trans>}
             >
@@ -626,7 +630,7 @@ function VenueOverviewPage() {
             </DashboardCard>
 
             <DashboardCard
-              icon={<IconActivity size={18} />}
+              icon={<Activity size={18} />}
               title={<Trans>Venue notes</Trans>}
               subtitle={<Trans>Latest changes on this venue</Trans>}
             >
@@ -636,12 +640,12 @@ function VenueOverviewPage() {
 
           {/* Right rail */}
           <Stack gap="md">
-            <DashboardCard icon={<IconBolt size={18} />} title={<Trans>Quick actions</Trans>}>
+            <DashboardCard icon={<Zap size={18} />} title={<Trans>Quick actions</Trans>}>
               <Button
                 variant="light"
                 color="gray"
                 fullWidth
-                leftSection={<IconFolder size={16} />}
+                leftSection={<Folder size={16} />}
                 onClick={() => void navigate({ to: "/venues/$venueId/files", params: { venueId } })}
               >
                 <Trans>Manage files</Trans>
@@ -661,11 +665,13 @@ function VenueOverviewPage() {
 // ─── Collapsible section header ───────────────────────────────────────────────
 
 function ExpandableHeader({
+  icon,
   label,
   expanded,
   onToggle,
   disabled,
 }: {
+  icon?: ReactNode;
   label: ReactNode;
   expanded: boolean;
   onToggle: () => void;
@@ -681,7 +687,7 @@ function ExpandableHeader({
       }}
     >
       <Group gap="xs" align="center">
-        <IconChevronDown
+        <ChevronDown
           size={16}
           color="var(--mantine-color-dimmed)"
           style={{
@@ -689,6 +695,7 @@ function ExpandableHeader({
             transition: "transform 200ms ease",
           }}
         />
+        {icon}
         <Text size="sm" fw={600} c="dimmed">
           {label}
         </Text>
@@ -726,7 +733,7 @@ function PhotoTile({ photo, index }: { photo: VenueAssetPublic; index: number })
               borderRadius: "var(--mantine-radius-sm)",
             }}
           >
-            <IconPhoto size={24} color="var(--mantine-color-gray-4)" />
+            <Image size={24} color="var(--mantine-color-gray-4)" />
           </Group>
         )}
         <Badge
@@ -951,7 +958,7 @@ function VenueSalesroomFocus({ venueId }: { venueId: string }) {
           }}
         >
           <ThemeIcon size={20} radius="sm" variant="light" color="gray">
-            <IconFocus size={12} />
+            <Focus size={12} />
           </ThemeIcon>
           <Stack gap={2} style={{ flex: 1, minWidth: 0 }}>
             <Group gap={6} wrap="nowrap">
@@ -1095,7 +1102,7 @@ function NoteEditor({
                 aria-label={t`Delete note`}
                 onClick={onDelete}
               >
-                <IconTrash size={15} />
+                <Trash2 size={15} />
               </ActionIcon>
             </Tooltip>
           )}
@@ -1106,7 +1113,7 @@ function NoteEditor({
             aria-label={t`Close`}
             onClick={onCancel}
           >
-            <IconX size={15} />
+            <X size={15} />
           </ActionIcon>
         </Group>
       </Group>
@@ -1347,7 +1354,7 @@ function VenueSmartNotesCard({ venueId }: { venueId: string }) {
               }}
               aria-label={sortAsc ? t`Sort newest first` : t`Sort oldest first`}
             >
-              {sortAsc ? <IconSortAscending size={12} /> : <IconSortDescending size={12} />}
+              {sortAsc ? <ArrowUpNarrowWide size={12} /> : <ArrowDownWideNarrow size={12} />}
               <Text size="xs" c="dimmed">
                 {sortAsc ? <Trans>Oldest first</Trans> : <Trans>Newest first</Trans>}
               </Text>
@@ -1455,7 +1462,7 @@ function VenueSmartNotesCard({ venueId }: { venueId: string }) {
                         loading={pinMutation.isPending}
                         onClick={() => pinMutation.mutate({ id: note.id, pinned: !note.pinned })}
                       >
-                        {note.pinned ? <IconPinFilled size={12} /> : <IconPin size={12} />}
+                        {note.pinned ? <Pin size={12} fill="currentColor" /> : <Pin size={12} />}
                       </ActionIcon>
                     </Tooltip>
                     <Tooltip label={t`Edit`} withArrow>
@@ -1466,7 +1473,7 @@ function VenueSmartNotesCard({ venueId }: { venueId: string }) {
                         aria-label={t`Edit note`}
                         onClick={() => setOpenId(isEditing ? null : note.id)}
                       >
-                        <IconPencil size={12} />
+                        <Pencil size={12} />
                       </ActionIcon>
                     </Tooltip>
                   </>
@@ -1491,7 +1498,7 @@ function VenueSmartNotesCard({ venueId }: { venueId: string }) {
           }}
           aria-label={t`Add a new note`}
         >
-          <IconPlus size={14} />
+          <Plus size={14} />
           <Text size="xs" c="dimmed">
             <Trans>New note</Trans>
           </Text>
