@@ -23,6 +23,7 @@ export function useCreateVenue({ onSuccess }: UseCreateVenueOptions) {
         icon: createElement(IconCheck, { size: 16 }),
       });
       void queryClient.invalidateQueries({ queryKey: ["tenant", "venues"] });
+      void queryClient.invalidateQueries({ queryKey: ["billing", "usage", "me"] });
       onSuccess();
     },
     onError: () => {

@@ -170,6 +170,7 @@ function VenueOverviewPage() {
         assetType: file.type.startsWith("image/") ? "PHOTO" : "DOCUMENT",
       });
       await queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] });
+      void queryClient.invalidateQueries({ queryKey: ["billing", "usage", "me"] });
       notifications.show({
         message: t`Asset uploaded.`,
         color: "green",
@@ -268,9 +269,10 @@ function VenueOverviewPage() {
           activeView="overview"
           venueId={venueId}
           isRefreshing={isFetching}
-          onRefresh={() =>
-            void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] })
-          }
+          onRefresh={() => {
+            void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] });
+            void queryClient.invalidateQueries({ queryKey: ["billing", "usage", "me"] });
+          }}
         />
 
         {/* ── Hero: large image + brief information + completeness ─────── */}

@@ -386,6 +386,7 @@ function AssetsTab({
     onSuccess: () => {
       setDeletingId(null);
       void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] });
+      void queryClient.invalidateQueries({ queryKey: ["billing", "usage", "me"] });
       notifications.show({
         message: t`Asset deleted.`,
         color: "green",
@@ -1030,6 +1031,7 @@ function VenueResearchPage() {
         assetType: isDocument ? "DOCUMENT" : "PHOTO",
       });
       await queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] });
+      void queryClient.invalidateQueries({ queryKey: ["billing", "usage", "me"] });
       notifications.show({
         message: t`Asset uploaded.`,
         color: "green",
