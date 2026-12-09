@@ -1,4 +1,4 @@
-import { Group, Title, Breadcrumbs, Anchor, Text, Stack } from "@mantine/core";
+import { Group, Title, Breadcrumbs, Anchor, Text } from "@mantine/core";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import classes from "./page-header.module.css";
@@ -12,29 +12,34 @@ export interface BreadcrumbItem {
 interface PageHeaderProps {
   title: ReactNode;
   breadcrumbs?: BreadcrumbItem[];
-  /** Optional toolbar row rendered below the title/breadcrumb line. */
+  /** Optional actions rendered at the right of the header row, after the breadcrumbs. */
   toolbar?: React.ReactNode;
-  /** Optional element rendered on the right side of the title. */
+  /** Optional element rendered inline after the title. */
   rightSection?: React.ReactNode;
 }
 
+/**
+ * Compact single-row page header: title (with optional inline content) on the left,
+ * breadcrumbs and actions on the right. Wraps gracefully on narrow viewports.
+ */
 export function PageHeader({ title, breadcrumbs, toolbar, rightSection }: PageHeaderProps) {
   return (
-    <Stack gap={0} mb="lg">
-      {/* Title row */}
-      <Group
-        justify="space-between"
-        align="center"
-        py="md"
-        className={toolbar ? classes.titleRowWithToolbar : classes.titleRow}
-      >
-        <Group align="center" gap="md">
-          <Title order={2} fw={700} size="h3">
-            {title}
-          </Title>
-          {rightSection}
-        </Group>
+    <Group
+      justify="space-between"
+      align="center"
+      py="xs"
+      mb="md"
+      wrap="wrap"
+      className={classes.titleRow}
+    >
+      <Group align="center" gap="md">
+        <Title order={2} fw={700} size="h3">
+          {title}
+        </Title>
+        {rightSection}
+      </Group>
 
+      <Group align="center" gap="sm">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <Breadcrumbs
             separator="/"
@@ -61,14 +66,9 @@ export function PageHeader({ title, breadcrumbs, toolbar, rightSection }: PageHe
             )}
           </Breadcrumbs>
         )}
-      </Group>
 
-      {/* Optional toolbar row */}
-      {toolbar && (
-        <Group py="sm" className={classes.toolbarRow}>
-          {toolbar}
-        </Group>
-      )}
-    </Stack>
+        {toolbar}
+      </Group>
+    </Group>
   );
 }
