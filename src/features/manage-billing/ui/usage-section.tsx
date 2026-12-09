@@ -32,8 +32,9 @@ export function UsageSection() {
   const memberLimit = getQuota("maxUsers");
   const membersUsed = consumed[PLATFORM_MEMBERS_METRIC];
 
-  // All metrics that have an allowance declared in the plan's meters map
-  const meteredEntries = Object.entries(meters);
+  // All metrics that have an allowance declared in the plan's meters map.
+  // platform.members is already shown by the dedicated Members bar above.
+  const meteredEntries = Object.entries(meters).filter(([k]) => k !== PLATFORM_MEMBERS_METRIC);
 
   const unlimited = memberLimit === 0;
   const memberPct =
