@@ -7,7 +7,6 @@ import { useQuery } from "@tanstack/react-query";
 
 import { iamApi } from "@/shared/api";
 import type { TenantUserStatsParams } from "@/shared/api/iam";
-import classes from "./dashboard-signup-chart.module.css";
 
 export interface DashboardSignupChartProps {
   tenantKey: string;
@@ -58,7 +57,7 @@ export function DashboardSignupChart({
 
   return (
     <Card p={0} radius="lg">
-      <Card.Section className={classes.header}>
+      <Card.Section px="xl" py="lg" withBorder>
         <Group justify="space-between" wrap="nowrap">
           <Group gap="sm">
             <ThemeIcon size="lg" radius="md" variant="light" color="violet">
