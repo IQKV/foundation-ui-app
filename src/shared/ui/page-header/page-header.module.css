@@ -1,10 +1,6 @@
-/* Title row — bottom border removed when a toolbar row is present */
+/* Single header row — one bottom border separates it from the page content. */
 .titleRow {
   border-bottom: 1px solid var(--app-card-border);
-}
-
-.titleRowWithToolbar {
-  border-bottom: none;
 }
 
 .breadcrumbSeparator {
@@ -18,8 +14,4 @@
 
 .crumbLink:hover {
   color: var(--mantine-color-blue-6);
-}
-
-.toolbarRow {
-  border-bottom: 1px solid var(--app-card-border);
 }
