@@ -1253,7 +1253,6 @@ msgstr ""
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
 #: src/pages/_app/settings/account/notifications.tsx
-#: src/pages/_app/settings/team.tsx
 msgid "Home"
 msgstr "Начало"
 
@@ -1499,6 +1498,14 @@ msgstr "Управлявайте информацията за фактурир�
 msgid "Manage your billing information, view order history, and update your payment methods directly via our secure billing portal."
 msgstr "Управлявайте информацията за фактуриране, преглеждайте историята на поръчките и актуализирайте методите за плащане директно чрез сигурния портал за фактуриране."
 
+#: src/pages/_app/settings/org/general.tsx
+msgid "Manage your organization's basic information."
+msgstr ""
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "Manage your organization's members and invitations."
+msgstr ""
+
 #: src/pages/_app/settings/account/security.tsx
 msgid "Manage your password and connected sign-in methods."
 msgstr ""
@@ -1511,9 +1518,17 @@ msgstr ""
 msgid "Manage your subscription and billing when you are ready"
 msgstr "Управлявайте абонамента и фактурирането, когато сте готови"
 
+#: src/pages/_app/billing/index.tsx
+msgid "Manage your subscription, plans, and billing details."
+msgstr ""
+
 #: src/shared/ui/auth-layout/auth-layout.tsx
 #~ msgid "Manage your team, subscriptions, and settings — all from one place, secured by enterprise-grade authentication."
 #~ msgstr "Управлявайте екипа, абонаментите и настройките — на едно място, защитено с корпоративно удостоверяване."
+
+#: src/pages/_app/settings/team.tsx
+msgid "Manage your teams and their members."
+msgstr ""
 
 #: src/features/notification-bell/ui/notification-bell.tsx
 #: src/pages/_app/settings/account/notifications.tsx

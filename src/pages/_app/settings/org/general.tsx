@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Stack } from "@mantine/core";
-import { useLingui } from "@lingui/react/macro";
+import { Stack, Group, Box, Title, Text } from "@mantine/core";
+import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
 import { SettingsLayout, TenantOwnerOnly } from "@/shared/ui";
@@ -8,6 +8,7 @@ import { useSession } from "@/processes/session";
 import { OrganizationSettings } from "@/features/manage-organization";
 import { isMultiTenantMode } from "@/app/config";
 import { guardMultiTenantRoute } from "@/app/config";
+import classes from "./general.module.css";
 
 // ─── Route ────────────────────────────────────────────────────────────────────
 
@@ -27,6 +28,17 @@ function OrganizationGeneralPage() {
   return (
     <SettingsLayout>
       <PageTitle segments={[t`Organization`]} />
+
+      <Group justify="space-between" align="flex-end" className={classes.pageHeader}>
+        <Box>
+          <Title order={2} size="h3" fw={700}>
+            <Trans>Organization</Trans>
+          </Title>
+          <Text c="dimmed" mt={4}>
+            <Trans>Manage your organization's basic information.</Trans>
+          </Text>
+        </Box>
+      </Group>
 
       <Stack gap="md">
         <TenantOwnerOnly>

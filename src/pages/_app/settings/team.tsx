@@ -22,6 +22,7 @@ import {
   Select,
   Radio,
   Divider,
+  Title,
 } from "@mantine/core";
 import { useDisclosure, useDebouncedValue } from "@mantine/hooks";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -48,7 +49,6 @@ import { dayjs } from "@/shared/lib/date-utils";
 import { validateWithZod } from "@/shared/lib/zod-form-validation";
 import { teamApi } from "@/shared/api";
 import type { Team, TeamMember, TeamInvitation, TeamRole } from "@/shared/api";
-import { PageHeader } from "@/shared/ui";
 import { useSession } from "@/processes/session";
 import { guardMultiTenantRoute } from "@/app/config";
 import classes from "./team.module.css";
@@ -1057,15 +1057,19 @@ function TeamPage() {
     <Container size="xl" py={0}>
       <PageTitle segments={[t`Team`]} />
 
-      <PageHeader
-        title={<Trans>Team</Trans>}
-        breadcrumbs={[{ label: <Trans>Home</Trans>, to: "/" }, { label: <Trans>Team</Trans> }]}
-        toolbar={
-          <Button leftSection={<Plus size={16} />} size="sm" onClick={openCreate}>
-            <Trans>New team</Trans>
-          </Button>
-        }
-      />
+      <Group justify="space-between" align="flex-end" className={classes.pageHeader}>
+        <Box>
+          <Title order={2} size="h3" fw={700}>
+            <Trans>Team</Trans>
+          </Title>
+          <Text c="dimmed" mt={4}>
+            <Trans>Manage your teams and their members.</Trans>
+          </Text>
+        </Box>
+        <Button leftSection={<Plus size={16} />} size="sm" onClick={openCreate}>
+          <Trans>New team</Trans>
+        </Button>
+      </Group>
 
       <Stack gap="md">
         <TeamsPanel

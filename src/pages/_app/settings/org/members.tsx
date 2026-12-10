@@ -370,11 +370,14 @@ function MembersPage() {
     <SettingsLayout>
       <PageTitle segments={[t`Members`]} />
 
-      <Group justify="space-between" align="center" mb="lg">
+      <Group justify="space-between" align="flex-end" className={classes.pageHeader}>
         <Box>
           <Title order={2} size="h3" fw={700}>
             <Trans>Members</Trans>
           </Title>
+          <Text c="dimmed" mt={4}>
+            <Trans>Manage your organization's members and invitations.</Trans>
+          </Text>
         </Box>
         <TenantOwnerOnly>
           <Tooltip

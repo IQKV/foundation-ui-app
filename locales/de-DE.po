@@ -1253,7 +1253,6 @@ msgstr ""
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
 #: src/pages/_app/settings/account/notifications.tsx
-#: src/pages/_app/settings/team.tsx
 msgid "Home"
 msgstr "Startseite"
 
@@ -1499,6 +1498,14 @@ msgstr "Verwalten Sie Ihre Abrechnungsinformationen, zeigen Sie den Rechnungsver
 msgid "Manage your billing information, view order history, and update your payment methods directly via our secure billing portal."
 msgstr "Verwalten Sie Ihre Abrechnungsinformationen, zeigen Sie den Bestellverlauf an und aktualisieren Sie Ihre Zahlungsmethoden direkt über unser sicheres Abrechnungsportal."
 
+#: src/pages/_app/settings/org/general.tsx
+msgid "Manage your organization's basic information."
+msgstr ""
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "Manage your organization's members and invitations."
+msgstr ""
+
 #: src/pages/_app/settings/account/security.tsx
 msgid "Manage your password and connected sign-in methods."
 msgstr ""
@@ -1511,9 +1518,17 @@ msgstr ""
 msgid "Manage your subscription and billing when you are ready"
 msgstr "Verwalten Sie Ihr Abonnement und Ihre Abrechnung, wenn Sie bereit sind"
 
+#: src/pages/_app/billing/index.tsx
+msgid "Manage your subscription, plans, and billing details."
+msgstr ""
+
 #: src/shared/ui/auth-layout/auth-layout.tsx
 #~ msgid "Manage your team, subscriptions, and settings — all from one place, secured by enterprise-grade authentication."
 #~ msgstr "Verwalten Sie Ihr Team, Abonnements und Einstellungen — alles an einem Ort, gesichert durch Unternehmensauthentifizierung."
+
+#: src/pages/_app/settings/team.tsx
+msgid "Manage your teams and their members."
+msgstr ""
 
 #: src/features/notification-bell/ui/notification-bell.tsx
 #: src/pages/_app/settings/account/notifications.tsx

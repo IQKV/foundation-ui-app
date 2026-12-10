@@ -37,3 +37,7 @@
   justify-content: center;
   flex-shrink: 0;
 }
+
+.pageHeader {
+  margin-block: var(--mantine-spacing-sm) var(--mantine-spacing-lg);
+}

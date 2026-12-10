@@ -1,3 +1,7 @@
 .flexOne {
   flex: 1;
 }
+
+.pageHeader {
+  margin-block: var(--mantine-spacing-sm) var(--mantine-spacing-lg);
+}
