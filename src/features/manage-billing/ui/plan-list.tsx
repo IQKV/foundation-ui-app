@@ -1,4 +1,4 @@
-import { SimpleGrid, Skeleton, Text, Alert, SegmentedControl, Stack } from "@mantine/core";
+import { Paper, SimpleGrid, Skeleton, Text, Alert, SegmentedControl, Stack, Group } from "@mantine/core";
 import { CircleAlert } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { useState } from "react";
@@ -19,35 +19,9 @@ export function PlanList({ currentPlanId, onSelect, selectingPlanId, personal }:
   const { data: plans, isLoading, isError } = usePlans();
   const [billingPeriod, setBillingPeriod] = useState<"MONTHLY" | "ANNUAL">("MONTHLY");
 
-  // Only show plans that match the active billing subject (personal → USER, tenant → TENANT).
   const subjectPlans = (plans ?? []).filter(
     (plan) => plan.scope === (personal ? "USER" : "TENANT"),
   );
-
-  if (isLoading) {
-    return (
-      <Stack gap="xl" align="center">
-        <SegmentedControl
-          value={billingPeriod}
-          onChange={(value) => setBillingPeriod(value as "MONTHLY" | "ANNUAL")}
-          data={[
-            { label: <Trans>Monthly</Trans>, value: "MONTHLY" },
-            { label: <Trans>Yearly</Trans>, value: "ANNUAL" },
-          ]}
-        />
-        <SimpleGrid
-          cols={{ base: 1, sm: 2, lg: 3 }}
-          spacing="lg"
-          data-testid={TestSelectors.PLAN_LIST_LOADING}
-          className={classes.grid}
-        >
-          {[1, 2, 3].map((i) => (
-            <Skeleton key={i} height={400} radius="md" />
-          ))}
-        </SimpleGrid>
-      </Stack>
-    );
-  }
 
   if (isError) {
     return (
@@ -62,45 +36,67 @@ export function PlanList({ currentPlanId, onSelect, selectingPlanId, personal }:
     );
   }
 
-  if (subjectPlans.length === 0) {
-    return (
-      <Text c="dimmed" ta="center" py="xl" data-testid={TestSelectors.PLAN_LIST_EMPTY}>
-        <Trans>No plans available at the moment.</Trans>
-      </Text>
-    );
-  }
-
   const filteredPlans = subjectPlans.filter((plan) => plan.billingPeriod === billingPeriod);
-
-  // If no plans for selected period, show all
   const displayPlans = filteredPlans.length > 0 ? filteredPlans : subjectPlans;
 
   return (
-    <Stack gap="xl" align="center">
-      <SegmentedControl
-        value={billingPeriod}
-        onChange={(value) => setBillingPeriod(value as "MONTHLY" | "ANNUAL")}
-        data={[
-          { label: <Trans>Monthly</Trans>, value: "MONTHLY" },
-          { label: <Trans>Yearly</Trans>, value: "ANNUAL" },
-        ]}
-      />
-      <SimpleGrid
-        cols={{ base: 1, sm: 2, lg: 3 }}
-        spacing="lg"
-        data-testid={TestSelectors.PLAN_LIST}
-        className={classes.grid}
-      >
-        {displayPlans.map((plan) => (
-          <PlanCard
-            key={plan.id}
-            plan={plan}
-            isCurrent={plan.planCode === currentPlanId}
-            onSelect={onSelect}
-            loading={selectingPlanId === plan.planCode}
+    <Paper withBorder p="md" radius="md">
+      <Stack gap="md">
+        {/* Header */}
+        <Group justify="space-between" align="flex-end">
+          <Stack gap={2}>
+            <Text size="sm" fw={600}>
+              <Trans>Compare plans</Trans>
+            </Text>
+            <Text size="xs" c="dimmed">
+              <Trans>Prices per seat, billed monthly. Save 15% with annual billing.</Trans>
+            </Text>
+          </Stack>
+          <SegmentedControl
+            size="xs"
+            value={billingPeriod}
+            onChange={(value) => setBillingPeriod(value as "MONTHLY" | "ANNUAL")}
+            data={[
+              { label: <Trans>Monthly</Trans>, value: "MONTHLY" },
+              { label: <Trans>Yearly</Trans>, value: "ANNUAL" },
+            ]}
           />
-        ))}
-      </SimpleGrid>
-    </Stack>
+        </Group>
+
+        {isLoading ? (
+          <SimpleGrid
+            cols={{ base: 1, sm: 2, lg: 3 }}
+            spacing="md"
+            data-testid={TestSelectors.PLAN_LIST_LOADING}
+            className={classes.grid}
+          >
+            {[1, 2, 3].map((i) => (
+              <Skeleton key={i} height={280} radius="md" />
+            ))}
+          </SimpleGrid>
+        ) : subjectPlans.length === 0 ? (
+          <Text c="dimmed" ta="center" py="xl" data-testid={TestSelectors.PLAN_LIST_EMPTY}>
+            <Trans>No plans available at the moment.</Trans>
+          </Text>
+        ) : (
+          <SimpleGrid
+            cols={{ base: 1, sm: 2, lg: 3 }}
+            spacing="md"
+            data-testid={TestSelectors.PLAN_LIST}
+            className={classes.grid}
+          >
+            {displayPlans.map((plan) => (
+              <PlanCard
+                key={plan.id}
+                plan={plan}
+                isCurrent={plan.planCode === currentPlanId}
+                onSelect={onSelect}
+                loading={selectingPlanId === plan.planCode}
+              />
+            ))}
+          </SimpleGrid>
+        )}
+      </Stack>
+    </Paper>
   );
 }
