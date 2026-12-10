@@ -106,7 +106,7 @@ msgstr "• Invitez votre équipe — vos premiers pas sont à portée de clic !
 msgid "• No technical background needed — our intuitive UI is designed for everyone."
 msgstr "• Aucune formation technique nécessaire — notre interface intuitive est conçue pour tous."
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "••••••••"
 msgstr "••••••••"
 
@@ -184,15 +184,15 @@ msgstr "Compte lié"
 msgid "Account linked successfully."
 msgstr "Compte lié avec succès."
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Account security"
 msgstr ""
 
-#: src/pages/_app/account/settings/notifications.tsx
+#: src/pages/_app/settings/account/notifications.tsx
 msgid "Account Settings"
 msgstr "Paramètres du compte"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Account unlinked"
 msgstr "Compte dissocié"
 
@@ -262,7 +262,7 @@ msgstr "Tous les statuts"
 msgid "All the boring stuff is already done — focus on your idea!"
 msgstr "Toutes les choses ennuyeuses sont déjà faites — concentrez-vous sur votre idée !"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Allow users to sign in with this provider"
 msgstr "Autoriser les utilisateurs à se connecter avec ce fournisseur"
 
@@ -331,17 +331,17 @@ msgid "At least 8 characters"
 msgstr "Au moins 8 caractères"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "At least 8 characters, at most 128"
 msgstr "Au moins 8 caractères, au maximum 128"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "At least one digit"
 msgstr "Au moins un chiffre"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "At least one special character"
 msgstr "Au moins un caractère spécial"
 
@@ -441,7 +441,7 @@ msgstr "Portail de facturation indisponible"
 #: src/features/member-role/ui/transfer-ownership-modal.tsx
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/team.tsx
 msgid "Cancel"
@@ -468,12 +468,12 @@ msgid "Change Member Role"
 msgstr "Changer le rôle du membre"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Change password"
 msgstr "Changer le mot de passe"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Change Password"
 msgstr "Changer le mot de passe"
 
@@ -511,19 +511,19 @@ msgid "Choose a strong password with at least 8 characters, including uppercase,
 msgstr "Choisissez un mot de passe fort d'au moins 8 caractères, incluant des majuscules, des minuscules, un chiffre et un caractère spécial."
 
 #: src/features/notification-bell/ui/notification-bell.tsx
-#: src/pages/_app/account/settings/notifications.tsx
+#: src/pages/_app/settings/account/notifications.tsx
 msgid "Clear all"
 msgstr "Tout effacer"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Client ID"
 msgstr "ID client"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Client ID is required"
 msgstr "L'ID client est requis"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Client secret"
 msgstr "Secret client"
 
@@ -567,11 +567,11 @@ msgstr "Complétez votre profil"
 msgid "Completing sign-in"
 msgstr "Finalisation de la connexion"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Configure a custom OIDC provider for your tenant. The client secret is write-only and will not be shown after saving."
 msgstr "Configurez un fournisseur OIDC personnalisé pour votre tenant. Le secret client est en écriture seule et ne sera pas affiché après sauvegarde."
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Configure custom OIDC provider for your organization"
 msgstr "Configurer un fournisseur OIDC personnalisé pour votre organisation"
 
@@ -581,7 +581,7 @@ msgstr "Configuration des paramètres"
 
 #: src/features/change-password/ui/change-password-modal.tsx
 #: src/features/reset-password/ui/reset-password-form.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Confirm new password"
 msgstr "Confirmer le nouveau mot de passe"
 
@@ -593,16 +593,16 @@ msgstr ""
 msgid "Confirm your"
 msgstr "Confirmez votre"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Connect"
 msgstr "Se connecter"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 #: src/pages/auth.callback.tsx
 msgid "Connected"
 msgstr "Connecté"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Connected Accounts"
 msgstr "Comptes connectés"
 
@@ -660,7 +660,7 @@ msgstr "Impossible de créer la page. Veuillez vérifier le formulaire et réess
 msgid "Could not create the team. Please try again."
 msgstr ""
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Could not delete SSO configuration."
 msgstr "Impossible de supprimer la configuration SSO."
 
@@ -676,8 +676,8 @@ msgstr "Impossible de récupérer les pages depuis l'API."
 msgid "Could not fetch the page details."
 msgstr "Impossible de récupérer les détails de la page."
 
-#: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/general.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Could not fetch your account details."
 msgstr "Impossible de récupérer les détails de votre compte."
 
@@ -691,7 +691,7 @@ msgstr "Impossible de charger les invitations."
 msgid "Could not load members."
 msgstr "Impossible de charger les membres."
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 msgid "Could not load organizations."
 msgstr "Impossible de charger les organisations."
 
@@ -719,11 +719,11 @@ msgstr "Impossible de sauvegarder la page. Veuillez vérifier le formulaire et r
 msgid "Could not send the invitation. The user may already be a member."
 msgstr ""
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Could not start the linking flow."
 msgstr "Impossible de démarrer le flux de liaison."
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 msgid "Could not switch organization."
 msgstr "Impossible de changer d'organisation."
 
@@ -731,11 +731,11 @@ msgstr "Impossible de changer d'organisation."
 msgid "Could not switch organization. Please try again."
 msgstr "Impossible de changer d'organisation. Veuillez réessayer."
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Could not unlink this provider."
 msgstr "Impossible de délier ce fournisseur."
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Could not update SSO configuration."
 msgstr "Impossible de mettre à jour la configuration SSO."
 
@@ -762,7 +762,7 @@ msgstr "Créer un compte et rejoindre"
 msgid "Create organization"
 msgstr "Créer une organisation"
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/settings/account/organization.tsx
 #~ msgid "Create Organization"
 #~ msgstr "Créer une organisation"
 
@@ -819,12 +819,12 @@ msgid "Currency"
 msgstr "Devise"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Current password"
 msgstr "Mot de passe actuel"
 
 #: src/features/change-password/model/types.ts
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Current password is required"
 msgstr "Le mot de passe actuel est requis"
 
@@ -864,13 +864,13 @@ msgid "Default locale — required"
 msgstr "Langue par défaut — requise"
 
 #: src/features/page-admin/ui/delete-page-modal.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 #: src/pages/_app/cms-pages.index.tsx
 msgid "Delete"
 msgstr "Supprimer"
 
 #: src/features/page-admin/ui/delete-page-modal.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Delete failed"
 msgstr "La suppression a échoué"
 
@@ -878,7 +878,7 @@ msgstr "La suppression a échoué"
 msgid "Delete Page"
 msgstr "Supprimer la page"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
 msgid "Deleted"
@@ -900,15 +900,15 @@ msgstr "Barre de progression de démonstration"
 msgid "Didn't receive it? Check your spam folder or"
 msgstr "Vous ne l'avez pas reçu ? Vérifiez votre dossier spam ou"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Disconnect"
 msgstr "Déconnecter"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Display name"
 msgstr "Nom affiché"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Display name is required"
 msgstr "Le nom affiché est requis"
 
@@ -952,7 +952,7 @@ msgstr "Modifier le profil"
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/magic-link/ui/magic-link-initiate-form.tsx
 #: src/features/sign-in/ui/sign-in-form.tsx
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 #: src/pages/invite.$token.tsx
 msgid "Email"
 msgstr "Email"
@@ -990,7 +990,7 @@ msgstr "Email vérifié :"
 msgid "email@company.com"
 msgstr "email@company.com"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Enabled"
 msgstr "Activé"
 
@@ -1002,7 +1002,7 @@ msgid "Enter a valid email address"
 msgstr "Entrez une adresse email valide"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Enter new password"
 msgstr "Entrez le nouveau mot de passe"
 
@@ -1011,7 +1011,7 @@ msgid "Enter the email address associated with your account and we'll send you a
 msgstr "Entrez l'adresse email associée à votre compte et nous vous enverrons un lien pour réinitialiser votre mot de passe."
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Enter your current password"
 msgstr "Entrez votre mot de passe actuel"
 
@@ -1047,7 +1047,7 @@ msgstr "Type d'événement"
 msgid "Example: acme1234"
 msgstr "Exemple : acme1234"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Example: Contoso SSO"
 msgstr "Exemple : Contoso SSO"
 
@@ -1090,8 +1090,8 @@ msgstr "Échec du chargement des pages"
 msgid "Failed to load plans. Please try again later."
 msgstr "Échec du chargement des plans. Veuillez réessayer ultérieurement."
 
-#: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/general.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Failed to load profile"
 msgstr "Échec du chargement du profil"
 
@@ -1146,7 +1146,7 @@ msgstr "Fonctionnalités"
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 #: src/features/signup/ui/signup-form.tsx
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 #: src/pages/invite.$token.tsx
 msgid "First name"
 msgstr "Prénom"
@@ -1155,7 +1155,7 @@ msgstr "Prénom"
 #: src/features/complete-profile/model/types.ts
 #: src/features/edit-profile/model/types.ts
 #: src/features/signup/model/use-signup.ts
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 msgid "First name is required"
 msgstr "Le prénom est requis"
 
@@ -1187,7 +1187,7 @@ msgstr "Chargeur plein écran centré affiché au premier chargement de l'applic
 #~ msgid "General"
 #~ msgstr "Général"
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 msgid "General Settings"
 msgstr "Paramètres généraux"
 
@@ -1199,7 +1199,7 @@ msgstr ""
 msgid "Get Started"
 msgstr "Commencer"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "GitHub"
 msgstr "GitHub"
 
@@ -1230,7 +1230,7 @@ msgstr ""
 msgid "Good"
 msgstr "Bon"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Google"
 msgstr "Google"
 
@@ -1247,7 +1247,7 @@ msgstr "Hiérarchie"
 msgid "Highlights"
 msgstr ""
 
-#: src/pages/_app/account/settings/notifications.tsx
+#: src/pages/_app/settings/account/notifications.tsx
 #: src/pages/_app/addons/$addonPath.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
@@ -1261,7 +1261,7 @@ msgstr "Accueil"
 msgid "HTML content. At least one paragraph required for the default locale."
 msgstr "Contenu HTML. Au moins un paragraphe requis pour la langue par défaut."
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "https://issuer.example.com"
 msgstr "https://issuer.example.com"
 
@@ -1349,11 +1349,11 @@ msgstr "Inviter des membres"
 msgid "invited."
 msgstr "invité."
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Issuer URI"
 msgstr "URI de l'émetteur"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Issuer URI is required"
 msgstr "L'URI de l'émetteur est requise"
 
@@ -1377,11 +1377,11 @@ msgstr "Rejoignez {0} et commencez à collaborer avec votre équipe."
 msgid "Just a name to get started — everything else can wait."
 msgstr "Juste un nom pour commencer — tout le reste peut attendre."
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 msgid "Keep your account details up to date."
 msgstr ""
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/settings/account/organization.tsx
 #~ msgid "Key"
 #~ msgstr "Clé"
 
@@ -1391,7 +1391,7 @@ msgstr ""
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 #: src/shared/ui/locale-switcher/locale-switcher.tsx
 msgid "Language"
 msgstr "Langue"
@@ -1403,7 +1403,7 @@ msgstr "La langue est requise"
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 #: src/features/signup/ui/signup-form.tsx
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 #: src/pages/invite.$token.tsx
 msgid "Last name"
 msgstr "Nom de famille"
@@ -1412,7 +1412,7 @@ msgstr "Nom de famille"
 #: src/features/complete-profile/model/types.ts
 #: src/features/edit-profile/model/types.ts
 #: src/features/signup/model/use-signup.ts
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 msgid "Last name is required"
 msgstr "Le nom de famille est requis"
 
@@ -1420,7 +1420,7 @@ msgstr "Le nom de famille est requis"
 msgid "Last name is too long"
 msgstr "Le nom de famille est trop long"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Leave blank to keep existing secret"
 msgstr "Laissez vide pour conserver le secret existant"
 
@@ -1432,11 +1432,11 @@ msgstr "Support limité"
 msgid "Link expired or invalid"
 msgstr "Lien expiré ou invalide"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Link external accounts for quick sign-in"
 msgstr "Lier des comptes externes pour une connexion rapide"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Link failed"
 msgstr "La liaison a échoué"
 
@@ -1462,7 +1462,7 @@ msgstr "Chargement..."
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 msgid "Loading…"
 msgstr "Chargement…"
 
@@ -1499,7 +1499,7 @@ msgstr "Gérez vos informations de facturation, consultez l'historique des factu
 msgid "Manage your billing information, view order history, and update your payment methods directly via our secure billing portal."
 msgstr "Gérez vos informations de facturation, consultez l'historique des commandes et mettez à jour vos méthodes de paiement directement via notre portail de facturation sécurisé."
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Manage your password and connected sign-in methods."
 msgstr ""
 
@@ -1516,7 +1516,7 @@ msgstr "Gérez votre abonnement et votre facturation quand vous êtes prêt"
 #~ msgstr "Gérez votre équipe, vos abonnements et vos paramètres — tout depuis un seul endroit, sécurisé par une authentification de niveau entreprise."
 
 #: src/features/notification-bell/ui/notification-bell.tsx
-#: src/pages/_app/account/settings/notifications.tsx
+#: src/pages/_app/settings/account/notifications.tsx
 msgid "Mark all as read"
 msgstr "Tout marquer comme lu"
 
@@ -1565,7 +1565,7 @@ msgstr ""
 msgid "Meta description for search engines"
 msgstr "Meta description pour les moteurs de recherche"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Microsoft"
 msgstr "Microsoft"
 
@@ -1591,7 +1591,7 @@ msgstr "Doit être un UUID valide"
 msgid "My Account"
 msgstr "Mon compte"
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 msgid "My profile"
 msgstr ""
 
@@ -1641,7 +1641,7 @@ msgstr "Nouvelle page"
 
 #: src/features/change-password/ui/change-password-modal.tsx
 #: src/features/reset-password/ui/reset-password-form.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "New password"
 msgstr "Nouveau mot de passe"
 
@@ -1677,11 +1677,11 @@ msgstr "Aucune information de facturation n'a encore été configurée. Rempliss
 msgid "No conversations yet. Start a new chat."
 msgstr ""
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "No external sign-in providers are enabled by your organization."
 msgstr "Aucun fournisseur de connexion externe n'est activé par votre organisation."
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 msgid "No matches."
 msgstr "Aucune correspondance."
 
@@ -1696,15 +1696,15 @@ msgid "No members match the search."
 msgstr "Aucun membre ne correspond à la recherche."
 
 #: src/features/notification-bell/ui/notification-bell.tsx
-#: src/pages/_app/account/settings/notifications.tsx
+#: src/pages/_app/settings/account/notifications.tsx
 msgid "No notifications yet"
 msgstr "Pas de notifications"
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/settings/account/organization.tsx
 #~ msgid "No organizations found."
 #~ msgstr "Aucune organisation trouvée."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/settings/account/organization.tsx
 #~ msgid "No organizations yet"
 #~ msgstr "Pas d'organisations"
 
@@ -1734,7 +1734,7 @@ msgstr "Aucun plan disponible pour le moment."
 msgid "No results"
 msgstr "Aucun résultat"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "No roles assigned."
 msgstr "Aucun rôle attribué."
 
@@ -1759,12 +1759,12 @@ msgstr "Pas de problème — entrez votre email et nous vous enverrons un lien s
 msgid "None (top-level)"
 msgstr "Aucun (niveau supérieur)"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Not connected"
 msgstr "Non connecté"
 
 #: src/features/notification-bell/ui/notification-bell.tsx
-#: src/pages/_app/account/settings/notifications.tsx
+#: src/pages/_app/settings/account/notifications.tsx
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -1785,7 +1785,7 @@ msgstr "Description OG"
 msgid "OG title"
 msgstr "Titre OG"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "OIDC discovery endpoint"
 msgstr "Point de terminaison de découverte OIDC"
 
@@ -1825,7 +1825,7 @@ msgstr "Titre Open Graph"
 msgid "Open spotlight search"
 msgstr ""
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "openid profile email"
 msgstr "openid profile email"
 
@@ -1863,7 +1863,7 @@ msgstr "ou"
 msgid "organization"
 msgstr "organisation"
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/settings/account/organization.tsx
 #~ msgid "Organization"
 #~ msgstr "Organisation"
 
@@ -1891,7 +1891,7 @@ msgstr "Le nom de l'organisation est trop long"
 msgid "Organization Settings"
 msgstr "Paramètres de l'organisation"
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 msgid "Organizations"
 msgstr "Organisations"
 
@@ -1956,7 +1956,7 @@ msgstr "Le mot de passe est requis"
 #: src/features/change-password/model/types.ts
 #: src/features/reset-password/model/use-reset-password.ts
 #: src/features/signup/model/use-signup.ts
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Password must be at least 8 characters"
 msgstr "Le mot de passe doit comporter au moins 8 caractères"
 
@@ -1964,7 +1964,7 @@ msgstr "Le mot de passe doit comporter au moins 8 caractères"
 #: src/features/change-password/model/types.ts
 #: src/features/reset-password/model/use-reset-password.ts
 #: src/features/signup/model/use-signup.ts
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Password must be at most 128 characters"
 msgstr "Le mot de passe doit comporter au maximum 128 caractères"
 
@@ -1974,11 +1974,11 @@ msgid "Password must contain uppercase, lowercase, a number, and a special chara
 msgstr "Le mot de passe doit contenir des majuscules, des minuscules, un chiffre et un caractère spécial"
 
 #: src/features/change-password/model/types.ts
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Password must contain uppercase, lowercase, digit, and special character"
 msgstr "Le mot de passe doit contenir des majuscules, des minuscules, un chiffre et un caractère spécial"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Password requirements"
 msgstr ""
 
@@ -2001,7 +2001,7 @@ msgstr "mot de passe."
 #: src/features/change-password/model/types.ts
 #: src/features/reset-password/model/use-reset-password.ts
 #: src/features/signup/model/use-signup.ts
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Passwords do not match"
 msgstr "Les mots de passe ne correspondent pas"
 
@@ -2028,7 +2028,7 @@ msgstr "En attente"
 msgid "Pending invitations"
 msgstr "Invitations en attente"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Permissions assigned to your account"
 msgstr "Autorisations attribuées à votre compte"
 
@@ -2099,11 +2099,11 @@ msgstr "Support prioritaire :"
 msgid "Profile"
 msgstr ""
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 #~ msgid "Profile Information"
 #~ msgstr "Informations du profil"
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 #~ msgid "Profile Picture"
 #~ msgstr "Photo de profil"
 
@@ -2119,7 +2119,7 @@ msgstr "Projets"
 msgid "Provide a reason for the ban…"
 msgstr "Fournir une raison pour le bannissement…"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Provider key"
 msgstr "Clé du fournisseur"
 
@@ -2137,7 +2137,7 @@ msgid "quick step."
 msgstr "étape rapide."
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 #: src/pages/invite.$token.tsx
 msgid "read-only"
 msgstr "lecture seule"
@@ -2158,7 +2158,7 @@ msgstr "Reçu le"
 msgid "Redirecting to your workspace..."
 msgstr "Redirection vers votre espace de travail..."
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
@@ -2204,7 +2204,7 @@ msgid "Renews On"
 msgstr "Renouvelé le"
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Repeat new password"
 msgstr "Répéter le nouveau mot de passe"
 
@@ -2224,7 +2224,7 @@ msgstr "Demander un nouveau lien magique"
 msgid "Request a new reset link"
 msgstr "Demander un nouveau lien de réinitialisation"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Required for new configuration"
 msgstr "Requis pour la nouvelle configuration"
 
@@ -2256,8 +2256,8 @@ msgstr ""
 msgid "Restore access"
 msgstr "Restaurer l'accès"
 
-#: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/general.tsx
+#: src/pages/_app/settings/account/security.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
@@ -2300,7 +2300,7 @@ msgid "Role updated for {displayName}."
 msgstr ""
 
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 #: src/pages/_app/team.tsx
 msgid "Save"
 msgstr "Enregistrer"
@@ -2319,20 +2319,20 @@ msgstr "Enregistrer les modifications"
 msgid "Save Changes"
 msgstr "Enregistrer les modifications"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Save failed"
 msgstr "L'enregistrement a échoué"
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 msgid "Save profile"
 msgstr ""
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Saved"
 msgstr "Enregistré"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Scopes"
 msgstr "Portées"
 
@@ -2345,7 +2345,7 @@ msgstr "Rechercher par nom ou email…"
 msgid "Search event type…"
 msgstr "Rechercher le type d'événement…"
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 msgid "Search organizations…"
 msgstr "Rechercher des organisations…"
 
@@ -2373,7 +2373,7 @@ msgstr "Sécurisez votre compte avec un mot de passe fort et des notifications"
 msgid "Security"
 msgstr "Sécurité"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Security Settings"
 msgstr "Paramètres de sécurité"
 
@@ -2387,7 +2387,7 @@ msgstr ""
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 #: src/shared/ui/locale-switcher/locale-switcher.tsx
 msgid "Select language"
 msgstr "Sélectionner la langue"
@@ -2614,11 +2614,11 @@ msgstr "Quelque chose s'est mal passé. Veuillez réessayer."
 msgid "Special character"
 msgstr "Caractère spécial"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "SSO configuration removed."
 msgstr "Configuration SSO supprimée."
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "SSO configuration updated."
 msgstr "Configuration SSO mise à jour."
 
@@ -2666,7 +2666,7 @@ msgstr "Suspendu"
 msgid "Switch between workspaces anytime using the workspace switcher in the sidebar."
 msgstr "Basculez entre les espaces de travail à tout moment à l'aide du sélecteur d'espace de travail dans la barre latérale."
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 msgid "Switch failed"
 msgstr "Le basculement a échoué"
 
@@ -2682,7 +2682,7 @@ msgstr "Passer en mode sombre"
 msgid "Switch to light mode"
 msgstr "Passer en mode clair"
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 msgid "Switch to organization"
 msgstr ""
 
@@ -2744,7 +2744,7 @@ msgstr "Tenant"
 msgid "Tenant Owner"
 msgstr "Propriétaire du tenant"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Tenant SSO Configuration"
 msgstr "Configuration SSO du tenant"
 
@@ -2760,7 +2760,7 @@ msgstr "Merci pour votre abonnement. Votre compte a été mis à jour."
 msgid "The invitation has been revoked."
 msgstr ""
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "The provider was disconnected."
 msgstr "Le fournisseur a été déconnecté."
 
@@ -2914,7 +2914,7 @@ msgstr "Débannir le membre"
 msgid "Unbanning this member will restore their access to this tenant. They will be able to access this tenant again with their existing credentials."
 msgstr "Débannir ce membre rétablira son accès à ce tenant. Il pourra accéder à nouveau à ce tenant avec ses identifiants existants."
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Unique identifier for this SSO provider"
 msgstr "Identifiant unique pour ce fournisseur SSO"
 
@@ -2923,7 +2923,7 @@ msgstr "Identifiant unique pour ce fournisseur SSO"
 msgid "Unlimited"
 msgstr "Illimité"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Unlink failed"
 msgstr "Le déliement a échoué"
 
@@ -2931,7 +2931,7 @@ msgstr "Le déliement a échoué"
 msgid "Unverified"
 msgstr "Non vérifié"
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Update your password to keep your account secure"
 msgstr "Mettez à jour votre mot de passe pour sécuriser votre compte"
 
@@ -2952,7 +2952,7 @@ msgid "Upload photo"
 msgstr ""
 
 #: src/features/change-password/ui/change-password-modal.tsx
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Uppercase and lowercase letters"
 msgstr "Lettres majuscules et minuscules"
 
@@ -3115,7 +3115,7 @@ msgstr "Annuel"
 msgid "You are already a member of this organization."
 msgstr "Vous êtes déjà membre de cette organisation."
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 msgid "You are not a member of any organization."
 msgstr "Vous n'êtes membre d'aucune organisation."
 
@@ -3145,7 +3145,7 @@ msgstr ""
 msgid "You no longer have access to this organization."
 msgstr "Vous n'avez plus accès à cette organisation."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/settings/account/organization.tsx
 #~ msgid "You're currently using your personal workspace. Create an organization to collaborate with others, manage members, and share resources."
 #~ msgstr "Vous utilisez actuellement votre espace de travail personnel. Créez une organisation pour collaborer avec d'autres, gérer les membres et partager les ressources."
 
@@ -3207,7 +3207,7 @@ msgstr "Vos informations de paiement sont traitées de manière sécurisée par 
 #~ msgid "Your personal workspace doesn't require a subscription. Upgrade to an organization workspace to access additional features and team collaboration."
 #~ msgstr "Votre espace de travail personnel ne nécessite pas d'abonnement. Mettez à jour vers un espace de travail organisationnel pour accéder à des fonctionnalités supplémentaires et à la collaboration d'équipe."
 
-#: src/pages/_app/account/settings/security.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Your Roles"
 msgstr "Vos rôles"
 
