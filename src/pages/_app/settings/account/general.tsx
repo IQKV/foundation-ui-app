@@ -107,7 +107,7 @@ function GeneralSettingsPage() {
     onSuccess: async (res, { isPersonal }) => {
       setTokens(res.accessToken, res.refreshToken, res.tenantKey, isPersonal);
       queryClient.removeQueries();
-      void navigate({ to: "/members" });
+      void navigate({ to: "/settings/org/general" });
     },
     onError: () => {
       notifications.show({

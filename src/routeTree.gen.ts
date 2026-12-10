@@ -25,7 +25,6 @@ import { Route as VerifyEmailRouteImport } from "./pages/verify-email"
 import { Route as AppIndexRouteImport } from "./pages/_app/index"
 import { Route as AppAddonsRouteImport } from "./pages/_app/addons"
 import { Route as AppCmsPagesRouteImport } from "./pages/_app/cms-pages"
-import { Route as AppMembersRouteImport } from "./pages/_app/members"
 import { Route as AppVenuesRouteImport } from "./pages/_app/venues"
 import { Route as AuthCallbackRouteImport } from "./pages/auth.callback"
 import { Route as InviteTokenRouteImport } from "./pages/invite.$token"
@@ -46,6 +45,8 @@ import { Route as AppVenuesCreateRouteImport } from "./pages/_app/venues.create"
 import { Route as AppSettingsAccountGeneralRouteImport } from "./pages/_app/settings/account/general"
 import { Route as AppSettingsAccountNotificationsRouteImport } from "./pages/_app/settings/account/notifications"
 import { Route as AppSettingsAccountSecurityRouteImport } from "./pages/_app/settings/account/security"
+import { Route as AppSettingsOrgGeneralRouteImport } from "./pages/_app/settings/org/general"
+import { Route as AppSettingsOrgMembersRouteImport } from "./pages/_app/settings/org/members"
 import { Route as AppVenuesVenueIdFilesRouteImport } from "./pages/_app/venues_.$venueId.files"
 import { Route as AppVenuesVenueIdResearchRouteImport } from "./pages/_app/venues_.$venueId.research"
 
@@ -126,11 +127,6 @@ const AppAddonsRoute = AppAddonsRouteImport.update({
 const AppCmsPagesRoute = AppCmsPagesRouteImport.update({
   id: "/cms-pages",
   path: "/cms-pages",
-  getParentRoute: () => AppRoute,
-} as any)
-const AppMembersRoute = AppMembersRouteImport.update({
-  id: "/members",
-  path: "/members",
   getParentRoute: () => AppRoute,
 } as any)
 const AppVenuesRoute = AppVenuesRouteImport.update({
@@ -236,6 +232,16 @@ const AppSettingsAccountSecurityRoute =
     path: "/settings/account/security",
     getParentRoute: () => AppRoute,
   } as any)
+const AppSettingsOrgGeneralRoute = AppSettingsOrgGeneralRouteImport.update({
+  id: "/settings/org/general",
+  path: "/settings/org/general",
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsOrgMembersRoute = AppSettingsOrgMembersRouteImport.update({
+  id: "/settings/org/members",
+  path: "/settings/org/members",
+  getParentRoute: () => AppRoute,
+} as any)
 const AppVenuesVenueIdFilesRoute = AppVenuesVenueIdFilesRouteImport.update({
   id: "/venues_/$venueId/files",
   path: "/venues/$venueId/files",
@@ -264,7 +270,6 @@ export interface FileRoutesByFullPath {
   "/verify-email": typeof VerifyEmailRoute
   "/addons": typeof AppAddonsRouteWithChildren
   "/cms-pages": typeof AppCmsPagesRouteWithChildren
-  "/members": typeof AppMembersRoute
   "/venues": typeof AppVenuesRouteWithChildren
   "/auth/callback": typeof AuthCallbackRoute
   "/invite/$token": typeof InviteTokenRoute
@@ -285,6 +290,8 @@ export interface FileRoutesByFullPath {
   "/settings/account/general": typeof AppSettingsAccountGeneralRoute
   "/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute
   "/settings/account/security": typeof AppSettingsAccountSecurityRoute
+  "/settings/org/general": typeof AppSettingsOrgGeneralRoute
+  "/settings/org/members": typeof AppSettingsOrgMembersRoute
   "/venues/$venueId/files": typeof AppVenuesVenueIdFilesRoute
   "/venues/$venueId/research": typeof AppVenuesVenueIdResearchRoute
 }
@@ -301,7 +308,6 @@ export interface FileRoutesByTo {
   "/unauthorized": typeof UnauthorizedRoute
   "/verify-email": typeof VerifyEmailRoute
   "/addons": typeof AppAddonsRouteWithChildren
-  "/members": typeof AppMembersRoute
   "/auth/callback": typeof AuthCallbackRoute
   "/invite/$token": typeof InviteTokenRoute
   "/magic-link/verify": typeof MagicLinkVerifyRoute
@@ -322,6 +328,8 @@ export interface FileRoutesByTo {
   "/settings/account/general": typeof AppSettingsAccountGeneralRoute
   "/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute
   "/settings/account/security": typeof AppSettingsAccountSecurityRoute
+  "/settings/org/general": typeof AppSettingsOrgGeneralRoute
+  "/settings/org/members": typeof AppSettingsOrgMembersRoute
   "/venues/$venueId/files": typeof AppVenuesVenueIdFilesRoute
   "/venues/$venueId/research": typeof AppVenuesVenueIdResearchRoute
 }
@@ -342,7 +350,6 @@ export interface FileRoutesById {
   "/verify-email": typeof VerifyEmailRoute
   "/_app/addons": typeof AppAddonsRouteWithChildren
   "/_app/cms-pages": typeof AppCmsPagesRouteWithChildren
-  "/_app/members": typeof AppMembersRoute
   "/_app/venues": typeof AppVenuesRouteWithChildren
   "/auth/callback": typeof AuthCallbackRoute
   "/invite/$token": typeof InviteTokenRoute
@@ -364,6 +371,8 @@ export interface FileRoutesById {
   "/_app/settings/account/general": typeof AppSettingsAccountGeneralRoute
   "/_app/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute
   "/_app/settings/account/security": typeof AppSettingsAccountSecurityRoute
+  "/_app/settings/org/general": typeof AppSettingsOrgGeneralRoute
+  "/_app/settings/org/members": typeof AppSettingsOrgMembersRoute
   "/_app/venues_/$venueId/files": typeof AppVenuesVenueIdFilesRoute
   "/_app/venues_/$venueId/research": typeof AppVenuesVenueIdResearchRoute
 }
@@ -385,7 +394,6 @@ export interface FileRouteTypes {
     | "/verify-email"
     | "/addons"
     | "/cms-pages"
-    | "/members"
     | "/venues"
     | "/auth/callback"
     | "/invite/$token"
@@ -406,6 +414,8 @@ export interface FileRouteTypes {
     | "/settings/account/general"
     | "/settings/account/notifications"
     | "/settings/account/security"
+    | "/settings/org/general"
+    | "/settings/org/members"
     | "/venues/$venueId/files"
     | "/venues/$venueId/research"
   fileRoutesByTo: FileRoutesByTo
@@ -422,7 +432,6 @@ export interface FileRouteTypes {
     | "/unauthorized"
     | "/verify-email"
     | "/addons"
-    | "/members"
     | "/auth/callback"
     | "/invite/$token"
     | "/magic-link/verify"
@@ -443,6 +452,8 @@ export interface FileRouteTypes {
     | "/settings/account/general"
     | "/settings/account/notifications"
     | "/settings/account/security"
+    | "/settings/org/general"
+    | "/settings/org/members"
     | "/venues/$venueId/files"
     | "/venues/$venueId/research"
   id:
@@ -462,7 +473,6 @@ export interface FileRouteTypes {
     | "/verify-email"
     | "/_app/addons"
     | "/_app/cms-pages"
-    | "/_app/members"
     | "/_app/venues"
     | "/auth/callback"
     | "/invite/$token"
@@ -484,6 +494,8 @@ export interface FileRouteTypes {
     | "/_app/settings/account/general"
     | "/_app/settings/account/notifications"
     | "/_app/settings/account/security"
+    | "/_app/settings/org/general"
+    | "/_app/settings/org/members"
     | "/_app/venues_/$venueId/files"
     | "/_app/venues_/$venueId/research"
   fileRoutesById: FileRoutesById
@@ -618,13 +630,6 @@ declare module "@tanstack/react-router" {
       path: "/cms-pages"
       fullPath: "/cms-pages"
       preLoaderRoute: typeof AppCmsPagesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    "/_app/members": {
-      id: "/_app/members"
-      path: "/members"
-      fullPath: "/members"
-      preLoaderRoute: typeof AppMembersRouteImport
       parentRoute: typeof AppRoute
     }
     "/_app/venues": {
@@ -767,6 +772,20 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AppSettingsAccountSecurityRouteImport
       parentRoute: typeof AppRoute
     }
+    "/_app/settings/org/general": {
+      id: "/_app/settings/org/general"
+      path: "/settings/org/general"
+      fullPath: "/settings/org/general"
+      preLoaderRoute: typeof AppSettingsOrgGeneralRouteImport
+      parentRoute: typeof AppRoute
+    }
+    "/_app/settings/org/members": {
+      id: "/_app/settings/org/members"
+      path: "/settings/org/members"
+      fullPath: "/settings/org/members"
+      preLoaderRoute: typeof AppSettingsOrgMembersRouteImport
+      parentRoute: typeof AppRoute
+    }
     "/_app/venues_/$venueId/files": {
       id: "/_app/venues_/$venueId/files"
       path: "/venues/$venueId/files"
@@ -833,7 +852,6 @@ const AppVenuesRouteWithChildren = AppVenuesRoute._addFileChildren(
 interface AppRouteChildren {
   AppAddonsRoute: typeof AppAddonsRouteWithChildren
   AppCmsPagesRoute: typeof AppCmsPagesRouteWithChildren
-  AppMembersRoute: typeof AppMembersRoute
   AppVenuesRoute: typeof AppVenuesRouteWithChildren
   AppIndexRoute: typeof AppIndexRoute
   AppBillingFailureRoute: typeof AppBillingFailureRoute
@@ -843,6 +861,8 @@ interface AppRouteChildren {
   AppSettingsAccountGeneralRoute: typeof AppSettingsAccountGeneralRoute
   AppSettingsAccountNotificationsRoute: typeof AppSettingsAccountNotificationsRoute
   AppSettingsAccountSecurityRoute: typeof AppSettingsAccountSecurityRoute
+  AppSettingsOrgGeneralRoute: typeof AppSettingsOrgGeneralRoute
+  AppSettingsOrgMembersRoute: typeof AppSettingsOrgMembersRoute
   AppVenuesVenueIdFilesRoute: typeof AppVenuesVenueIdFilesRoute
   AppVenuesVenueIdResearchRoute: typeof AppVenuesVenueIdResearchRoute
 }
@@ -850,7 +870,6 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppAddonsRoute: AppAddonsRouteWithChildren,
   AppCmsPagesRoute: AppCmsPagesRouteWithChildren,
-  AppMembersRoute: AppMembersRoute,
   AppVenuesRoute: AppVenuesRouteWithChildren,
   AppIndexRoute: AppIndexRoute,
   AppBillingFailureRoute: AppBillingFailureRoute,
@@ -860,6 +879,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppSettingsAccountGeneralRoute: AppSettingsAccountGeneralRoute,
   AppSettingsAccountNotificationsRoute: AppSettingsAccountNotificationsRoute,
   AppSettingsAccountSecurityRoute: AppSettingsAccountSecurityRoute,
+  AppSettingsOrgGeneralRoute: AppSettingsOrgGeneralRoute,
+  AppSettingsOrgMembersRoute: AppSettingsOrgMembersRoute,
   AppVenuesVenueIdFilesRoute: AppVenuesVenueIdFilesRoute,
   AppVenuesVenueIdResearchRoute: AppVenuesVenueIdResearchRoute,
 }

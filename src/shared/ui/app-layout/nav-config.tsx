@@ -78,7 +78,12 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
       icon: CircleUserRound,
       to: "/settings/account/general",
       // Active on any settings-layout page, not just the general tab.
-      activePathPrefixes: ["/settings/account", "/members", "/billing"],
+      activePathPrefixes: [
+        "/settings/account",
+        "/settings/org/general",
+        "/settings/org/members",
+        "/billing",
+      ],
     },
     // CMS Pages: visible only to users with TENANT_OWNER or ADMIN authority
     ...(canManagePages
@@ -100,7 +105,7 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     {
       id: "account",
       label: <Trans>Operate</Trans>,
-      prefixes: ["/settings/account", "/cms-pages", "/team", "/members"],
+      prefixes: ["/settings/account", "/cms-pages", "/team", "/settings/org/general", "/settings/org/members"],
       items: accountItems,
     },
   ];

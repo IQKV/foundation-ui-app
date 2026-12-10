@@ -29,19 +29,18 @@ import type { Invitation, TenantMember } from "@/shared/api";
 import { InvitationStatusBadge, TenantOwnerOnly, SettingsLayout } from "@/shared/ui";
 import { useSession } from "@/processes/session";
 import { SendInvitationModal, InvitationDetailsModal } from "@/features/invite-member";
-import { OrganizationSettings, MemberActions } from "@/features/manage-organization";
+import { MemberActions } from "@/features/manage-organization";
 import { useQuota } from "@/features/manage-billing";
-import { isMultiTenantMode } from "@/app/config";
 import { guardMultiTenantRoute } from "@/app/config";
 import classes from "./members.module.css";
 
 // ─── Route ────────────────────────────────────────────────────────────────────
 
-export const Route = createFileRoute("/_app/members")({
+export const Route = createFileRoute("/_app/settings/org/members")({
   beforeLoad: () => {
     guardMultiTenantRoute();
   },
-  component: TeamPage,
+  component: MembersPage,
 });
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -65,7 +64,7 @@ interface MembersPanelProps {
 
 function MembersPanel({ tenantKey }: MembersPanelProps) {
   const { t } = useLingui();
-  const { isTenantOwner, payload } = useSession();
+  const { payload } = useSession();
   const userId = payload?.user_id;
   const authorities = payload?.authorities ?? [];
   const isOwner = authorities.includes("TENANT_OWNER");
@@ -350,7 +349,7 @@ function InvitationsPanel({ tenantKey }: InvitationsPanelProps) {
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
-function TeamPage() {
+function MembersPage() {
   const { t } = useLingui();
   const { tenantKey } = useSession();
 
@@ -369,12 +368,12 @@ function TeamPage() {
 
   return (
     <SettingsLayout>
-      <PageTitle segments={[t`Staff`]} />
+      <PageTitle segments={[t`Members`]} />
 
       <Group justify="space-between" align="center" mb="lg">
         <Box>
           <Title order={2} size="h3" fw={700}>
-            <Trans>Staff</Trans>
+            <Trans>Members</Trans>
           </Title>
         </Box>
         <TenantOwnerOnly>
@@ -400,10 +399,6 @@ function TeamPage() {
       </Group>
 
       <Stack gap="md">
-        <TenantOwnerOnly>
-          {tenantKey && isMultiTenantMode && <OrganizationSettings tenantKey={tenantKey} />}
-        </TenantOwnerOnly>
-
         {/* Members list — visible to all authenticated users */}
         {tenantKey && <MembersPanel tenantKey={tenantKey} />}
 
