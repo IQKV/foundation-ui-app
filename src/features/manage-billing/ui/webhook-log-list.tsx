@@ -142,13 +142,10 @@ export function WebhookLogList() {
                     <Trans>Event Type</Trans>
                   </Table.Th>
                   <Table.Th>
-                    <Trans>Status</Trans>
-                  </Table.Th>
-                  <Table.Th>
                     <Trans>Received At</Trans>
                   </Table.Th>
                   <Table.Th>
-                    <Trans>Error</Trans>
+                    <Trans>Status</Trans>
                   </Table.Th>
                 </Table.Tr>
               </Table.Thead>
@@ -160,37 +157,33 @@ export function WebhookLogList() {
                         {log.eventType}
                       </Text>
                     </Table.Td>
-                    <Table.Td>
-                      <Badge
-                        variant="light"
-                        color={getWebhookLogStatusColor(log.status)}
-                        data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_STATUS_BADGE(log.id)}
-                      >
-                        {log.status}
-                      </Badge>
-                    </Table.Td>
                     <Table.Td data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_RECEIVED_AT(log.id)}>
                       <Text size="sm">{dayjs(log.receivedAt).format("MMM D, YYYY HH:mm")}</Text>
                     </Table.Td>
                     <Table.Td data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_ERROR(log.id)}>
-                      {log.errorMessage ? (
-                        <Tooltip label={errorCitation(log.errorMessage)} multiline maw={320} withArrow>
-                          <ActionIcon
-                            variant="subtle"
-                            color="red"
-                            size="sm"
-                            aria-label={t`View error details`}
-                            data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_ERROR_ICON(log.id)}
-                            onClick={() => setSelectedError(log.errorMessage)}
-                          >
-                            <CircleAlert size={16} />
-                          </ActionIcon>
-                        </Tooltip>
-                      ) : (
-                        <Text size="sm" c="dimmed">
-                          —
-                        </Text>
-                      )}
+                      <Group gap="xs" wrap="nowrap">
+                        <Badge
+                          variant="light"
+                          color={getWebhookLogStatusColor(log.status)}
+                          data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_STATUS_BADGE(log.id)}
+                        >
+                          {log.status}
+                        </Badge>
+                        {log.status === "FAILED" && log.errorMessage && (
+                          <Tooltip label={errorCitation(log.errorMessage)} multiline maw={320} withArrow>
+                            <ActionIcon
+                              variant="subtle"
+                              color="red"
+                              size="sm"
+                              aria-label={t`View error details`}
+                              data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_ERROR_ICON(log.id)}
+                              onClick={() => setSelectedError(log.errorMessage)}
+                            >
+                              <CircleAlert size={16} />
+                            </ActionIcon>
+                          </Tooltip>
+                        )}
+                      </Group>
                     </Table.Td>
                   </Table.Tr>
                 ))}
