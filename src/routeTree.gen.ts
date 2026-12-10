@@ -26,7 +26,6 @@ import { Route as AppIndexRouteImport } from "./pages/_app/index"
 import { Route as AppAddonsRouteImport } from "./pages/_app/addons"
 import { Route as AppCmsPagesRouteImport } from "./pages/_app/cms-pages"
 import { Route as AppMembersRouteImport } from "./pages/_app/members"
-import { Route as AppTeamRouteImport } from "./pages/_app/team"
 import { Route as AuthCallbackRouteImport } from "./pages/auth.callback"
 import { Route as InviteTokenRouteImport } from "./pages/invite.$token"
 import { Route as MagicLinkIndexRouteImport } from "./pages/magic-link.index"
@@ -38,6 +37,7 @@ import { Route as AppBillingSuccessRouteImport } from "./pages/_app/billing/succ
 import { Route as AppCmsPagesIndexRouteImport } from "./pages/_app/cms-pages.index"
 import { Route as AppCmsPagesPageIdRouteImport } from "./pages/_app/cms-pages.$pageId"
 import { Route as AppCmsPagesCreateRouteImport } from "./pages/_app/cms-pages.create"
+import { Route as AppSettingsTeamRouteImport } from "./pages/_app/settings/team"
 import { Route as AppSettingsAccountGeneralRouteImport } from "./pages/_app/settings/account/general"
 import { Route as AppSettingsAccountNotificationsRouteImport } from "./pages/_app/settings/account/notifications"
 import { Route as AppSettingsAccountSecurityRouteImport } from "./pages/_app/settings/account/security"
@@ -126,11 +126,6 @@ const AppMembersRoute = AppMembersRouteImport.update({
   path: "/members",
   getParentRoute: () => AppRoute,
 } as any)
-const AppTeamRoute = AppTeamRouteImport.update({
-  id: "/team",
-  path: "/team",
-  getParentRoute: () => AppRoute,
-} as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: "/auth/callback",
   path: "/auth/callback",
@@ -186,6 +181,11 @@ const AppCmsPagesCreateRoute = AppCmsPagesCreateRouteImport.update({
   path: "/create",
   getParentRoute: () => AppCmsPagesRoute,
 } as any)
+const AppSettingsTeamRoute = AppSettingsTeamRouteImport.update({
+  id: "/settings/team",
+  path: "/settings/team",
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSettingsAccountGeneralRoute =
   AppSettingsAccountGeneralRouteImport.update({
     id: "/settings/account/general",
@@ -222,7 +222,6 @@ export interface FileRoutesByFullPath {
   "/addons": typeof AppAddonsRouteWithChildren
   "/cms-pages": typeof AppCmsPagesRouteWithChildren
   "/members": typeof AppMembersRoute
-  "/team": typeof AppTeamRoute
   "/auth/callback": typeof AuthCallbackRoute
   "/invite/$token": typeof InviteTokenRoute
   "/magic-link/verify": typeof MagicLinkVerifyRoute
@@ -232,6 +231,7 @@ export interface FileRoutesByFullPath {
   "/billing/success": typeof AppBillingSuccessRoute
   "/cms-pages/$pageId": typeof AppCmsPagesPageIdRoute
   "/cms-pages/create": typeof AppCmsPagesCreateRoute
+  "/settings/team": typeof AppSettingsTeamRoute
   "/billing/": typeof AppBillingIndexRoute
   "/cms-pages/": typeof AppCmsPagesIndexRoute
   "/settings/account/general": typeof AppSettingsAccountGeneralRoute
@@ -252,7 +252,6 @@ export interface FileRoutesByTo {
   "/verify-email": typeof VerifyEmailRoute
   "/addons": typeof AppAddonsRouteWithChildren
   "/members": typeof AppMembersRoute
-  "/team": typeof AppTeamRoute
   "/auth/callback": typeof AuthCallbackRoute
   "/invite/$token": typeof InviteTokenRoute
   "/magic-link/verify": typeof MagicLinkVerifyRoute
@@ -263,6 +262,7 @@ export interface FileRoutesByTo {
   "/billing/success": typeof AppBillingSuccessRoute
   "/cms-pages/$pageId": typeof AppCmsPagesPageIdRoute
   "/cms-pages/create": typeof AppCmsPagesCreateRoute
+  "/settings/team": typeof AppSettingsTeamRoute
   "/billing": typeof AppBillingIndexRoute
   "/cms-pages": typeof AppCmsPagesIndexRoute
   "/settings/account/general": typeof AppSettingsAccountGeneralRoute
@@ -287,7 +287,6 @@ export interface FileRoutesById {
   "/_app/addons": typeof AppAddonsRouteWithChildren
   "/_app/cms-pages": typeof AppCmsPagesRouteWithChildren
   "/_app/members": typeof AppMembersRoute
-  "/_app/team": typeof AppTeamRoute
   "/auth/callback": typeof AuthCallbackRoute
   "/invite/$token": typeof InviteTokenRoute
   "/magic-link/verify": typeof MagicLinkVerifyRoute
@@ -298,6 +297,7 @@ export interface FileRoutesById {
   "/_app/billing/success": typeof AppBillingSuccessRoute
   "/_app/cms-pages/$pageId": typeof AppCmsPagesPageIdRoute
   "/_app/cms-pages/create": typeof AppCmsPagesCreateRoute
+  "/_app/settings/team": typeof AppSettingsTeamRoute
   "/_app/billing/": typeof AppBillingIndexRoute
   "/_app/cms-pages/": typeof AppCmsPagesIndexRoute
   "/_app/settings/account/general": typeof AppSettingsAccountGeneralRoute
@@ -323,7 +323,6 @@ export interface FileRouteTypes {
     | "/addons"
     | "/cms-pages"
     | "/members"
-    | "/team"
     | "/auth/callback"
     | "/invite/$token"
     | "/magic-link/verify"
@@ -333,6 +332,7 @@ export interface FileRouteTypes {
     | "/billing/success"
     | "/cms-pages/$pageId"
     | "/cms-pages/create"
+    | "/settings/team"
     | "/billing/"
     | "/cms-pages/"
     | "/settings/account/general"
@@ -353,7 +353,6 @@ export interface FileRouteTypes {
     | "/verify-email"
     | "/addons"
     | "/members"
-    | "/team"
     | "/auth/callback"
     | "/invite/$token"
     | "/magic-link/verify"
@@ -364,6 +363,7 @@ export interface FileRouteTypes {
     | "/billing/success"
     | "/cms-pages/$pageId"
     | "/cms-pages/create"
+    | "/settings/team"
     | "/billing"
     | "/cms-pages"
     | "/settings/account/general"
@@ -387,7 +387,6 @@ export interface FileRouteTypes {
     | "/_app/addons"
     | "/_app/cms-pages"
     | "/_app/members"
-    | "/_app/team"
     | "/auth/callback"
     | "/invite/$token"
     | "/magic-link/verify"
@@ -398,6 +397,7 @@ export interface FileRouteTypes {
     | "/_app/billing/success"
     | "/_app/cms-pages/$pageId"
     | "/_app/cms-pages/create"
+    | "/_app/settings/team"
     | "/_app/billing/"
     | "/_app/cms-pages/"
     | "/_app/settings/account/general"
@@ -544,13 +544,6 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AppMembersRouteImport
       parentRoute: typeof AppRoute
     }
-    "/_app/team": {
-      id: "/_app/team"
-      path: "/team"
-      fullPath: "/team"
-      preLoaderRoute: typeof AppTeamRouteImport
-      parentRoute: typeof AppRoute
-    }
     "/auth/callback": {
       id: "/auth/callback"
       path: "/auth/callback"
@@ -628,6 +621,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AppCmsPagesCreateRouteImport
       parentRoute: typeof AppCmsPagesRoute
     }
+    "/_app/settings/team": {
+      id: "/_app/settings/team"
+      path: "/settings/team"
+      fullPath: "/settings/team"
+      preLoaderRoute: typeof AppSettingsTeamRouteImport
+      parentRoute: typeof AppRoute
+    }
     "/_app/settings/account/general": {
       id: "/_app/settings/account/general"
       path: "/settings/account/general"
@@ -684,10 +684,10 @@ interface AppRouteChildren {
   AppAddonsRoute: typeof AppAddonsRouteWithChildren
   AppCmsPagesRoute: typeof AppCmsPagesRouteWithChildren
   AppMembersRoute: typeof AppMembersRoute
-  AppTeamRoute: typeof AppTeamRoute
   AppIndexRoute: typeof AppIndexRoute
   AppBillingFailureRoute: typeof AppBillingFailureRoute
   AppBillingSuccessRoute: typeof AppBillingSuccessRoute
+  AppSettingsTeamRoute: typeof AppSettingsTeamRoute
   AppBillingIndexRoute: typeof AppBillingIndexRoute
   AppSettingsAccountGeneralRoute: typeof AppSettingsAccountGeneralRoute
   AppSettingsAccountNotificationsRoute: typeof AppSettingsAccountNotificationsRoute
@@ -698,10 +698,10 @@ const AppRouteChildren: AppRouteChildren = {
   AppAddonsRoute: AppAddonsRouteWithChildren,
   AppCmsPagesRoute: AppCmsPagesRouteWithChildren,
   AppMembersRoute: AppMembersRoute,
-  AppTeamRoute: AppTeamRoute,
   AppIndexRoute: AppIndexRoute,
   AppBillingFailureRoute: AppBillingFailureRoute,
   AppBillingSuccessRoute: AppBillingSuccessRoute,
+  AppSettingsTeamRoute: AppSettingsTeamRoute,
   AppBillingIndexRoute: AppBillingIndexRoute,
   AppSettingsAccountGeneralRoute: AppSettingsAccountGeneralRoute,
   AppSettingsAccountNotificationsRoute: AppSettingsAccountNotificationsRoute,
