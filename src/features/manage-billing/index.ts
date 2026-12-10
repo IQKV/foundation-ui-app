@@ -2,6 +2,7 @@ export { BillingPortalButton } from "./ui/billing-portal-button";
 export { PlanCard } from "./ui/plan-card";
 export { PlanList } from "./ui/plan-list";
 export { CurrentSubscription } from "./ui/current-subscription";
+export { PlanSummary } from "./ui/plan-summary";
 export { BillingInfo } from "./ui/billing-info";
 export { RefundList } from "./ui/refund-list";
 export { WebhookLogList } from "./ui/webhook-log-list";

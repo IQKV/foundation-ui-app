@@ -30,7 +30,7 @@ import { InvitationStatusBadge, TenantOwnerOnly, SettingsLayout } from "@/shared
 import { useSession } from "@/processes/session";
 import { SendInvitationModal, InvitationDetailsModal } from "@/features/invite-member";
 import { MemberActions } from "@/features/manage-organization";
-import { useQuota } from "@/features/manage-billing";
+import { PlanSummary, useQuota } from "@/features/manage-billing";
 import { guardMultiTenantRoute } from "@/app/config";
 import classes from "./members.module.css";
 
@@ -378,6 +378,9 @@ function MembersPage() {
           <Text c="dimmed" mt={4}>
             <Trans>Manage your organization's members and invitations.</Trans>
           </Text>
+          <Box mt="md">
+            <PlanSummary tenantKey={tenantKey} />
+          </Box>
         </Box>
         <TenantOwnerOnly>
           <Tooltip
