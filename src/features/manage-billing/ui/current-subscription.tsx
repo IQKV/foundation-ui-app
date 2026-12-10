@@ -5,6 +5,7 @@ import { dayjs } from "@/shared/lib/date-utils";
 import { getSubscriptionStatusColor } from "@/shared/lib/color-utils";
 import { useActiveSubscription } from "../model/use-subscription";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import type { Plan } from "@/shared/api";
 import classes from "./current-subscription.module.css";
 
 interface CurrentSubscriptionProps {
@@ -12,9 +13,11 @@ interface CurrentSubscriptionProps {
   personal: boolean;
   /** Resolved display name from the plan catalog. Falls back to planId when absent. */
   planDisplayName?: string;
+  /** Resolved plan from the catalog — used for price and billing period display. */
+  activePlan?: Plan;
 }
 
-export function CurrentSubscription({ tenantKey, personal, planDisplayName }: CurrentSubscriptionProps) {
+export function CurrentSubscription({ tenantKey, personal, planDisplayName, activePlan }: CurrentSubscriptionProps) {
   const {
     data: subscription,
     isLoading,
@@ -67,11 +70,10 @@ export function CurrentSubscription({ tenantKey, personal, planDisplayName }: Cu
   }
 
   const statusColor = getSubscriptionStatusColor(subscription.status);
-  const periodLabel =
-    subscription.billingPeriod?.toLowerCase() === "annual" ? "year" : "month";
+  const periodLabel = activePlan?.billingPeriod?.toLowerCase() === "annual" ? "year" : "month";
   const priceDisplay =
-    subscription.amount != null
-      ? `$${(subscription.amount / 100).toFixed(0)}`
+    activePlan != null
+      ? `$${(activePlan.priceMinor / 100).toFixed(0)}`
       : null;
 
   return (
