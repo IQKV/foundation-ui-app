@@ -13,10 +13,6 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "— no metadata —"
-msgstr "— no metadata —"
-
 #: src/pages/_app/cms-pages.index.tsx
 msgid "(no title)"
 msgstr "(no title)"
@@ -26,6 +22,8 @@ msgid "(you)"
 msgstr "(you)"
 
 #. placeholder {0}: localeToNameMap[locale]
+#. placeholder {0}: tenant?.name ?? t`Dashboard`
+#: src/pages/_app/index.tsx
 #: src/shared/locales/index.ts
 msgid "{0}"
 msgstr "{0}"
@@ -38,121 +36,68 @@ msgstr "{0} – {1}"
 
 #. placeholder {0}: subscription.trialDaysLeft
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "{0} Days Left"
-msgstr "{0} Days Left"
+#~ msgid "{0} Days Left"
+#~ msgstr "{0} Days Left"
+
+#. placeholder {0}: subscription.trialDaysLeft
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "{0} days left in trial"
+msgstr "{0} days left in trial"
 
 #. placeholder {0}: memberLimit.toLocaleString()
 #: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
-#~ msgid "{0} included"
-#~ msgstr "{0} included"
+msgid "{0} included"
+msgstr "{0} included"
 
 #. placeholder {0}: membersUsed.toLocaleString()
 #. placeholder {1}: memberLimit.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "{0} of {1}"
-msgstr "{0} of {1}"
-
-#. placeholder {0}: sectionsWithGaps.length
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-msgid "{0} sections with empty fields"
-msgstr "{0} sections with empty fields"
-
-#. placeholder {0}: pendingPatches.length
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-#~ msgid "{0} suggestion(s) — accept individually or apply all"
-#~ msgstr "{0} suggestion(s) — accept individually or apply all"
-
-#. placeholder {0}: subscription.trialDaysLeft
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-#~ msgid "{0} trial days remaining"
-#~ msgstr "{0} trial days remaining"
+#~ msgid "{0} of {1}"
+#~ msgstr "{0} of {1}"
 
 #. placeholder {0}: membersUsed.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "{0} used"
-msgstr "{0} used"
-
-#. placeholder {0}: Math.round(venue.similarity * 100)
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "{0}% match"
-msgstr "{0}% match"
-
-#. placeholder {0}: pendingPatches.length
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-#~ msgid "{acceptedCount} of {0} suggestions accepted"
-#~ msgstr "{acceptedCount} of {0} suggestions accepted"
-
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-msgid "{acceptedCount} of {totalFound} accepted"
-msgstr "{acceptedCount} of {totalFound} accepted"
+#~ msgid "{0} used"
+#~ msgstr "{0} used"
 
 #: src/pages/_app/settings/team.tsx
 msgid "{displayName} was removed from the team."
 msgstr "{displayName} was removed from the team."
 
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-msgid "{doneCount} / {totalSections} sections"
-msgstr "{doneCount} / {totalSections} sections"
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "{filled} of {total} fields"
-#~ msgstr "{filled} of {total} fields"
-
-#: src/features/manage-venue/ui/venue-completeness.tsx
-#~ msgid "{filled} of {total} fields filled"
-#~ msgstr "{filled} of {total} fields filled"
-
-#. placeholder {0}: source.page
-#: src/features/ask-ai/ui/citation-chips.tsx
-msgid "{label} · p.{0}"
-msgstr "{label} · p.{0}"
-
-#: src/features/venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
-msgid "{min}–{max} guests"
-msgstr "{min}–{max} guests"
-
-#: src/features/venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
-msgid "{min}+ guests"
-msgstr "{min}+ guests"
-
-#: src/pages/_app/venues.index.tsx
-msgid "{selectedCount} selected"
-msgstr "{selectedCount} selected"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-#~ msgid "{storageUsedFormatted} of {storageLimitFormatted}"
-#~ msgstr "{storageUsedFormatted} of {storageLimitFormatted}"
-
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-msgid "{totalFound} suggestions — accept individually or apply all"
-msgstr "{totalFound} suggestions — accept individually or apply all"
+#: src/features/manage-billing/ui/plan-card.tsx
+msgid "{trialDays} days free trial"
+msgstr "{trialDays} days free trial"
 
 #: src/features/manage-billing/ui/plan-card.tsx
-msgid "{trialDays} Days Free Trial"
-msgstr "{trialDays} Days Free Trial"
+#~ msgid "{trialDays} Days Free Trial"
+#~ msgstr "{trialDays} Days Free Trial"
 
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "{usedFormatted} of {limitFormatted}"
-msgstr "{usedFormatted} of {limitFormatted}"
+#~ msgid "{usedFormatted} of {limitFormatted}"
+#~ msgstr "{usedFormatted} of {limitFormatted}"
 
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "{usedFormatted} used"
-msgstr "{usedFormatted} used"
+#~ msgid "{usedFormatted} used"
+#~ msgstr "{usedFormatted} used"
 
 #. placeholder {0}: plan.billingPeriod.toLowerCase()
 #: src/features/manage-billing/ui/plan-card.tsx
-msgid "/ {0}"
-msgstr "/ {0}"
+#~ msgid "/ {0}"
+#~ msgstr "/ {0}"
 
 #. placeholder {0}: plan.billingPeriod.toLowerCase()
 #: src/features/manage-billing/ui/plan-card.tsx
-msgid "/ seat / {0}"
-msgstr "/ seat / {0}"
+#~ msgid "/ seat / {0}"
+#~ msgstr "/ seat / {0}"
+
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "/ seat / month"
+msgstr "/ seat / month"
 
 #. placeholder {0}: plan.billingPeriod.toLowerCase()
 #: src/features/manage-billing/ui/plan-card.tsx
-msgid "/ unit / {0}"
-msgstr "/ unit / {0}"
+#~ msgid "/ unit / {0}"
+#~ msgstr "/ unit / {0}"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "• Everything is set up for you — no workspace or organization setup needed."
@@ -232,22 +177,9 @@ msgstr "Accept your invitation to join a workspace."
 msgid "Accepted"
 msgstr "Accepted"
 
-#: src/pages/_app/venues.add.tsx
-msgid "Accepted formats: PDF, Word, Excel, CSV, JPEG, PNG, WebP · Max 20 MB"
-msgstr "Accepted formats: PDF, Word, Excel, CSV, JPEG, PNG, WebP · Max 20 MB"
-
-#: src/pages/_app/venues.add.tsx
-#~ msgid "Accepted formats: PDF, Word, Excel, CSV, JPEG, PNG, WebP · Max 5 MB"
-#~ msgstr "Accepted formats: PDF, Word, Excel, CSV, JPEG, PNG, WebP · Max 5 MB"
-
 #: src/pages/unauthorized.tsx
 msgid "Access Denied"
 msgstr "Access Denied"
-
-#. placeholder {0}: dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-#~ msgid "Access ends {0}"
-#~ msgstr "Access ends {0}"
 
 #: src/pages/loading-demo.tsx
 msgid "Accessible with proper keyboard handling"
@@ -290,66 +222,28 @@ msgstr "Acme Inc."
 msgid "Actions"
 msgstr "Actions"
 
-#: src/features/manage-billing/ui/plan-card.tsx
+#: src/features/manage-billing/ui/current-subscription.tsx
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
 #: src/widgets/dashboard-signup-chart/ui/dashboard-signup-chart.tsx
 msgid "Active"
 msgstr "Active"
 
-#: src/features/manage-billing/ui/current-subscription.tsx
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "ACTIVE"
 msgstr "ACTIVE"
 
 #: src/pages/_app/index.tsx
-#~ msgid "Active members"
-#~ msgstr "Active members"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-#~ msgid "Active subscription"
-#~ msgstr "Active subscription"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Add a new note"
-msgstr "Add a new note"
-
-#: src/pages/_app/venues.add.tsx
-msgid "Add a venue"
-msgstr "Add a venue"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Add a venue to start collecting details, files, and research in one place."
-msgstr "Add a venue to start collecting details, files, and research in one place."
-
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Add contact"
-msgstr "Add contact"
+msgid "Active members"
+msgstr "Active members"
 
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "Add locale"
 msgstr "Add locale"
 
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Add note"
-#~ msgstr "Add note"
-
-#: src/pages/_app/index.tsx
-msgid "Add or import a venue"
-msgstr "Add or import a venue"
-
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Add row"
-msgstr "Add row"
-
-#: src/pages/_app/venues.add.tsx
-#: src/pages/_app/venues.create.tsx
-msgid "Add to catalog"
-msgstr "Add to catalog"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Add your first venue"
-msgstr "Add your first venue"
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "Add seats"
+msgstr "Add seats"
 
 #: src/pages/_app/addons/$addonPath.tsx
 msgid "Addon Page"
@@ -359,17 +253,7 @@ msgstr "Addon Page"
 msgid "Addons"
 msgstr "Addons"
 
-#: src/features/manage-venue/ui/venue-fields.tsx
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Address"
-msgstr "Address"
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Address & coordinates"
-#~ msgstr "Address & coordinates"
-
 #: src/features/invite-member/model/types.ts
-#: src/features/manage-venue/ui/venue-sharing-panel.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "Admin"
 msgstr "Admin"
@@ -385,30 +269,6 @@ msgstr "AI Assistant"
 #: src/addons/platform-ai-chat/ui/ai-chat-page.tsx
 msgid "AI Chat"
 msgstr "AI Chat"
-
-#: src/features/venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
-msgid "AI filters"
-msgstr "AI filters"
-
-#: src/pages/_app/venues.index.tsx
-msgid "AI Ranked"
-msgstr "AI Ranked"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "AI venue search is unavailable right now. Try again in a moment."
-msgstr "AI venue search is unavailable right now. Try again in a moment."
-
-#: src/pages/_app/venues.index.tsx
-msgid "All cities"
-msgstr "All cities"
-
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-msgid "All fields are already filled."
-msgstr "All fields are already filled."
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "All metadata"
-msgstr "All metadata"
 
 #: src/pages/_app/cms-pages.index.tsx
 msgid "All statuses"
@@ -431,10 +291,6 @@ msgstr "Already have an account? <0>Sign in</0>"
 #~ msgid "always in reach."
 #~ msgstr "always in reach."
 
-#: src/features/venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
-msgid "Amenity: {amenity}"
-msgstr "Amenity: {amenity}"
-
 #: src/features/manage-billing/ui/refund-list.tsx
 msgid "Amount"
 msgstr "Amount"
@@ -447,44 +303,10 @@ msgstr "An account with this email already exists."
 msgid "An organization with this name already exists."
 msgstr "An organization with this name already exists."
 
-#. placeholder {0}: total - boards.length
-#: src/pages/_app/venues.$venueId.tsx
-msgid "and {0} more"
-msgstr "and {0} more"
-
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Apply"
-msgstr "Apply"
-
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-msgid "Apply accepted ({acceptedCount})"
-msgstr "Apply accepted ({acceptedCount})"
-
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-#~ msgid "Apply all"
-#~ msgstr "Apply all"
-
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-msgid "Apply all ({totalFound})"
-msgstr "Apply all ({totalFound})"
-
-#: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
-msgid "Approved boards"
-msgstr "Approved boards"
-
 #: src/features/page-admin/model/types.ts
 #: src/pages/_app/cms-pages.index.tsx
 msgid "Archived"
 msgstr "Archived"
-
-#. placeholder {0}: venue?.name ?? ""
-#: src/features/manage-venue/ui/delete-venue-modal.tsx
-msgid "Are you sure you want to delete <0>{0}</0>? This action cannot be undone."
-msgstr "Are you sure you want to delete <0>{0}</0>? This action cannot be undone."
-
-#: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
-msgid "Are you sure you want to delete <0>{countLabel}</0>? This action cannot be undone."
-msgstr "Are you sure you want to delete <0>{countLabel}</0>? This action cannot be undone."
 
 #: src/features/page-admin/ui/delete-page-modal.tsx
 msgid "Are you sure you want to delete <0>{displayName}</0>? This action cannot be undone."
@@ -506,12 +328,8 @@ msgid "Ask a question or pick a suggestion. The AI works from records in this wo
 msgstr "Ask a question or pick a suggestion. The AI works from records in this workspace and links every answer to its source."
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
-msgid "Ask about this venue"
-msgstr "Ask about this venue"
-
-#: src/features/ask-ai/ui/ask-ai-drawer.tsx
-msgid "Ask about your venues"
-msgstr "Ask about your venues"
+msgid "Ask about your workspace, team or settings"
+msgstr "Ask about your workspace, team or settings"
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Ask about your workspace…"
@@ -521,28 +339,6 @@ msgstr "Ask about your workspace…"
 #: src/features/command-bar/ui/command-bar.tsx
 msgid "Ask AI"
 msgstr "Ask AI"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Asset deleted."
-msgstr "Asset deleted."
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Asset uploaded."
-msgstr "Asset uploaded."
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "assets"
-msgstr "assets"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Assets"
-msgstr "Assets"
-
-#: src/features/ask-ai/ui/ask-ai-drawer.tsx
-#~ msgid "Assistant persona"
-#~ msgstr "Assistant persona"
 
 #: src/features/reset-password/ui/reset-password-form.tsx
 #: src/features/signup/ui/password-strength.tsx
@@ -578,11 +374,10 @@ msgid "Automatic router integration via <0>router.subscribe()</0>"
 msgstr "Automatic router integration via <0>router.subscribe()</0>"
 
 #: src/pages/_app/billing/index.tsx
-msgid "Available Plans"
-msgstr "Available Plans"
+#~ msgid "Available Plans"
+#~ msgstr "Available Plans"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
-#: src/pages/_app/venues.create.tsx
 #: src/pages/create-organization.tsx
 msgid "Back"
 msgstr "Back"
@@ -591,13 +386,8 @@ msgstr "Back"
 msgid "Back to <0>Sign in</0>"
 msgstr "Back to <0>Sign in</0>"
 
-#: src/features/manage-venue/ui/venue-detail-header.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-#: src/pages/_app/venues.add.tsx
 msgid "Back to list"
 msgstr "Back to list"
 
@@ -615,10 +405,6 @@ msgstr "Back to sign-in"
 msgid "Back to suggestions"
 msgstr "Back to suggestions"
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-#~ msgid "Back to venue profile"
-#~ msgstr "Back to venue profile"
-
 #: src/features/ban-user/ui/ban-member-modal.tsx
 msgid "Ban member"
 msgstr "Ban member"
@@ -631,14 +417,6 @@ msgstr "Ban Member"
 #: src/features/ban-user/ui/ban-member-modal.tsx
 msgid "Banning this member will immediately invalidate all their active sessions, revoke their access to this tenant, and send them a notification email. They will not be able to access this tenant again until unbanned."
 msgstr "Banning this member will immediately invalidate all their active sessions, revoke their access to this tenant, and send them a notification email. They will not be able to access this tenant again until unbanned."
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Best matches"
-msgstr "Best matches"
-
-#: src/features/venue-semantic-search/ui/VenueSemanticSearchWidget.tsx
-msgid "Beta"
-msgstr "Beta"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 #: src/pages/_app/billing/index.tsx
@@ -659,8 +437,8 @@ msgid "Billing Information"
 msgstr "Billing Information"
 
 #: src/pages/-billing-example.tsx
-msgid "Billing Integration Example"
-msgstr "Billing Integration Example"
+#~ msgid "Billing Integration Example"
+#~ msgstr "Billing Integration Example"
 
 #: src/pages/_app/billing/index.tsx
 msgid "Billing Portal"
@@ -670,34 +448,18 @@ msgstr "Billing Portal"
 msgid "Billing Portal Unavailable"
 msgstr "Billing Portal Unavailable"
 
-#: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
-msgid "Boards"
-msgstr "Boards"
-
-#: src/pages/_app/index.tsx
-#~ msgid "Browse catalog"
-#~ msgstr "Browse catalog"
-
 #: src/features/ban-user/ui/ban-member-modal.tsx
 #: src/features/ban-user/ui/unban-member-modal.tsx
 #: src/features/change-password/ui/change-password-modal.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 #: src/features/invite-member/ui/send-invitation-modal.tsx
 #: src/features/manage-organization/ui/member-actions.tsx
-#: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
-#: src/features/manage-venue/ui/create-venue-modal.tsx
-#: src/features/manage-venue/ui/delete-venue-modal.tsx
-#: src/features/manage-venue/ui/edit-venue-modal.tsx
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
 #: src/features/member-role/ui/transfer-ownership-modal.tsx
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/settings/account/general.tsx
 #: src/pages/_app/settings/team.tsx
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -712,10 +474,6 @@ msgstr "Canonical URL"
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Capabilities"
 msgstr "Capabilities"
-
-#: src/features/venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
-msgid "Catering: {policy}"
-msgstr "Catering: {policy}"
 
 #: src/pages/_app/settings/team.tsx
 msgid "Change member role"
@@ -735,6 +493,10 @@ msgstr "Change password"
 msgid "Change Password"
 msgstr "Change Password"
 
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "Change plan"
+msgstr "Change plan"
+
 #: src/pages/_app/settings/team.tsx
 msgid "Change role"
 msgstr "Change role"
@@ -747,11 +509,6 @@ msgstr "Change Role"
 msgid "Changing your plan"
 msgstr "Changing your plan"
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "characters"
-msgstr "characters"
-
 #: src/features/magic-link/ui/magic-link-initiate-form.tsx
 msgid "Check your email"
 msgstr "Check your email"
@@ -760,10 +517,6 @@ msgstr "Check your email"
 #: src/features/signup/ui/verify-email-prompt.tsx
 msgid "Check your inbox"
 msgstr "Check your inbox"
-
-#: src/pages/_app/venues.add.tsx
-msgid "Choose a file"
-msgstr "Choose a file"
 
 #: src/pages/reset-password.tsx
 msgid "Choose a new password"
@@ -777,33 +530,10 @@ msgstr "Choose a password"
 msgid "Choose a strong password with at least 8 characters, including uppercase, lowercase, a number, and a special character."
 msgstr "Choose a strong password with at least 8 characters, including uppercase, lowercase, a number, and a special character."
 
-#: src/features/manage-venue/ui/venue-fields.tsx
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-#: src/pages/_app/venues.index.tsx
-msgid "City"
-msgstr "City"
-
-#: src/features/venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
-msgid "City: {city}"
-msgstr "City: {city}"
-
-#: src/features/venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
-#: src/features/venue-semantic-search/ui/VenueSemanticSearchWidget.tsx
-msgid "Clear AI search"
-msgstr "Clear AI search"
-
 #: src/features/notification-bell/ui/notification-bell.tsx
 #: src/pages/_app/settings/account/notifications.tsx
 msgid "Clear all"
 msgstr "Clear all"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Clear filters"
-msgstr "Clear filters"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Clear selection"
-msgstr "Clear selection"
 
 #: src/pages/_app/settings/account/security.tsx
 msgid "Client ID"
@@ -822,8 +552,6 @@ msgid "close"
 msgstr "close"
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-#: src/pages/_app/venues.$venueId.tsx
 msgid "Close"
 msgstr "Close"
 
@@ -847,9 +575,9 @@ msgstr "colleague@example.com"
 msgid "Company Name"
 msgstr "Company Name"
 
-#: src/pages/_app/venues.$venueId.tsx
-msgid "complete"
-msgstr "complete"
+#: src/features/manage-billing/ui/plan-list.tsx
+msgid "Compare plans"
+msgstr "Compare plans"
 
 #: src/pages/loading-demo.tsx
 msgid "Complete"
@@ -862,14 +590,6 @@ msgstr "Complete your profile"
 #: src/pages/auth.callback.tsx
 msgid "Completing sign-in"
 msgstr "Completing sign-in"
-
-#: src/features/ask-ai/model/personas.ts
-#~ msgid "Compliance"
-#~ msgstr "Compliance"
-
-#: src/features/ask-ai/model/personas.ts
-#~ msgid "Concierge"
-#~ msgstr "Concierge"
 
 #: src/pages/_app/settings/account/security.tsx
 msgid "Configure a custom OIDC provider for your tenant. The client secret is write-only and will not be shown after saving."
@@ -911,8 +631,8 @@ msgid "Connected Accounts"
 msgstr "Connected Accounts"
 
 #: src/pages/-billing-example.tsx
-msgid "Contact Support"
-msgstr "Contact Support"
+#~ msgid "Contact Support"
+#~ msgstr "Contact Support"
 
 #: src/features/page-admin/ui/page-translation-fields.tsx
 #: src/pages/_app/cms-pages.index.tsx
@@ -948,11 +668,6 @@ msgstr "Continue with Microsoft"
 msgid "Continue with SSO"
 msgstr "Continue with SSO"
 
-#: src/features/manage-venue/ui/venue-fields.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Coordinates"
-msgstr "Coordinates"
-
 #: src/features/sign-in/ui/demo-credentials-hint.tsx
 msgid "Copied!"
 msgstr "Copied!"
@@ -960,10 +675,6 @@ msgstr "Copied!"
 #: src/features/sign-in/ui/demo-credentials-hint.tsx
 msgid "Copy"
 msgstr "Copy"
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Copy master venue id"
-#~ msgstr "Copy master venue id"
 
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Could not create the page. Please check the form and try again."
@@ -973,33 +684,13 @@ msgstr "Could not create the page. Please check the form and try again."
 msgid "Could not create the team. Please try again."
 msgstr "Could not create the team. Please try again."
 
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Could not delete note."
-msgstr "Could not delete note."
-
 #: src/pages/_app/settings/account/security.tsx
 msgid "Could not delete SSO configuration."
 msgstr "Could not delete SSO configuration."
 
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Could not delete the asset."
-msgstr "Could not delete the asset."
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "Could not delete the document."
-msgstr "Could not delete the document."
-
 #: src/features/page-admin/ui/delete-page-modal.tsx
 msgid "Could not delete the page. It may be published."
 msgstr "Could not delete the page. It may be published."
-
-#: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
-msgid "Could not delete the selected venues. Please try again."
-msgstr "Could not delete the selected venues. Please try again."
-
-#: src/features/manage-venue/ui/delete-venue-modal.tsx
-msgid "Could not delete the venue. Please try again."
-msgstr "Could not delete the venue. Please try again."
 
 #: src/pages/_app/cms-pages.index.tsx
 msgid "Could not fetch pages from the API."
@@ -1008,10 +699,6 @@ msgstr "Could not fetch pages from the API."
 #: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Could not fetch the page details."
 msgstr "Could not fetch the page details."
-
-#: src/pages/_app/venues.index.tsx
-msgid "Could not fetch venues from the API."
-msgstr "Could not fetch venues from the API."
 
 #: src/pages/_app/settings/account/general.tsx
 #: src/pages/_app/settings/account/security.tsx
@@ -1036,15 +723,6 @@ msgstr "Could not load organizations."
 msgid "Could not load teams."
 msgstr "Could not load teams."
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Could not load the preview."
-msgstr "Could not load the preview."
-
-#: src/features/manage-venue/ui/venue-sharing-panel.tsx
-msgid "Could not load the sharing list."
-msgstr "Could not load the sharing list."
-
 #: src/features/manage-billing/model/use-billing-portal.ts
 msgid "Could not open the billing portal. Please try again."
 msgstr "Could not open the billing portal. Please try again."
@@ -1053,33 +731,17 @@ msgstr "Could not open the billing portal. Please try again."
 msgid "Could not remove the member. You may not have permission, or this is the last owner."
 msgstr "Could not remove the member. You may not have permission, or this is the last owner."
 
-#: src/features/manage-venue/ui/venue-sharing-panel.tsx
-msgid "Could not revoke access"
-msgstr "Could not revoke access"
-
 #: src/pages/_app/settings/team.tsx
 msgid "Could not revoke the invitation. Please try again."
 msgstr "Could not revoke the invitation. Please try again."
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Could not save note."
-msgstr "Could not save note."
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Could not save the page. Please check the form and try again."
 msgstr "Could not save the page. Please check the form and try again."
 
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-msgid "Could not save. Please try again."
-msgstr "Could not save. Please try again."
-
 #: src/pages/_app/settings/team.tsx
 msgid "Could not send the invitation. The user may already be a member."
 msgstr "Could not send the invitation. The user may already be a member."
-
-#: src/features/manage-venue/ui/venue-sharing-panel.tsx
-msgid "Could not share this venue"
-msgstr "Could not share this venue"
 
 #: src/pages/_app/settings/account/security.tsx
 msgid "Could not start the linking flow."
@@ -1101,22 +763,9 @@ msgstr "Could not unlink this provider."
 msgid "Could not update SSO configuration."
 msgstr "Could not update SSO configuration."
 
-#: src/features/manage-venue/ui/venue-sharing-panel.tsx
-msgid "Could not update the role"
-msgstr "Could not update the role"
-
 #: src/pages/_app/settings/team.tsx
 msgid "Could not update the role. You may not have permission, or this is the last owner."
 msgstr "Could not update the role. You may not have permission, or this is the last owner."
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Could not upload the asset."
-msgstr "Could not upload the asset."
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Could not upload the asset. Please try again."
-msgstr "Could not upload the asset. Please try again."
 
 #: src/features/command-bar/ui/spotlight-modal.tsx
 #: src/pages/_app/settings/team.tsx
@@ -1137,7 +786,7 @@ msgstr "Create account and join"
 msgid "Create organization"
 msgstr "Create organization"
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/settings/account/organization.tsx
 #~ msgid "Create Organization"
 #~ msgstr "Create Organization"
 
@@ -1146,21 +795,12 @@ msgid "Create page"
 msgstr "Create page"
 
 #: src/pages/-billing-example.tsx
-msgid "Create Project"
-msgstr "Create Project"
+#~ msgid "Create Project"
+#~ msgstr "Create Project"
 
 #: src/pages/_app/settings/team.tsx
 msgid "Create team"
 msgstr "Create team"
-
-#: src/features/manage-venue/ui/create-venue-modal.tsx
-#: src/pages/_app/venues.create.tsx
-msgid "Create venue"
-msgstr "Create venue"
-
-#: src/features/manage-venue/ui/create-venue-modal.tsx
-msgid "Create Venue"
-msgstr "Create Venue"
 
 #: src/pages/create-organization.tsx
 msgid "Create your"
@@ -1190,11 +830,6 @@ msgstr "Create your organization"
 msgid "Create, manage & invite teams to your workspace"
 msgstr "Create, manage & invite teams to your workspace"
 
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.index.tsx
-msgid "Created"
-msgstr "Created"
-
 #: src/features/signup/ui/provisioning-wait.tsx
 msgid "Creating your account"
 msgstr "Creating your account"
@@ -1217,18 +852,22 @@ msgstr "Current password"
 msgid "Current password is required"
 msgstr "Current password is required"
 
-#: src/features/manage-billing/ui/entitlements-card.tsx
+#: src/features/manage-billing/ui/current-subscription.tsx
 #: src/features/manage-billing/ui/plan-card.tsx
+msgid "Current plan"
+msgstr "Current plan"
+
+#: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "Current Plan"
 msgstr "Current Plan"
 
 #: src/pages/-billing-example.tsx
-msgid "Current plan limits:"
-msgstr "Current plan limits:"
+#~ msgid "Current plan limits:"
+#~ msgstr "Current plan limits:"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Current Subscription"
-msgstr "Current Subscription"
+#~ msgid "Current Subscription"
+#~ msgstr "Current Subscription"
 
 #: src/features/tenant-switcher/ui/tenant-switcher.tsx
 msgid "Current workspace"
@@ -1248,71 +887,24 @@ msgstr "Dashboard"
 msgid "Date"
 msgstr "Date"
 
-#: src/features/manage-venue/ui/venue-fields.tsx
-msgid "Decimal lat / lng used for map pins and geo search. Leave blank if unknown."
-msgstr "Decimal lat / lng used for map pins and geo search. Leave blank if unknown."
-
-#: src/features/ask-ai/model/personas.ts
-#~ msgid "Default"
-#~ msgstr "Default"
-
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "Default locale — required"
 msgstr "Default locale — required"
 
-#: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
-#: src/features/manage-venue/ui/delete-venue-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/settings/account/security.tsx
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.index.tsx
 msgid "Delete"
 msgstr "Delete"
 
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Delete asset"
-msgstr "Delete asset"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Delete asset?"
-msgstr "Delete asset?"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "Delete document"
-msgstr "Delete document"
-
-#: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
-#: src/features/manage-venue/ui/delete-venue-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
 #: src/pages/_app/settings/account/security.tsx
 msgid "Delete failed"
 msgstr "Delete failed"
 
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Delete note"
-msgstr "Delete note"
-
 #: src/features/page-admin/ui/delete-page-modal.tsx
 msgid "Delete Page"
 msgstr "Delete Page"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Delete selected"
-msgstr "Delete selected"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "Delete this document?"
-msgstr "Delete this document?"
-
-#: src/features/manage-venue/ui/delete-venue-modal.tsx
-msgid "Delete Venue"
-msgstr "Delete Venue"
-
-#: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
-msgid "Delete Venues"
-msgstr "Delete Venues"
 
 #: src/pages/_app/settings/account/security.tsx
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
@@ -1332,26 +924,6 @@ msgstr "Demo LoadingOverlay (2s)"
 msgid "Demo Progress Bar"
 msgstr "Demo Progress Bar"
 
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-#~ msgid "Describe your venue and I'll suggest which profile fields to fill in. Review and accept each suggestion before it's saved."
-#~ msgstr "Describe your venue and I'll suggest which profile fields to fill in. Review and accept each suggestion before it's saved."
-
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-#~ msgid "Describe your venue and I'll suggest which profile fields to fill in. You can review and accept each suggestion before it's saved."
-#~ msgstr "Describe your venue and I'll suggest which profile fields to fill in. You can review and accept each suggestion before it's saved."
-
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-#~ msgid "Describe your venue, e.g. \"500-person rooftop bar in London with in-house catering\""
-#~ msgstr "Describe your venue, e.g. \"500-person rooftop bar in London with in-house catering\""
-
-#: src/features/manage-venue/ui/venue-fields.tsx
-msgid "Description"
-msgstr "Description"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Details"
-msgstr "Details"
-
 #: src/features/signup/ui/verify-email-prompt.tsx
 msgid "Didn't receive it? Check your spam folder or"
 msgstr "Didn't receive it? Check your spam folder or"
@@ -1368,34 +940,18 @@ msgstr "Display name"
 msgid "Display name is required"
 msgstr "Display name is required"
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "Document deleted."
-msgstr "Document deleted."
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "Documents"
-msgstr "Documents"
-
 #: src/pages/sign-in.tsx
 msgid "Don't have an account? <0>Create one</0>"
 msgstr "Don't have an account? <0>Create one</0>"
 
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-msgid "Done — {totalFound} suggestions"
-msgstr "Done — {totalFound} suggestions"
+#: src/features/manage-billing/ui/plan-card.tsx
+msgid "Downgrade"
+msgstr "Downgrade"
 
 #: src/features/page-admin/model/types.ts
 #: src/pages/_app/cms-pages.index.tsx
 msgid "Draft"
 msgstr "Draft"
-
-#: src/pages/_app/venues.add.tsx
-msgid "Drop a venue file to structure it"
-msgstr "Drop a venue file to structure it"
-
-#: src/features/venue-semantic-search/ui/VenueSemanticSearchWidget.tsx
-msgid "e.g. \"Find venues in Berlin with a rooftop terrace and space for 200 guests\""
-msgstr "e.g. \"Find venues in Berlin with a rooftop terrace and space for 200 guests\""
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
@@ -1408,32 +964,12 @@ msgstr "e.g. Platform Squad"
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/venues.$venueId.tsx
 msgid "Edit"
 msgstr "Edit"
-
-#. placeholder {0}: section.label
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Edit — {0}"
-msgstr "Edit — {0}"
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Edit — {defaultTitle}"
 msgstr "Edit — {defaultTitle}"
-
-#. placeholder {0}: section.label
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Edit {0}"
-msgstr "Edit {0}"
-
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Edit Manually"
-msgstr "Edit Manually"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Edit note"
-msgstr "Edit note"
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Edit Page"
@@ -1442,22 +978,6 @@ msgstr "Edit Page"
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 msgid "Edit Profile"
 msgstr "Edit Profile"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Edit record"
-msgstr "Edit record"
-
-#: src/features/manage-venue/ui/edit-venue-modal.tsx
-msgid "Edit Venue"
-msgstr "Edit Venue"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Editing note"
-msgstr "Editing note"
-
-#: src/features/manage-venue/ui/venue-sharing-panel.tsx
-msgid "Editor"
-msgstr "Editor"
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 #: src/features/forgot-password/ui/forgot-password-form.tsx
@@ -1522,10 +1042,6 @@ msgstr "Enter new password"
 msgid "Enter the email address associated with your account and we'll send you a link to reset your password."
 msgstr "Enter the email address associated with your account and we'll send you a link to reset your password."
 
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-#~ msgid "Enter to send · Shift + Enter for a new line"
-#~ msgstr "Enter to send · Shift + Enter for a new line"
-
 #: src/features/change-password/ui/change-password-modal.tsx
 #: src/pages/_app/settings/account/security.tsx
 msgid "Enter your current password"
@@ -1582,35 +1098,9 @@ msgstr "Expires"
 msgid "Expires at (optional)"
 msgstr "Expires at (optional)"
 
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-#~ msgid "Explore plans to unlock more workspace capacity and features."
-#~ msgstr "Explore plans to unlock more workspace capacity and features."
-
-#: src/pages/_app/index.tsx
-msgid "Explore venues with AI"
-msgstr "Explore venues with AI"
-
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Extract"
-msgstr "Extract"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Extracting text…"
-msgstr "Extracting text…"
-
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Extracting…"
-msgstr "Extracting…"
-
 #: src/pages/_app/settings/team.tsx
 msgid "Failed to create team"
 msgstr "Failed to create team"
-
-#: src/features/manage-venue/ui/create-venue-modal.tsx
-#: src/pages/_app/venues.create.tsx
-msgid "Failed to create venue"
-msgstr "Failed to create venue"
 
 #: src/features/manage-billing/ui/billing-info.tsx
 msgid "Failed to load billing settings."
@@ -1641,16 +1131,6 @@ msgstr "Failed to load profile"
 msgid "Failed to load refund history."
 msgstr "Failed to load refund history."
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Failed to load the venue"
-msgstr "Failed to load the venue"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Failed to load venues"
-msgstr "Failed to load venues"
-
 #: src/features/manage-billing/ui/webhook-log-list.tsx
 msgid "Failed to load webhook log history."
 msgstr "Failed to load webhook log history."
@@ -1679,89 +1159,21 @@ msgstr "Failed to send. Please try again."
 msgid "Failed to update role"
 msgstr "Failed to update role"
 
-#: src/features/manage-venue/ui/edit-venue-modal.tsx
-msgid "Failed to update venue"
-msgstr "Failed to update venue"
-
 #: src/features/signup/ui/password-strength.tsx
 msgid "Fair"
 msgstr "Fair"
 
-#: src/pages/_app/venues.add.tsx
-msgid "Faster when you already know the space — you can add the venue file later."
-msgstr "Faster when you already know the space — you can add the venue file later."
+#: src/pages/-billing-example.tsx
+#~ msgid "Feature Gate Examples"
+#~ msgstr "Feature Gate Examples"
 
 #: src/pages/-billing-example.tsx
-msgid "Feature Gate Examples"
-msgstr "Feature Gate Examples"
-
-#: src/pages/-billing-example.tsx
-msgid "Feature Usage Examples"
-msgstr "Feature Usage Examples"
+#~ msgid "Feature Usage Examples"
+#~ msgstr "Feature Usage Examples"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Features"
-msgstr "Features"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "fields filled"
-msgstr "fields filled"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "File"
-msgstr "File"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "File Manager"
-#~ msgstr "File Manager"
-
-#: src/features/manage-venue/ui/venue-detail-header.tsx
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "Files"
-msgstr "Files"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Files:"
-msgstr "Files:"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Fill empty fields"
-msgstr "Fill empty fields"
-
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-msgid "Fill empty fields with AI"
-msgstr "Fill empty fields with AI"
-
-#: src/pages/_app/venues.create.tsx
-msgid "Fill in the details below. You can add photos and files after saving."
-msgstr "Fill in the details below. You can add photos and files after saving."
-
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Fill section with AI"
-msgstr "Fill section with AI"
-
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Fill with AI"
-msgstr "Fill with AI"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Filters"
-msgstr "Filters"
-
-#: src/pages/_app/index.tsx
-msgid "Find useful next steps"
-msgstr "Find useful next steps"
-
-#: src/pages/_app/index.tsx
-msgid "Find venues to shortlist"
-msgstr "Find venues to shortlist"
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Finish now"
-#~ msgstr "Finish now"
+#~ msgid "Features"
+#~ msgstr "Features"
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
@@ -1783,14 +1195,6 @@ msgstr "First name is required"
 msgid "First name is too long"
 msgstr "First name is too long"
 
-#: src/pages/_app/venues.add.tsx
-msgid "Floor plans, capacity sheets, rate cards or brochures — PDF, image or spreadsheet. We read capacity, pricing, catering and technical detail into the library."
-msgstr "Floor plans, capacity sheets, rate cards or brochures — PDF, image or spreadsheet. We read capacity, pricing, catering and technical detail into the library."
-
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-#~ msgid "Focus on"
-#~ msgstr "Focus on"
-
 #: src/pages/forgot-password.tsx
 msgid "Forgot Password"
 msgstr "Forgot Password"
@@ -1808,18 +1212,9 @@ msgstr "Forgot your"
 msgid "Free"
 msgstr "Free"
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-#~ msgid "From master catalog"
-#~ msgstr "From master catalog"
-
 #: src/pages/loading-demo.tsx
 msgid "Full-screen centered loader shown on first app load (while locale initializes)."
 msgstr "Full-screen centered loader shown on first app load (while locale initializes)."
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Gallery"
-msgstr "Gallery"
 
 #: src/shared/ui/app-layout/nav-config.tsx
 #~ msgid "General"
@@ -1840,15 +1235,6 @@ msgstr "Get Started"
 #: src/pages/_app/settings/account/security.tsx
 msgid "GitHub"
 msgstr "GitHub"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Give me a short summary of this venue."
-msgstr "Give me a short summary of this venue."
-
-#: src/pages/_app/venues.index.tsx
-msgid "Give me an overview of all my venues."
-msgstr "Give me an overview of all my venues."
 
 #: src/pages/404.tsx
 #: src/pages/500.tsx
@@ -1881,25 +1267,9 @@ msgstr "Good"
 msgid "Google"
 msgstr "Google"
 
-#: src/pages/_app/venues.index.tsx
-msgid "Grid view"
-msgstr "Grid view"
-
-#: src/pages/_app/index.tsx
-msgid "Help me shortlist venues for my event. Ask me about location, capacity, and must-have amenities."
-msgstr "Help me shortlist venues for my event. Ask me about location, capacity, and must-have amenities."
-
 #: src/widgets/dashboard-personal-welcome/ui/dashboard-personal-welcome.tsx
 msgid "Here's what you can do from your personal workspace:"
 msgstr "Here's what you can do from your personal workspace:"
-
-#: src/pages/_app/index.tsx
-msgid "Here’s what’s happening in your workspace."
-msgstr "Here’s what’s happening in your workspace."
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Hide raw JSON"
-msgstr "Hide raw JSON"
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
@@ -1916,17 +1286,8 @@ msgstr "Highlights"
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
 #: src/pages/_app/settings/account/notifications.tsx
-#: src/pages/_app/venues.index.tsx
 msgid "Home"
 msgstr "Home"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "How many files?"
-msgstr "How many files?"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "How many photos, documents and sources does this venue have?"
-msgstr "How many photos, documents and sources does this venue have?"
 
 #: src/features/page-admin/ui/rich-content-editor.tsx
 msgid "HTML content. At least one paragraph required for the default locale."
@@ -1940,16 +1301,6 @@ msgstr "https://issuer.example.com"
 msgid "ID"
 msgstr "ID"
 
-#. placeholder {0}: venue.id
-#: src/features/manage-venue/ui/edit-venue-modal.tsx
-msgid "ID: {0}"
-msgstr "ID: {0}"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Identifiers & timestamps"
-msgstr "Identifiers & timestamps"
-
-#: src/features/manage-venue/ui/venue-fields.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Identity"
 msgstr "Identity"
@@ -1963,17 +1314,9 @@ msgstr "If <0>{0}</0> is registered, you'll receive a password reset link shortl
 msgid "Implementation Details"
 msgstr "Implementation Details"
 
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Import venue details"
-msgstr "Import venue details"
-
 #: src/features/accept-invitation/model/use-accept-invitation.ts
 msgid "Incorrect password. Please try again."
 msgstr "Incorrect password. Please try again."
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Internal notes and reminders"
-#~ msgstr "Internal notes and reminders"
 
 #: src/pages/500.tsx
 msgid "Internal server error."
@@ -2031,8 +1374,8 @@ msgid "Invite member"
 msgstr "Invite member"
 
 #: src/pages/-billing-example.tsx
-msgid "Invite Members"
-msgstr "Invite Members"
+#~ msgid "Invite Members"
+#~ msgstr "Invite Members"
 
 #: src/pages/invite.$token.tsx
 msgid "invited."
@@ -2045,10 +1388,6 @@ msgstr "Issuer URI"
 #: src/pages/_app/settings/account/security.tsx
 msgid "Issuer URI is required"
 msgstr "Issuer URI is required"
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Items that need attention for this venue"
-#~ msgstr "Items that need attention for this venue"
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/signup/ui/signup-form.tsx
@@ -2074,7 +1413,7 @@ msgstr "Just a name to get started — everything else can wait."
 msgid "Keep your account details up to date."
 msgstr "Keep your account details up to date."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/settings/account/organization.tsx
 #~ msgid "Key"
 #~ msgstr "Key"
 
@@ -2113,29 +1452,13 @@ msgstr "Last name is required"
 msgid "Last name is too long"
 msgstr "Last name is too long"
 
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Last updated"
-msgstr "Last updated"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Latest changes on this venue"
-msgstr "Latest changes on this venue"
-
-#: src/features/manage-venue/ui/venue-fields.tsx
-msgid "Latitude"
-msgstr "Latitude"
-
-#: src/features/manage-venue/model/types.ts
-msgid "Latitude must be a number"
-msgstr "Latitude must be a number"
-
 #: src/pages/_app/settings/account/security.tsx
 msgid "Leave blank to keep existing secret"
 msgstr "Leave blank to keep existing secret"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Limited support"
-msgstr "Limited support"
+#~ msgid "Limited support"
+#~ msgstr "Limited support"
 
 #: src/pages/verify-email.tsx
 msgid "Link expired or invalid"
@@ -2148,22 +1471,6 @@ msgstr "Link external accounts for quick sign-in"
 #: src/pages/_app/settings/account/security.tsx
 msgid "Link failed"
 msgstr "Link failed"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-#~ msgid "Linked"
-#~ msgstr "Linked"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "List extracted text"
-msgstr "List extracted text"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "List the text extracted from this venue's sources."
-msgstr "List the text extracted from this venue's sources."
-
-#: src/pages/_app/venues.index.tsx
-msgid "List view"
-msgstr "List view"
 
 #: src/pages/_app/billing/index.tsx
 #~ msgid "Loading billing information…"
@@ -2195,30 +1502,14 @@ msgstr "Loading…"
 msgid "Locale is required"
 msgstr "Locale is required"
 
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Location"
-#~ msgstr "Location"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Location not set"
-msgstr "Location not set"
-
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
 #: src/widgets/dashboard-signup-chart/ui/dashboard-signup-chart.tsx
 msgid "Locked"
 msgstr "Locked"
 
 #: src/pages/_app/index.tsx
-#~ msgid "Locked / Suspended"
-#~ msgstr "Locked / Suspended"
-
-#: src/features/manage-venue/ui/venue-fields.tsx
-msgid "Longitude"
-msgstr "Longitude"
-
-#: src/features/manage-venue/model/types.ts
-msgid "Longitude must be a number"
-msgstr "Longitude must be a number"
+msgid "Locked / Suspended"
+msgstr "Locked / Suspended"
 
 #: src/features/signup/ui/password-strength.tsx
 msgid "Lowercase letter"
@@ -2227,26 +1518,6 @@ msgstr "Lowercase letter"
 #: src/features/magic-link/model/use-magic-link-exchange.ts
 msgid "Magic link is invalid or has expired. Please request a new one."
 msgstr "Magic link is invalid or has expired. Please request a new one."
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Make this workspace yours"
-msgstr "Make this workspace yours"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Manage"
-msgstr "Manage"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Manage files"
-msgstr "Manage files"
-
-#: src/pages/_app/index.tsx
-#~ msgid "Manage organization"
-#~ msgstr "Manage organization"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Manage subscription"
-msgstr "Manage subscription"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Manage user roles, permissions & access"
@@ -2284,10 +1555,6 @@ msgstr "Manage your subscription and billing when you are ready"
 msgid "Manage your subscription, plans, and billing details."
 msgstr "Manage your subscription, plans, and billing details."
 
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Manage your team"
-msgstr "Manage your team"
-
 #: src/shared/ui/auth-layout/auth-layout.tsx
 #~ msgid "Manage your team, subscriptions, and settings — all from one place, secured by enterprise-grade authentication."
 #~ msgstr "Manage your team, subscriptions, and settings — all from one place, secured by enterprise-grade authentication."
@@ -2296,43 +1563,18 @@ msgstr "Manage your team"
 msgid "Manage your teams and their members."
 msgstr "Manage your teams and their members."
 
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Maps"
-msgstr "Maps"
-
 #: src/features/notification-bell/ui/notification-bell.tsx
 #: src/pages/_app/settings/account/notifications.tsx
 msgid "Mark all as read"
 msgstr "Mark all as read"
 
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Master catalog link"
-#~ msgstr "Master catalog link"
-
-#: src/pages/_app/venues.index.tsx
-#~ msgid "Master linked"
-#~ msgstr "Master linked"
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Master venue"
-#~ msgstr "Master venue"
-
-#: src/features/manage-venue/ui/venue-fields.tsx
-#~ msgid "Master venue id"
-#~ msgstr "Master venue id"
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Matched to a master catalog record"
-#~ msgstr "Matched to a master catalog record"
+#: src/pages/-billing-example.tsx
+#~ msgid "Max Projects:"
+#~ msgstr "Max Projects:"
 
 #: src/pages/-billing-example.tsx
-msgid "Max Projects:"
-msgstr "Max Projects:"
-
-#: src/pages/-billing-example.tsx
-msgid "Max Users:"
-msgstr "Max Users:"
+#~ msgid "Max Users:"
+#~ msgstr "Max Users:"
 
 #: src/features/invite-member/model/types.ts
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
@@ -2356,16 +1598,12 @@ msgid "Members"
 msgstr "Members"
 
 #: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
-#~ msgid "Members in your workspace"
-#~ msgstr "Members in your workspace"
+msgid "Members in your workspace"
+msgstr "Members in your workspace"
 
 #: src/addons/platform-ai-chat/ui/chat-window.tsx
 msgid "Message exceeds {MAX_INPUT_CHARS} character limit"
 msgstr "Message exceeds {MAX_INPUT_CHARS} character limit"
-
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-#~ msgid "Message to AI enrichment assistant"
-#~ msgstr "Message to AI enrichment assistant"
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Message too long"
@@ -2374,14 +1612,6 @@ msgstr "Message too long"
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "Meta description for search engines"
 msgstr "Meta description for search engines"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Metadata"
-msgstr "Metadata"
-
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Metadata is not a supported document — section editing is disabled. Use the raw viewer below."
-msgstr "Metadata is not a supported document — section editing is disabled. Use the raw viewer below."
 
 #: src/pages/_app/settings/account/security.tsx
 msgid "Microsoft"
@@ -2401,7 +1631,6 @@ msgstr "Monthly"
 msgid "Must be a valid email address"
 msgstr "Must be a valid email address"
 
-#: src/features/manage-venue/model/types.ts
 #: src/features/page-admin/model/types.ts
 msgid "Must be a valid UUID"
 msgstr "Must be a valid UUID"
@@ -2409,10 +1638,6 @@ msgstr "Must be a valid UUID"
 #: src/shared/ui/app-layout/app-header.tsx
 msgid "My Account"
 msgstr "My Account"
-
-#: src/pages/_app/index.tsx
-msgid "My Day"
-msgstr "My Day"
 
 #: src/pages/_app/settings/account/general.tsx
 msgid "My profile"
@@ -2422,16 +1647,6 @@ msgstr "My profile"
 msgid "My teams"
 msgstr "My teams"
 
-#: src/features/manage-venue/ui/venue-fields.tsx
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Name"
-msgstr "Name"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Name A → Z"
-msgstr "Name A → Z"
-
-#: src/features/manage-venue/model/types.ts
 #: src/pages/_app/settings/team.tsx
 msgid "Name is required"
 msgstr "Name is required"
@@ -2443,14 +1658,6 @@ msgstr "Name is too short"
 #: src/pages/_app/settings/team.tsx
 msgid "Name must not exceed 100 characters"
 msgstr "Name must not exceed 100 characters"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Name or city…"
-msgstr "Name or city…"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Name Z → A"
-msgstr "Name Z → A"
 
 #: src/features/command-bar/ui/spotlight-modal.tsx
 msgid "navigate"
@@ -2467,10 +1674,6 @@ msgstr "New Chat"
 #: src/pages/_app/cms-pages.create.tsx
 msgid "New CMS Page"
 msgstr "New CMS Page"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "New note"
-msgstr "New note"
 
 #: src/features/tenant-switcher/ui/tenant-switcher.tsx
 msgid "New Organization"
@@ -2498,34 +1701,17 @@ msgstr "New signups"
 msgid "New team"
 msgstr "New team"
 
-#: src/pages/_app/venues.create.tsx
-#: src/pages/_app/venues.index.tsx
-msgid "New venue"
-msgstr "New venue"
-
-#: src/pages/_app/venues.add.tsx
-msgid "New venues in your personal workspace are private to you."
-msgstr "New venues in your personal workspace are private to you."
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Newest first"
-msgstr "Newest first"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Newest first — click for oldest first"
-msgstr "Newest first — click for oldest first"
-
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Next"
 msgstr "Next"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Next Billing Date"
-msgstr "Next Billing Date"
+#~ msgid "Next Billing Date"
+#~ msgstr "Next Billing Date"
 
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-#~ msgid "No active subscription"
-#~ msgstr "No active subscription"
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "Next invoice"
+msgstr "Next invoice"
 
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "No active subscription found. Subscribe to a plan to access platform features."
@@ -2535,15 +1721,6 @@ msgstr "No active subscription found. Subscribe to a plan to access platform fea
 msgid "No active tenant memberships found for this account"
 msgstr "No active tenant memberships found for this account"
 
-#: src/pages/_app/venues.$venueId.tsx
-#: src/pages/_app/venues.index.tsx
-msgid "No address on record"
-msgstr "No address on record"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "No assets for this venue."
-msgstr "No assets for this venue."
-
 #: src/features/manage-billing/ui/billing-info.tsx
 msgid "No billing information has been configured yet. Fill in the details below to get started."
 msgstr "No billing information has been configured yet. Fill in the details below to get started."
@@ -2552,34 +1729,13 @@ msgstr "No billing information has been configured yet. Fill in the details belo
 msgid "No conversations yet. Start a new chat."
 msgstr "No conversations yet. Start a new chat."
 
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-#~ msgid "No data yet — click Edit to add."
-#~ msgstr "No data yet — click Edit to add."
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "No description available."
-msgstr "No description available."
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "No documents for this venue."
-msgstr "No documents for this venue."
-
 #: src/pages/_app/settings/account/security.tsx
 msgid "No external sign-in providers are enabled by your organization."
 msgstr "No external sign-in providers are enabled by your organization."
 
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "No master catalog record matched"
-#~ msgstr "No master catalog record matched"
-
 #: src/pages/_app/settings/account/general.tsx
 msgid "No matches."
 msgstr "No matches."
-
-#: src/features/manage-venue/ui/venue-sharing-panel.tsx
-msgid "No members available"
-msgstr "No members available"
 
 #: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
@@ -2591,20 +1747,16 @@ msgstr "No members found."
 msgid "No members match the search."
 msgstr "No members match the search."
 
-#: src/pages/_app/venues.$venueId.tsx
-msgid "No notes yet. Add the first one below."
-msgstr "No notes yet. Add the first one below."
-
 #: src/features/notification-bell/ui/notification-bell.tsx
 #: src/pages/_app/settings/account/notifications.tsx
 msgid "No notifications yet"
 msgstr "No notifications yet"
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/settings/account/organization.tsx
 #~ msgid "No organizations found."
 #~ msgstr "No organizations found."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/settings/account/organization.tsx
 #~ msgid "No organizations yet"
 #~ msgstr "No organizations yet"
 
@@ -2625,12 +1777,6 @@ msgstr "No password? <0>Email me a sign-in link</0>"
 msgid "No pending invitations."
 msgstr "No pending invitations."
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "No photos for this venue."
-msgstr "No photos for this venue."
-
 #: src/features/manage-billing/ui/plan-list.tsx
 msgid "No plans available at the moment."
 msgstr "No plans available at the moment."
@@ -2644,41 +1790,13 @@ msgstr "No results"
 msgid "No roles assigned."
 msgstr "No roles assigned."
 
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-msgid "No source documents yet. Upload a PDF or paste text in the Sources tab first."
-msgstr "No source documents yet. Upload a PDF or paste text in the Sources tab first."
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "No sources for this venue."
-msgstr "No sources for this venue."
-
 #: src/pages/_app/settings/team.tsx
 msgid "No teams match the search."
 msgstr "No teams match the search."
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "No text sources for this venue."
-msgstr "No text sources for this venue."
-
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "No translations added. At least the default locale is required."
 msgstr "No translations added. At least the default locale is required."
-
-#: src/pages/_app/venues.index.tsx
-msgid "No venues match your filters"
-msgstr "No venues match your filters"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "No venues matched those requirements. Try changing your search."
-msgstr "No venues matched those requirements. Try changing your search."
-
-#: src/pages/_app/venues.index.tsx
-#~ msgid "No venues yet"
-#~ msgstr "No venues yet"
-
-#: src/pages/_app/venues.index.tsx
-msgid "No venues yet — add your first one"
-msgstr "No venues yet — add your first one"
 
 #: src/features/manage-billing/ui/webhook-log-list.tsx
 msgid "No webhook logs found."
@@ -2696,18 +1814,6 @@ msgstr "None (top-level)"
 #: src/pages/_app/settings/account/security.tsx
 msgid "Not connected"
 msgstr "Not connected"
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Not linked to a master catalog record."
-#~ msgstr "Not linked to a master catalog record."
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Notes will appear here."
-#~ msgstr "Notes will appear here."
-
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-msgid "Nothing found"
-msgstr "Nothing found"
 
 #: src/features/notification-bell/ui/notification-bell.tsx
 #: src/pages/_app/settings/account/notifications.tsx
@@ -2739,14 +1845,6 @@ msgstr "OG title"
 msgid "OIDC discovery endpoint"
 msgstr "OIDC discovery endpoint"
 
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Oldest first"
-msgstr "Oldest first"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Oldest first — click for newest first"
-msgstr "Oldest first — click for newest first"
-
 #: src/pages/verify-email.tsx
 msgid "One click and you're all set."
 msgstr "One click and you're all set."
@@ -2755,17 +1853,11 @@ msgstr "One click and you're all set."
 msgid "One last"
 msgstr "One last"
 
-#: src/pages/_app/venues.index.tsx
-msgid "Only venues you created or that are shared with you appear here."
-msgstr "Only venues you created or that are shared with you appear here."
-
 #: src/features/command-bar/ui/spotlight-modal.tsx
 msgid "open"
 msgstr "open"
 
 #: src/pages/_app/settings/team.tsx
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
 msgid "Open"
 msgstr "Open"
 
@@ -2777,10 +1869,6 @@ msgstr "Open AI assistant"
 msgid "Open Billing Portal"
 msgstr "Open Billing Portal"
 
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Open files"
-msgstr "Open files"
-
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "Open Graph description"
 msgstr "Open Graph description"
@@ -2788,11 +1876,6 @@ msgstr "Open Graph description"
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "Open Graph title"
 msgstr "Open Graph title"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Open larger preview"
-msgstr "Open larger preview"
 
 #: src/features/command-bar/ui/command-bar.tsx
 msgid "Open spotlight search"
@@ -2824,21 +1907,13 @@ msgstr "Optional layout key"
 msgid "Optional translation"
 msgstr "Optional translation"
 
-#: src/features/manage-venue/ui/venue-fields.tsx
-#~ msgid "Optional UUID of the matching master-catalog venue. Leave blank if none."
-#~ msgstr "Optional UUID of the matching master-catalog venue. Leave blank if none."
-
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 #~ msgid "Optional. Lowercase letters, digits, and hyphens only."
 #~ msgstr "Optional. Lowercase letters, digits, and hyphens only."
 
 #: src/pages/sign-in.tsx
 msgid "or"
 msgstr "or"
-
-#: src/pages/_app/venues.add.tsx
-msgid "Or enter it yourself"
-msgstr "Or enter it yourself"
 
 #: src/pages/create-organization.tsx
 msgid "organization"
@@ -2880,11 +1955,6 @@ msgstr "Organizations"
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "Override page title for search engines"
 msgstr "Override page title for search engines"
-
-#: src/features/manage-venue/ui/venue-detail-header.tsx
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Overview"
-msgstr "Overview"
 
 #: src/pages/_app/settings/team.tsx
 msgid "Owner"
@@ -3020,53 +2090,14 @@ msgid "Permissions assigned to your account"
 msgstr "Permissions assigned to your account"
 
 #: src/features/manage-billing/ui/entitlements-card.tsx
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-#: src/pages/_app/venues.index.tsx
 #: src/widgets/dashboard-personal-welcome/ui/dashboard-personal-welcome.tsx
 msgid "Personal Workspace"
 msgstr "Personal Workspace"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Photo"
-msgstr "Photo"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "photos"
-msgstr "photos"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Photos"
-msgstr "Photos"
 
 #: src/features/ban-user/ui/ban-member-modal.tsx
 msgid "Pick a date and time"
 msgstr "Pick a date and time"
 
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-msgid "Pick a source document. The AI reads it and suggests values for every empty profile field — you review and apply each one."
-msgstr "Pick a source document. The AI reads it and suggests values for every empty profile field — you review and apply each one."
-
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Pick a source…"
-msgstr "Pick a source…"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Pick up where you left off in your venue catalog."
-msgstr "Pick up where you left off in your venue catalog."
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Pin"
-msgstr "Pin"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Pin note"
-msgstr "Pin note"
-
-#: src/features/manage-billing/ui/current-subscription.tsx
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "Plan"
 msgstr "Plan"
@@ -3083,14 +2114,11 @@ msgstr "Plan: {planName}"
 msgid "Platform Highlights"
 msgstr "Platform Highlights"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 #~ msgid "platform-squad"
 #~ msgstr "platform-squad"
 
 #: src/features/complete-profile/model/use-complete-profile.ts
-#: src/features/manage-venue/ui/create-venue-modal.tsx
-#: src/features/manage-venue/ui/edit-venue-modal.tsx
-#: src/pages/_app/venues.create.tsx
 msgid "Please check the form and try again."
 msgstr "Please check the form and try again."
 
@@ -3098,10 +2126,6 @@ msgstr "Please check the form and try again."
 #: src/features/signup/model/use-signup.ts
 msgid "Please confirm your password"
 msgstr "Please confirm your password"
-
-#: src/features/manage-venue/ui/venue-sharing-panel.tsx
-msgid "Please try again."
-msgstr "Please try again."
 
 #: src/pages/auth.callback.tsx
 msgid "Please wait while we finish signing you in."
@@ -3111,77 +2135,45 @@ msgstr "Please wait while we finish signing you in."
 msgid "Please wait while we verify your magic link."
 msgstr "Please wait while we verify your magic link."
 
-#: src/features/manage-venue/ui/venue-completeness.tsx
-#~ msgid "Populated fields across the venue profile."
-#~ msgstr "Populated fields across the venue profile."
-
 #: src/features/manage-billing/model/use-billing-portal.ts
 msgid "Portal error"
 msgstr "Portal error"
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Preparing the preview…"
-msgstr "Preparing the preview…"
-
-#: src/features/venue-semantic-search/ui/VenueSemanticSearchWidget.tsx
-msgid "Press Enter to search"
-msgstr "Press Enter to search"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Preview"
-msgstr "Preview"
+#: src/features/manage-billing/ui/plan-list.tsx
+msgid "Prices per seat, billed monthly. Save 15% with annual billing."
+msgstr "Prices per seat, billed monthly. Save 15% with annual billing."
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
 #~ msgid "Priority Support"
 #~ msgstr "Priority Support"
 
 #: src/pages/-billing-example.tsx
-msgid "Priority Support (Upgrade Required)"
-msgstr "Priority Support (Upgrade Required)"
+#~ msgid "Priority Support (Upgrade Required)"
+#~ msgstr "Priority Support (Upgrade Required)"
 
 #: src/pages/-billing-example.tsx
-msgid "Priority Support Available"
-msgstr "Priority Support Available"
+#~ msgid "Priority Support Available"
+#~ msgstr "Priority Support Available"
 
 #: src/pages/-billing-example.tsx
-msgid "Priority Support:"
-msgstr "Priority Support:"
-
-#: src/features/manage-venue/ui/venue-fields.tsx
-#: src/features/manage-venue/ui/venue-visibility-badge.tsx
-msgid "Private"
-msgstr "Private"
-
-#: src/features/venue-semantic-search/ui/VenueSemanticSearchWidget.tsx
-msgid "Pro tip: You can search by vibe, amenities, capacity, or specific location details."
-msgstr "Pro tip: You can search by vibe, amenities, capacity, or specific location details."
+#~ msgid "Priority Support:"
+#~ msgstr "Priority Support:"
 
 #: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Profile"
 msgstr "Profile"
 
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Profile {percent}% completed"
-#~ msgstr "Profile {percent}% completed"
-
-#: src/features/manage-venue/ui/venue-completeness.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Profile completeness"
-msgstr "Profile completeness"
-
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 #~ msgid "Profile Information"
 #~ msgstr "Profile Information"
 
-#: src/pages/_app/account/settings/general.tsx
+#: src/pages/_app/settings/account/general.tsx
 #~ msgid "Profile Picture"
 #~ msgstr "Profile Picture"
 
 #: src/pages/-billing-example.tsx
-msgid "Project Management"
-msgstr "Project Management"
+#~ msgid "Project Management"
+#~ msgstr "Project Management"
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
 msgid "Projects"
@@ -3199,35 +2191,14 @@ msgstr "Provider key"
 msgid "Provisioning workspace"
 msgstr "Provisioning workspace"
 
-#: src/features/manage-venue/ui/venue-fields.tsx
-#: src/features/manage-venue/ui/venue-visibility-badge.tsx
-msgid "Public"
-msgstr "Public"
-
-#: src/features/manage-venue/ui/venue-fields.tsx
-msgid "Public venues are visible to everyone in the workspace; private venues only to you and people you share them with."
-msgstr "Public venues are visible to everyone in the workspace; private venues only to you and people you share them with."
-
 #: src/features/page-admin/model/types.ts
 #: src/pages/_app/cms-pages.index.tsx
 msgid "Published"
 msgstr "Published"
 
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Quick actions"
-msgstr "Quick actions"
-
 #: src/pages/complete-profile.tsx
 msgid "quick step."
 msgstr "quick step."
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Raw JSON document"
-msgstr "Raw JSON document"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "Read"
-msgstr "Read"
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 #: src/pages/_app/settings/account/general.tsx
@@ -3239,14 +2210,6 @@ msgstr "read-only"
 msgid "Read-only"
 msgstr "Read-only"
 
-#: src/features/manage-venue/ui/venue-completeness.tsx
-#~ msgid "Read-only fields are not counted."
-#~ msgstr "Read-only fields are not counted."
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Read-only view of the full metadata string."
-msgstr "Read-only view of the full metadata string."
-
 #: src/features/ban-user/ui/ban-member-modal.tsx
 msgid "Reason (optional)"
 msgstr "Reason (optional)"
@@ -3255,46 +2218,20 @@ msgstr "Reason (optional)"
 msgid "Received At"
 msgstr "Received At"
 
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Recent activity"
-#~ msgstr "Recent activity"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Recent venues are unavailable right now."
-msgstr "Recent venues are unavailable right now."
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Recently added"
-msgstr "Recently added"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Recently Added"
-msgstr "Recently Added"
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Record"
-#~ msgstr "Record"
-
 #: src/features/magic-link/ui/magic-link-exchange-form.tsx
 msgid "Redirecting to your workspace..."
 msgstr "Redirecting to your workspace..."
 
-#: src/features/manage-venue/ui/venue-detail-header.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/settings/account/general.tsx
 #: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
-#: src/pages/_app/venues.index.tsx
 msgid "Refresh"
 msgstr "Refresh"
 
 #: src/features/manage-billing/ui/refund-list.tsx
 msgid "Refund History"
 msgstr "Refund History"
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Relations"
-#~ msgstr "Relations"
 
 #: src/features/forgot-password/ui/forgot-password-form.tsx
 #: src/features/reset-password/ui/reset-password-form.tsx
@@ -3310,10 +2247,6 @@ msgstr "Remove"
 msgid "Remove {displayName} from this team? They will lose access immediately."
 msgstr "Remove {displayName} from this team? They will lose access immediately."
 
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Remove contact"
-msgstr "Remove contact"
-
 #: src/pages/_app/settings/team.tsx
 msgid "Remove from team"
 msgstr "Remove from team"
@@ -3326,18 +2259,9 @@ msgstr "Remove Member"
 msgid "Remove profile photo"
 msgstr "Remove profile photo"
 
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Remove row"
-msgstr "Remove row"
-
 #: src/pages/_app/settings/team.tsx
 msgid "Remove team member"
 msgstr "Remove team member"
-
-#. placeholder {0}: dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-#~ msgid "Renews {0}"
-#~ msgstr "Renews {0}"
 
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "Renews On"
@@ -3368,18 +2292,6 @@ msgstr "Request a new reset link"
 msgid "Required for new configuration"
 msgstr "Required for new configuration"
 
-#: src/features/manage-venue/ui/venue-detail-header.tsx
-msgid "Research"
-msgstr "Research"
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Research & edit"
-#~ msgstr "Research & edit"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Research venue"
-msgstr "Research venue"
-
 #: src/features/signup/ui/verify-email-prompt.tsx
 msgid "Resend in {resendCooldown}s"
 msgstr "Resend in {resendCooldown}s"
@@ -3401,8 +2313,12 @@ msgid "Reset your password"
 msgstr "Reset your password"
 
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "Resource consumption for the current billing period."
-msgstr "Resource consumption for the current billing period."
+msgid "Resets on {resetDate}"
+msgstr "Resets on {resetDate}"
+
+#: src/features/manage-billing/ui/usage-section.tsx
+#~ msgid "Resource consumption for the current billing period."
+#~ msgstr "Resource consumption for the current billing period."
 
 #: src/features/ban-user/ui/unban-member-modal.tsx
 msgid "Restore access"
@@ -3414,10 +2330,6 @@ msgstr "Restore access"
 #: src/pages/_app/settings/account/security.tsx
 #: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-#: src/pages/_app/venues.index.tsx
 msgid "Retry"
 msgstr "Retry"
 
@@ -3425,17 +2337,9 @@ msgstr "Retry"
 msgid "Retry Provisioning"
 msgstr "Retry Provisioning"
 
-#: src/pages/_app/index.tsx
-msgid "Review my venue catalog and suggest which venue profiles or source documents I should research next."
-msgstr "Review my venue catalog and suggest which venue profiles or source documents I should research next."
-
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 msgid "Revoke"
 msgstr "Revoke"
-
-#: src/features/manage-venue/ui/venue-sharing-panel.tsx
-msgid "Revoke access"
-msgstr "Revoke access"
 
 #: src/pages/_app/settings/team.tsx
 msgid "Revoke invitation"
@@ -3451,7 +2355,6 @@ msgstr "Revoking this invitation will prevent the recipient from accepting it."
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/invite-member/ui/send-invitation-modal.tsx
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "Role"
 msgstr "Role"
@@ -3464,14 +2367,6 @@ msgstr "Role updated"
 msgid "Role updated for {displayName}."
 msgstr "Role updated for {displayName}."
 
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-msgid "Run"
-msgstr "Run"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Sales rooms that feature this venue"
-msgstr "Sales rooms that feature this venue"
-
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/pages/_app/settings/account/security.tsx
 #: src/pages/_app/settings/team.tsx
@@ -3483,7 +2378,6 @@ msgid "Save Billing Information"
 msgstr "Save Billing Information"
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
-#: src/features/manage-venue/ui/edit-venue-modal.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Save changes"
 msgstr "Save changes"
@@ -3497,10 +2391,6 @@ msgstr "Save Changes"
 #: src/pages/_app/settings/account/security.tsx
 msgid "Save failed"
 msgstr "Save failed"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Save note"
-msgstr "Save note"
 
 #: src/pages/_app/settings/account/general.tsx
 msgid "Save profile"
@@ -3523,10 +2413,6 @@ msgstr "Search by name or email…"
 msgid "Search event type…"
 msgstr "Search event type…"
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "Search files…"
-msgstr "Search files…"
-
 #: src/pages/_app/settings/account/general.tsx
 msgid "Search organizations…"
 msgstr "Search organizations…"
@@ -3539,17 +2425,14 @@ msgstr "Search pages, actions…"
 msgid "Search teams…"
 msgstr "Search teams…"
 
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-#~ msgid "Search your catalog by event needs, atmosphere, or must-have details."
-#~ msgstr "Search your catalog by event needs, atmosphere, or must-have details."
-
 #: src/shared/ui/app-layout/app-nav.tsx
 msgid "Search…"
 msgstr "Search…"
 
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-#~ msgid "Seats"
-#~ msgstr "Seats"
+#: src/features/manage-billing/ui/current-subscription.tsx
+#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
+msgid "Seats"
+msgstr "Seats"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Secure your account with a strong password and notifications"
@@ -3567,21 +2450,9 @@ msgstr "Security Settings"
 #~ msgid "See all notifications"
 #~ msgstr "See all notifications"
 
-#: src/pages/_app/index.tsx
-msgid "See coverage and research gaps"
-msgstr "See coverage and research gaps"
-
-#: src/features/manage-venue/ui/venue-sharing-panel.tsx
-msgid "Select a member"
-msgstr "Select a member"
-
 #: src/addons/platform-ai-chat/ui/chat-window.tsx
 msgid "Select a session or start a new chat."
 msgstr "Select a session or start a new chat."
-
-#: src/pages/_app/venues.index.tsx
-msgid "Select all venues on this page"
-msgstr "Select all venues on this page"
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
@@ -3591,8 +2462,8 @@ msgid "Select language"
 msgstr "Select language"
 
 #: src/features/manage-billing/ui/plan-card.tsx
-msgid "Select Plan"
-msgstr "Select Plan"
+#~ msgid "Select Plan"
+#~ msgstr "Select Plan"
 
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/pages/_app/settings/team.tsx
@@ -3603,17 +2474,9 @@ msgstr "Select role"
 msgid "Select the workspace you want to sign in to."
 msgstr "Select the workspace you want to sign in to."
 
-#: src/pages/_app/venues.index.tsx
-msgid "Select venue"
-msgstr "Select venue"
-
 #: src/pages/_app/settings/team.tsx
 msgid "Selected"
 msgstr "Selected"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Selected venue"
-msgstr "Selected venue"
 
 #: src/pages/_app/billing/index.tsx
 msgid "Selecting a new plan will redirect you to Stripe Checkout. Any unused time on your current plan is prorated and credited automatically. Your new plan takes effect immediately."
@@ -3622,14 +2485,6 @@ msgstr "Selecting a new plan will redirect you to Stripe Checkout. Any unused ti
 #: src/pages/_app/billing/index.tsx
 msgid "Selecting a new plan will redirect you to the checkout page. Your new plan takes effect immediately after payment."
 msgstr "Selecting a new plan will redirect you to the checkout page. Your new plan takes effect immediately after payment."
-
-#: src/features/venue-semantic-search/ui/VenueSemanticSearchWidget.tsx
-msgid "Semantic Search — Ask anything about your venues in natural language"
-msgstr "Semantic Search — Ask anything about your venues in natural language"
-
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-#~ msgid "Send"
-#~ msgstr "Send"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Send email verifications, password resets & invitations"
@@ -3711,47 +2566,15 @@ msgstr "Setting up your workspace"
 msgid "Settings"
 msgstr "Settings"
 
-#: src/features/manage-venue/ui/venue-sharing-panel.tsx
-msgid "Share"
-msgstr "Share"
-
-#: src/features/manage-venue/ui/venue-sharing-panel.tsx
-msgid "Share with a workspace member"
-msgstr "Share with a workspace member"
-
-#: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
-msgid "Shared Catalog and Salesroom activity across this workspace."
-msgstr "Shared Catalog and Salesroom activity across this workspace."
-
-#: src/pages/_app/index.tsx
-#~ msgid "Shared Catalog and Salesroom at a glance."
-#~ msgstr "Shared Catalog and Salesroom at a glance."
-
-#: src/features/manage-venue/ui/venue-sharing-panel.tsx
-msgid "Sharing"
-msgstr "Sharing"
-
-#: src/features/manage-venue/ui/venue-fields.tsx
-msgid "Short \"About\" line shown under the venue's name."
-msgstr "Short \"About\" line shown under the venue's name."
-
 #: src/features/notification-bell/ui/notification-bell.tsx
 msgid "Show all"
 msgstr "Show all"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Show raw JSON"
-msgstr "Show raw JSON"
 
 #. placeholder {0}: notifications.length
 #. placeholder {1}: listData?.totalElements ?? 0
 #: src/features/notification-bell/ui/notification-bell.tsx
 msgid "Showing {0} of {1}"
 msgstr "Showing {0} of {1}"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Showing {rangeStart}–{rangeEnd} of {totalElements}"
-msgstr "Showing {rangeStart}–{rangeEnd} of {totalElements}"
 
 #: src/pages/sign-in.tsx
 msgid "Sign In"
@@ -3821,11 +2644,11 @@ msgstr "Slug is required"
 msgid "Slug must be lowercase alphanumeric with hyphens (e.g. about-us or blog/post-title)"
 msgstr "Slug must be lowercase alphanumeric with hyphens (e.g. about-us or blog/post-title)"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 #~ msgid "Slug must contain only lowercase letters, digits, and hyphens"
 #~ msgstr "Slug must contain only lowercase letters, digits, and hyphens"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 #~ msgid "Slug must not exceed 50 characters"
 #~ msgstr "Slug must not exceed 50 characters"
 
@@ -3834,10 +2657,6 @@ msgstr "Slug must be lowercase alphanumeric with hyphens (e.g. about-us or blog/
 #: src/pages/invite.$token.tsx
 msgid "Smith"
 msgstr "Smith"
-
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Some fields could not be saved. Please try again."
-msgstr "Some fields could not be saved. Please try again."
 
 #: src/pages/signup.tsx
 msgid "something great."
@@ -3861,42 +2680,6 @@ msgstr "Something went wrong with your payment. Please try again or contact supp
 msgid "Something went wrong. Please try again."
 msgstr "Something went wrong. Please try again."
 
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Sort newest first"
-msgstr "Sort newest first"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Sort oldest first"
-msgstr "Sort oldest first"
-
-#. placeholder {0}: index + 1
-#: src/features/ask-ai/ui/citation-chips.tsx
-msgid "Source {0}"
-msgstr "Source {0}"
-
-#: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Source document"
-msgstr "Source document"
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Source documents"
-#~ msgstr "Source documents"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Source text extracted."
-msgstr "Source text extracted."
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "sources"
-msgstr "sources"
-
-#: src/features/ask-ai/ui/citation-chips.tsx
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Sources"
-msgstr "Sources"
-
 #: src/features/signup/ui/password-strength.tsx
 msgid "Special character"
 msgstr "Special character"
@@ -3909,9 +2692,9 @@ msgstr "SSO configuration removed."
 msgid "SSO configuration updated."
 msgstr "SSO configuration updated."
 
-#: src/pages/_app/members.tsx
-#~ msgid "Staff"
-#~ msgstr "Staff"
+#: src/pages/_app/index.tsx
+msgid "Staff"
+msgstr "Staff"
 
 #: src/pages/loading-demo.tsx
 msgid "Start"
@@ -3920,14 +2703,6 @@ msgstr "Start"
 #: src/pages/signup.tsx
 msgid "Start building"
 msgstr "Start building"
-
-#: src/pages/_app/venues.add.tsx
-msgid "Start from a blank venue"
-msgstr "Start from a blank venue"
-
-#: src/pages/_app/index.tsx
-msgid "Start with your event requirements"
-msgstr "Start with your event requirements"
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/manage-billing/ui/refund-list.tsx
@@ -3942,42 +2717,13 @@ msgstr "Status"
 msgid "Still setting up…"
 msgstr "Still setting up…"
 
-#: src/pages/_app/venues.index.tsx
-msgid "Storage used:"
-msgstr "Storage used:"
-
 #: src/features/signup/ui/password-strength.tsx
 msgid "Strong"
 msgstr "Strong"
 
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-#~ msgid "Subscription details could not be loaded."
-#~ msgstr "Subscription details could not be loaded."
-
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Suggested"
 msgstr "Suggested"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Summarise my venues"
-msgstr "Summarise my venues"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "Summarise the documents attached to this venue."
-msgstr "Summarise the documents attached to this venue."
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Summarise this venue"
-msgstr "Summarise this venue"
-
-#: src/pages/_app/index.tsx
-msgid "Summarize my catalog"
-msgstr "Summarize my catalog"
-
-#: src/pages/_app/index.tsx
-msgid "Summarize my venue catalog, highlighting profile coverage and research gaps."
-msgstr "Summarize my venue catalog, highlighting profile coverage and research gaps."
 
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
@@ -4033,8 +2779,8 @@ msgid "Team created"
 msgstr "Team created"
 
 #: src/pages/-billing-example.tsx
-msgid "Team Management"
-msgstr "Team Management"
+#~ msgid "Team Management"
+#~ msgstr "Team Management"
 
 #: src/pages/_app/index.tsx
 #~ msgid "Team members"
@@ -4047,10 +2793,6 @@ msgstr "Team Members"
 #: src/pages/_app/settings/team.tsx
 msgid "Team name"
 msgstr "Team name"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Team Sharing"
-msgstr "Team Sharing"
 
 #: src/pages/complete-profile.tsx
 msgid "Tell us your name so your teammates know who you are."
@@ -4075,22 +2817,9 @@ msgstr "Tenant Owner"
 msgid "Tenant SSO Configuration"
 msgstr "Tenant SSO Configuration"
 
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Tenant workspace"
-msgstr "Tenant workspace"
-
 #: src/features/invite-member/ui/send-invitation-modal.tsx
 msgid "TENANT_OWNER cannot be granted via invitation"
 msgstr "TENANT_OWNER cannot be granted via invitation"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Text"
-msgstr "Text"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Text extraction is taking longer than expected — refresh the Sources tab shortly."
-msgstr "Text extraction is taking longer than expected — refresh the Sources tab shortly."
 
 #: src/pages/_app/billing/success.tsx
 msgid "Thank you for your subscription. Your account has been upgraded."
@@ -4108,16 +2837,6 @@ msgstr "The provider was disconnected."
 msgid "The unique identifier for your organization. This cannot be changed."
 msgstr "The unique identifier for your organization. This cannot be changed."
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "The venue could not be found or the API is unavailable."
-msgstr "The venue could not be found or the API is unavailable."
-
-#: src/features/manage-venue/ui/venue-fields.tsx
-msgid "The venue's name and address as it appears in your workspace."
-msgstr "The venue's name and address as it appears in your workspace."
-
 #: src/pages/loading-demo.tsx
 msgid "Theme-aware (respects dark mode and color scheme)"
 msgstr "Theme-aware (respects dark mode and color scheme)"
@@ -4125,10 +2844,6 @@ msgstr "Theme-aware (respects dark mode and color scheme)"
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Thinking…"
 msgstr "Thinking…"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "This action cannot be undone."
-msgstr "This action cannot be undone."
 
 #: src/features/manage-billing/ui/feature-gate.tsx
 msgid "This feature requires an active subscription. Please upgrade your plan to access this functionality."
@@ -4151,8 +2866,8 @@ msgid "This link is missing a verification token. Please use the link from your 
 msgstr "This link is missing a verification token. Please use the link from your email."
 
 #: src/pages/-billing-example.tsx
-msgid "This page demonstrates how to integrate the billing entitlements API for plan-based feature access control in your React application."
-msgstr "This page demonstrates how to integrate the billing entitlements API for plan-based feature access control in your React application."
+#~ msgid "This page demonstrates how to integrate the billing entitlements API for plan-based feature access control in your React application."
+#~ msgstr "This page demonstrates how to integrate the billing entitlements API for plan-based feature access control in your React application."
 
 #: src/features/reset-password/ui/reset-password-form.tsx
 msgid "This password reset link is missing a token. Please request a new one."
@@ -4165,14 +2880,6 @@ msgstr "This reset link is invalid or has expired. Please request a new one."
 #: src/pages/loading-demo.tsx
 msgid "This template uses Mantine's official loading components for optimal UX."
 msgstr "This template uses Mantine's official loading components for optimal UX."
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "This venue is not part of any sales room yet."
-msgstr "This venue is not part of any sales room yet."
-
-#: src/features/manage-venue/ui/venue-sharing-panel.tsx
-msgid "This venue is not shared with anyone yet."
-msgstr "This venue is not shared with anyone yet."
 
 #: src/pages/verify-email.tsx
 msgid "This verification link has expired or has already been used. Request a new one from your account settings."
@@ -4187,7 +2894,6 @@ msgid "Tips"
 msgstr "Tips"
 
 #: src/features/page-admin/ui/page-translation-fields.tsx
-#: src/pages/_app/venues.$venueId.tsx
 msgid "Title"
 msgstr "Title"
 
@@ -4199,9 +2905,9 @@ msgstr "Title is required for the default locale"
 msgid "To access the billing portal, please complete your billing settings setup."
 msgstr "To access the billing portal, please complete your billing settings setup."
 
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Today's focus"
-msgstr "Today's focus"
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "Token usage →"
+msgstr "Token usage →"
 
 #: src/features/magic-link/model/use-magic-link-initiate.ts
 msgid "Too many attempts. Please try again later."
@@ -4217,10 +2923,6 @@ msgstr "Too many requests. Please wait a moment before trying again."
 #: src/features/sign-in/model/use-sign-in.ts
 msgid "Too many sign-in attempts. Please try again later."
 msgstr "Too many sign-in attempts. Please try again later."
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "Total files"
-msgstr "Total files"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Track all activity with built-in audit trails"
@@ -4244,24 +2946,20 @@ msgid "Translations"
 msgstr "Translations"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Trial Active"
-msgstr "Trial Active"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-#~ msgid "Trial period is active"
-#~ msgstr "Trial period is active"
+msgid "Trial active"
+msgstr "Trial active"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Trial Status"
-msgstr "Trial Status"
+#~ msgid "Trial Active"
+#~ msgstr "Trial Active"
+
+#: src/features/manage-billing/ui/current-subscription.tsx
+#~ msgid "Trial Status"
+#~ msgstr "Trial Status"
 
 #: src/shared/ui/auth-layout/auth-layout.tsx
 #~ msgid "Trusted by teams worldwide"
 #~ msgstr "Trusted by teams worldwide"
-
-#: src/pages/_app/venues.add.tsx
-msgid "Try again"
-msgstr "Try again"
 
 #: src/pages/_app/billing/failure.tsx
 #: src/shared/ui/error-boundary.tsx
@@ -4271,10 +2969,6 @@ msgstr "Try Again"
 #: src/addons/platform-ai-chat/ui/chat-window.tsx
 msgid "Type a message… (Enter to send, Shift+Enter for new line)"
 msgstr "Type a message… (Enter to send, Shift+Enter for new line)"
-
-#: src/features/venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
-msgid "Type: {label}"
-msgstr "Type: {label}"
 
 #: src/widgets/dashboard-signup-chart/ui/dashboard-signup-chart.tsx
 msgid "Unable to load signup data."
@@ -4302,6 +2996,7 @@ msgid "Unique identifier for this SSO provider"
 msgstr "Unique identifier for this SSO provider"
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
+#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
 msgid "Unlimited"
 msgstr "Unlimited"
 
@@ -4309,65 +3004,33 @@ msgstr "Unlimited"
 msgid "Unlink failed"
 msgstr "Unlink failed"
 
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Unpin"
-msgstr "Unpin"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Unpin note"
-msgstr "Unpin note"
-
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 msgid "Unverified"
 msgstr "Unverified"
 
-#: src/features/venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
-msgid "up to {max} guests"
-msgstr "up to {max} guests"
-
 #: src/pages/_app/settings/account/security.tsx
 msgid "Update your password to keep your account secure"
 msgstr "Update your password to keep your account secure"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Update your profile"
-msgstr "Update your profile"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Update your profile and preferences in account settings"
 msgstr "Update your profile and preferences in account settings"
 
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-#: src/pages/_app/venues.index.tsx
 msgid "Updated"
 msgstr "Updated"
 
-#: src/pages/_app/venues.add.tsx
-msgid "Upload another file"
-msgstr "Upload another file"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Upload asset"
-msgstr "Upload asset"
+#: src/features/manage-billing/ui/plan-card.tsx
+msgid "Upgrade"
+msgstr "Upgrade"
 
 #: src/features/avatar/ui/avatar-upload.tsx
 #~ msgid "Upload avatar"
 #~ msgstr "Upload avatar"
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "Upload file"
-msgstr "Upload file"
-
 #: src/features/avatar/ui/avatar-upload.tsx
 msgid "Upload photo"
 msgstr "Upload photo"
-
-#: src/pages/_app/venues.add.tsx
-msgid "Upload the venue's own document and we'll structure it — or enter the details by hand."
-msgstr "Upload the venue's own document and we'll structure it — or enter the details by hand."
 
 #: src/features/change-password/ui/change-password-modal.tsx
 #: src/pages/_app/settings/account/security.tsx
@@ -4384,12 +3047,17 @@ msgid "URL path, e.g. about-us or blog/post"
 msgstr "URL path, e.g. about-us or blog/post"
 
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "Usage"
-msgstr "Usage"
+#~ msgid "Usage"
+#~ msgstr "Usage"
 
 #: src/features/manage-billing/ui/usage-section.tsx
+#: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
 msgid "Usage data is not available yet."
 msgstr "Usage data is not available yet."
+
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "Usage this period"
+msgstr "Usage this period"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Use the address you want invoices and receipts sent to."
@@ -4411,48 +3079,6 @@ msgstr "Uses <0>LoadingOverlay</0> component for full-screen loading"
 msgid "Using a corporate identity provider? <0>Sign in with Enterprise SSO</0>"
 msgstr "Using a corporate identity provider? <0>Sign in with Enterprise SSO</0>"
 
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Venue"
-msgstr "Venue"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-msgid "Venue ID"
-msgstr "Venue ID"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Venue intelligence"
-msgstr "Venue intelligence"
-
-#: src/features/manage-venue/ui/venue-metadata-sections.tsx
-msgid "Venue name"
-msgstr "Venue name"
-
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Venue notes"
-msgstr "Venue notes"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Venue Profile"
-#~ msgstr "Venue Profile"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-#: src/pages/_app/venues.add.tsx
-#: src/pages/_app/venues.create.tsx
-#: src/pages/_app/venues.index.tsx
-#: src/shared/ui/app-layout/nav-config.tsx
-#: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
-msgid "Venues"
-msgstr "Venues"
-
-#: src/features/manage-venue/ui/venue-fields.tsx
-msgid "Venues in your personal workspace are private to you. Share them with specific people from the venue page."
-msgstr "Venues in your personal workspace are private to you. Share them with specific people from the venue page."
-
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
 msgid "Verified"
 msgstr "Verified"
@@ -4465,10 +3091,6 @@ msgstr "Verify Email"
 msgid "Verifying your email address…"
 msgstr "Verifying your email address…"
 
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "View all"
-msgstr "View all"
-
 #: src/pages/_app/settings/org/members.tsx
 msgid "View details"
 msgstr "View details"
@@ -4476,22 +3098,6 @@ msgstr "View details"
 #: src/features/manage-billing/ui/webhook-log-list.tsx
 msgid "View error details"
 msgstr "View error details"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "View plans"
-msgstr "View plans"
-
-#: src/pages/_app/venues.index.tsx
-msgid "View record"
-msgstr "View record"
-
-#: src/pages/_app/venues.add.tsx
-msgid "View venue"
-msgstr "View venue"
-
-#: src/features/manage-venue/ui/venue-fields.tsx
-msgid "Visibility"
-msgstr "Visibility"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "We pre-filled this with the email you just signed up with ({suggestedEmail}). Feel free to change it."
@@ -4542,7 +3148,6 @@ msgstr "Welcome back"
 msgid "Welcome back, {firstName}."
 msgstr "Welcome back, {firstName}."
 
-#: src/pages/_app/index.tsx
 #: src/pages/auth.callback.tsx
 msgid "Welcome back."
 msgstr "Welcome back."
@@ -4567,65 +3172,9 @@ msgstr "Welcome!"
 msgid "Welcome! Your account is ready — start using the app right away."
 msgstr "Welcome! Your account is ready — start using the app right away."
 
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "What documents and sources are attached to this venue?"
-msgstr "What documents and sources are attached to this venue?"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "What documents exist?"
-msgstr "What documents exist?"
-
-#: src/pages/_app/index.tsx
-msgid "What should I research next?"
-msgstr "What should I research next?"
-
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "What you can do"
 msgstr "What you can do"
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-msgid "What's in the documents?"
-msgstr "What's in the documents?"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "What's missing?"
-msgstr "What's missing?"
-
-#: src/features/venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
-msgid "Wheelchair accessible"
-msgstr "Wheelchair accessible"
-
-#: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
-msgid "Which profile fields are empty or incomplete?"
-msgstr "Which profile fields are empty or incomplete?"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Which venues are incomplete?"
-msgstr "Which venues are incomplete?"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Which venues are missing key profile data?"
-msgstr "Which venues are missing key profile data?"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Which venues have photos in the gallery?"
-msgstr "Which venues have photos in the gallery?"
-
-#: src/pages/_app/venues.index.tsx
-msgid "Which venues have photos?"
-msgstr "Which venues have photos?"
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Widgets"
-#~ msgstr "Widgets"
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Widgets will appear here."
-#~ msgstr "Widgets will appear here."
 
 #: src/features/signup/ui/signup-form.tsx
 msgid "Work email"
@@ -4640,24 +3189,7 @@ msgstr "Workspace"
 msgid "Workspace key"
 msgstr "Workspace key"
 
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Workspace members"
-msgstr "Workspace members"
-
-#: src/features/manage-venue/ui/venue-sharing-panel.tsx
-msgid "Workspace members who can access this venue."
-msgstr "Workspace members who can access this venue."
-
-#: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
-msgid "Workspace pulse"
-msgstr "Workspace pulse"
-
-#: src/pages/_app/index.tsx
-#~ msgid "Workspace tools"
-#~ msgstr "Workspace tools"
-
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/venues.index.tsx
 msgid "Workspace:"
 msgstr "Workspace:"
 
@@ -4699,7 +3231,7 @@ msgstr "You don't belong to any team yet."
 msgid "You no longer have access to this organization."
 msgstr "You no longer have access to this organization."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/settings/account/organization.tsx
 #~ msgid "You're currently using your personal workspace. Create an organization to collaborate with others, manage members, and share resources."
 #~ msgstr "You're currently using your personal workspace. Create an organization to collaborate with others, manage members, and share resources."
 
@@ -4728,10 +3260,6 @@ msgstr "Your account is locked or suspended."
 #: src/features/sign-in/model/use-sign-in.ts
 msgid "Your account is not active or has been suspended"
 msgstr "Your account is not active or has been suspended"
-
-#: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
-msgid "Your catalog is ready to grow"
-msgstr "Your catalog is ready to grow"
 
 #: src/pages/verify-email.tsx
 msgid "Your email address has been confirmed. You're all set."
@@ -4764,6 +3292,10 @@ msgstr "Your payment information is securely processed by our payment provider. 
 #: src/pages/_app/billing/index.tsx
 #~ msgid "Your personal workspace doesn't require a subscription. Upgrade to an organization workspace to access additional features and team collaboration."
 #~ msgstr "Your personal workspace doesn't require a subscription. Upgrade to an organization workspace to access additional features and team collaboration."
+
+#: src/features/manage-billing/ui/plan-card.tsx
+msgid "Your plan"
+msgstr "Your plan"
 
 #: src/pages/_app/settings/account/security.tsx
 msgid "Your Roles"
