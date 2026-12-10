@@ -1,5 +1,4 @@
 import {
-  Anchor,
   Group,
   Paper,
   Progress,
@@ -39,21 +38,16 @@ export function UsageSection() {
     <Paper withBorder p="md" radius="md" data-testid="usage-section">
       <Stack gap="sm">
         {/* Header */}
-        <Group justify="space-between" align="flex-start">
-          <Stack gap={2}>
-            <Text size="sm" fw={600}>
-              <Trans>Usage this period</Trans>
+        <Stack gap={2}>
+          <Text size="sm" fw={600}>
+            <Trans>Usage this period</Trans>
+          </Text>
+          {resetDate && (
+            <Text size="xs" c="dimmed">
+              <Trans>Resets on {resetDate}</Trans>
             </Text>
-            {resetDate && (
-              <Text size="xs" c="dimmed">
-                <Trans>Resets on {resetDate}</Trans>
-              </Text>
-            )}
-          </Stack>
-          <Anchor size="xs" c="dimmed">
-            <Trans>Token usage →</Trans>
-          </Anchor>
-        </Group>
+          )}
+        </Stack>
 
         {isLoading ? (
           <Skeleton height={48} radius="sm" />

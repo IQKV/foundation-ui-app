@@ -1,4 +1,4 @@
-import { Paper, Group, Stack, Text, Badge, Skeleton, Button } from "@mantine/core";
+import { Paper, Group, Stack, Text, Badge, Skeleton } from "@mantine/core";
 import { Calendar } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { dayjs } from "@/shared/lib/date-utils";
@@ -59,11 +59,6 @@ export function CurrentSubscription({ tenantKey, personal, planDisplayName, acti
             </Text>
           </Text>
 
-          <Group mt="xs" gap="xs">
-            <Button size="xs" variant="filled" color="dark">
-              <Trans>Change plan</Trans>
-            </Button>
-          </Group>
         </Stack>
       </Paper>
     );
@@ -164,14 +159,6 @@ export function CurrentSubscription({ tenantKey, personal, planDisplayName, acti
           </Badge>
         )}
 
-        <Group mt="xs" gap="xs">
-          <Button size="xs" variant="filled" color="dark">
-            <Trans>Change plan</Trans>
-          </Button>
-          <Button size="xs" variant="default">
-            <Trans>Add seats</Trans>
-          </Button>
-        </Group>
       </Stack>
     </Paper>
   );
