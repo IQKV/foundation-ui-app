@@ -1,4 +1,5 @@
 import {
+  Box,
   Paper,
   Stack,
   TextInput,
@@ -7,7 +8,6 @@ import {
   Skeleton,
   Alert,
   Text,
-  Divider,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { CircleAlert, Save } from "lucide-react";
@@ -48,10 +48,9 @@ export function BillingInfo({ tenantKey, personal, footer }: BillingInfoProps) {
   const isNotFound = isError && isBillingSettingsNotFound(error);
 
   const footerBlock = footer ? (
-    <>
-      <Divider />
+    <Box mt="sm">
       {footer}
-    </>
+    </Box>
   ) : null;
 
   const form = useForm({

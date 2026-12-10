@@ -80,7 +80,7 @@ function BillingPage() {
         <Text size="sm" fw={600} c="white">
           <Trans>Billing Portal</Trans>
         </Text>
-        <Text size="xs" c="dimmed" ta="center" maw={300}>
+        <Text size="xs" c="gray.4" ta="center" maw={300}>
           {paymentGatewayType === "LEMON_SQUEEZY" ? (
             <Trans>
               Manage billing info, view order history, and update payment methods via our secure
