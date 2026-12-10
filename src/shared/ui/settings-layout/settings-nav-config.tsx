@@ -12,7 +12,7 @@
 
 import type { ComponentType } from "react";
 import { Trans } from "@lingui/react/macro";
-import { CircleUserRound, ShieldHalf, Users, CreditCard } from "lucide-react";
+import { CircleUserRound, ShieldHalf, Users, CreditCard, Building2 } from "lucide-react";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -65,14 +65,20 @@ export function buildSettingsNavSections(flags: SettingsNavFlags): SettingsNavSe
   ];
 
   const workspaceItems: SettingsNavItem[] = [
-    // Members / Staff: only the tenant owner can manage staff in multi-tenant
+    // Organization / Members: only the tenant owner can manage org in multi-tenant
     ...(isMultiTenantMode && isTenantOwner
       ? [
+          {
+            id: "organization",
+            label: <Trans>Organization</Trans>,
+            icon: Building2,
+            to: "/settings/org/general",
+          } satisfies SettingsNavItem,
           {
             id: "members",
             label: <Trans>Members</Trans>,
             icon: Users,
-            to: "/members",
+            to: "/settings/org/members",
           } satisfies SettingsNavItem,
         ]
       : []),

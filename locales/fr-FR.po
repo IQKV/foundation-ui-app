@@ -421,8 +421,8 @@ msgid "Billing Information"
 msgstr "Informations de facturation"
 
 #: src/pages/-billing-example.tsx
-msgid "Billing Integration Example"
-msgstr "Exemple d'intégration de facturation"
+#~ msgid "Billing Integration Example"
+#~ msgstr "Exemple d'intégration de facturation"
 
 #: src/pages/_app/billing/index.tsx
 msgid "Billing Portal"
@@ -441,8 +441,8 @@ msgstr "Portail de facturation indisponible"
 #: src/features/member-role/ui/transfer-ownership-modal.tsx
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/features/page-admin/ui/delete-page-modal.tsx
-#: src/pages/_app/settings/account/general.tsx
 #: src/pages/_app/cms-pages.create.tsx
+#: src/pages/_app/settings/account/general.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "Cancel"
 msgstr "Annuler"
@@ -607,8 +607,8 @@ msgid "Connected Accounts"
 msgstr "Comptes connectés"
 
 #: src/pages/-billing-example.tsx
-msgid "Contact Support"
-msgstr "Contacter le support"
+#~ msgid "Contact Support"
+#~ msgstr "Contacter le support"
 
 #: src/features/page-admin/ui/page-translation-fields.tsx
 #: src/pages/_app/cms-pages.index.tsx
@@ -681,12 +681,12 @@ msgstr "Impossible de récupérer les détails de la page."
 msgid "Could not fetch your account details."
 msgstr "Impossible de récupérer les détails de votre compte."
 
-#: src/pages/_app/members.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "Could not load invitations."
 msgstr "Impossible de charger les invitations."
 
-#: src/pages/_app/members.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "Could not load members."
 msgstr "Impossible de charger les membres."
@@ -771,8 +771,8 @@ msgid "Create page"
 msgstr "Créer une page"
 
 #: src/pages/-billing-example.tsx
-msgid "Create Project"
-msgstr "Create Project"
+#~ msgid "Create Project"
+#~ msgstr "Create Project"
 
 #: src/pages/_app/settings/team.tsx
 msgid "Create team"
@@ -834,8 +834,8 @@ msgid "Current Plan"
 msgstr "Plan actuel"
 
 #: src/pages/-billing-example.tsx
-msgid "Current plan limits:"
-msgstr "Limites du plan actuel :"
+#~ msgid "Current plan limits:"
+#~ msgstr "Limites du plan actuel :"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
 msgid "Current Subscription"
@@ -864,8 +864,8 @@ msgid "Default locale — required"
 msgstr "Langue par défaut — requise"
 
 #: src/features/page-admin/ui/delete-page-modal.tsx
-#: src/pages/_app/settings/account/security.tsx
 #: src/pages/_app/cms-pages.index.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -1056,7 +1056,7 @@ msgid "Expired"
 msgstr "Expiré"
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
-#: src/pages/_app/members.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
 #: src/pages/invite.$token.tsx
 msgid "Expires"
@@ -1132,12 +1132,12 @@ msgid "Fair"
 msgstr "Moyen"
 
 #: src/pages/-billing-example.tsx
-msgid "Feature Gate Examples"
-msgstr "Exemples de Feature Gate"
+#~ msgid "Feature Gate Examples"
+#~ msgstr "Exemples de Feature Gate"
 
 #: src/pages/-billing-example.tsx
-msgid "Feature Usage Examples"
-msgstr "Exemples d'utilisation des fonctionnalités"
+#~ msgid "Feature Usage Examples"
+#~ msgstr "Exemples d'utilisation des fonctionnalités"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
 msgid "Features"
@@ -1247,12 +1247,12 @@ msgstr "Hiérarchie"
 msgid "Highlights"
 msgstr ""
 
-#: src/pages/_app/settings/account/notifications.tsx
 #: src/pages/_app/addons/$addonPath.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
+#: src/pages/_app/settings/account/notifications.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "Home"
 msgstr "Accueil"
@@ -1336,14 +1336,14 @@ msgid "Invite"
 msgstr ""
 
 #: src/features/invite-member/ui/send-invitation-modal.tsx
-#: src/pages/_app/members.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "Invite member"
 msgstr "Inviter un membre"
 
 #: src/pages/-billing-example.tsx
-msgid "Invite Members"
-msgstr "Inviter des membres"
+#~ msgid "Invite Members"
+#~ msgstr "Inviter des membres"
 
 #: src/pages/invite.$token.tsx
 msgid "invited."
@@ -1521,12 +1521,12 @@ msgid "Mark all as read"
 msgstr "Tout marquer comme lu"
 
 #: src/pages/-billing-example.tsx
-msgid "Max Projects:"
-msgstr "Projets max :"
+#~ msgid "Max Projects:"
+#~ msgstr "Projets max :"
 
 #: src/pages/-billing-example.tsx
-msgid "Max Users:"
-msgstr "Utilisateurs max :"
+#~ msgid "Max Users:"
+#~ msgstr "Utilisateurs max :"
 
 #: src/features/invite-member/model/types.ts
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
@@ -1543,7 +1543,7 @@ msgid "Member Signups"
 msgstr "Inscriptions des membres"
 
 #: src/features/manage-billing/ui/usage-section.tsx
-#: src/pages/_app/members.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
 #: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Members"
@@ -1685,12 +1685,12 @@ msgstr "Aucun fournisseur de connexion externe n'est activé par votre organisat
 msgid "No matches."
 msgstr "Aucune correspondance."
 
-#: src/pages/_app/members.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "No members found."
 msgstr "Aucun membre trouvé."
 
-#: src/pages/_app/members.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "No members match the search."
 msgstr "Aucun membre ne correspond à la recherche."
@@ -1720,7 +1720,7 @@ msgstr "Aucune page ne correspond au filtre actuel"
 msgid "No password? <0>Email me a sign-in link</0>"
 msgstr "Pas de mot de passe ? <0>Envoyez-moi un lien de connexion</0>"
 
-#: src/pages/_app/members.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "No pending invitations."
 msgstr "Aucune invitation en attente."
@@ -1863,9 +1863,10 @@ msgstr "ou"
 msgid "organization"
 msgstr "organisation"
 
-#: src/pages/_app/settings/account/organization.tsx
-#~ msgid "Organization"
-#~ msgstr "Organisation"
+#: src/pages/_app/settings/org/general.tsx
+#: src/shared/ui/settings-layout/settings-nav-config.tsx
+msgid "Organization"
+msgstr "Organisation"
 
 #: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Organization Key"
@@ -2023,7 +2024,7 @@ msgstr "Paiement réussi"
 msgid "Pending"
 msgstr "En attente"
 
-#: src/pages/_app/members.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "Pending invitations"
 msgstr "Invitations en attente"
@@ -2084,16 +2085,16 @@ msgstr "Erreur du portail"
 #~ msgstr "Support prioritaire"
 
 #: src/pages/-billing-example.tsx
-msgid "Priority Support (Upgrade Required)"
-msgstr "Support prioritaire (mise à niveau requise)"
+#~ msgid "Priority Support (Upgrade Required)"
+#~ msgstr "Support prioritaire (mise à niveau requise)"
 
 #: src/pages/-billing-example.tsx
-msgid "Priority Support Available"
-msgstr "Support prioritaire disponible"
+#~ msgid "Priority Support Available"
+#~ msgstr "Support prioritaire disponible"
 
 #: src/pages/-billing-example.tsx
-msgid "Priority Support:"
-msgstr "Support prioritaire :"
+#~ msgid "Priority Support:"
+#~ msgstr "Support prioritaire :"
 
 #: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Profile"
@@ -2108,8 +2109,8 @@ msgstr ""
 #~ msgstr "Photo de profil"
 
 #: src/pages/-billing-example.tsx
-msgid "Project Management"
-msgstr "Gestion de projet"
+#~ msgid "Project Management"
+#~ msgstr "Gestion de projet"
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
 msgid "Projects"
@@ -2158,9 +2159,9 @@ msgstr "Reçu le"
 msgid "Redirecting to your workspace..."
 msgstr "Redirection vers votre espace de travail..."
 
-#: src/pages/_app/settings/account/general.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/members.tsx
+#: src/pages/_app/settings/account/general.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "Refresh"
 msgstr "Actualiser"
@@ -2256,11 +2257,11 @@ msgstr ""
 msgid "Restore access"
 msgstr "Restaurer l'accès"
 
-#: src/pages/_app/settings/account/general.tsx
-#: src/pages/_app/settings/account/security.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
-#: src/pages/_app/members.tsx
+#: src/pages/_app/settings/account/general.tsx
+#: src/pages/_app/settings/account/security.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "Retry"
 msgstr "Réessayer"
@@ -2319,8 +2320,8 @@ msgstr "Enregistrer les modifications"
 msgid "Save Changes"
 msgstr "Enregistrer les modifications"
 
-#: src/pages/_app/settings/account/security.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
+#: src/pages/_app/settings/account/security.tsx
 msgid "Save failed"
 msgstr "L'enregistrement a échoué"
 
@@ -2336,7 +2337,7 @@ msgstr "Enregistré"
 msgid "Scopes"
 msgstr "Portées"
 
-#: src/pages/_app/members.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "Search by name or email…"
 msgstr "Rechercher par nom ou email…"
@@ -2623,7 +2624,6 @@ msgid "SSO configuration updated."
 msgstr "Configuration SSO mise à jour."
 
 #: src/pages/_app/index.tsx
-#: src/pages/_app/members.tsx
 msgid "Staff"
 msgstr ""
 
@@ -2710,8 +2710,8 @@ msgid "Team created"
 msgstr ""
 
 #: src/pages/-billing-example.tsx
-msgid "Team Management"
-msgstr "Gestion d'équipe"
+#~ msgid "Team Management"
+#~ msgstr "Gestion d'équipe"
 
 #: src/pages/_app/index.tsx
 #~ msgid "Team members"
@@ -2797,8 +2797,8 @@ msgid "This link is missing a verification token. Please use the link from your 
 msgstr "Ce lien ne contient pas de jeton de vérification. Veuillez utiliser le lien de votre e-mail."
 
 #: src/pages/-billing-example.tsx
-msgid "This page demonstrates how to integrate the billing entitlements API for plan-based feature access control in your React application."
-msgstr "Cette page montre comment intégrer l'API des droits de facturation pour le contrôle d'accès aux fonctionnalités basé sur les plans dans votre application React."
+#~ msgid "This page demonstrates how to integrate the billing entitlements API for plan-based feature access control in your React application."
+#~ msgstr "Cette page montre comment intégrer l'API des droits de facturation pour le contrôle d'accès aux fonctionnalités basé sur les plans dans votre application React."
 
 #: src/features/reset-password/ui/reset-password-form.tsx
 msgid "This password reset link is missing a token. Please request a new one."
@@ -3006,7 +3006,7 @@ msgstr "Vérifier l'email"
 msgid "Verifying your email address…"
 msgstr "Vérification de votre adresse e-mail…"
 
-#: src/pages/_app/members.tsx
+#: src/pages/_app/settings/org/members.tsx
 msgid "View details"
 msgstr "Voir les détails"
 
@@ -3153,7 +3153,7 @@ msgstr "Vous n'avez plus accès à cette organisation."
 msgid "You've been"
 msgstr "Vous avez été"
 
-#: src/pages/_app/members.tsx
+#: src/pages/_app/settings/org/members.tsx
 msgid "You've reached the maximum number of members for your plan. Please upgrade to invite more members."
 msgstr "Vous avez atteint le nombre maximum de membres pour votre plan. Veuillez mettre à jour pour inviter plus de membres."
 

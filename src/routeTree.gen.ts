@@ -25,7 +25,6 @@ import { Route as VerifyEmailRouteImport } from "./pages/verify-email"
 import { Route as AppIndexRouteImport } from "./pages/_app/index"
 import { Route as AppAddonsRouteImport } from "./pages/_app/addons"
 import { Route as AppCmsPagesRouteImport } from "./pages/_app/cms-pages"
-import { Route as AppMembersRouteImport } from "./pages/_app/members"
 import { Route as AuthCallbackRouteImport } from "./pages/auth.callback"
 import { Route as InviteTokenRouteImport } from "./pages/invite.$token"
 import { Route as MagicLinkIndexRouteImport } from "./pages/magic-link.index"
@@ -41,6 +40,8 @@ import { Route as AppSettingsTeamRouteImport } from "./pages/_app/settings/team"
 import { Route as AppSettingsAccountGeneralRouteImport } from "./pages/_app/settings/account/general"
 import { Route as AppSettingsAccountNotificationsRouteImport } from "./pages/_app/settings/account/notifications"
 import { Route as AppSettingsAccountSecurityRouteImport } from "./pages/_app/settings/account/security"
+import { Route as AppSettingsOrgGeneralRouteImport } from "./pages/_app/settings/org/general"
+import { Route as AppSettingsOrgMembersRouteImport } from "./pages/_app/settings/org/members"
 
 const R404Route = R404RouteImport.update({
   id: "/404",
@@ -121,11 +122,6 @@ const AppCmsPagesRoute = AppCmsPagesRouteImport.update({
   path: "/cms-pages",
   getParentRoute: () => AppRoute,
 } as any)
-const AppMembersRoute = AppMembersRouteImport.update({
-  id: "/members",
-  path: "/members",
-  getParentRoute: () => AppRoute,
-} as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: "/auth/callback",
   path: "/auth/callback",
@@ -204,6 +200,16 @@ const AppSettingsAccountSecurityRoute =
     path: "/settings/account/security",
     getParentRoute: () => AppRoute,
   } as any)
+const AppSettingsOrgGeneralRoute = AppSettingsOrgGeneralRouteImport.update({
+  id: "/settings/org/general",
+  path: "/settings/org/general",
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsOrgMembersRoute = AppSettingsOrgMembersRouteImport.update({
+  id: "/settings/org/members",
+  path: "/settings/org/members",
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   "/404": typeof R404Route
@@ -221,7 +227,6 @@ export interface FileRoutesByFullPath {
   "/verify-email": typeof VerifyEmailRoute
   "/addons": typeof AppAddonsRouteWithChildren
   "/cms-pages": typeof AppCmsPagesRouteWithChildren
-  "/members": typeof AppMembersRoute
   "/auth/callback": typeof AuthCallbackRoute
   "/invite/$token": typeof InviteTokenRoute
   "/magic-link/verify": typeof MagicLinkVerifyRoute
@@ -237,6 +242,8 @@ export interface FileRoutesByFullPath {
   "/settings/account/general": typeof AppSettingsAccountGeneralRoute
   "/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute
   "/settings/account/security": typeof AppSettingsAccountSecurityRoute
+  "/settings/org/general": typeof AppSettingsOrgGeneralRoute
+  "/settings/org/members": typeof AppSettingsOrgMembersRoute
 }
 export interface FileRoutesByTo {
   "/404": typeof R404Route
@@ -251,7 +258,6 @@ export interface FileRoutesByTo {
   "/unauthorized": typeof UnauthorizedRoute
   "/verify-email": typeof VerifyEmailRoute
   "/addons": typeof AppAddonsRouteWithChildren
-  "/members": typeof AppMembersRoute
   "/auth/callback": typeof AuthCallbackRoute
   "/invite/$token": typeof InviteTokenRoute
   "/magic-link/verify": typeof MagicLinkVerifyRoute
@@ -268,6 +274,8 @@ export interface FileRoutesByTo {
   "/settings/account/general": typeof AppSettingsAccountGeneralRoute
   "/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute
   "/settings/account/security": typeof AppSettingsAccountSecurityRoute
+  "/settings/org/general": typeof AppSettingsOrgGeneralRoute
+  "/settings/org/members": typeof AppSettingsOrgMembersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -286,7 +294,6 @@ export interface FileRoutesById {
   "/verify-email": typeof VerifyEmailRoute
   "/_app/addons": typeof AppAddonsRouteWithChildren
   "/_app/cms-pages": typeof AppCmsPagesRouteWithChildren
-  "/_app/members": typeof AppMembersRoute
   "/auth/callback": typeof AuthCallbackRoute
   "/invite/$token": typeof InviteTokenRoute
   "/magic-link/verify": typeof MagicLinkVerifyRoute
@@ -303,6 +310,8 @@ export interface FileRoutesById {
   "/_app/settings/account/general": typeof AppSettingsAccountGeneralRoute
   "/_app/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute
   "/_app/settings/account/security": typeof AppSettingsAccountSecurityRoute
+  "/_app/settings/org/general": typeof AppSettingsOrgGeneralRoute
+  "/_app/settings/org/members": typeof AppSettingsOrgMembersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -322,7 +331,6 @@ export interface FileRouteTypes {
     | "/verify-email"
     | "/addons"
     | "/cms-pages"
-    | "/members"
     | "/auth/callback"
     | "/invite/$token"
     | "/magic-link/verify"
@@ -338,6 +346,8 @@ export interface FileRouteTypes {
     | "/settings/account/general"
     | "/settings/account/notifications"
     | "/settings/account/security"
+    | "/settings/org/general"
+    | "/settings/org/members"
   fileRoutesByTo: FileRoutesByTo
   to:
     | "/404"
@@ -352,7 +362,6 @@ export interface FileRouteTypes {
     | "/unauthorized"
     | "/verify-email"
     | "/addons"
-    | "/members"
     | "/auth/callback"
     | "/invite/$token"
     | "/magic-link/verify"
@@ -369,6 +378,8 @@ export interface FileRouteTypes {
     | "/settings/account/general"
     | "/settings/account/notifications"
     | "/settings/account/security"
+    | "/settings/org/general"
+    | "/settings/org/members"
   id:
     | "__root__"
     | "/404"
@@ -386,7 +397,6 @@ export interface FileRouteTypes {
     | "/verify-email"
     | "/_app/addons"
     | "/_app/cms-pages"
-    | "/_app/members"
     | "/auth/callback"
     | "/invite/$token"
     | "/magic-link/verify"
@@ -403,6 +413,8 @@ export interface FileRouteTypes {
     | "/_app/settings/account/general"
     | "/_app/settings/account/notifications"
     | "/_app/settings/account/security"
+    | "/_app/settings/org/general"
+    | "/_app/settings/org/members"
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -537,13 +549,6 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AppCmsPagesRouteImport
       parentRoute: typeof AppRoute
     }
-    "/_app/members": {
-      id: "/_app/members"
-      path: "/members"
-      fullPath: "/members"
-      preLoaderRoute: typeof AppMembersRouteImport
-      parentRoute: typeof AppRoute
-    }
     "/auth/callback": {
       id: "/auth/callback"
       path: "/auth/callback"
@@ -649,6 +654,20 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AppSettingsAccountSecurityRouteImport
       parentRoute: typeof AppRoute
     }
+    "/_app/settings/org/general": {
+      id: "/_app/settings/org/general"
+      path: "/settings/org/general"
+      fullPath: "/settings/org/general"
+      preLoaderRoute: typeof AppSettingsOrgGeneralRouteImport
+      parentRoute: typeof AppRoute
+    }
+    "/_app/settings/org/members": {
+      id: "/_app/settings/org/members"
+      path: "/settings/org/members"
+      fullPath: "/settings/org/members"
+      preLoaderRoute: typeof AppSettingsOrgMembersRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
@@ -683,7 +702,6 @@ const AppCmsPagesRouteWithChildren = AppCmsPagesRoute._addFileChildren(
 interface AppRouteChildren {
   AppAddonsRoute: typeof AppAddonsRouteWithChildren
   AppCmsPagesRoute: typeof AppCmsPagesRouteWithChildren
-  AppMembersRoute: typeof AppMembersRoute
   AppIndexRoute: typeof AppIndexRoute
   AppBillingFailureRoute: typeof AppBillingFailureRoute
   AppBillingSuccessRoute: typeof AppBillingSuccessRoute
@@ -692,12 +710,13 @@ interface AppRouteChildren {
   AppSettingsAccountGeneralRoute: typeof AppSettingsAccountGeneralRoute
   AppSettingsAccountNotificationsRoute: typeof AppSettingsAccountNotificationsRoute
   AppSettingsAccountSecurityRoute: typeof AppSettingsAccountSecurityRoute
+  AppSettingsOrgGeneralRoute: typeof AppSettingsOrgGeneralRoute
+  AppSettingsOrgMembersRoute: typeof AppSettingsOrgMembersRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppAddonsRoute: AppAddonsRouteWithChildren,
   AppCmsPagesRoute: AppCmsPagesRouteWithChildren,
-  AppMembersRoute: AppMembersRoute,
   AppIndexRoute: AppIndexRoute,
   AppBillingFailureRoute: AppBillingFailureRoute,
   AppBillingSuccessRoute: AppBillingSuccessRoute,
@@ -706,6 +725,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppSettingsAccountGeneralRoute: AppSettingsAccountGeneralRoute,
   AppSettingsAccountNotificationsRoute: AppSettingsAccountNotificationsRoute,
   AppSettingsAccountSecurityRoute: AppSettingsAccountSecurityRoute,
+  AppSettingsOrgGeneralRoute: AppSettingsOrgGeneralRoute,
+  AppSettingsOrgMembersRoute: AppSettingsOrgMembersRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
