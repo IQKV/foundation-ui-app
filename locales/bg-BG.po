@@ -17,7 +17,7 @@ msgstr ""
 msgid "(no title)"
 msgstr "(без заглавие)"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "(you)"
 msgstr ""
 
@@ -55,7 +55,7 @@ msgstr ""
 msgid "{0} used"
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "{displayName} was removed from the team."
 msgstr ""
 
@@ -238,7 +238,7 @@ msgid "Addons"
 msgstr ""
 
 #: src/features/invite-member/model/types.ts
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Admin"
 msgstr "Администратор"
 
@@ -443,7 +443,7 @@ msgstr "Порталът за фактуриране е недостъпен"
 #: src/features/page-admin/ui/delete-page-modal.tsx
 #: src/pages/_app/settings/account/general.tsx
 #: src/pages/_app/cms-pages.create.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Cancel"
 msgstr "Отказ"
 
@@ -459,7 +459,7 @@ msgstr "Каноничен URL"
 msgid "Capabilities"
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Change member role"
 msgstr ""
 
@@ -477,7 +477,7 @@ msgstr "Промяна на парола"
 msgid "Change Password"
 msgstr "Промяна на парола"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Change role"
 msgstr ""
 
@@ -547,7 +547,7 @@ msgid "CMS Pages"
 msgstr "CMS Страници"
 
 #: src/features/invite-member/ui/send-invitation-modal.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "colleague@example.com"
 msgstr "колега@example.com"
 
@@ -656,7 +656,7 @@ msgstr "Копирай"
 msgid "Could not create the page. Please check the form and try again."
 msgstr "Не може да се създаде страницата. Моля, проверете формуляра и опитайте отново."
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Could not create the team. Please try again."
 msgstr ""
 
@@ -682,12 +682,12 @@ msgid "Could not fetch your account details."
 msgstr "Не може да се извлекат детайлите на вашия акаунт."
 
 #: src/pages/_app/members.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Could not load invitations."
 msgstr "Не може да се заредят поканите."
 
 #: src/pages/_app/members.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Could not load members."
 msgstr "Не може да се заредят членовете."
 
@@ -695,7 +695,7 @@ msgstr "Не може да се заредят членовете."
 msgid "Could not load organizations."
 msgstr "Не може да се заредят организациите."
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Could not load teams."
 msgstr ""
 
@@ -703,11 +703,11 @@ msgstr ""
 msgid "Could not open the billing portal. Please try again."
 msgstr "Не може да се отвори порталът за фактуриране. Моля, опитайте отново."
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Could not remove the member. You may not have permission, or this is the last owner."
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Could not revoke the invitation. Please try again."
 msgstr ""
 
@@ -715,7 +715,7 @@ msgstr ""
 msgid "Could not save the page. Please check the form and try again."
 msgstr "Не може да се запази страницата. Моля, проверете формуляра и опитайте отново."
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Could not send the invitation. The user may already be a member."
 msgstr ""
 
@@ -739,12 +739,12 @@ msgstr "Не може да се разкачи този доставчик."
 msgid "Could not update SSO configuration."
 msgstr "Не може да се актуализира SSO конфигурацията."
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Could not update the role. You may not have permission, or this is the last owner."
 msgstr ""
 
 #: src/features/command-bar/ui/spotlight-modal.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Create"
 msgstr ""
 
@@ -774,7 +774,7 @@ msgstr "Създай страница"
 msgid "Create Project"
 msgstr "Създай проект"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Create team"
 msgstr ""
 
@@ -926,7 +926,7 @@ msgstr "Чернова"
 msgid "e.g. default, landing"
 msgstr "напр. default, landing"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "e.g. Platform Squad"
 msgstr ""
 
@@ -958,7 +958,7 @@ msgid "Email"
 msgstr "Имейл"
 
 #: src/features/invite-member/ui/send-invitation-modal.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Email address"
 msgstr "Имейл адрес"
 
@@ -1057,7 +1057,7 @@ msgstr "Изтекло"
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 #: src/pages/invite.$token.tsx
 msgid "Expires"
 msgstr "Изтича"
@@ -1066,7 +1066,7 @@ msgstr "Изтича"
 msgid "Expires at (optional)"
 msgstr "Изтича на (по избор)"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Failed to create team"
 msgstr ""
 
@@ -1103,15 +1103,15 @@ msgstr "Зареждането на историята на възстановя
 msgid "Failed to load webhook log history."
 msgstr "Зареждането на историята на webhook журнала не успя."
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Failed to remove member"
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Failed to revoke invitation"
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Failed to send invitation"
 msgstr ""
 
@@ -1123,7 +1123,7 @@ msgstr ""
 msgid "Failed to send. Please try again."
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Failed to update role"
 msgstr ""
 
@@ -1253,7 +1253,7 @@ msgstr ""
 #: src/pages/_app/cms-pages.create.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Home"
 msgstr "Начало"
 
@@ -1318,26 +1318,26 @@ msgstr "Детайли на поканата"
 msgid "Invitation not found"
 msgstr "Поканата не е намерена"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Invitation revoked"
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Invitation sent"
 msgstr ""
 
 #. placeholder {0}: invitation.email
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Invitation sent to {0}."
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Invite"
 msgstr ""
 
 #: src/features/invite-member/ui/send-invitation-modal.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Invite member"
 msgstr "Покани член"
 
@@ -1530,11 +1530,11 @@ msgstr "Макс. потребители:"
 
 #: src/features/invite-member/model/types.ts
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Member"
 msgstr "Член"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Member removed"
 msgstr ""
 
@@ -1544,7 +1544,7 @@ msgstr "Регистрации на членове"
 
 #: src/features/manage-billing/ui/usage-section.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 #: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Members"
 msgstr "Членове"
@@ -1579,7 +1579,7 @@ msgid "Monthly"
 msgstr "Месечно"
 
 #: src/features/invite-member/model/types.ts
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Must be a valid email address"
 msgstr "Трябва да е валиден имейл адрес"
 
@@ -1595,11 +1595,11 @@ msgstr "Моят акаунт"
 msgid "My profile"
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "My teams"
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Name is required"
 msgstr ""
 
@@ -1607,7 +1607,7 @@ msgstr ""
 msgid "Name is too short"
 msgstr "Наименованието е твърде кратко"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Name must not exceed 100 characters"
 msgstr ""
 
@@ -1649,7 +1649,7 @@ msgstr "Нова парола"
 msgid "New signups"
 msgstr "Нови регистрации"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "New team"
 msgstr ""
 
@@ -1686,12 +1686,12 @@ msgid "No matches."
 msgstr "Няма съвпадения."
 
 #: src/pages/_app/members.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "No members found."
 msgstr "Не са намерени членове."
 
 #: src/pages/_app/members.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "No members match the search."
 msgstr "Няма членове, съответстващи на търсенето."
 
@@ -1721,7 +1721,7 @@ msgid "No password? <0>Email me a sign-in link</0>"
 msgstr ""
 
 #: src/pages/_app/members.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "No pending invitations."
 msgstr "Няма изчакващи покани."
 
@@ -1738,7 +1738,7 @@ msgstr "Няма резултати"
 msgid "No roles assigned."
 msgstr "Не са присвоени роли."
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "No teams match the search."
 msgstr ""
 
@@ -1801,7 +1801,7 @@ msgstr "Последна"
 msgid "open"
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Open"
 msgstr ""
 
@@ -1851,7 +1851,7 @@ msgstr "По избор ключ за оформление"
 msgid "Optional translation"
 msgstr "По избор превод"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 #~ msgid "Optional. Lowercase letters, digits, and hyphens only."
 #~ msgstr ""
 
@@ -1899,11 +1899,11 @@ msgstr "Организации"
 msgid "Override page title for search engines"
 msgstr "Замени заглавието на страницата за търсачки"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Owner"
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "OWNER cannot be granted via invitation"
 msgstr ""
 
@@ -2024,7 +2024,7 @@ msgid "Pending"
 msgstr "Изчакващо"
 
 #: src/pages/_app/members.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Pending invitations"
 msgstr "Изчакващи покани"
 
@@ -2054,7 +2054,7 @@ msgstr "Функции на плана"
 msgid "Platform Highlights"
 msgstr "Основни предимства на платформата"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 #~ msgid "platform-squad"
 #~ msgstr ""
 
@@ -2161,7 +2161,7 @@ msgstr "Пренасочване към работното ви простран
 #: src/pages/_app/settings/account/general.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Refresh"
 msgstr "Обнови"
 
@@ -2175,15 +2175,15 @@ msgid "Remember your password? <0>Sign in</0>"
 msgstr "Помните ли паролата си? <0>Влезте</0>"
 
 #: src/features/manage-organization/ui/member-actions.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Remove"
 msgstr "Премахни"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Remove {displayName} from this team? They will lose access immediately."
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Remove from team"
 msgstr ""
 
@@ -2195,7 +2195,7 @@ msgstr "Премахни член"
 msgid "Remove profile photo"
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Remove team member"
 msgstr ""
 
@@ -2261,7 +2261,7 @@ msgstr "Възстанови достъпа"
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Retry"
 msgstr "Опитай отново"
 
@@ -2273,7 +2273,7 @@ msgstr "Повторен опит за подготовка"
 msgid "Revoke"
 msgstr "Отмени"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Revoke invitation"
 msgstr ""
 
@@ -2287,21 +2287,21 @@ msgstr "Отмяната на тази покана ще попречи на п�
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/invite-member/ui/send-invitation-modal.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Role"
 msgstr "Роля"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Role updated"
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Role updated for {displayName}."
 msgstr ""
 
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/pages/_app/settings/account/security.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Save"
 msgstr "Запази"
 
@@ -2337,7 +2337,7 @@ msgid "Scopes"
 msgstr "Обхвати"
 
 #: src/pages/_app/members.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Search by name or email…"
 msgstr "Търсете по ime или имейл…"
 
@@ -2353,7 +2353,7 @@ msgstr "Търсете организации…"
 msgid "Search pages, actions…"
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Search teams…"
 msgstr ""
 
@@ -2397,7 +2397,7 @@ msgid "Select Plan"
 msgstr "Изберете план"
 
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Select role"
 msgstr "Изберете роля"
 
@@ -2405,7 +2405,7 @@ msgstr "Изберете роля"
 msgid "Select the workspace you want to sign in to."
 msgstr "Изберете работното пространство, в което искате да влезете."
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Selected"
 msgstr ""
 
@@ -2422,7 +2422,7 @@ msgid "Send email verifications, password resets & invitations"
 msgstr "Изпращайте потвърждения на имейл, нулирания на парола и покани"
 
 #: src/features/invite-member/ui/send-invitation-modal.tsx
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Send invitation"
 msgstr "Изпрати покана"
 
@@ -2574,11 +2574,11 @@ msgstr "Слъгът е задължителен"
 msgid "Slug must be lowercase alphanumeric with hyphens (e.g. about-us or blog/post-title)"
 msgstr "Слъгът трябва да е с малки букви и цифри с тирета (напр. about-us или blog/post-title)"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 #~ msgid "Slug must contain only lowercase letters, digits, and hyphens"
 #~ msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 #~ msgid "Slug must not exceed 50 characters"
 #~ msgstr ""
 
@@ -2695,17 +2695,17 @@ msgstr ""
 msgid "Switch workspace (current: {0})"
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Team"
 msgstr "Екип"
 
 #. placeholder {0}: team.name
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Team \"{0}\" is ready."
 msgstr ""
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Team created"
 msgstr ""
 
@@ -2721,7 +2721,7 @@ msgstr "Управление на екипа"
 msgid "Team Members"
 msgstr "Членове на екипа"
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "Team name"
 msgstr ""
 
@@ -2756,7 +2756,7 @@ msgstr "TENANT_OWNER не може да бъде предоставен чрез
 msgid "Thank you for your subscription. Your account has been upgraded."
 msgstr "Благодарим ви за абонамента. Акаунтът ви е надграден."
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "The invitation has been revoked."
 msgstr ""
 
@@ -3137,7 +3137,7 @@ msgstr "Нямате разрешение за достъп до тази зон
 msgid "You do not have permission to manage CMS pages."
 msgstr "Нямате разрешение да управлявате CMS страниците."
 
-#: src/pages/_app/team.tsx
+#: src/pages/_app/settings/team.tsx
 msgid "You don't belong to any team yet."
 msgstr ""
 
