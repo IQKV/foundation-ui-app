@@ -485,6 +485,10 @@ msgstr ""
 msgid "Change Role"
 msgstr "Rolle ändern"
 
+#: src/pages/_app/billing/index.tsx
+msgid "Changing your plan"
+msgstr ""
+
 #: src/features/magic-link/ui/magic-link-initiate-form.tsx
 msgid "Check your email"
 msgstr "E-Mail prüfen"
@@ -687,7 +691,7 @@ msgstr "Einladungen konnten nicht geladen werden."
 msgid "Could not load members."
 msgstr "Mitglieder konnten nicht geladen werden."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Could not load organizations."
 msgstr "Organisationen konnten nicht geladen werden."
 
@@ -719,7 +723,7 @@ msgstr ""
 msgid "Could not start the linking flow."
 msgstr "Verknüpfungsvorgang konnte nicht gestartet werden."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Could not switch organization."
 msgstr "Organisation konnte nicht gewechselt werden."
 
@@ -759,8 +763,8 @@ msgid "Create organization"
 msgstr "Organisation erstellen"
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "Create Organization"
-msgstr "Organisation erstellen"
+#~ msgid "Create Organization"
+#~ msgstr "Organisation erstellen"
 
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Create page"
@@ -1677,7 +1681,7 @@ msgstr ""
 msgid "No external sign-in providers are enabled by your organization."
 msgstr "Ihre Organisation hat keine externen Anmeldeanbieter aktiviert."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "No matches."
 msgstr "Keine Treffer."
 
@@ -1697,12 +1701,12 @@ msgid "No notifications yet"
 msgstr "Noch keine Benachrichtigungen"
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "No organizations found."
-msgstr "Keine Organisationen gefunden."
+#~ msgid "No organizations found."
+#~ msgstr "Keine Organisationen gefunden."
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "No organizations yet"
-msgstr "Noch keine Organisationen"
+#~ msgid "No organizations yet"
+#~ msgstr "Noch keine Organisationen"
 
 #: src/pages/_app/cms-pages.index.tsx
 msgid "No pages found"
@@ -1888,9 +1892,6 @@ msgid "Organization Settings"
 msgstr "Organisationseinstellungen"
 
 #: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/organization.tsx
-#: src/shared/ui/app-layout/app-header.tsx
-#: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Organizations"
 msgstr "Organisationen"
 
@@ -2157,7 +2158,7 @@ msgstr "Empfangen am"
 msgid "Redirecting to your workspace..."
 msgstr "Weiterleitung zu Ihrem Workspace..."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
@@ -2256,7 +2257,6 @@ msgid "Restore access"
 msgstr "Zugang wiederherstellen"
 
 #: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
@@ -2345,7 +2345,7 @@ msgstr "Nach Name oder E-Mail suchen…"
 msgid "Search event type…"
 msgstr "Ereignistyp suchen…"
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Search organizations…"
 msgstr "Organisationen suchen…"
 
@@ -2407,6 +2407,14 @@ msgstr "Wählen Sie den Workspace aus, in dem Sie sich anmelden möchten."
 
 #: src/pages/_app/team.tsx
 msgid "Selected"
+msgstr ""
+
+#: src/pages/_app/billing/index.tsx
+msgid "Selecting a new plan will redirect you to Stripe Checkout. Any unused time on your current plan is prorated and credited automatically. Your new plan takes effect immediately."
+msgstr ""
+
+#: src/pages/_app/billing/index.tsx
+msgid "Selecting a new plan will redirect you to the checkout page. Your new plan takes effect immediately after payment."
 msgstr ""
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
@@ -2658,7 +2666,7 @@ msgstr "Suspended"
 msgid "Switch between workspaces anytime using the workspace switcher in the sidebar."
 msgstr "Wechseln Sie jederzeit zwischen Arbeitsbereichen mit dem Arbeitsbereichs-Umschalter in der Seitenleiste."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Switch failed"
 msgstr "Wechsel fehlgeschlagen"
 
@@ -2674,7 +2682,7 @@ msgstr "Zum Dunkelmodus wechseln"
 msgid "Switch to light mode"
 msgstr "Zum Hellmodus wechseln"
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Switch to organization"
 msgstr ""
 
@@ -3138,8 +3146,8 @@ msgid "You no longer have access to this organization."
 msgstr "Sie haben keinen Zugriff mehr auf diese Organisation."
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "You're currently using your personal workspace. Create an organization to collaborate with others, manage members, and share resources."
-msgstr "Sie verwenden derzeit Ihren persönlichen Arbeitsbereich. Erstellen Sie eine Organisation, um mit anderen zusammenzuarbeiten, Mitglieder zu verwalten und Ressourcen zu teilen."
+#~ msgid "You're currently using your personal workspace. Create an organization to collaborate with others, manage members, and share resources."
+#~ msgstr "Sie verwenden derzeit Ihren persönlichen Arbeitsbereich. Erstellen Sie eine Organisation, um mit anderen zusammenzuarbeiten, Mitglieder zu verwalten und Ressourcen zu teilen."
 
 #: src/pages/invite.$token.tsx
 msgid "You've been"

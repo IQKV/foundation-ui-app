@@ -485,6 +485,10 @@ msgstr "Change role"
 msgid "Change Role"
 msgstr "Change Role"
 
+#: src/pages/_app/billing/index.tsx
+msgid "Changing your plan"
+msgstr "Changing your plan"
+
 #: src/features/magic-link/ui/magic-link-initiate-form.tsx
 msgid "Check your email"
 msgstr "Check your email"
@@ -687,7 +691,7 @@ msgstr "Could not load invitations."
 msgid "Could not load members."
 msgstr "Could not load members."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Could not load organizations."
 msgstr "Could not load organizations."
 
@@ -719,7 +723,7 @@ msgstr "Could not send the invitation. The user may already be a member."
 msgid "Could not start the linking flow."
 msgstr "Could not start the linking flow."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Could not switch organization."
 msgstr "Could not switch organization."
 
@@ -759,8 +763,8 @@ msgid "Create organization"
 msgstr "Create organization"
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "Create Organization"
-msgstr "Create Organization"
+#~ msgid "Create Organization"
+#~ msgstr "Create Organization"
 
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Create page"
@@ -1677,7 +1681,7 @@ msgstr "No conversations yet. Start a new chat."
 msgid "No external sign-in providers are enabled by your organization."
 msgstr "No external sign-in providers are enabled by your organization."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "No matches."
 msgstr "No matches."
 
@@ -1697,12 +1701,12 @@ msgid "No notifications yet"
 msgstr "No notifications yet"
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "No organizations found."
-msgstr "No organizations found."
+#~ msgid "No organizations found."
+#~ msgstr "No organizations found."
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "No organizations yet"
-msgstr "No organizations yet"
+#~ msgid "No organizations yet"
+#~ msgstr "No organizations yet"
 
 #: src/pages/_app/cms-pages.index.tsx
 msgid "No pages found"
@@ -1888,9 +1892,6 @@ msgid "Organization Settings"
 msgstr "Organization Settings"
 
 #: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/organization.tsx
-#: src/shared/ui/app-layout/app-header.tsx
-#: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Organizations"
 msgstr "Organizations"
 
@@ -2157,7 +2158,7 @@ msgstr "Received At"
 msgid "Redirecting to your workspace..."
 msgstr "Redirecting to your workspace..."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
@@ -2256,7 +2257,6 @@ msgid "Restore access"
 msgstr "Restore access"
 
 #: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
@@ -2345,7 +2345,7 @@ msgstr "Search by name or email…"
 msgid "Search event type…"
 msgstr "Search event type…"
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Search organizations…"
 msgstr "Search organizations…"
 
@@ -2408,6 +2408,14 @@ msgstr "Select the workspace you want to sign in to."
 #: src/pages/_app/team.tsx
 msgid "Selected"
 msgstr "Selected"
+
+#: src/pages/_app/billing/index.tsx
+msgid "Selecting a new plan will redirect you to Stripe Checkout. Any unused time on your current plan is prorated and credited automatically. Your new plan takes effect immediately."
+msgstr "Selecting a new plan will redirect you to Stripe Checkout. Any unused time on your current plan is prorated and credited automatically. Your new plan takes effect immediately."
+
+#: src/pages/_app/billing/index.tsx
+msgid "Selecting a new plan will redirect you to the checkout page. Your new plan takes effect immediately after payment."
+msgstr "Selecting a new plan will redirect you to the checkout page. Your new plan takes effect immediately after payment."
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Send email verifications, password resets & invitations"
@@ -2658,7 +2666,7 @@ msgstr "Suspended"
 msgid "Switch between workspaces anytime using the workspace switcher in the sidebar."
 msgstr "Switch between workspaces anytime using the workspace switcher in the sidebar."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Switch failed"
 msgstr "Switch failed"
 
@@ -2674,7 +2682,7 @@ msgstr "Switch to dark mode"
 msgid "Switch to light mode"
 msgstr "Switch to light mode"
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Switch to organization"
 msgstr "Switch to organization"
 
@@ -3138,8 +3146,8 @@ msgid "You no longer have access to this organization."
 msgstr "You no longer have access to this organization."
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "You're currently using your personal workspace. Create an organization to collaborate with others, manage members, and share resources."
-msgstr "You're currently using your personal workspace. Create an organization to collaborate with others, manage members, and share resources."
+#~ msgid "You're currently using your personal workspace. Create an organization to collaborate with others, manage members, and share resources."
+#~ msgstr "You're currently using your personal workspace. Create an organization to collaborate with others, manage members, and share resources."
 
 #: src/pages/invite.$token.tsx
 msgid "You've been"

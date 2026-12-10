@@ -44,7 +44,6 @@ This is the tenant surface of the platform — separate from `foundation-ui-plat
 | `/team`                           | Authenticated | Members and invitations                      |
 | `/billing`                        | Authenticated | Billing portal, plans, refunds, webhook logs |
 | `/account/settings/general`       | Authenticated | General account settings                     |
-| `/account/settings/organization`  | Authenticated | Organization settings                        |
 | `/account/settings/security`      | Authenticated | Security settings                            |
 | `/account/settings/notifications` | Authenticated | Notification settings                        |
 | `/unauthorized`                   | Public        | Shown when JWT is not a tenant session       |
