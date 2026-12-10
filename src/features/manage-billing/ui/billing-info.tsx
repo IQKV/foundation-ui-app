@@ -1,7 +1,6 @@
 import {
   Paper,
   Stack,
-  Title,
   TextInput,
   Group,
   Button,
@@ -11,7 +10,7 @@ import {
   Divider,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
-import { CircleAlert, Save, CreditCard } from "lucide-react";
+import { CircleAlert, Save } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useEffect, type ReactNode } from "react";
 import {
@@ -83,19 +82,13 @@ export function BillingInfo({ tenantKey, personal, footer }: BillingInfoProps) {
   // 404 — settings have not been created yet; let the tenant owner set them up.
   if (isNotFound) {
     return (
-      <Paper withBorder p="xl" radius="md" data-testid={TestSelectors.BILLING_INFO_SETUP}>
-        <Stack gap="md">
-          <Group gap="xs">
-            <CreditCard size={20} />
-            <Title order={3}>
-              <Trans>Set Up Billing Information</Trans>
-            </Title>
-          </Group>
-          <Text size="sm" c="dimmed">
-            <Trans>
-              No billing information has been configured yet. Fill in the details below to get
-              started.
-            </Trans>
+      <Paper withBorder p="md" radius="md" data-testid={TestSelectors.BILLING_INFO_SETUP}>
+        <Stack gap="sm">
+          <Text size="sm" fw={600} c="dimmed">
+            <Trans>Billing information</Trans>
+          </Text>
+          <Text size="xs" c="dimmed">
+            <Trans>No billing information configured yet. Fill in the details below to get started.</Trans>
           </Text>
           <form
             onSubmit={form.onSubmit((values) =>
@@ -107,35 +100,39 @@ export function BillingInfo({ tenantKey, personal, footer }: BillingInfoProps) {
             )}
             data-testid={TestSelectors.BILLING_INFO_SETUP_FORM}
           >
-            <Stack gap="sm">
+            <Stack gap="xs">
               <TextInput
-                label={t`Billing Email`}
+                size="sm"
+                label={t`Billing email`}
                 placeholder={t`email@company.com`}
                 required
                 data-testid={TestSelectors.BILLING_INFO_EMAIL_INPUT}
                 {...form.getInputProps("billingEmail")}
               />
               <TextInput
-                label={t`Company Name`}
+                size="sm"
+                label={t`Company name`}
                 placeholder={t`ACME Corp`}
                 data-testid={TestSelectors.BILLING_INFO_COMPANY_INPUT}
                 {...form.getInputProps("companyName")}
               />
               <TextInput
+                size="sm"
                 label={t`Currency`}
                 placeholder="USD"
                 disabled
                 data-testid={TestSelectors.BILLING_INFO_CURRENCY_INPUT}
                 {...form.getInputProps("currency")}
               />
-              <Group justify="flex-end" mt="md">
+              <Group mt="xs">
                 <Button
                   type="submit"
+                  size="xs"
                   loading={isCreating}
-                  leftSection={<Save size={16} />}
+                  leftSection={<Save size={13} />}
                   data-testid={TestSelectors.BILLING_INFO_SAVE_BUTTON}
                 >
-                  <Trans>Save Billing Information</Trans>
+                  <Trans>Save</Trans>
                 </Button>
               </Group>
             </Stack>
@@ -161,43 +158,47 @@ export function BillingInfo({ tenantKey, personal, footer }: BillingInfoProps) {
   }
 
   return (
-    <Paper withBorder p="xl" radius="md" data-testid={TestSelectors.BILLING_INFO}>
-      <Stack gap="md">
-        <Title order={3}>
-          <Trans>Billing Information</Trans>
-        </Title>
+    <Paper withBorder p="md" radius="md" data-testid={TestSelectors.BILLING_INFO}>
+      <Stack gap="sm">
+        <Text size="sm" fw={600} c="dimmed">
+          <Trans>Billing information</Trans>
+        </Text>
         <form
           onSubmit={form.onSubmit((values) => updateSettings(values))}
           data-testid={TestSelectors.BILLING_INFO_FORM}
         >
-          <Stack gap="sm">
+          <Stack gap="xs">
             <TextInput
-              label={t`Billing Email`}
+              size="sm"
+              label={t`Billing email`}
               placeholder={t`email@company.com`}
               data-testid={TestSelectors.BILLING_INFO_EMAIL_INPUT}
               {...form.getInputProps("billingEmail")}
             />
             <TextInput
-              label={t`Company Name`}
+              size="sm"
+              label={t`Company name`}
               placeholder={t`ACME Corp`}
               data-testid={TestSelectors.BILLING_INFO_COMPANY_INPUT}
               {...form.getInputProps("companyName")}
             />
             <TextInput
+              size="sm"
               label={t`Currency`}
               placeholder="USD"
               disabled
               data-testid={TestSelectors.BILLING_INFO_CURRENCY_INPUT}
               {...form.getInputProps("currency")}
             />
-            <Group justify="flex-end" mt="md">
+            <Group mt="xs">
               <Button
                 type="submit"
+                size="xs"
                 loading={isUpdating}
-                leftSection={<Save size={16} />}
+                leftSection={<Save size={13} />}
                 data-testid={TestSelectors.BILLING_INFO_SAVE_BUTTON}
               >
-                <Trans>Save Changes</Trans>
+                <Trans>Save changes</Trans>
               </Button>
             </Group>
           </Stack>
