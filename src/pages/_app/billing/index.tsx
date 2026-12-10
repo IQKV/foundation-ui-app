@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Stack, Text, Paper, Group, ThemeIcon, Title, Alert, Box, Tabs, SimpleGrid } from "@mantine/core";
-import { CreditCard, Info, RefreshCw, Settings, Webhook } from "lucide-react";
+import { Stack, Text, Paper, Group, Alert, Box, Tabs, SimpleGrid } from "@mantine/core";
+import { Info, RefreshCw, Settings, Webhook } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
@@ -75,34 +75,33 @@ function BillingPage() {
 
   // Rendered inside the Billing Information card so both live in a single card.
   const billingPortalFooter = billingSettings ? (
-    <Group align="flex-start" wrap="nowrap" gap="lg">
-      <ThemeIcon size={48} radius="md" variant="light" color="blue">
-        <CreditCard size={28} />
-      </ThemeIcon>
-
-      <Stack gap="xs" className={classes.flexOne}>
-        <Title order={3}>
+    <Paper radius="md" p="lg" bg="var(--mantine-color-dark-6)" style={{ textAlign: "center" }}>
+      <Stack gap="xs" align="center">
+        <Text size="sm" fw={600} c="white">
           <Trans>Billing Portal</Trans>
-        </Title>
-        <Text size="sm" c="dimmed">
+        </Text>
+        <Text size="xs" c="dimmed" ta="center" maw={300}>
           {paymentGatewayType === "LEMON_SQUEEZY" ? (
             <Trans>
-              Manage your billing information, view order history, and update your payment methods
-              directly via our secure billing portal.
+              Manage billing info, view order history, and update payment methods via our secure
+              portal.
             </Trans>
           ) : (
             <Trans>
-              Manage your billing information, view invoice history, and update your payment
-              methods directly via our secure billing portal.
+              Manage billing info, view invoice history, and update payment methods via our secure
+              portal.
             </Trans>
           )}
         </Text>
-
-        <Group mt="md">
-          <BillingPortalButton tenantKey={tenantKey ?? undefined} personal={personal} size="md" />
-        </Group>
+        <BillingPortalButton
+          tenantKey={tenantKey ?? undefined}
+          personal={personal}
+          size="sm"
+          variant="white"
+          mt={4}
+        />
       </Stack>
-    </Group>
+    </Paper>
   ) : (
     <Alert icon={<Info size={16} />} color="blue" variant="light">
       <Stack gap="sm">
