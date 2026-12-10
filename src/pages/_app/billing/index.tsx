@@ -160,6 +160,7 @@ function BillingPage() {
                 tenantKey={tenantKey ?? undefined}
                 personal={personal}
                 planDisplayName={currentPlanDisplayName}
+                activePlan={activePlan}
               />
               {!personal && <UsageSection />}
             </SimpleGrid>
