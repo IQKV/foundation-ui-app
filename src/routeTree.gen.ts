@@ -38,9 +38,9 @@ import { Route as AppBillingSuccessRouteImport } from "./pages/_app/billing/succ
 import { Route as AppCmsPagesIndexRouteImport } from "./pages/_app/cms-pages.index"
 import { Route as AppCmsPagesPageIdRouteImport } from "./pages/_app/cms-pages.$pageId"
 import { Route as AppCmsPagesCreateRouteImport } from "./pages/_app/cms-pages.create"
-import { Route as AppAccountSettingsGeneralRouteImport } from "./pages/_app/account/settings/general"
-import { Route as AppAccountSettingsNotificationsRouteImport } from "./pages/_app/account/settings/notifications"
-import { Route as AppAccountSettingsSecurityRouteImport } from "./pages/_app/account/settings/security"
+import { Route as AppSettingsAccountGeneralRouteImport } from "./pages/_app/settings/account/general"
+import { Route as AppSettingsAccountNotificationsRouteImport } from "./pages/_app/settings/account/notifications"
+import { Route as AppSettingsAccountSecurityRouteImport } from "./pages/_app/settings/account/security"
 
 const R404Route = R404RouteImport.update({
   id: "/404",
@@ -186,22 +186,22 @@ const AppCmsPagesCreateRoute = AppCmsPagesCreateRouteImport.update({
   path: "/create",
   getParentRoute: () => AppCmsPagesRoute,
 } as any)
-const AppAccountSettingsGeneralRoute =
-  AppAccountSettingsGeneralRouteImport.update({
-    id: "/account/settings/general",
-    path: "/account/settings/general",
+const AppSettingsAccountGeneralRoute =
+  AppSettingsAccountGeneralRouteImport.update({
+    id: "/settings/account/general",
+    path: "/settings/account/general",
     getParentRoute: () => AppRoute,
   } as any)
-const AppAccountSettingsNotificationsRoute =
-  AppAccountSettingsNotificationsRouteImport.update({
-    id: "/account/settings/notifications",
-    path: "/account/settings/notifications",
+const AppSettingsAccountNotificationsRoute =
+  AppSettingsAccountNotificationsRouteImport.update({
+    id: "/settings/account/notifications",
+    path: "/settings/account/notifications",
     getParentRoute: () => AppRoute,
   } as any)
-const AppAccountSettingsSecurityRoute =
-  AppAccountSettingsSecurityRouteImport.update({
-    id: "/account/settings/security",
-    path: "/account/settings/security",
+const AppSettingsAccountSecurityRoute =
+  AppSettingsAccountSecurityRouteImport.update({
+    id: "/settings/account/security",
+    path: "/settings/account/security",
     getParentRoute: () => AppRoute,
   } as any)
 
@@ -234,9 +234,9 @@ export interface FileRoutesByFullPath {
   "/cms-pages/create": typeof AppCmsPagesCreateRoute
   "/billing/": typeof AppBillingIndexRoute
   "/cms-pages/": typeof AppCmsPagesIndexRoute
-  "/account/settings/general": typeof AppAccountSettingsGeneralRoute
-  "/account/settings/notifications": typeof AppAccountSettingsNotificationsRoute
-  "/account/settings/security": typeof AppAccountSettingsSecurityRoute
+  "/settings/account/general": typeof AppSettingsAccountGeneralRoute
+  "/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute
+  "/settings/account/security": typeof AppSettingsAccountSecurityRoute
 }
 export interface FileRoutesByTo {
   "/404": typeof R404Route
@@ -265,9 +265,9 @@ export interface FileRoutesByTo {
   "/cms-pages/create": typeof AppCmsPagesCreateRoute
   "/billing": typeof AppBillingIndexRoute
   "/cms-pages": typeof AppCmsPagesIndexRoute
-  "/account/settings/general": typeof AppAccountSettingsGeneralRoute
-  "/account/settings/notifications": typeof AppAccountSettingsNotificationsRoute
-  "/account/settings/security": typeof AppAccountSettingsSecurityRoute
+  "/settings/account/general": typeof AppSettingsAccountGeneralRoute
+  "/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute
+  "/settings/account/security": typeof AppSettingsAccountSecurityRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -300,9 +300,9 @@ export interface FileRoutesById {
   "/_app/cms-pages/create": typeof AppCmsPagesCreateRoute
   "/_app/billing/": typeof AppBillingIndexRoute
   "/_app/cms-pages/": typeof AppCmsPagesIndexRoute
-  "/_app/account/settings/general": typeof AppAccountSettingsGeneralRoute
-  "/_app/account/settings/notifications": typeof AppAccountSettingsNotificationsRoute
-  "/_app/account/settings/security": typeof AppAccountSettingsSecurityRoute
+  "/_app/settings/account/general": typeof AppSettingsAccountGeneralRoute
+  "/_app/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute
+  "/_app/settings/account/security": typeof AppSettingsAccountSecurityRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -335,9 +335,9 @@ export interface FileRouteTypes {
     | "/cms-pages/create"
     | "/billing/"
     | "/cms-pages/"
-    | "/account/settings/general"
-    | "/account/settings/notifications"
-    | "/account/settings/security"
+    | "/settings/account/general"
+    | "/settings/account/notifications"
+    | "/settings/account/security"
   fileRoutesByTo: FileRoutesByTo
   to:
     | "/404"
@@ -366,9 +366,9 @@ export interface FileRouteTypes {
     | "/cms-pages/create"
     | "/billing"
     | "/cms-pages"
-    | "/account/settings/general"
-    | "/account/settings/notifications"
-    | "/account/settings/security"
+    | "/settings/account/general"
+    | "/settings/account/notifications"
+    | "/settings/account/security"
   id:
     | "__root__"
     | "/404"
@@ -400,9 +400,9 @@ export interface FileRouteTypes {
     | "/_app/cms-pages/create"
     | "/_app/billing/"
     | "/_app/cms-pages/"
-    | "/_app/account/settings/general"
-    | "/_app/account/settings/notifications"
-    | "/_app/account/settings/security"
+    | "/_app/settings/account/general"
+    | "/_app/settings/account/notifications"
+    | "/_app/settings/account/security"
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -628,25 +628,25 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AppCmsPagesCreateRouteImport
       parentRoute: typeof AppCmsPagesRoute
     }
-    "/_app/account/settings/general": {
-      id: "/_app/account/settings/general"
-      path: "/account/settings/general"
-      fullPath: "/account/settings/general"
-      preLoaderRoute: typeof AppAccountSettingsGeneralRouteImport
+    "/_app/settings/account/general": {
+      id: "/_app/settings/account/general"
+      path: "/settings/account/general"
+      fullPath: "/settings/account/general"
+      preLoaderRoute: typeof AppSettingsAccountGeneralRouteImport
       parentRoute: typeof AppRoute
     }
-    "/_app/account/settings/notifications": {
-      id: "/_app/account/settings/notifications"
-      path: "/account/settings/notifications"
-      fullPath: "/account/settings/notifications"
-      preLoaderRoute: typeof AppAccountSettingsNotificationsRouteImport
+    "/_app/settings/account/notifications": {
+      id: "/_app/settings/account/notifications"
+      path: "/settings/account/notifications"
+      fullPath: "/settings/account/notifications"
+      preLoaderRoute: typeof AppSettingsAccountNotificationsRouteImport
       parentRoute: typeof AppRoute
     }
-    "/_app/account/settings/security": {
-      id: "/_app/account/settings/security"
-      path: "/account/settings/security"
-      fullPath: "/account/settings/security"
-      preLoaderRoute: typeof AppAccountSettingsSecurityRouteImport
+    "/_app/settings/account/security": {
+      id: "/_app/settings/account/security"
+      path: "/settings/account/security"
+      fullPath: "/settings/account/security"
+      preLoaderRoute: typeof AppSettingsAccountSecurityRouteImport
       parentRoute: typeof AppRoute
     }
   }
@@ -689,9 +689,9 @@ interface AppRouteChildren {
   AppBillingFailureRoute: typeof AppBillingFailureRoute
   AppBillingSuccessRoute: typeof AppBillingSuccessRoute
   AppBillingIndexRoute: typeof AppBillingIndexRoute
-  AppAccountSettingsGeneralRoute: typeof AppAccountSettingsGeneralRoute
-  AppAccountSettingsNotificationsRoute: typeof AppAccountSettingsNotificationsRoute
-  AppAccountSettingsSecurityRoute: typeof AppAccountSettingsSecurityRoute
+  AppSettingsAccountGeneralRoute: typeof AppSettingsAccountGeneralRoute
+  AppSettingsAccountNotificationsRoute: typeof AppSettingsAccountNotificationsRoute
+  AppSettingsAccountSecurityRoute: typeof AppSettingsAccountSecurityRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -703,9 +703,9 @@ const AppRouteChildren: AppRouteChildren = {
   AppBillingFailureRoute: AppBillingFailureRoute,
   AppBillingSuccessRoute: AppBillingSuccessRoute,
   AppBillingIndexRoute: AppBillingIndexRoute,
-  AppAccountSettingsGeneralRoute: AppAccountSettingsGeneralRoute,
-  AppAccountSettingsNotificationsRoute: AppAccountSettingsNotificationsRoute,
-  AppAccountSettingsSecurityRoute: AppAccountSettingsSecurityRoute,
+  AppSettingsAccountGeneralRoute: AppSettingsAccountGeneralRoute,
+  AppSettingsAccountNotificationsRoute: AppSettingsAccountNotificationsRoute,
+  AppSettingsAccountSecurityRoute: AppSettingsAccountSecurityRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

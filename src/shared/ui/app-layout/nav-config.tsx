@@ -29,7 +29,7 @@ export interface NavItem {
    * Additional path prefixes that mark this item as active.
    * Use when the item is a logical "home" for a sub-layout whose routes
    * don't share the item's own `to` prefix (e.g. Settings covers /members
-   * and /billing in addition to /account/settings).
+   * and /billing in addition to /settings/account).
    */
   activePathPrefixes?: string[];
 }
@@ -74,9 +74,9 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     {
       label: <Trans>Settings</Trans>,
       icon: CircleUserRound,
-      to: "/account/settings/general",
+      to: "/settings/account/general",
       // Active on any settings-layout page, not just the general tab.
-      activePathPrefixes: ["/account/settings", "/members", "/billing"],
+      activePathPrefixes: ["/settings/account", "/members", "/billing"],
     },
     // CMS Pages: visible only to users with TENANT_OWNER or ADMIN authority
     ...(canManagePages
@@ -98,7 +98,7 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     {
       id: "account",
       label: <Trans>Operate</Trans>,
-      prefixes: ["/account/settings", "/cms-pages", "/team", "/members"],
+      prefixes: ["/settings/account", "/cms-pages", "/team", "/members"],
       items: accountItems,
     },
   ];

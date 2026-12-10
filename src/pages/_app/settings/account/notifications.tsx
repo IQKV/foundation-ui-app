@@ -32,7 +32,7 @@ const notificationsSearchSchema = z.object({
   page: z.number().catch(1),
 });
 
-export const Route = createFileRoute("/_app/account/settings/notifications")({
+export const Route = createFileRoute("/_app/settings/account/notifications")({
   validateSearch: (search) => notificationsSearchSchema.parse(search),
   component: NotificationsPage,
 });

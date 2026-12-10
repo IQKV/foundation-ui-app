@@ -89,7 +89,7 @@ export function DashboardPersonalWelcome({
                 <Trans>
                   <Text
                     component={Link}
-                    to="/account/settings/general"
+                    to="/settings/account/general"
                     size="sm"
                     c="blue.6"
                     fw={500}
@@ -112,7 +112,7 @@ export function DashboardPersonalWelcome({
                 <Trans>
                   <Text
                     component={Link}
-                    to="/account/settings/security"
+                    to="/settings/account/security"
                     size="sm"
                     c="blue.6"
                     fw={500}
@@ -135,7 +135,7 @@ export function DashboardPersonalWelcome({
                 <Trans>
                   <Text
                     component={Link}
-                    to="/account/settings/notifications"
+                    to="/settings/account/notifications"
                     size="sm"
                     c="blue.6"
                     fw={500}

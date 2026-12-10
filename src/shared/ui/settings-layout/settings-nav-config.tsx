@@ -22,7 +22,7 @@ export interface SettingsNavItem {
   label: React.ReactNode;
   /** Icon component — callers size it themselves. */
   icon: ComponentType<{ size?: number }>;
-  /** Absolute route path, e.g. "/account/settings/general". */
+  /** Absolute route path, e.g. "/settings/account/general". */
   to: string;
 }
 
@@ -54,13 +54,13 @@ export function buildSettingsNavSections(flags: SettingsNavFlags): SettingsNavSe
       id: "general",
       label: <Trans>Profile</Trans>,
       icon: CircleUserRound,
-      to: "/account/settings/general",
+      to: "/settings/account/general",
     },
     {
       id: "security",
       label: <Trans>Security</Trans>,
       icon: ShieldHalf,
-      to: "/account/settings/security",
+      to: "/settings/account/security",
     },
   ];
 
@@ -110,7 +110,7 @@ export function buildSettingsNavSections(flags: SettingsNavFlags): SettingsNavSe
  * Returns true when a settings nav item's route matches the current pathname.
  *
  * Uses exact match for root-level paths and prefix match for nested ones so
- * "/account/settings/general/edit" (hypothetical future sub-page) stays active.
+ * "/settings/account/general/edit" (hypothetical future sub-page) stays active.
  */
 export function isSettingsItemActive(item: SettingsNavItem, pathname: string): boolean {
   return pathname === item.to || pathname.startsWith(item.to + "/");

@@ -115,7 +115,7 @@ export function NotificationBell() {
             )}
             <Anchor
               component={Link}
-              to="/account/settings/notifications"
+              to="/settings/account/notifications"
               size="xs"
               onClick={close}
               data-testid={TestSelectors.NOTIFICATION_SEE_ALL}
