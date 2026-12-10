@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createElement, useEffect, useMemo, useState } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   Stack,
   Paper,
@@ -15,22 +16,31 @@ import {
   Alert,
   SimpleGrid,
   Title,
+  ActionIcon,
+  Tooltip,
+  CloseButton,
 } from "@mantine/core";
-import { Building, Check, CircleAlert } from "lucide-react";
-import { useQuery } from "@tanstack/react-query";
+import { Building, Check, CircleAlert, ArrowRight, RefreshCw, Search, X } from "lucide-react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { notifications } from "@mantine/notifications";
 import { useForm } from "@mantine/form";
-import { useEffect } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
-import { iamApi, localesApi } from "@/shared/api";
+import { iamApi, localesApi, authApi, type UserMembership } from "@/shared/api";
 import { SettingsLayout } from "@/shared/ui";
 import { useEditProfile, type EditProfileFormValues } from "@/features/edit-profile";
 import { AvatarUpload } from "@/features/avatar";
-import { useSession } from "@/processes/session";
+import { useSession, setTokens } from "@/processes/session";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import { isMultiTenantMode } from "@/app/config";
 import classes from "./general.module.css";
+
+function membershipStatusColor(status: string): string {
+  if (status === "ACTIVE") return "green";
+  if (status === "SUSPENDED") return "orange";
+  return "gray";
+}
 
 export const Route = createFileRoute("/_app/account/settings/general")({
   component: GeneralSettingsPage,
@@ -39,6 +49,10 @@ export const Route = createFileRoute("/_app/account/settings/general")({
 function GeneralSettingsPage() {
   const { t } = useLingui();
   const { isAuthenticated } = useSession();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [search, setSearch] = useState("");
+  const [switchingTenantKey, setSwitchingTenantKey] = useState<string | null>(null);
 
   const {
     data: profile,
@@ -57,24 +71,56 @@ function GeneralSettingsPage() {
     staleTime: Infinity,
   });
 
-  // Fetch memberships only in multi-tenant mode — used to filter out the
-  // personal workspace from the organizations list.
-  const { data: memberships, isLoading: membershipsLoading } = useQuery({
+  // Fetch memberships only in multi-tenant mode — used to render the
+  // organizations table (excluding the personal workspace).
+  const {
+    data: memberships,
+    isLoading: membershipsLoading,
+    isError: membershipsError,
+    isFetching: membershipsFetching,
+    refetch: refetchMemberships,
+  } = useQuery({
     queryKey: ["me", "memberships"],
     queryFn: () => iamApi.listMyMemberships(),
     enabled: isAuthenticated && isMultiTenantMode,
     staleTime: 5 * 60_000,
   });
 
-  // Org names to display — excludes personal workspace in multi-tenant mode.
-  const orgNames: string[] = (() => {
-    if (isMultiTenantMode && memberships) {
-      return memberships.filter((m) => !m.isPersonal).map((m) => m.tenantName);
-    }
-    // Single-tenant: card is hidden entirely, but fall back to profile list
-    // as a safety net in case the card ever renders (e.g. during SSR/testing).
-    return profile?.organizations ?? [];
-  })();
+  // isPersonal = true marks the user's personal workspace (backend: Tenant.isInternal).
+  // It is hidden from end users — show only real organization memberships.
+  const orgMemberships = (memberships ?? []).filter((m) => !m.isPersonal);
+
+  const records = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return orgMemberships;
+    return orgMemberships.filter(
+      (m) =>
+        m.tenantName.toLowerCase().includes(q) ||
+        m.tenantKey.toLowerCase().includes(q) ||
+        (m.authorities || []).some((a) => a.toLowerCase().includes(q)),
+    );
+  }, [orgMemberships, search]);
+
+  const exchangeMutation = useMutation({
+    mutationFn: ({ tenantKey }: { tenantKey: string; isPersonal: boolean }) =>
+      authApi.exchangeTenant(tenantKey),
+    onSuccess: async (res, { isPersonal }) => {
+      setTokens(res.accessToken, res.refreshToken, res.tenantKey, isPersonal);
+      queryClient.removeQueries();
+      void navigate({ to: "/members" });
+    },
+    onError: () => {
+      notifications.show({
+        title: t`Switch failed`,
+        message: t`Could not switch organization.`,
+        color: "red",
+        icon: createElement(X, { size: 16 }),
+      });
+    },
+    onSettled: () => {
+      setSwitchingTenantKey(null);
+    },
+  });
 
   const localeOptions =
     locales?.map((l) => ({
@@ -141,10 +187,6 @@ function GeneralSettingsPage() {
       </SettingsLayout>
     );
   }
-
-  // Loading state for the organizations list — profile in single-tenant,
-  // memberships in multi-tenant.
-  const orgsLoading = isMultiTenantMode ? membershipsLoading : profileLoading;
 
   return (
     <SettingsLayout>
@@ -261,55 +303,177 @@ function GeneralSettingsPage() {
             className={classes.panel}
             data-testid={TestSelectors.ACCOUNT_GENERAL_ACCOUNT_SETTINGS_ORGANIZATIONS_SECTION}
           >
-            <Group px="md" py="sm" className={classes.panelHeader}>
-              <Building size={15} color="var(--mantine-color-gray-6)" />
-              <Text fw={600} size="sm">
-                <Trans>Organizations</Trans>
-              </Text>
-              {!orgsLoading && (
-                <Badge variant="light" color="gray" size="sm" radius="sm" ml="auto">
-                  {orgNames.length}
-                </Badge>
-              )}
+            <Group
+              justify="space-between"
+              align="center"
+              px="md"
+              py="sm"
+              className={classes.panelHeader}
+            >
+              <Group gap="xs">
+                <Text fw={600} size="sm">
+                  <Trans>Organizations</Trans>
+                </Text>
+                {!membershipsLoading && (
+                  <Badge variant="light" color="gray" size="sm" radius="sm">
+                    {orgMemberships.length}
+                  </Badge>
+                )}
+              </Group>
+              <Group gap="xs" className={classes.panelControls}>
+                <TextInput
+                  placeholder={t`Search organizations…`}
+                  leftSection={<Search size={14} />}
+                  value={search}
+                  onChange={(e) => setSearch(e.currentTarget.value)}
+                  size="xs"
+                  className={classes.searchInput}
+                  rightSection={
+                    search ? <CloseButton size="xs" onClick={() => setSearch("")} /> : null
+                  }
+                />
+                <Tooltip label={t`Refresh`} withArrow>
+                  <ActionIcon
+                    variant="subtle"
+                    color="gray"
+                    size="sm"
+                    onClick={() => void refetchMemberships()}
+                    loading={membershipsFetching}
+                  >
+                    <RefreshCw size={15} />
+                  </ActionIcon>
+                </Tooltip>
+              </Group>
             </Group>
 
-            {orgsLoading ? (
+            {membershipsError && records.length > 0 && (
+              <Alert icon={<CircleAlert size={16} />} color="red" variant="light" m="md">
+                <Trans>Could not load organizations.</Trans>{" "}
+                <Text
+                  component="span"
+                  size="sm"
+                  c="red"
+                  className={classes.retryLink}
+                  onClick={() => void refetchMemberships()}
+                >
+                  <Trans>Retry</Trans>
+                </Text>
+              </Alert>
+            )}
+
+            {membershipsLoading ? (
               <Stack gap={0}>
-                {Array.from({ length: 2 }).map((_, i) => (
+                {Array.from({ length: 5 }).map((_, i) => (
                   <Box key={i} px="md" py="sm" className={classes.row}>
                     <Group gap="sm">
                       <Skeleton circle height={32} width={32} />
-                      <Skeleton height={12} width="40%" radius="sm" />
+                      <Stack gap={4} className={classes.flexOne}>
+                        <Skeleton height={12} width="30%" radius="sm" />
+                        <Skeleton height={10} width="20%" radius="sm" />
+                      </Stack>
+                      <Skeleton height={20} width={60} radius="xl" />
                     </Group>
                   </Box>
                 ))}
               </Stack>
-            ) : orgNames.length === 0 ? (
+            ) : membershipsError && records.length === 0 ? (
+              <Alert icon={<CircleAlert size={16} />} color="red" variant="light" m="md">
+                <Trans>Could not load organizations.</Trans>{" "}
+                <Text
+                  component="span"
+                  size="sm"
+                  c="red"
+                  className={classes.retryLink}
+                  onClick={() => void refetchMemberships()}
+                >
+                  <Trans>Retry</Trans>
+                </Text>
+              </Alert>
+            ) : records.length === 0 ? (
               <Text size="sm" c="dimmed" px="md" py="lg" ta="center">
-                <Trans>You are not a member of any organization.</Trans>
+                {search.trim() ? (
+                  <Trans>No matches.</Trans>
+                ) : (
+                  <Trans>You are not a member of any organization.</Trans>
+                )}
               </Text>
             ) : (
-              <Stack gap={0}>
-                {orgNames.map((orgName) => (
-                  <Box
-                    key={orgName}
-                    px="md"
-                    py="sm"
-                    className={classes.row}
-                    data-testid={TestSelectors.ACCOUNT_GENERAL_ACCOUNT_SETTINGS_ORGANIZATION_ITEM(
-                      orgName,
-                    )}
-                  >
-                    <Group gap="sm">
-                      <Box className={classes.orgIcon}>
-                        <Building size={16} color="var(--mantine-color-blue-6)" />
-                      </Box>
-                      <Text size="sm" fw={500}>
-                        {orgName}
-                      </Text>
-                    </Group>
-                  </Box>
-                ))}
+              <Stack gap={0} role="list" aria-label={t`Organizations`}>
+                {records.map((m: UserMembership) => {
+                  const isOwner = (m.authorities || []).includes("TENANT_OWNER");
+
+                  return (
+                    <Box
+                      key={m.tenantKey}
+                      px="md"
+                      py="sm"
+                      className={classes.row}
+                      role="listitem"
+                      data-testid={TestSelectors.ACCOUNT_GENERAL_ACCOUNT_SETTINGS_ORGANIZATION_ITEM(
+                        m.tenantName,
+                      )}
+                    >
+                      <Group justify="space-between" className={classes.organizationRow}>
+                        <Group gap="sm" wrap="nowrap" className={classes.organizationIdentity}>
+                          <Box className={classes.organizationIcon}>
+                            <Building size={16} />
+                          </Box>
+                          <Stack gap={1} className={classes.organizationText}>
+                            <Text size="sm" fw={500} className={classes.lineTight}>
+                              {m.tenantName}
+                            </Text>
+                            <Text size="xs" c="dimmed" className={classes.lineTight}>
+                              {m.tenantKey}
+                            </Text>
+                          </Stack>
+                        </Group>
+                        <Group gap="xs" wrap="wrap" className={classes.organizationMetadata}>
+                          <Badge
+                            variant="light"
+                            color={membershipStatusColor(m.status)}
+                            size="xs"
+                            radius="sm"
+                          >
+                            {m.status}
+                          </Badge>
+                          {(m.authorities || []).map((authority) => (
+                            <Badge
+                              key={authority}
+                              variant="light"
+                              color="violet"
+                              size="xs"
+                              radius="sm"
+                            >
+                              {authority}
+                            </Badge>
+                          ))}
+                          {isOwner && (
+                            <Tooltip label={t`Switch to organization`} withArrow>
+                              <ActionIcon
+                                variant="subtle"
+                                color="gray"
+                                size="sm"
+                                onClick={() => {
+                                  setSwitchingTenantKey(m.tenantKey);
+                                  exchangeMutation.mutate({
+                                    tenantKey: m.tenantKey,
+                                    isPersonal: m.isPersonal,
+                                  });
+                                }}
+                                loading={
+                                  exchangeMutation.isPending && switchingTenantKey === m.tenantKey
+                                }
+                                aria-label={t`Switch to organization`}
+                              >
+                                <ArrowRight size={16} />
+                              </ActionIcon>
+                            </Tooltip>
+                          )}
+                        </Group>
+                      </Group>
+                    </Box>
+                  );
+                })}
               </Stack>
             )}
           </Paper>
