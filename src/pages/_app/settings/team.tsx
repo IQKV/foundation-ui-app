@@ -55,7 +55,7 @@ import classes from "./team.module.css";
 
 // ─── Route ────────────────────────────────────────────────────────────────────
 
-export const Route = createFileRoute("/_app/team")({
+export const Route = createFileRoute("/_app/settings/team")({
   beforeLoad: () => {
     guardMultiTenantRoute();
   },
