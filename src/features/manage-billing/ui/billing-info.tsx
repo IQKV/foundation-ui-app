@@ -8,11 +8,12 @@ import {
   Skeleton,
   Alert,
   Text,
+  Divider,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { CircleAlert, Save, CreditCard } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import {
   useBillingSettings,
   useCreateBillingSettings,
@@ -24,9 +25,11 @@ import { TestSelectors } from "@/shared/lib/test-selectors";
 interface BillingInfoProps {
   tenantKey?: string;
   personal: boolean;
+  /** Optional content rendered at the bottom of the same card (e.g. the billing portal). */
+  footer?: ReactNode;
 }
 
-export function BillingInfo({ tenantKey, personal }: BillingInfoProps) {
+export function BillingInfo({ tenantKey, personal, footer }: BillingInfoProps) {
   const { t } = useLingui();
   const {
     data: settings,
@@ -44,6 +47,13 @@ export function BillingInfo({ tenantKey, personal }: BillingInfoProps) {
   );
 
   const isNotFound = isError && isBillingSettingsNotFound(error);
+
+  const footerBlock = footer ? (
+    <>
+      <Divider />
+      {footer}
+    </>
+  ) : null;
 
   const form = useForm({
     initialValues: {
@@ -130,6 +140,7 @@ export function BillingInfo({ tenantKey, personal }: BillingInfoProps) {
               </Group>
             </Stack>
           </form>
+          {footerBlock}
         </Stack>
       </Paper>
     );
@@ -191,6 +202,8 @@ export function BillingInfo({ tenantKey, personal }: BillingInfoProps) {
             </Group>
           </Stack>
         </form>
+
+        {footerBlock}
       </Stack>
     </Paper>
   );

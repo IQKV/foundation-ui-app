@@ -2165,8 +2165,8 @@ msgid "List view"
 msgstr ""
 
 #: src/pages/_app/billing/index.tsx
-msgid "Loading billing information…"
-msgstr "Abrechnungsinformationen werden geladen…"
+#~ msgid "Loading billing information…"
+#~ msgstr "Abrechnungsinformationen werden geladen…"
 
 #: src/pages/loading-demo.tsx
 msgid "Loading Demo"
@@ -3696,6 +3696,7 @@ msgstr "Legt Ihre bevorzugte Sprache für Benachrichtigungen und E-Mails fest."
 msgid "Setting up your workspace"
 msgstr "Ihr Workspace wird eingerichtet"
 
+#: src/pages/_app/billing/index.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 #: src/shared/ui/settings-layout/settings-layout.tsx
 msgid "Settings"
@@ -4512,6 +4513,7 @@ msgid "Webhook error"
 msgstr ""
 
 #: src/features/manage-billing/ui/webhook-log-list.tsx
+#: src/pages/_app/billing/index.tsx
 msgid "Webhook Logs"
 msgstr "Webhook-Protokolle"
 
