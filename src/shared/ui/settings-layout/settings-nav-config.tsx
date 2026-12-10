@@ -12,7 +12,7 @@
 
 import type { ComponentType } from "react";
 import { Trans } from "@lingui/react/macro";
-import { CircleUserRound, ShieldHalf, Building, Users, CreditCard } from "lucide-react";
+import { CircleUserRound, ShieldHalf, Users, CreditCard } from "lucide-react";
 
 // ΓöÇΓöÇΓöÇ Types ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 
@@ -62,17 +62,6 @@ export function buildSettingsNavSections(flags: SettingsNavFlags): SettingsNavSe
       icon: ShieldHalf,
       to: "/account/settings/security",
     },
-    // Organizations: only meaningful when multiple tenants exist
-    ...(isMultiTenantMode
-      ? [
-          {
-            id: "organization",
-            label: <Trans>Organizations</Trans>,
-            icon: Building,
-            to: "/account/settings/organization",
-          } satisfies SettingsNavItem,
-        ]
-      : []),
   ];
 
   const workspaceItems: SettingsNavItem[] = [

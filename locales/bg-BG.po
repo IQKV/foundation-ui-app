@@ -1028,7 +1028,7 @@ msgstr "Не може да се заредят поканите."
 msgid "Could not load members."
 msgstr "Не може да се заредят членовете."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Could not load organizations."
 msgstr "Не може да се заредят организациите."
 
@@ -1085,7 +1085,7 @@ msgstr ""
 msgid "Could not start the linking flow."
 msgstr "Не може да се стартира процесът на свързване."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Could not switch organization."
 msgstr "Не може да се смени организацията."
 
@@ -1138,8 +1138,8 @@ msgid "Create organization"
 msgstr "Създай организация"
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "Create Organization"
-msgstr "Създай организация"
+#~ msgid "Create Organization"
+#~ msgstr "Създай организация"
 
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Create page"
@@ -2241,8 +2241,8 @@ msgid "Manage files"
 msgstr ""
 
 #: src/pages/_app/index.tsx
-msgid "Manage organization"
-msgstr ""
+#~ msgid "Manage organization"
+#~ msgstr ""
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "Manage subscription"
@@ -2557,7 +2557,7 @@ msgstr ""
 #~ msgid "No master catalog record matched"
 #~ msgstr ""
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "No matches."
 msgstr "Няма съвпадения."
 
@@ -2585,12 +2585,12 @@ msgid "No notifications yet"
 msgstr "Все още няма известия"
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "No organizations found."
-msgstr "Не са намерени организации."
+#~ msgid "No organizations found."
+#~ msgstr "Не са намерени организации."
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "No organizations yet"
-msgstr "Все още няма организации"
+#~ msgid "No organizations yet"
+#~ msgstr "Все още няма организации"
 
 #: src/pages/_app/cms-pages.index.tsx
 msgid "No pages found"
@@ -2853,9 +2853,6 @@ msgid "Organization Settings"
 msgstr "Настройки на организацията"
 
 #: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/organization.tsx
-#: src/shared/ui/app-layout/app-header.tsx
-#: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Organizations"
 msgstr "Организации"
 
@@ -3258,7 +3255,7 @@ msgid "Redirecting to your workspace..."
 msgstr "Пренасочване към работното ви пространство..."
 
 #: src/features/manage-venue/ui/venue-detail-header.tsx
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
@@ -3387,7 +3384,6 @@ msgid "Restore access"
 msgstr "Възстанови достъпа"
 
 #: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
@@ -3506,7 +3502,7 @@ msgstr "Търсете тип събитие…"
 msgid "Search files…"
 msgstr ""
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Search organizations…"
 msgstr "Търсете организации…"
 
@@ -3967,7 +3963,7 @@ msgstr "Спрян"
 msgid "Switch between workspaces anytime using the workspace switcher in the sidebar."
 msgstr "Превключвайте между работни пространства по всяко време с помощта на превключвателя в страничната лента."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Switch failed"
 msgstr "Превключването не успя"
 
@@ -3983,7 +3979,7 @@ msgstr "Превключи към тъмен режим"
 msgid "Switch to light mode"
 msgstr "Превключи към светъл режим"
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Switch to organization"
 msgstr ""
 
@@ -4677,8 +4673,8 @@ msgid "You no longer have access to this organization."
 msgstr "Вече нямате достъп до тази организация."
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "You're currently using your personal workspace. Create an organization to collaborate with others, manage members, and share resources."
-msgstr "В момента използвате личното си работно пространство. Създайте организация, за да работите с другите, управлявате членове и споделяте ресурси."
+#~ msgid "You're currently using your personal workspace. Create an organization to collaborate with others, manage members, and share resources."
+#~ msgstr "В момента използвате личното си работно пространство. Създайте организация, за да работите с другите, управлявате членове и споделяте ресурси."
 
 #: src/pages/invite.$token.tsx
 msgid "You've been"

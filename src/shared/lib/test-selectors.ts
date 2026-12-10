@@ -310,13 +310,6 @@ export const TestSelectors = {
   SECURITY_SETTINGS_CONFIRM_PASSWORD_INPUT: "security-settings-confirm-password-input",
   SECURITY_SETTINGS_CHANGE_PASSWORD_BUTTON: "security-settings-change-password-button",
 
-  // Organization Settings Page
-  ORGANIZATION_SETTINGS_PAGE: "organization-settings-page",
-  ORGANIZATION_SETTINGS_PAGE_SEARCH_INPUT: "organization-settings-page-search-input",
-  ORGANIZATION_SETTINGS_PAGE_REFRESH_BUTTON: "organization-settings-page-refresh-button",
-  ORGANIZATION_SETTINGS_PAGE_TABLE: "organization-settings-page-table",
-  ORGANIZATION_SETTINGS_PAGE_CREATE_ORG_BUTTON: "organization-settings-page-create-org-button",
-
   // Modals
   MODAL_CONTAINER: "modals-container",
   MODAL_CLOSE_BUTTON: "modal-close-button",
@@ -333,7 +326,6 @@ export const TestSelectors = {
 
   // Header User Menu
   HEADER_USER_MENU_PROFILE_BUTTON: "header-user-menu-profile-button",
-  HEADER_USER_MENU_ORGANIZATIONS_BUTTON: "header-user-menu-organizations-button",
 
   // Error Pages
   ERROR_PAGE_GO_HOME_BUTTON: "error-page-go-home-button",

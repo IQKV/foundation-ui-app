@@ -104,14 +104,6 @@ authTest.describe("A11y — Authenticated pages", () => {
     await checkA11y(tenantPage);
   });
 
-  authTest("organisation settings page has no violations", async ({ tenantPage }) => {
-    await tenantPage.goto(ROUTES.ACCOUNT_SETTINGS_ORGANIZATION);
-    await tenantPage
-      .locator(byTestId(TestSelectors.ORGANIZATION_SETTINGS_PAGE))
-      .waitFor({ state: "visible", timeout: TIMEOUTS.NAVIGATION });
-    await checkA11y(tenantPage);
-  });
-
   authTest("user menu has no violations when open", async ({ tenantPage }) => {
     await tenantPage
       .locator(byTestId(TestSelectors.HEADER_USER_MENU_BUTTON))

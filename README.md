@@ -56,7 +56,6 @@ This is the tenant surface of the platform — separate from `foundation-ui-plat
 | `/billing`                             | Authenticated | Billing portal, plans, refunds, webhook logs           |
 | `/billing/success`, `/billing/failure` | Authenticated | Checkout result pages                                  |
 | `/account/settings/general`            | Authenticated | General account settings                               |
-| `/account/settings/organization`       | Authenticated | Organization settings                                  |
 | `/account/settings/security`           | Authenticated | Security settings                                      |
 | `/account/settings/notifications`      | Authenticated | Notification settings                                  |
 | `/loading-demo`                        | Public        | Standalone loading-indicator demo                      |

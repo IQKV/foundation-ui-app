@@ -1,5 +1,5 @@
 import { Group, Burger, Avatar, Menu, Text, UnstyledButton, Stack } from "@mantine/core";
-import { LogOut, User, Building, ChevronDown } from "lucide-react";
+import { LogOut, User, ChevronDown } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useSignOut } from "@/features/sign-out";
@@ -7,7 +7,6 @@ import { NotificationBell } from "@/features/notification-bell";
 import { AskAiButton } from "@/features/ask-ai";
 import { useSessionStore } from "@/processes/session";
 import { decodeJwt } from "@/shared/lib/jwt";
-import { isMultiTenantMode } from "@/app/config";
 import { ColorSchemeToggle } from "@/shared/ui/color-scheme-toggle/color-scheme-toggle";
 import { LocaleSwitcher } from "@/shared/ui/locale-switcher/locale-switcher";
 import { useQuery } from "@tanstack/react-query";
@@ -90,15 +89,6 @@ function AppHeaderUserMenu() {
         >
           <Trans>My Account</Trans>
         </Menu.Item>
-        {isMultiTenantMode && (
-          <Menu.Item
-            leftSection={<Building size={14} />}
-            onClick={() => void navigate({ to: "/account/settings/organization" })}
-            data-testid={TestSelectors.HEADER_USER_MENU_ORGANIZATIONS_BUTTON}
-          >
-            <Trans>Organizations</Trans>
-          </Menu.Item>
-        )}
         <Menu.Divider />
         <Menu.Item
           color="red"

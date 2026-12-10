@@ -14,7 +14,6 @@ export const ROUTES = {
   DASHBOARD: "/",
   ACCOUNT_SETTINGS_GENERAL: "/account/settings/general",
   ACCOUNT_SETTINGS_SECURITY: "/account/settings/security",
-  ACCOUNT_SETTINGS_ORGANIZATION: "/account/settings/organization",
   NOT_FOUND: "/404",
   SERVER_ERROR: "/500",
   UNKNOWN: "/this-page-does-not-exist",

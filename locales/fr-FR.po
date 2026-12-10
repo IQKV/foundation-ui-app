@@ -1028,7 +1028,7 @@ msgstr "Impossible de charger les invitations."
 msgid "Could not load members."
 msgstr "Impossible de charger les membres."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Could not load organizations."
 msgstr "Impossible de charger les organisations."
 
@@ -1085,7 +1085,7 @@ msgstr ""
 msgid "Could not start the linking flow."
 msgstr "Impossible de démarrer le flux de liaison."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Could not switch organization."
 msgstr "Impossible de changer d'organisation."
 
@@ -1138,8 +1138,8 @@ msgid "Create organization"
 msgstr "Créer une organisation"
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "Create Organization"
-msgstr "Créer une organisation"
+#~ msgid "Create Organization"
+#~ msgstr "Créer une organisation"
 
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Create page"
@@ -2241,8 +2241,8 @@ msgid "Manage files"
 msgstr ""
 
 #: src/pages/_app/index.tsx
-msgid "Manage organization"
-msgstr ""
+#~ msgid "Manage organization"
+#~ msgstr ""
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "Manage subscription"
@@ -2557,7 +2557,7 @@ msgstr "Aucun fournisseur de connexion externe n'est activé par votre organisat
 #~ msgid "No master catalog record matched"
 #~ msgstr ""
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "No matches."
 msgstr "Aucune correspondance."
 
@@ -2585,12 +2585,12 @@ msgid "No notifications yet"
 msgstr "Pas de notifications"
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "No organizations found."
-msgstr "Aucune organisation trouvée."
+#~ msgid "No organizations found."
+#~ msgstr "Aucune organisation trouvée."
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "No organizations yet"
-msgstr "Pas d'organisations"
+#~ msgid "No organizations yet"
+#~ msgstr "Pas d'organisations"
 
 #: src/pages/_app/cms-pages.index.tsx
 msgid "No pages found"
@@ -2853,9 +2853,6 @@ msgid "Organization Settings"
 msgstr "Paramètres de l'organisation"
 
 #: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/organization.tsx
-#: src/shared/ui/app-layout/app-header.tsx
-#: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Organizations"
 msgstr "Organisations"
 
@@ -3258,7 +3255,7 @@ msgid "Redirecting to your workspace..."
 msgstr "Redirection vers votre espace de travail..."
 
 #: src/features/manage-venue/ui/venue-detail-header.tsx
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/members.tsx
 #: src/pages/_app/team.tsx
@@ -3387,7 +3384,6 @@ msgid "Restore access"
 msgstr "Restaurer l'accès"
 
 #: src/pages/_app/account/settings/general.tsx
-#: src/pages/_app/account/settings/organization.tsx
 #: src/pages/_app/account/settings/security.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.index.tsx
@@ -3506,7 +3502,7 @@ msgstr "Rechercher le type d'événement…"
 msgid "Search files…"
 msgstr ""
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Search organizations…"
 msgstr "Rechercher des organisations…"
 
@@ -3967,7 +3963,7 @@ msgstr "Suspendu"
 msgid "Switch between workspaces anytime using the workspace switcher in the sidebar."
 msgstr "Basculez entre les espaces de travail à tout moment à l'aide du sélecteur d'espace de travail dans la barre latérale."
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Switch failed"
 msgstr "Le basculement a échoué"
 
@@ -3983,7 +3979,7 @@ msgstr "Passer en mode sombre"
 msgid "Switch to light mode"
 msgstr "Passer en mode clair"
 
-#: src/pages/_app/account/settings/organization.tsx
+#: src/pages/_app/account/settings/general.tsx
 msgid "Switch to organization"
 msgstr ""
 
@@ -4677,8 +4673,8 @@ msgid "You no longer have access to this organization."
 msgstr "Vous n'avez plus accès à cette organisation."
 
 #: src/pages/_app/account/settings/organization.tsx
-msgid "You're currently using your personal workspace. Create an organization to collaborate with others, manage members, and share resources."
-msgstr "Vous utilisez actuellement votre espace de travail personnel. Créez une organisation pour collaborer avec d'autres, gérer les membres et partager les ressources."
+#~ msgid "You're currently using your personal workspace. Create an organization to collaborate with others, manage members, and share resources."
+#~ msgstr "Vous utilisez actuellement votre espace de travail personnel. Créez une organisation pour collaborer avec d'autres, gérer les membres et partager les ressources."
 
 #: src/pages/invite.$token.tsx
 msgid "You've been"

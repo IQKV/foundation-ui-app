@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import {
-  Anchor,
   Button,
   Container,
   Group,
@@ -13,7 +12,7 @@ import {
   ThemeIcon,
   Title,
 } from "@mantine/core";
-import { Building, CalendarDays, Plus, Sparkles } from "lucide-react";
+import { CalendarDays, Plus, Sparkles } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 
@@ -151,14 +150,6 @@ function DashboardPage() {
                   (tenant?.name ?? <Trans>Here’s what’s happening in your workspace.</Trans>)
                 )}
               </Text>
-              {isMultiTenantMode && !isPersonalWorkspace && (
-                <Anchor component={Link} to="/account/settings/organization" size="sm" fw={500}>
-                  <Group gap={6} wrap="nowrap" component="span">
-                    <Building size={16} />
-                    <Trans>Manage organization</Trans>
-                  </Group>
-                </Anchor>
-              )}
             </Stack>
 
             <Group gap="sm">
