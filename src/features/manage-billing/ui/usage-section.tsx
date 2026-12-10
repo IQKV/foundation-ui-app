@@ -1,26 +1,17 @@
 import {
-  Divider,
+  Anchor,
   Group,
   Paper,
   Progress,
   Skeleton,
   Stack,
   Text,
-  ThemeIcon,
-  Title,
 } from "@mantine/core";
-import { ChartBar } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 
 import { PLATFORM_MEMBERS_METRIC, formatUsageValue, metricDisplayLabel } from "@/entities/usage";
 import { useEntitlementsContext } from "../model/entitlements-context";
 
-/**
- * Consumption-vs-allowance view for the current billing subject.
- *
- * Uses the `consumed` map and `planEntitlement.meters` from the entitlements response so
- * every metered metric with a declared limit gets a progress bar — no second API call needed.
- */
 export function UsageSection() {
   const { entitlements, getQuota } = useEntitlementsContext();
   const { data, isLoading, isError } = entitlements;
@@ -28,12 +19,9 @@ export function UsageSection() {
   const consumed = data?.consumed ?? {};
   const meters = data?.planEntitlement?.meters ?? {};
 
-  // platform.members is backed by the typed maxUsers quota, not necessarily in meters
   const memberLimit = getQuota("maxUsers");
   const membersUsed = consumed[PLATFORM_MEMBERS_METRIC];
 
-  // All metrics that have an allowance declared in the plan's meters map.
-  // platform.members is already shown by the dedicated Members bar above.
   const meteredEntries = Object.entries(meters).filter(([k]) => k !== PLATFORM_MEMBERS_METRIC);
 
   const unlimited = memberLimit === 0;
@@ -42,52 +30,58 @@ export function UsageSection() {
       ? Math.min(100, (membersUsed / memberLimit) * 100)
       : 0;
 
+  // Derive reset date from currentPeriodEnd if available
+  const resetDate = data?.currentPeriodEnd
+    ? new Date(data.currentPeriodEnd).toLocaleDateString("en-US", { month: "short", day: "numeric" })
+    : null;
+
   return (
-    <Paper withBorder p="xl" radius="md" data-testid="usage-section">
-      <Stack gap="lg">
-        <Group align="flex-start" wrap="nowrap" gap="lg">
-          <ThemeIcon size={48} radius="md" variant="light" color="teal">
-            <ChartBar size={28} />
-          </ThemeIcon>
-
-          <Stack gap={4}>
-            <Title order={3}>
-              <Trans>Usage</Trans>
-            </Title>
-            <Text size="sm" c="dimmed">
-              <Trans>Resource consumption for the current billing period.</Trans>
+    <Paper withBorder p="md" radius="md" data-testid="usage-section">
+      <Stack gap="sm">
+        {/* Header */}
+        <Group justify="space-between" align="flex-start">
+          <Stack gap={2}>
+            <Text size="sm" fw={600}>
+              <Trans>Usage this period</Trans>
             </Text>
+            {resetDate && (
+              <Text size="xs" c="dimmed">
+                <Trans>Resets on {resetDate}</Trans>
+              </Text>
+            )}
           </Stack>
+          <Anchor size="xs" c="dimmed">
+            <Trans>Token usage →</Trans>
+          </Anchor>
         </Group>
-
-        <Divider />
 
         {isLoading ? (
           <Skeleton height={48} radius="sm" />
         ) : isError || membersUsed == null ? (
-          <Text size="sm" c="dimmed">
+          <Text size="xs" c="dimmed">
             <Trans>Usage data is not available yet.</Trans>
           </Text>
         ) : (
-          <Stack gap="lg">
-            {/* Members — backed by maxUsers quota */}
-            <Stack gap="xs">
+          <Stack gap="md">
+            {/* Members / seats row */}
+            <Stack gap={4}>
               <Group justify="space-between">
-                <Text size="sm" fw={500}>
+                <Text size="xs" fw={500}>
                   <Trans>Members</Trans>
                 </Text>
-                <Text size="sm" data-testid="usage-members-count">
-                  {unlimited ? (
-                    <Trans>{membersUsed.toLocaleString()} used</Trans>
-                  ) : (
-                    <Trans>
-                      {membersUsed.toLocaleString()} of {memberLimit.toLocaleString()}
-                    </Trans>
-                  )}
+                <Text size="xs" c="dimmed" data-testid="usage-members-count">
+                  {unlimited
+                    ? `${membersUsed.toLocaleString()} used`
+                    : `${membersUsed.toLocaleString()} / ${memberLimit.toLocaleString()}`}
                 </Text>
               </Group>
               {!unlimited && (
-                <Progress value={memberPct} size="md" radius="xl" color={memberPct >= 90 ? "red" : "teal"} />
+                <Progress
+                  value={memberPct}
+                  size="xs"
+                  radius="xl"
+                  color={memberPct >= 90 ? "red" : "dark"}
+                />
               )}
             </Stack>
 
@@ -100,21 +94,24 @@ export function UsageSection() {
               const usedFormatted = formatUsageValue(used, meter.unit as any);
               const limitFormatted = formatUsageValue(meter.limit, meter.unit as any);
               return (
-                <Stack key={metricKey} gap="xs">
+                <Stack key={metricKey} gap={4}>
                   <Group justify="space-between">
-                    <Text size="sm" fw={500} style={{ textTransform: "capitalize" }}>
+                    <Text size="xs" fw={500} style={{ textTransform: "capitalize" }}>
                       {label}
                     </Text>
-                    <Text size="sm" data-testid={`usage-${label}-count`}>
-                      {isUnlimited ? (
-                        <Trans>{usedFormatted} used</Trans>
-                      ) : (
-                        <Trans>{usedFormatted} of {limitFormatted}</Trans>
-                      )}
+                    <Text size="xs" c="dimmed" data-testid={`usage-${label}-count`}>
+                      {isUnlimited
+                        ? `${usedFormatted} used`
+                        : `${usedFormatted} / ${limitFormatted}`}
                     </Text>
                   </Group>
                   {!isUnlimited && (
-                    <Progress value={pct} size="md" radius="xl" color={pct >= 90 ? "red" : "teal"} />
+                    <Progress
+                      value={pct}
+                      size="xs"
+                      radius="xl"
+                      color={pct >= 90 ? "red" : pct >= 70 ? "orange" : "dark"}
+                    />
                   )}
                 </Stack>
               );

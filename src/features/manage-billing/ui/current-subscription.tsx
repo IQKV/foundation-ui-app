@@ -1,5 +1,5 @@
-import { Paper, Group, Stack, Title, Text, ThemeIcon, Badge, Skeleton, List } from "@mantine/core";
-import { CreditCard, Calendar, Check } from "lucide-react";
+import { Paper, Group, Stack, Text, Badge, Skeleton, Button } from "@mantine/core";
+import { Calendar } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { dayjs } from "@/shared/lib/date-utils";
 import { getSubscriptionStatusColor } from "@/shared/lib/color-utils";
@@ -28,134 +28,149 @@ export function CurrentSubscription({ tenantKey, personal, planDisplayName }: Cu
   }
 
   if (isError || !subscription) {
-    // Show Free plan when no active subscription
     return (
-      <Paper withBorder p="xl" radius="md" data-testid={TestSelectors.CURRENT_SUBSCRIPTION}>
-        <Group align="flex-start" wrap="nowrap" gap="lg">
-          <ThemeIcon size={48} radius="md" variant="light" color="blue">
-            <CreditCard size={28} />
-          </ThemeIcon>
+      <Paper withBorder p="md" radius="md" data-testid={TestSelectors.CURRENT_SUBSCRIPTION}>
+        <Stack gap="xs">
+          <Group justify="space-between" align="center">
+            <Text size="sm" fw={600} c="dimmed">
+              <Trans>Current plan</Trans>
+            </Text>
+            <Badge
+              color="green"
+              variant="dot"
+              size="sm"
+              data-testid={TestSelectors.CURRENT_SUBSCRIPTION_STATUS_BADGE}
+            >
+              <Trans>Active</Trans>
+            </Badge>
+          </Group>
 
-          <Stack gap="xs" className={classes.headerStack}>
-            <Group justify="space-between">
-              <Title order={3}>
-                <Trans>Current Subscription</Trans>
-              </Title>
-              <Badge
-                color="green"
-                variant="light"
-                data-testid={TestSelectors.CURRENT_SUBSCRIPTION_STATUS_BADGE}
-              >
-                <Trans>ACTIVE</Trans>
-              </Badge>
-            </Group>
+          <Text size="sm" c="dimmed" data-testid={TestSelectors.CURRENT_SUBSCRIPTION_PLAN}>
+            <Trans>Free</Trans>
+          </Text>
+          <Text size="xl" fw={700}>
+            $0
+            <Text span size="xs" fw={400} c="dimmed">
+              {" "}
+              <Trans>/ seat / month</Trans>
+            </Text>
+          </Text>
 
-            <Group gap="xl">
-              <Stack gap={0}>
-                <Text size="sm" c="dimmed">
-                  <Trans>Plan</Trans>
-                </Text>
-                <Text fw={500} data-testid={TestSelectors.CURRENT_SUBSCRIPTION_PLAN}>
-                  <Trans>Free</Trans>
-                </Text>
-              </Stack>
-
-              <Stack gap={0}>
-                <Text size="sm" c="dimmed">
-                  <Trans>Features</Trans>
-                </Text>
-                <List spacing="xs" size="sm" center icon={<Check size={12} />}>
-                  <List.Item>
-                    <Trans>Limited support</Trans>
-                  </List.Item>
-                </List>
-              </Stack>
-            </Group>
-          </Stack>
-        </Group>
+          <Group mt="xs" gap="xs">
+            <Button size="xs" variant="filled" color="dark">
+              <Trans>Change plan</Trans>
+            </Button>
+          </Group>
+        </Stack>
       </Paper>
     );
   }
 
-  const isCanceled = subscription.status === "canceled";
   const statusColor = getSubscriptionStatusColor(subscription.status);
+  const periodLabel =
+    subscription.billingPeriod?.toLowerCase() === "annual" ? "year" : "month";
+  const priceDisplay =
+    subscription.amount != null
+      ? `$${(subscription.amount / 100).toFixed(0)}`
+      : null;
 
   return (
-    <Paper withBorder p="xl" radius="md" data-testid={TestSelectors.CURRENT_SUBSCRIPTION}>
-      <Group align="flex-start" wrap="nowrap" gap="lg">
-        <ThemeIcon size={48} radius="md" variant="light" color="blue">
-          <CreditCard size={28} />
-        </ThemeIcon>
+    <Paper withBorder p="md" radius="md" data-testid={TestSelectors.CURRENT_SUBSCRIPTION}>
+      <Stack gap="xs">
+        <Group justify="space-between" align="center">
+          <Text size="sm" fw={600} c="dimmed">
+            <Trans>Current plan</Trans>
+          </Text>
+          <Badge
+            color={statusColor}
+            variant="dot"
+            size="sm"
+            data-testid={TestSelectors.CURRENT_SUBSCRIPTION_STATUS_BADGE}
+          >
+            {subscription.status.charAt(0).toUpperCase() + subscription.status.slice(1)}
+          </Badge>
+        </Group>
 
-        <Stack gap="xs" className={classes.headerStack}>
-          <Group justify="space-between">
-            <Title order={3}>
-              <Trans>Current Subscription</Trans>
-            </Title>
-            <Badge
-              color={statusColor}
-              variant="light"
-              data-testid={TestSelectors.CURRENT_SUBSCRIPTION_STATUS_BADGE}
-            >
-              {subscription.status.toUpperCase()}
-            </Badge>
-          </Group>
+        <Text size="sm" c="dimmed" data-testid={TestSelectors.CURRENT_SUBSCRIPTION_PLAN}>
+          {planDisplayName ?? subscription.planId}
+          {" · billed "}
+          {periodLabel === "year" ? "annually" : "monthly"}
+        </Text>
 
-          <Group gap="xl">
-            <Stack gap={0}>
-              <Text size="sm" c="dimmed">
-                <Trans>Plan</Trans>
-              </Text>
-              <Text fw={500} data-testid={TestSelectors.CURRENT_SUBSCRIPTION_PLAN}>
-                {planDisplayName ?? subscription.planId}
-              </Text>
-            </Stack>
+        {priceDisplay && (
+          <Text size="xl" fw={700}>
+            {priceDisplay}
+            <Text span size="xs" fw={400} c="dimmed">
+              {" / seat / "}{periodLabel}
+            </Text>
+          </Text>
+        )}
 
-            {subscription.isInTrial && (
-              <Stack gap={0}>
-                <Text size="sm" c="dimmed">
-                  <Trans>Trial Status</Trans>
-                </Text>
-                <Badge variant="light" color="teal">
-                  {subscription.trialDaysLeft !== null && subscription.trialDaysLeft > 0 ? (
-                    <Trans>{subscription.trialDaysLeft} Days Left</Trans>
-                  ) : (
-                    <Trans>Trial Active</Trans>
-                  )}
-                </Badge>
-              </Stack>
-            )}
-
-            <Stack gap={0}>
-              <Text size="sm" c="dimmed">
-                <Trans>Next Billing Date</Trans>
-              </Text>
+        {(subscription.quantity != null || subscription.currentPeriodEnd) && (
+          <Stack gap={2}>
+            {subscription.quantity != null && (
               <Group gap="xs">
-                <Calendar size={14} />
-                <Text fw={500} data-testid={TestSelectors.CURRENT_SUBSCRIPTION_NEXT_BILLING_DATE}>
-                  {dayjs(subscription.currentPeriodEnd).format("MMMM D, YYYY")}
+                <Text size="xs" c="dimmed" className={classes.inlineLabel}>
+                  <Trans>Seats</Trans>
+                </Text>
+                <Text size="xs">
+                  {subscription.quantity} of {subscription.quantity} used
                 </Text>
               </Group>
-            </Stack>
-
+            )}
+            {subscription.currentPeriodEnd && (
+              <Group gap="xs">
+                <Text size="xs" c="dimmed" className={classes.inlineLabel}>
+                  <Trans>Next invoice</Trans>
+                </Text>
+                <Group gap={4}>
+                  <Calendar size={11} />
+                  <Text
+                    size="xs"
+                    data-testid={TestSelectors.CURRENT_SUBSCRIPTION_NEXT_BILLING_DATE}
+                  >
+                    {priceDisplay ? `${priceDisplay} on ` : ""}
+                    {dayjs(subscription.currentPeriodEnd).format("MMM D")}
+                  </Text>
+                </Group>
+              </Group>
+            )}
             {subscription.cancelAtPeriodEnd && (
-              <Stack gap={0}>
-                <Text size="sm" color="red">
+              <Group gap="xs">
+                <Text size="xs" c="red" className={classes.inlineLabel}>
                   <Trans>Cancels on</Trans>
                 </Text>
                 <Text
-                  size="sm"
-                  fw={500}
-                  color="red"
+                  size="xs"
+                  c="red"
                   data-testid={TestSelectors.CURRENT_SUBSCRIPTION_CANCEL_INFO}
                 >
-                  {dayjs(subscription.currentPeriodEnd).format("MMMM D, YYYY")}
+                  {dayjs(subscription.currentPeriodEnd).format("MMM D, YYYY")}
                 </Text>
-              </Stack>
+              </Group>
             )}
-          </Group>
-        </Stack>
-      </Group>
+          </Stack>
+        )}
+
+        {subscription.isInTrial && (
+          <Badge variant="light" color="teal" size="sm">
+            {subscription.trialDaysLeft != null && subscription.trialDaysLeft > 0 ? (
+              <Trans>{subscription.trialDaysLeft} days left in trial</Trans>
+            ) : (
+              <Trans>Trial active</Trans>
+            )}
+          </Badge>
+        )}
+
+        <Group mt="xs" gap="xs">
+          <Button size="xs" variant="filled" color="dark">
+            <Trans>Change plan</Trans>
+          </Button>
+          <Button size="xs" variant="default">
+            <Trans>Add seats</Trans>
+          </Button>
+        </Group>
+      </Stack>
     </Paper>
   );
 }

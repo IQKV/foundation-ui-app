@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Stack, Text, Paper, Group, ThemeIcon, Title, Divider, Alert, Box, Tabs, SimpleGrid } from "@mantine/core";
-import { CreditCard, Info, Package, RefreshCw, Settings, Webhook } from "lucide-react";
+import { Stack, Text, Paper, Group, ThemeIcon, Title, Alert, Box, Tabs, SimpleGrid } from "@mantine/core";
+import { CreditCard, Info, RefreshCw, Settings, Webhook } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
@@ -149,91 +149,80 @@ function BillingPage() {
         </Group>
 
         <Tabs.Panel value="settings">
-          <Stack gap="xl">
-            <CurrentSubscription
-              tenantKey={tenantKey ?? undefined}
-              personal={personal}
-              planDisplayName={currentPlanDisplayName}
-            />
+          <Stack gap="lg">
+            {/* Top row: Current plan (left) + Usage this period (right) */}
+            <SimpleGrid
+              cols={{ base: 1, md: 2 }}
+              spacing="lg"
+              style={{ alignItems: "start" }}
+            >
+              <CurrentSubscription
+                tenantKey={tenantKey ?? undefined}
+                personal={personal}
+                planDisplayName={currentPlanDisplayName}
+              />
+              {!personal && <UsageSection />}
+            </SimpleGrid>
 
-            {/* Compact info row — Billing Information (left) and Usage (right) */}
-            {(canManageBilling || !personal) && (
-              <SimpleGrid
-                cols={canManageBilling && !personal ? { base: 1, md: 2 } : 1}
-                spacing="xl"
-                verticalSpacing="xl"
-                style={{ alignItems: "start" }}
-              >
-                {canManageBilling && (
-                  <BillingInfo
-                    tenantKey={tenantKey ?? undefined}
-                    personal={personal}
-                    footer={billingPortalFooter}
-                  />
-                )}
-                {!personal && <UsageSection />}
-              </SimpleGrid>
+            {/* Compare plans */}
+            {canManageBilling && (
+              <PlanList
+                currentPlanId={currentPlanCode}
+                onSelect={handleSelectPlan}
+                selectingPlanId={isCreatingCheckout ? "all" : undefined}
+                personal={personal}
+              />
+            )}
+
+            {/* Billing info / portal */}
+            {canManageBilling && (
+              <BillingInfo
+                tenantKey={tenantKey ?? undefined}
+                personal={personal}
+                footer={billingPortalFooter}
+              />
+            )}
+
+            {canManageBilling && subscription && subscription.status !== "canceled" && (
+              <Alert icon={<RefreshCw size={16} />} color="blue" variant="light">
+                <Stack gap={4}>
+                  <Text fw={500} size="sm">
+                    <Trans>Changing your plan</Trans>
+                  </Text>
+                  <Text size="sm">
+                    {paymentGatewayType === "STRIPE" ? (
+                      <Trans>
+                        Selecting a new plan will redirect you to Stripe Checkout. Any unused
+                        time on your current plan is prorated and credited automatically. Your
+                        new plan takes effect immediately.
+                      </Trans>
+                    ) : (
+                      <Trans>
+                        Selecting a new plan will redirect you to the checkout page. Your new
+                        plan takes effect immediately after payment.
+                      </Trans>
+                    )}
+                  </Text>
+                </Stack>
+              </Alert>
             )}
 
             {canManageBilling && (
-              <>
-                <Divider
-                  label={
-                    <Group gap="xs">
-                      <Package size={16} />
-                      <Text fw={500}>
-                        <Trans>Available Plans</Trans>
-                      </Text>
-                    </Group>
-                  }
-                  labelPosition="left"
-                />
+              <RefundList tenantKey={tenantKey ?? undefined} personal={personal} />
+            )}
 
-                <PlanList
-                  currentPlanId={currentPlanCode}
-                  onSelect={handleSelectPlan}
-                  selectingPlanId={isCreatingCheckout ? "all" : undefined} // Simplification
-                  personal={personal}
-                />
-
-                {subscription && subscription.status !== "canceled" && (
-                  <Alert icon={<RefreshCw size={16} />} color="blue" variant="light">
-                    <Stack gap={4}>
-                      <Text fw={500} size="sm">
-                        <Trans>Changing your plan</Trans>
-                      </Text>
-                      <Text size="sm">
-                        {paymentGatewayType === "STRIPE" ? (
-                          <Trans>
-                            Selecting a new plan will redirect you to Stripe Checkout. Any unused
-                            time on your current plan is prorated and credited automatically. Your
-                            new plan takes effect immediately.
-                          </Trans>
-                        ) : (
-                          <Trans>
-                            Selecting a new plan will redirect you to the checkout page. Your new
-                            plan takes effect immediately after payment.
-                          </Trans>
-                        )}
-                      </Text>
-                    </Stack>
-                  </Alert>
-                )}
-
-                <RefundList tenantKey={tenantKey ?? undefined} personal={personal} />
-
-                <Paper withBorder p="md" radius="md" bg="var(--mantine-color-blue-light)">
-                  <Group gap="sm" wrap="nowrap" align="flex-start">
-                    <Info size={18} color="var(--mantine-color-blue-filled)" />
-                    <Text size="xs" c="blue">
-                      <Trans>
-                        Your payment information is securely processed by our payment provider. We
-                        do not store your payment details on our servers.
-                      </Trans>
-                    </Text>
-                  </Group>
-                </Paper>
-              </>
+            {canManageBilling && (
+              <Paper withBorder p="md" radius="md" bg="var(--mantine-color-blue-light)">
+                <Group gap="sm" wrap="nowrap" align="flex-start">
+                  <Info size={18} color="var(--mantine-color-blue-filled)" />
+                  <Text size="xs" c="blue">
+                    <Trans>
+                      Your payment information is securely processed by our payment provider. We
+                      do not store your payment details on our servers.
+                    </Trans>
+                  </Text>
+                </Group>
+              </Paper>
             )}
           </Stack>
         </Tabs.Panel>

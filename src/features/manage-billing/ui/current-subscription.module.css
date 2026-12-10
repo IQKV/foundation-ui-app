@@ -1,3 +1,7 @@
 .headerStack {
   flex: 1;
 }
+
+.inlineLabel {
+  min-width: 72px;
+}
