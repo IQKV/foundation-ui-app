@@ -26,7 +26,6 @@ import { Route as AppIndexRouteImport } from "./pages/_app/index"
 import { Route as AppAddonsRouteImport } from "./pages/_app/addons"
 import { Route as AppCmsPagesRouteImport } from "./pages/_app/cms-pages"
 import { Route as AppMembersRouteImport } from "./pages/_app/members"
-import { Route as AppTeamRouteImport } from "./pages/_app/team"
 import { Route as AppVenuesRouteImport } from "./pages/_app/venues"
 import { Route as AuthCallbackRouteImport } from "./pages/auth.callback"
 import { Route as InviteTokenRouteImport } from "./pages/invite.$token"
@@ -39,6 +38,7 @@ import { Route as AppBillingSuccessRouteImport } from "./pages/_app/billing/succ
 import { Route as AppCmsPagesIndexRouteImport } from "./pages/_app/cms-pages.index"
 import { Route as AppCmsPagesPageIdRouteImport } from "./pages/_app/cms-pages.$pageId"
 import { Route as AppCmsPagesCreateRouteImport } from "./pages/_app/cms-pages.create"
+import { Route as AppSettingsTeamRouteImport } from "./pages/_app/settings/team"
 import { Route as AppVenuesIndexRouteImport } from "./pages/_app/venues.index"
 import { Route as AppVenuesVenueIdRouteImport } from "./pages/_app/venues.$venueId"
 import { Route as AppVenuesAddRouteImport } from "./pages/_app/venues.add"
@@ -133,11 +133,6 @@ const AppMembersRoute = AppMembersRouteImport.update({
   path: "/members",
   getParentRoute: () => AppRoute,
 } as any)
-const AppTeamRoute = AppTeamRouteImport.update({
-  id: "/team",
-  path: "/team",
-  getParentRoute: () => AppRoute,
-} as any)
 const AppVenuesRoute = AppVenuesRouteImport.update({
   id: "/venues",
   path: "/venues",
@@ -197,6 +192,11 @@ const AppCmsPagesCreateRoute = AppCmsPagesCreateRouteImport.update({
   id: "/create",
   path: "/create",
   getParentRoute: () => AppCmsPagesRoute,
+} as any)
+const AppSettingsTeamRoute = AppSettingsTeamRouteImport.update({
+  id: "/settings/team",
+  path: "/settings/team",
+  getParentRoute: () => AppRoute,
 } as any)
 const AppVenuesIndexRoute = AppVenuesIndexRouteImport.update({
   id: "/",
@@ -265,7 +265,6 @@ export interface FileRoutesByFullPath {
   "/addons": typeof AppAddonsRouteWithChildren
   "/cms-pages": typeof AppCmsPagesRouteWithChildren
   "/members": typeof AppMembersRoute
-  "/team": typeof AppTeamRoute
   "/venues": typeof AppVenuesRouteWithChildren
   "/auth/callback": typeof AuthCallbackRoute
   "/invite/$token": typeof InviteTokenRoute
@@ -276,6 +275,7 @@ export interface FileRoutesByFullPath {
   "/billing/success": typeof AppBillingSuccessRoute
   "/cms-pages/$pageId": typeof AppCmsPagesPageIdRoute
   "/cms-pages/create": typeof AppCmsPagesCreateRoute
+  "/settings/team": typeof AppSettingsTeamRoute
   "/venues/$venueId": typeof AppVenuesVenueIdRoute
   "/venues/add": typeof AppVenuesAddRoute
   "/venues/create": typeof AppVenuesCreateRoute
@@ -302,7 +302,6 @@ export interface FileRoutesByTo {
   "/verify-email": typeof VerifyEmailRoute
   "/addons": typeof AppAddonsRouteWithChildren
   "/members": typeof AppMembersRoute
-  "/team": typeof AppTeamRoute
   "/auth/callback": typeof AuthCallbackRoute
   "/invite/$token": typeof InviteTokenRoute
   "/magic-link/verify": typeof MagicLinkVerifyRoute
@@ -313,6 +312,7 @@ export interface FileRoutesByTo {
   "/billing/success": typeof AppBillingSuccessRoute
   "/cms-pages/$pageId": typeof AppCmsPagesPageIdRoute
   "/cms-pages/create": typeof AppCmsPagesCreateRoute
+  "/settings/team": typeof AppSettingsTeamRoute
   "/venues/$venueId": typeof AppVenuesVenueIdRoute
   "/venues/add": typeof AppVenuesAddRoute
   "/venues/create": typeof AppVenuesCreateRoute
@@ -343,7 +343,6 @@ export interface FileRoutesById {
   "/_app/addons": typeof AppAddonsRouteWithChildren
   "/_app/cms-pages": typeof AppCmsPagesRouteWithChildren
   "/_app/members": typeof AppMembersRoute
-  "/_app/team": typeof AppTeamRoute
   "/_app/venues": typeof AppVenuesRouteWithChildren
   "/auth/callback": typeof AuthCallbackRoute
   "/invite/$token": typeof InviteTokenRoute
@@ -355,6 +354,7 @@ export interface FileRoutesById {
   "/_app/billing/success": typeof AppBillingSuccessRoute
   "/_app/cms-pages/$pageId": typeof AppCmsPagesPageIdRoute
   "/_app/cms-pages/create": typeof AppCmsPagesCreateRoute
+  "/_app/settings/team": typeof AppSettingsTeamRoute
   "/_app/venues/$venueId": typeof AppVenuesVenueIdRoute
   "/_app/venues/add": typeof AppVenuesAddRoute
   "/_app/venues/create": typeof AppVenuesCreateRoute
@@ -386,7 +386,6 @@ export interface FileRouteTypes {
     | "/addons"
     | "/cms-pages"
     | "/members"
-    | "/team"
     | "/venues"
     | "/auth/callback"
     | "/invite/$token"
@@ -397,6 +396,7 @@ export interface FileRouteTypes {
     | "/billing/success"
     | "/cms-pages/$pageId"
     | "/cms-pages/create"
+    | "/settings/team"
     | "/venues/$venueId"
     | "/venues/add"
     | "/venues/create"
@@ -423,7 +423,6 @@ export interface FileRouteTypes {
     | "/verify-email"
     | "/addons"
     | "/members"
-    | "/team"
     | "/auth/callback"
     | "/invite/$token"
     | "/magic-link/verify"
@@ -434,6 +433,7 @@ export interface FileRouteTypes {
     | "/billing/success"
     | "/cms-pages/$pageId"
     | "/cms-pages/create"
+    | "/settings/team"
     | "/venues/$venueId"
     | "/venues/add"
     | "/venues/create"
@@ -463,7 +463,6 @@ export interface FileRouteTypes {
     | "/_app/addons"
     | "/_app/cms-pages"
     | "/_app/members"
-    | "/_app/team"
     | "/_app/venues"
     | "/auth/callback"
     | "/invite/$token"
@@ -475,6 +474,7 @@ export interface FileRouteTypes {
     | "/_app/billing/success"
     | "/_app/cms-pages/$pageId"
     | "/_app/cms-pages/create"
+    | "/_app/settings/team"
     | "/_app/venues/$venueId"
     | "/_app/venues/add"
     | "/_app/venues/create"
@@ -627,13 +627,6 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AppMembersRouteImport
       parentRoute: typeof AppRoute
     }
-    "/_app/team": {
-      id: "/_app/team"
-      path: "/team"
-      fullPath: "/team"
-      preLoaderRoute: typeof AppTeamRouteImport
-      parentRoute: typeof AppRoute
-    }
     "/_app/venues": {
       id: "/_app/venues"
       path: "/venues"
@@ -717,6 +710,13 @@ declare module "@tanstack/react-router" {
       fullPath: "/cms-pages/create"
       preLoaderRoute: typeof AppCmsPagesCreateRouteImport
       parentRoute: typeof AppCmsPagesRoute
+    }
+    "/_app/settings/team": {
+      id: "/_app/settings/team"
+      path: "/settings/team"
+      fullPath: "/settings/team"
+      preLoaderRoute: typeof AppSettingsTeamRouteImport
+      parentRoute: typeof AppRoute
     }
     "/_app/venues/": {
       id: "/_app/venues/"
@@ -834,11 +834,11 @@ interface AppRouteChildren {
   AppAddonsRoute: typeof AppAddonsRouteWithChildren
   AppCmsPagesRoute: typeof AppCmsPagesRouteWithChildren
   AppMembersRoute: typeof AppMembersRoute
-  AppTeamRoute: typeof AppTeamRoute
   AppVenuesRoute: typeof AppVenuesRouteWithChildren
   AppIndexRoute: typeof AppIndexRoute
   AppBillingFailureRoute: typeof AppBillingFailureRoute
   AppBillingSuccessRoute: typeof AppBillingSuccessRoute
+  AppSettingsTeamRoute: typeof AppSettingsTeamRoute
   AppBillingIndexRoute: typeof AppBillingIndexRoute
   AppSettingsAccountGeneralRoute: typeof AppSettingsAccountGeneralRoute
   AppSettingsAccountNotificationsRoute: typeof AppSettingsAccountNotificationsRoute
@@ -851,11 +851,11 @@ const AppRouteChildren: AppRouteChildren = {
   AppAddonsRoute: AppAddonsRouteWithChildren,
   AppCmsPagesRoute: AppCmsPagesRouteWithChildren,
   AppMembersRoute: AppMembersRoute,
-  AppTeamRoute: AppTeamRoute,
   AppVenuesRoute: AppVenuesRouteWithChildren,
   AppIndexRoute: AppIndexRoute,
   AppBillingFailureRoute: AppBillingFailureRoute,
   AppBillingSuccessRoute: AppBillingSuccessRoute,
+  AppSettingsTeamRoute: AppSettingsTeamRoute,
   AppBillingIndexRoute: AppBillingIndexRoute,
   AppSettingsAccountGeneralRoute: AppSettingsAccountGeneralRoute,
   AppSettingsAccountNotificationsRoute: AppSettingsAccountNotificationsRoute,
