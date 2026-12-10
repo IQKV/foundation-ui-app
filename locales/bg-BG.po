@@ -1440,8 +1440,8 @@ msgid "Link failed"
 msgstr "Свързването не успя"
 
 #: src/pages/_app/billing/index.tsx
-msgid "Loading billing information…"
-msgstr "Зареждане на информацията за фактуриране…"
+#~ msgid "Loading billing information…"
+#~ msgstr "Зареждане на информацията за фактуриране…"
 
 #: src/pages/loading-demo.tsx
 msgid "Loading Demo"
@@ -2507,6 +2507,7 @@ msgstr "Задава предпочитания от вас език за изв
 msgid "Setting up your workspace"
 msgstr "Настройване на работното ви пространство"
 
+#: src/pages/_app/billing/index.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 #: src/shared/ui/settings-layout/settings-layout.tsx
 msgid "Settings"
@@ -3058,6 +3059,7 @@ msgid "Webhook error"
 msgstr ""
 
 #: src/features/manage-billing/ui/webhook-log-list.tsx
+#: src/pages/_app/billing/index.tsx
 msgid "Webhook Logs"
 msgstr "Журнал на webhook"
 
