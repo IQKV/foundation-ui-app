@@ -296,8 +296,8 @@ export const TestSelectors = {
   ACCOUNT_GENERAL_SETTINGS_EMAIL_INPUT: "general-settings-email-input",
   ACCOUNT_GENERAL_SETTINGS_LOCALE_SELECT: "general-settings-locale-select",
   ACCOUNT_GENERAL_SETTINGS_SAVE_BUTTON: "general-settings-save-button",
-  GENERAL_ACCOUNT_SETTINGS_ORGANIZATIONS_SECTION: "general-settings-organizations-section",
-  GENERAL_ACCOUNT_SETTINGS_ORGANIZATION_ITEM: (orgName: string) =>
+  ACCOUNT_GENERAL_SETTINGS_ORGANIZATIONS_SECTION: "general-settings-organizations-section",
+  ACCOUNT_GENERAL_SETTINGS_ORGANIZATION_ITEM: (orgName: string) =>
     `general-settings-organization-item-${orgName}`,
 
   // Security Settings
