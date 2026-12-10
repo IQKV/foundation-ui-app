@@ -91,7 +91,7 @@ authTest.describe("A11y — Authenticated pages", () => {
   authTest("general settings page has no violations", async ({ tenantPage }) => {
     await tenantPage.goto(ROUTES.ACCOUNT_SETTINGS_GENERAL);
     await tenantPage
-      .locator(byTestId(TestSelectors.ACCOUNT_GENERAL_SETTINGS_PAGE))
+      .locator(byTestId(TestSelectors.SETTINGS_ACCOUNT_GENERAL_PAGE))
       .waitFor({ state: "visible", timeout: TIMEOUTS.NAVIGATION });
     await checkA11y(tenantPage);
   });

@@ -79,7 +79,7 @@ function OAuth2CallbackPage() {
           color: "green",
           icon: <Check size={16} />,
         });
-        await navigate({ to: redirectTarget || "/_app/account/settings/security" });
+        await navigate({ to: redirectTarget || "/_app/settings/account/security" });
         return;
       }
 

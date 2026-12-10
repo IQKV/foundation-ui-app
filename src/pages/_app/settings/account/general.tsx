@@ -42,7 +42,7 @@ function membershipStatusColor(status: string): string {
   return "gray";
 }
 
-export const Route = createFileRoute("/_app/account/settings/general")({
+export const Route = createFileRoute("/_app/settings/account/general")({
   component: GeneralSettingsPage,
 });
 
@@ -195,7 +195,7 @@ function GeneralSettingsPage() {
         justify="space-between"
         align="flex-end"
         className={classes.pageHeader}
-        data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_PAGE}
+        data-testid={TestSelectors.SETTINGS_ACCOUNT_GENERAL_PAGE}
       >
         <Box>
           <Title order={2} size="h3" fw={700}>
@@ -212,14 +212,14 @@ function GeneralSettingsPage() {
           withBorder
           radius="lg"
           className={classes.profileCard}
-          data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_PROFILE_SECTION}
+          data-testid={TestSelectors.SETTINGS_ACCOUNT_GENERAL_PROFILE_SECTION}
         >
           <Box className={classes.profileBanner} aria-hidden="true" />
 
           <Box className={classes.profileBody}>
             <Box
               className={classes.avatarSection}
-              data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_AVATAR_SECTION}
+              data-testid={TestSelectors.SETTINGS_ACCOUNT_GENERAL_AVATAR_SECTION}
             >
               {profile && <AvatarUpload profile={profile} />}
             </Box>
@@ -231,14 +231,14 @@ function GeneralSettingsPage() {
                     label={t`First name`}
                     placeholder={t`First name`}
                     disabled={profileLoading}
-                    data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_FIRST_NAME_INPUT}
+                    data-testid={TestSelectors.SETTINGS_ACCOUNT_GENERAL_FIRST_NAME_INPUT}
                     {...form.getInputProps("firstName")}
                   />
                   <TextInput
                     label={t`Last name`}
                     placeholder={t`Last name`}
                     disabled={profileLoading}
-                    data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_LAST_NAME_INPUT}
+                    data-testid={TestSelectors.SETTINGS_ACCOUNT_GENERAL_LAST_NAME_INPUT}
                     {...form.getInputProps("lastName")}
                   />
                 </SimpleGrid>
@@ -255,7 +255,7 @@ function GeneralSettingsPage() {
                       </Text>
                     }
                     rightSectionWidth={72}
-                    data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_EMAIL_INPUT}
+                    data-testid={TestSelectors.SETTINGS_ACCOUNT_GENERAL_EMAIL_INPUT}
                   />
                   <Select
                     label={t`Language`}
@@ -265,7 +265,7 @@ function GeneralSettingsPage() {
                     disabled={localesLoading || profileLoading}
                     clearable
                     searchable
-                    data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_LOCALE_SELECT}
+                    data-testid={TestSelectors.SETTINGS_ACCOUNT_GENERAL_LOCALE_SELECT}
                     {...form.getInputProps("locale")}
                   />
                 </SimpleGrid>
@@ -285,7 +285,7 @@ function GeneralSettingsPage() {
                     leftSection={<Check size={16} />}
                     loading={mutation.isPending}
                     disabled={profileLoading || !form.isDirty()}
-                    data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_SAVE_BUTTON}
+                    data-testid={TestSelectors.SETTINGS_ACCOUNT_GENERAL_SAVE_BUTTON}
                   >
                     <Trans>Save profile</Trans>
                   </Button>
@@ -301,7 +301,7 @@ function GeneralSettingsPage() {
             withBorder
             radius="md"
             className={classes.panel}
-            data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_ORGANIZATIONS_SECTION}
+            data-testid={TestSelectors.SETTINGS_ACCOUNT_GENERAL_ORGANIZATIONS_SECTION}
           >
             <Group
               justify="space-between"
@@ -409,7 +409,7 @@ function GeneralSettingsPage() {
                       py="sm"
                       className={classes.row}
                       role="listitem"
-                      data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_ORGANIZATION_ITEM(
+                      data-testid={TestSelectors.SETTINGS_ACCOUNT_GENERAL_ORGANIZATION_ITEM(
                         m.tenantName,
                       )}
                     >

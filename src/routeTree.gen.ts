@@ -43,9 +43,9 @@ import { Route as AppVenuesIndexRouteImport } from "./pages/_app/venues.index"
 import { Route as AppVenuesVenueIdRouteImport } from "./pages/_app/venues.$venueId"
 import { Route as AppVenuesAddRouteImport } from "./pages/_app/venues.add"
 import { Route as AppVenuesCreateRouteImport } from "./pages/_app/venues.create"
-import { Route as AppAccountSettingsGeneralRouteImport } from "./pages/_app/account/settings/general"
-import { Route as AppAccountSettingsNotificationsRouteImport } from "./pages/_app/account/settings/notifications"
-import { Route as AppAccountSettingsSecurityRouteImport } from "./pages/_app/account/settings/security"
+import { Route as AppSettingsAccountGeneralRouteImport } from "./pages/_app/settings/account/general"
+import { Route as AppSettingsAccountNotificationsRouteImport } from "./pages/_app/settings/account/notifications"
+import { Route as AppSettingsAccountSecurityRouteImport } from "./pages/_app/settings/account/security"
 import { Route as AppVenuesVenueIdFilesRouteImport } from "./pages/_app/venues_.$venueId.files"
 import { Route as AppVenuesVenueIdResearchRouteImport } from "./pages/_app/venues_.$venueId.research"
 
@@ -218,22 +218,22 @@ const AppVenuesCreateRoute = AppVenuesCreateRouteImport.update({
   path: "/create",
   getParentRoute: () => AppVenuesRoute,
 } as any)
-const AppAccountSettingsGeneralRoute =
-  AppAccountSettingsGeneralRouteImport.update({
-    id: "/account/settings/general",
-    path: "/account/settings/general",
+const AppSettingsAccountGeneralRoute =
+  AppSettingsAccountGeneralRouteImport.update({
+    id: "/settings/account/general",
+    path: "/settings/account/general",
     getParentRoute: () => AppRoute,
   } as any)
-const AppAccountSettingsNotificationsRoute =
-  AppAccountSettingsNotificationsRouteImport.update({
-    id: "/account/settings/notifications",
-    path: "/account/settings/notifications",
+const AppSettingsAccountNotificationsRoute =
+  AppSettingsAccountNotificationsRouteImport.update({
+    id: "/settings/account/notifications",
+    path: "/settings/account/notifications",
     getParentRoute: () => AppRoute,
   } as any)
-const AppAccountSettingsSecurityRoute =
-  AppAccountSettingsSecurityRouteImport.update({
-    id: "/account/settings/security",
-    path: "/account/settings/security",
+const AppSettingsAccountSecurityRoute =
+  AppSettingsAccountSecurityRouteImport.update({
+    id: "/settings/account/security",
+    path: "/settings/account/security",
     getParentRoute: () => AppRoute,
   } as any)
 const AppVenuesVenueIdFilesRoute = AppVenuesVenueIdFilesRouteImport.update({
@@ -282,9 +282,9 @@ export interface FileRoutesByFullPath {
   "/billing/": typeof AppBillingIndexRoute
   "/cms-pages/": typeof AppCmsPagesIndexRoute
   "/venues/": typeof AppVenuesIndexRoute
-  "/account/settings/general": typeof AppAccountSettingsGeneralRoute
-  "/account/settings/notifications": typeof AppAccountSettingsNotificationsRoute
-  "/account/settings/security": typeof AppAccountSettingsSecurityRoute
+  "/settings/account/general": typeof AppSettingsAccountGeneralRoute
+  "/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute
+  "/settings/account/security": typeof AppSettingsAccountSecurityRoute
   "/venues/$venueId/files": typeof AppVenuesVenueIdFilesRoute
   "/venues/$venueId/research": typeof AppVenuesVenueIdResearchRoute
 }
@@ -319,9 +319,9 @@ export interface FileRoutesByTo {
   "/billing": typeof AppBillingIndexRoute
   "/cms-pages": typeof AppCmsPagesIndexRoute
   "/venues": typeof AppVenuesIndexRoute
-  "/account/settings/general": typeof AppAccountSettingsGeneralRoute
-  "/account/settings/notifications": typeof AppAccountSettingsNotificationsRoute
-  "/account/settings/security": typeof AppAccountSettingsSecurityRoute
+  "/settings/account/general": typeof AppSettingsAccountGeneralRoute
+  "/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute
+  "/settings/account/security": typeof AppSettingsAccountSecurityRoute
   "/venues/$venueId/files": typeof AppVenuesVenueIdFilesRoute
   "/venues/$venueId/research": typeof AppVenuesVenueIdResearchRoute
 }
@@ -361,9 +361,9 @@ export interface FileRoutesById {
   "/_app/billing/": typeof AppBillingIndexRoute
   "/_app/cms-pages/": typeof AppCmsPagesIndexRoute
   "/_app/venues/": typeof AppVenuesIndexRoute
-  "/_app/account/settings/general": typeof AppAccountSettingsGeneralRoute
-  "/_app/account/settings/notifications": typeof AppAccountSettingsNotificationsRoute
-  "/_app/account/settings/security": typeof AppAccountSettingsSecurityRoute
+  "/_app/settings/account/general": typeof AppSettingsAccountGeneralRoute
+  "/_app/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute
+  "/_app/settings/account/security": typeof AppSettingsAccountSecurityRoute
   "/_app/venues_/$venueId/files": typeof AppVenuesVenueIdFilesRoute
   "/_app/venues_/$venueId/research": typeof AppVenuesVenueIdResearchRoute
 }
@@ -403,9 +403,9 @@ export interface FileRouteTypes {
     | "/billing/"
     | "/cms-pages/"
     | "/venues/"
-    | "/account/settings/general"
-    | "/account/settings/notifications"
-    | "/account/settings/security"
+    | "/settings/account/general"
+    | "/settings/account/notifications"
+    | "/settings/account/security"
     | "/venues/$venueId/files"
     | "/venues/$venueId/research"
   fileRoutesByTo: FileRoutesByTo
@@ -440,9 +440,9 @@ export interface FileRouteTypes {
     | "/billing"
     | "/cms-pages"
     | "/venues"
-    | "/account/settings/general"
-    | "/account/settings/notifications"
-    | "/account/settings/security"
+    | "/settings/account/general"
+    | "/settings/account/notifications"
+    | "/settings/account/security"
     | "/venues/$venueId/files"
     | "/venues/$venueId/research"
   id:
@@ -481,9 +481,9 @@ export interface FileRouteTypes {
     | "/_app/billing/"
     | "/_app/cms-pages/"
     | "/_app/venues/"
-    | "/_app/account/settings/general"
-    | "/_app/account/settings/notifications"
-    | "/_app/account/settings/security"
+    | "/_app/settings/account/general"
+    | "/_app/settings/account/notifications"
+    | "/_app/settings/account/security"
     | "/_app/venues_/$venueId/files"
     | "/_app/venues_/$venueId/research"
   fileRoutesById: FileRoutesById
@@ -746,25 +746,25 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AppVenuesCreateRouteImport
       parentRoute: typeof AppVenuesRoute
     }
-    "/_app/account/settings/general": {
-      id: "/_app/account/settings/general"
-      path: "/account/settings/general"
-      fullPath: "/account/settings/general"
-      preLoaderRoute: typeof AppAccountSettingsGeneralRouteImport
+    "/_app/settings/account/general": {
+      id: "/_app/settings/account/general"
+      path: "/settings/account/general"
+      fullPath: "/settings/account/general"
+      preLoaderRoute: typeof AppSettingsAccountGeneralRouteImport
       parentRoute: typeof AppRoute
     }
-    "/_app/account/settings/notifications": {
-      id: "/_app/account/settings/notifications"
-      path: "/account/settings/notifications"
-      fullPath: "/account/settings/notifications"
-      preLoaderRoute: typeof AppAccountSettingsNotificationsRouteImport
+    "/_app/settings/account/notifications": {
+      id: "/_app/settings/account/notifications"
+      path: "/settings/account/notifications"
+      fullPath: "/settings/account/notifications"
+      preLoaderRoute: typeof AppSettingsAccountNotificationsRouteImport
       parentRoute: typeof AppRoute
     }
-    "/_app/account/settings/security": {
-      id: "/_app/account/settings/security"
-      path: "/account/settings/security"
-      fullPath: "/account/settings/security"
-      preLoaderRoute: typeof AppAccountSettingsSecurityRouteImport
+    "/_app/settings/account/security": {
+      id: "/_app/settings/account/security"
+      path: "/settings/account/security"
+      fullPath: "/settings/account/security"
+      preLoaderRoute: typeof AppSettingsAccountSecurityRouteImport
       parentRoute: typeof AppRoute
     }
     "/_app/venues_/$venueId/files": {
@@ -840,9 +840,9 @@ interface AppRouteChildren {
   AppBillingFailureRoute: typeof AppBillingFailureRoute
   AppBillingSuccessRoute: typeof AppBillingSuccessRoute
   AppBillingIndexRoute: typeof AppBillingIndexRoute
-  AppAccountSettingsGeneralRoute: typeof AppAccountSettingsGeneralRoute
-  AppAccountSettingsNotificationsRoute: typeof AppAccountSettingsNotificationsRoute
-  AppAccountSettingsSecurityRoute: typeof AppAccountSettingsSecurityRoute
+  AppSettingsAccountGeneralRoute: typeof AppSettingsAccountGeneralRoute
+  AppSettingsAccountNotificationsRoute: typeof AppSettingsAccountNotificationsRoute
+  AppSettingsAccountSecurityRoute: typeof AppSettingsAccountSecurityRoute
   AppVenuesVenueIdFilesRoute: typeof AppVenuesVenueIdFilesRoute
   AppVenuesVenueIdResearchRoute: typeof AppVenuesVenueIdResearchRoute
 }
@@ -857,9 +857,9 @@ const AppRouteChildren: AppRouteChildren = {
   AppBillingFailureRoute: AppBillingFailureRoute,
   AppBillingSuccessRoute: AppBillingSuccessRoute,
   AppBillingIndexRoute: AppBillingIndexRoute,
-  AppAccountSettingsGeneralRoute: AppAccountSettingsGeneralRoute,
-  AppAccountSettingsNotificationsRoute: AppAccountSettingsNotificationsRoute,
-  AppAccountSettingsSecurityRoute: AppAccountSettingsSecurityRoute,
+  AppSettingsAccountGeneralRoute: AppSettingsAccountGeneralRoute,
+  AppSettingsAccountNotificationsRoute: AppSettingsAccountNotificationsRoute,
+  AppSettingsAccountSecurityRoute: AppSettingsAccountSecurityRoute,
   AppVenuesVenueIdFilesRoute: AppVenuesVenueIdFilesRoute,
   AppVenuesVenueIdResearchRoute: AppVenuesVenueIdResearchRoute,
 }

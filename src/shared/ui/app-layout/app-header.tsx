@@ -84,7 +84,7 @@ function AppHeaderUserMenu() {
         )}
         <Menu.Item
           leftSection={<User size={14} />}
-          onClick={() => void navigate({ to: "/account/settings/general" })}
+          onClick={() => void navigate({ to: "/settings/account/general" })}
           data-testid={TestSelectors.HEADER_USER_MENU_PROFILE_BUTTON}
         >
           <Trans>My Account</Trans>

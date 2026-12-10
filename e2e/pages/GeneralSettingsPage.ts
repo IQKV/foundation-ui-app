@@ -4,7 +4,7 @@ import { ROUTES } from "../config/routes.js";
 import { TIMEOUTS } from "../config/timeouts.js";
 
 /**
- * Page Object for the General Settings page (/account/settings/general).
+ * Page Object for the General Settings page (/settings/account/general).
  *
  * Covers:
  *   - Profile form (first name, last name, email, locale)
@@ -25,43 +25,43 @@ export class GeneralSettingsPage {
   // ─── Page-level locators ──────────────────────────────────────────────────
 
   get pageRoot(): Locator {
-    return this.page.locator(byTestId(TestSelectors.ACCOUNT_GENERAL_SETTINGS_PAGE));
+    return this.page.locator(byTestId(TestSelectors.SETTINGS_ACCOUNT_GENERAL_PAGE));
   }
 
   get avatarSection(): Locator {
-    return this.page.locator(byTestId(TestSelectors.ACCOUNT_GENERAL_SETTINGS_AVATAR_SECTION));
+    return this.page.locator(byTestId(TestSelectors.SETTINGS_ACCOUNT_GENERAL_AVATAR_SECTION));
   }
 
   get profileSection(): Locator {
-    return this.page.locator(byTestId(TestSelectors.ACCOUNT_GENERAL_SETTINGS_PROFILE_SECTION));
+    return this.page.locator(byTestId(TestSelectors.SETTINGS_ACCOUNT_GENERAL_PROFILE_SECTION));
   }
 
   get organizationsSection(): Locator {
     return this.page.locator(
-      byTestId(TestSelectors.ACCOUNT_GENERAL_SETTINGS_ORGANIZATIONS_SECTION),
+      byTestId(TestSelectors.SETTINGS_ACCOUNT_GENERAL_ORGANIZATIONS_SECTION),
     );
   }
 
   // ─── Profile form locators ────────────────────────────────────────────────
 
   get firstNameInput(): Locator {
-    return this.page.locator(byTestId(TestSelectors.ACCOUNT_GENERAL_SETTINGS_FIRST_NAME_INPUT));
+    return this.page.locator(byTestId(TestSelectors.SETTINGS_ACCOUNT_GENERAL_FIRST_NAME_INPUT));
   }
 
   get lastNameInput(): Locator {
-    return this.page.locator(byTestId(TestSelectors.ACCOUNT_GENERAL_SETTINGS_LAST_NAME_INPUT));
+    return this.page.locator(byTestId(TestSelectors.SETTINGS_ACCOUNT_GENERAL_LAST_NAME_INPUT));
   }
 
   get emailInput(): Locator {
-    return this.page.locator(byTestId(TestSelectors.ACCOUNT_GENERAL_SETTINGS_EMAIL_INPUT));
+    return this.page.locator(byTestId(TestSelectors.SETTINGS_ACCOUNT_GENERAL_EMAIL_INPUT));
   }
 
   get localeSelect(): Locator {
-    return this.page.locator(byTestId(TestSelectors.ACCOUNT_GENERAL_SETTINGS_LOCALE_SELECT));
+    return this.page.locator(byTestId(TestSelectors.SETTINGS_ACCOUNT_GENERAL_LOCALE_SELECT));
   }
 
   get saveButton(): Locator {
-    return this.page.locator(byTestId(TestSelectors.ACCOUNT_GENERAL_SETTINGS_SAVE_BUTTON));
+    return this.page.locator(byTestId(TestSelectors.SETTINGS_ACCOUNT_GENERAL_SAVE_BUTTON));
   }
 
   // ─── Avatar locators ──────────────────────────────────────────────────────

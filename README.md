@@ -55,9 +55,9 @@ This is the tenant surface of the platform — separate from `foundation-ui-plat
 | `/addons/:addonPath`                   | Authenticated | Addon-rendered page                                    |
 | `/billing`                             | Authenticated | Billing portal, plans, refunds, webhook logs           |
 | `/billing/success`, `/billing/failure` | Authenticated | Checkout result pages                                  |
-| `/account/settings/general`            | Authenticated | General account settings                               |
-| `/account/settings/security`           | Authenticated | Security settings                                      |
-| `/account/settings/notifications`      | Authenticated | Notification settings                                  |
+| `/settings/account/general`            | Authenticated | General account settings                               |
+| `/settings/account/security`           | Authenticated | Security settings                                      |
+| `/settings/account/notifications`      | Authenticated | Notification settings                                  |
 | `/loading-demo`                        | Public        | Standalone loading-indicator demo                      |
 | `/unauthorized`                        | Public        | Shown when JWT is not a tenant session                 |
 | `/404`, `/500`                         | Public        | Error pages                                            |
