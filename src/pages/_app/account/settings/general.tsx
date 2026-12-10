@@ -301,7 +301,7 @@ function GeneralSettingsPage() {
             withBorder
             radius="md"
             className={classes.panel}
-            data-testid={TestSelectors.ACCOUNT_GENERAL_ACCOUNT_SETTINGS_ORGANIZATIONS_SECTION}
+            data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_ORGANIZATIONS_SECTION}
           >
             <Group
               justify="space-between"
@@ -409,7 +409,7 @@ function GeneralSettingsPage() {
                       py="sm"
                       className={classes.row}
                       role="listitem"
-                      data-testid={TestSelectors.ACCOUNT_GENERAL_ACCOUNT_SETTINGS_ORGANIZATION_ITEM(
+                      data-testid={TestSelectors.ACCOUNT_GENERAL_SETTINGS_ORGANIZATION_ITEM(
                         m.tenantName,
                       )}
                     >
