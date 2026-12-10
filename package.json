@@ -47,9 +47,22 @@
     "test:wath": "vitest",
     "type-check": "tsc --noEmit"
   },
+  "lint-staged": {
+    "*": [
+      "oxfmt --write"
+    ],
+    "package.json": [
+      "sort-package-json"
+    ]
+  },
+  "config": {
+    "commitizen": {
+      "path": "cz-conventional-changelog"
+    }
+  },
   "dependencies": {
     "@dr.pogodin/react-helmet": "^3.3.3",
-    "@hookform/resolvers": "^7.0.12",
+    "@hookform/resolvers": "^7.0.13",
     "@lingui/core": "6.12.0",
     "@lingui/format-po": "6.12.0",
     "@lingui/react": "6.12.0",
@@ -99,11 +112,11 @@
     "lodash": "^4.18.1",
     "lottie-web": "^5.13.0",
     "lucide-react": "^1.89.0",
-    "mantine-datatable": "^9.9.0",
+    "mantine-datatable": "^9.9.2",
     "miragejs": "^0.1.48",
     "mood-blobs": "^0.1.0",
     "nuqs": "^2.10.3",
-    "query-string": "^10.0.0",
+    "query-string": "^10.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
@@ -130,9 +143,9 @@
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.14",
+    "@testing-library/user-event": "^14.6.15",
     "@total-typescript/ts-reset": "^0.6.1",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/sockjs-client": "^1.5.4",
@@ -140,7 +153,7 @@
     "@vitest/coverage-v8": "5.0.5",
     "@vitest/ui": "5.0.5",
     "autoprefixer": "^10.7.1",
-    "cz-conventional-changelog": "^5.0.0",
+    "cz-conventional-changelog": "^6.1.2",
     "gitzy": "7.2.2",
     "globals": "^17.15.0",
     "happy-dom": "21.0.3",
@@ -148,10 +161,10 @@
     "identity-obj-proxy": "^3.0.0",
     "is-ci": "4.1.0",
     "jiti": "2.7.0",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.1.0",
     "knip": "6.41.0",
     "lint-staged": "^17.7.0",
-    "lru-cache": "^11.5.4",
+    "lru-cache": "^11.6.0",
     "msw": "^2.15.0",
     "nx": "^24.1.1",
     "oxfmt": "^0.82.0",
@@ -166,7 +179,7 @@
     "sort-package-json": "^4.1.0",
     "stylelint": "^17.16.0",
     "stylelint-config-standard-scss": "^17.0.0",
-    "tsdown": "^0.23.8",
+    "tsdown": "^0.23.9",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.2",
@@ -174,19 +187,6 @@
     "vite-plugin-copy": "^0.1.6",
     "vite-plugin-remove-console": "^2.2.0",
     "vitest": "5.0.5"
-  },
-  "lint-staged": {
-    "*": [
-      "oxfmt --write"
-    ],
-    "package.json": [
-      "sort-package-json"
-    ]
-  },
-  "config": {
-    "commitizen": {
-      "path": "cz-conventional-changelog"
-    }
   },
   "packageManager": "pnpm@10.33.2",
   "msw": {
