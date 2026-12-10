@@ -1915,7 +1915,6 @@ msgstr ""
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/index.tsx
 #: src/pages/_app/settings/account/notifications.tsx
-#: src/pages/_app/settings/team.tsx
 #: src/pages/_app/venues.index.tsx
 msgid "Home"
 msgstr "Accueil"
@@ -2260,6 +2259,14 @@ msgstr "Gérez vos informations de facturation, consultez l'historique des factu
 msgid "Manage your billing information, view order history, and update your payment methods directly via our secure billing portal."
 msgstr "Gérez vos informations de facturation, consultez l'historique des commandes et mettez à jour vos méthodes de paiement directement via notre portail de facturation sécurisé."
 
+#: src/pages/_app/settings/org/general.tsx
+msgid "Manage your organization's basic information."
+msgstr ""
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "Manage your organization's members and invitations."
+msgstr ""
+
 #: src/pages/_app/settings/account/security.tsx
 msgid "Manage your password and connected sign-in methods."
 msgstr ""
@@ -2272,6 +2279,10 @@ msgstr ""
 msgid "Manage your subscription and billing when you are ready"
 msgstr "Gérez votre abonnement et votre facturation quand vous êtes prêt"
 
+#: src/pages/_app/billing/index.tsx
+msgid "Manage your subscription, plans, and billing details."
+msgstr ""
+
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "Manage your team"
 msgstr ""
@@ -2279,6 +2290,10 @@ msgstr ""
 #: src/shared/ui/auth-layout/auth-layout.tsx
 #~ msgid "Manage your team, subscriptions, and settings — all from one place, secured by enterprise-grade authentication."
 #~ msgstr "Gérez votre équipe, vos abonnements et vos paramètres — tout depuis un seul endroit, sécurisé par une authentification de niveau entreprise."
+
+#: src/pages/_app/settings/team.tsx
+msgid "Manage your teams and their members."
+msgstr ""
 
 #: src/pages/_app/venues_.$venueId.research.tsx
 #: src/pages/_app/venues.$venueId.tsx

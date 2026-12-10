@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Stack, Text, Paper, Group, ThemeIcon, Title, Divider, Alert } from "@mantine/core";
+import { Stack, Text, Paper, Group, ThemeIcon, Title, Divider, Alert, Box } from "@mantine/core";
 import { CreditCard, Info, Package, RefreshCw } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
@@ -81,6 +81,17 @@ function BillingPage() {
   return (
     <SettingsLayout>
       <PageTitle segments={[t`Billing`]} />
+
+      <Group justify="space-between" align="flex-end" className={classes.pageHeader}>
+        <Box>
+          <Title order={2} size="h3" fw={700}>
+            <Trans>Billing</Trans>
+          </Title>
+          <Text c="dimmed" mt={4}>
+            <Trans>Manage your subscription, plans, and billing details.</Trans>
+          </Text>
+        </Box>
+      </Group>
 
       <Stack gap="xl" data-testid={TestSelectors.PAGE("billing")}>
         <CurrentSubscription tenantKey={tenantKey ?? undefined} personal={personal} planDisplayName={currentPlanDisplayName} />
