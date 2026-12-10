@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Stack, Text, Paper, Group, Alert, Box, Tabs, SimpleGrid } from "@mantine/core";
+import { Stack, Text, Title, Paper, Group, Alert, Box, Tabs, SimpleGrid } from "@mantine/core";
 import { Info, RefreshCw, Settings, Webhook } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
