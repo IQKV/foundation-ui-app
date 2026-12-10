@@ -1176,7 +1176,7 @@ msgid "Forgot your"
 msgstr "Забравихте"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-#: src/pages/_app/settings/org/general.tsx
+#: src/features/manage-billing/ui/plan-summary.tsx
 msgid "Free"
 msgstr "Безплатен"
 
@@ -1793,7 +1793,7 @@ msgstr "Известия{0}"
 msgid "Number"
 msgstr "Цифра"
 
-#: src/pages/_app/settings/org/general.tsx
+#: src/features/manage-billing/ui/plan-summary.tsx
 msgid "Number of used seats on plan:"
 msgstr ""
 
@@ -2071,7 +2071,7 @@ msgstr "План"
 msgid "Plan Features"
 msgstr "Функции на плана"
 
-#: src/pages/_app/settings/org/general.tsx
+#: src/features/manage-billing/ui/plan-summary.tsx
 msgid "Plan: {planName}"
 msgstr ""
 
