@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Stack, Text, Paper, Group, ThemeIcon, Title, Divider, Alert, Box, Tabs } from "@mantine/core";
+import { Stack, Text, Paper, Group, ThemeIcon, Title, Divider, Alert, Box, Tabs, SimpleGrid } from "@mantine/core";
 import { CreditCard, Info, Package, RefreshCw, Settings, Webhook } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
@@ -156,8 +156,24 @@ function BillingPage() {
               planDisplayName={currentPlanDisplayName}
             />
 
-            {/* Resource consumption vs plan allowance — tenant subjects only */}
-            {!personal && <UsageSection />}
+            {/* Compact info row — Billing Information (left) and Usage (right) */}
+            {(canManageBilling || !personal) && (
+              <SimpleGrid
+                cols={canManageBilling && !personal ? { base: 1, md: 2 } : 1}
+                spacing="xl"
+                verticalSpacing="xl"
+                style={{ alignItems: "start" }}
+              >
+                {canManageBilling && (
+                  <BillingInfo
+                    tenantKey={tenantKey ?? undefined}
+                    personal={personal}
+                    footer={billingPortalFooter}
+                  />
+                )}
+                {!personal && <UsageSection />}
+              </SimpleGrid>
+            )}
 
             {canManageBilling && (
               <>
@@ -203,12 +219,6 @@ function BillingPage() {
                     </Stack>
                   </Alert>
                 )}
-
-                <BillingInfo
-                  tenantKey={tenantKey ?? undefined}
-                  personal={personal}
-                  footer={billingPortalFooter}
-                />
 
                 <RefundList tenantKey={tenantKey ?? undefined} personal={personal} />
 
