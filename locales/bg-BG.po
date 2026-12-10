@@ -36,8 +36,13 @@ msgstr "{0} – {1}"
 
 #. placeholder {0}: subscription.trialDaysLeft
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "{0} Days Left"
-msgstr "{0} дни остават"
+#~ msgid "{0} Days Left"
+#~ msgstr "{0} дни остават"
+
+#. placeholder {0}: subscription.trialDaysLeft
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "{0} days left in trial"
+msgstr ""
 
 #. placeholder {0}: memberLimit.toLocaleString()
 #: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
@@ -47,44 +52,52 @@ msgstr ""
 #. placeholder {0}: membersUsed.toLocaleString()
 #. placeholder {1}: memberLimit.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "{0} of {1}"
-msgstr ""
+#~ msgid "{0} of {1}"
+#~ msgstr ""
 
 #. placeholder {0}: membersUsed.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "{0} used"
-msgstr ""
+#~ msgid "{0} used"
+#~ msgstr ""
 
 #: src/pages/_app/settings/team.tsx
 msgid "{displayName} was removed from the team."
 msgstr ""
 
 #: src/features/manage-billing/ui/plan-card.tsx
-msgid "{trialDays} Days Free Trial"
-msgstr "{trialDays} дни безплатен пробен период"
+msgid "{trialDays} days free trial"
+msgstr ""
+
+#: src/features/manage-billing/ui/plan-card.tsx
+#~ msgid "{trialDays} Days Free Trial"
+#~ msgstr "{trialDays} дни безплатен пробен период"
 
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "{usedFormatted} of {limitFormatted}"
-msgstr ""
+#~ msgid "{usedFormatted} of {limitFormatted}"
+#~ msgstr ""
 
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "{usedFormatted} used"
+#~ msgid "{usedFormatted} used"
+#~ msgstr ""
+
+#. placeholder {0}: plan.billingPeriod.toLowerCase()
+#: src/features/manage-billing/ui/plan-card.tsx
+#~ msgid "/ {0}"
+#~ msgstr "/ {0}"
+
+#. placeholder {0}: plan.billingPeriod.toLowerCase()
+#: src/features/manage-billing/ui/plan-card.tsx
+#~ msgid "/ seat / {0}"
+#~ msgstr "/ място / {0}"
+
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "/ seat / month"
 msgstr ""
 
 #. placeholder {0}: plan.billingPeriod.toLowerCase()
 #: src/features/manage-billing/ui/plan-card.tsx
-msgid "/ {0}"
-msgstr "/ {0}"
-
-#. placeholder {0}: plan.billingPeriod.toLowerCase()
-#: src/features/manage-billing/ui/plan-card.tsx
-msgid "/ seat / {0}"
-msgstr "/ място / {0}"
-
-#. placeholder {0}: plan.billingPeriod.toLowerCase()
-#: src/features/manage-billing/ui/plan-card.tsx
-msgid "/ unit / {0}"
-msgstr ""
+#~ msgid "/ unit / {0}"
+#~ msgstr ""
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "• Everything is set up for you — no workspace or organization setup needed."
@@ -209,14 +222,13 @@ msgstr "Acme Inc."
 msgid "Actions"
 msgstr "Действия"
 
-#: src/features/manage-billing/ui/plan-card.tsx
+#: src/features/manage-billing/ui/current-subscription.tsx
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
 #: src/widgets/dashboard-signup-chart/ui/dashboard-signup-chart.tsx
 msgid "Active"
 msgstr "Активен"
 
-#: src/features/manage-billing/ui/current-subscription.tsx
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "ACTIVE"
 msgstr "АКТИВЕН"
@@ -228,6 +240,10 @@ msgstr "Активни членове"
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "Add locale"
 msgstr "Добави локал"
+
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "Add seats"
+msgstr ""
 
 #: src/pages/_app/addons/$addonPath.tsx
 msgid "Addon Page"
@@ -358,8 +374,8 @@ msgid "Automatic router integration via <0>router.subscribe()</0>"
 msgstr "Автоматична интеграция с рутер чрез <0>router.subscribe()</0>"
 
 #: src/pages/_app/billing/index.tsx
-msgid "Available Plans"
-msgstr "Налични планове"
+#~ msgid "Available Plans"
+#~ msgstr "Налични планове"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 #: src/pages/create-organization.tsx
@@ -477,6 +493,10 @@ msgstr "Промяна на парола"
 msgid "Change Password"
 msgstr "Промяна на парола"
 
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "Change plan"
+msgstr ""
+
 #: src/pages/_app/settings/team.tsx
 msgid "Change role"
 msgstr ""
@@ -554,6 +574,10 @@ msgstr "колега@example.com"
 #: src/features/manage-billing/ui/billing-info.tsx
 msgid "Company Name"
 msgstr "Наименование на компанията"
+
+#: src/features/manage-billing/ui/plan-list.tsx
+msgid "Compare plans"
+msgstr ""
 
 #: src/pages/loading-demo.tsx
 msgid "Complete"
@@ -828,8 +852,12 @@ msgstr "Текуща парола"
 msgid "Current password is required"
 msgstr "Текущата парола е задължителна"
 
-#: src/features/manage-billing/ui/entitlements-card.tsx
+#: src/features/manage-billing/ui/current-subscription.tsx
 #: src/features/manage-billing/ui/plan-card.tsx
+msgid "Current plan"
+msgstr ""
+
+#: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "Current Plan"
 msgstr "Текущ план"
 
@@ -838,8 +866,8 @@ msgstr "Текущ план"
 #~ msgstr "Ограничения на текущия план:"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Current Subscription"
-msgstr "Текущ абонамент"
+#~ msgid "Current Subscription"
+#~ msgstr "Текущ абонамент"
 
 #: src/features/tenant-switcher/ui/tenant-switcher.tsx
 msgid "Current workspace"
@@ -915,6 +943,10 @@ msgstr "Показваното име е задължително"
 #: src/pages/sign-in.tsx
 msgid "Don't have an account? <0>Create one</0>"
 msgstr "Нямате акаунт? <0>Създайте</0>"
+
+#: src/features/manage-billing/ui/plan-card.tsx
+msgid "Downgrade"
+msgstr ""
 
 #: src/features/page-admin/model/types.ts
 #: src/pages/_app/cms-pages.index.tsx
@@ -1140,8 +1172,8 @@ msgstr "Задоволителна"
 #~ msgstr "Примери за използване на функции"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Features"
-msgstr "Функции"
+#~ msgid "Features"
+#~ msgstr "Функции"
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
@@ -1425,8 +1457,8 @@ msgid "Leave blank to keep existing secret"
 msgstr ""
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Limited support"
-msgstr "Ограничена поддръжка"
+#~ msgid "Limited support"
+#~ msgstr "Ограничена поддръжка"
 
 #: src/pages/verify-email.tsx
 msgid "Link expired or invalid"
@@ -1674,8 +1706,12 @@ msgid "Next"
 msgstr ""
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Next Billing Date"
-msgstr "Следваща дата за фактуриране"
+#~ msgid "Next Billing Date"
+#~ msgstr "Следваща дата за фактуриране"
+
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "Next invoice"
+msgstr ""
 
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "No active subscription found. Subscribe to a plan to access platform features."
@@ -2062,7 +2098,6 @@ msgstr "Лично работно пространство"
 msgid "Pick a date and time"
 msgstr "Изберете дата и час"
 
-#: src/features/manage-billing/ui/current-subscription.tsx
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "Plan"
 msgstr "План"
@@ -2103,6 +2138,10 @@ msgstr "Моля, изчакайте докато проверяваме маг�
 #: src/features/manage-billing/model/use-billing-portal.ts
 msgid "Portal error"
 msgstr "Грешка на портала"
+
+#: src/features/manage-billing/ui/plan-list.tsx
+msgid "Prices per seat, billed monthly. Save 15% with annual billing."
+msgstr ""
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
 #~ msgid "Priority Support"
@@ -2274,8 +2313,12 @@ msgid "Reset your password"
 msgstr "Нулирайте паролата си"
 
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "Resource consumption for the current billing period."
+msgid "Resets on {resetDate}"
 msgstr ""
+
+#: src/features/manage-billing/ui/usage-section.tsx
+#~ msgid "Resource consumption for the current billing period."
+#~ msgstr ""
 
 #: src/features/ban-user/ui/unban-member-modal.tsx
 msgid "Restore access"
@@ -2386,6 +2429,7 @@ msgstr ""
 msgid "Search…"
 msgstr "Търсете…"
 
+#: src/features/manage-billing/ui/current-subscription.tsx
 #: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
 msgid "Seats"
 msgstr ""
@@ -2418,8 +2462,8 @@ msgid "Select language"
 msgstr "Изберете език"
 
 #: src/features/manage-billing/ui/plan-card.tsx
-msgid "Select Plan"
-msgstr "Изберете план"
+#~ msgid "Select Plan"
+#~ msgstr "Изберете план"
 
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/pages/_app/settings/team.tsx
@@ -2861,6 +2905,10 @@ msgstr "Заглавието е задължително за локала по 
 msgid "To access the billing portal, please complete your billing settings setup."
 msgstr "За достъп до портала за фактуриране, моля, завършете настройките за фактуриране."
 
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "Token usage →"
+msgstr ""
+
 #: src/features/magic-link/model/use-magic-link-initiate.ts
 msgid "Too many attempts. Please try again later."
 msgstr "Твърде много опити. Моля, опитайте отново по-късно."
@@ -2898,12 +2946,16 @@ msgid "Translations"
 msgstr "Преводи"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Trial Active"
-msgstr "Пробният период е активен"
+msgid "Trial active"
+msgstr ""
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Trial Status"
-msgstr "Статус на пробния период"
+#~ msgid "Trial Active"
+#~ msgstr "Пробният период е активен"
+
+#: src/features/manage-billing/ui/current-subscription.tsx
+#~ msgid "Trial Status"
+#~ msgstr "Статус на пробния период"
 
 #: src/shared/ui/auth-layout/auth-layout.tsx
 #~ msgid "Trusted by teams worldwide"
@@ -2968,6 +3020,10 @@ msgstr "Актуализирайте профила и предпочитани�
 msgid "Updated"
 msgstr "Актуализирано"
 
+#: src/features/manage-billing/ui/plan-card.tsx
+msgid "Upgrade"
+msgstr ""
+
 #: src/features/avatar/ui/avatar-upload.tsx
 #~ msgid "Upload avatar"
 #~ msgstr "Качи аватар"
@@ -2991,12 +3047,16 @@ msgid "URL path, e.g. about-us or blog/post"
 msgstr "URL път, напр. about-us или blog/post"
 
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "Usage"
-msgstr ""
+#~ msgid "Usage"
+#~ msgstr ""
 
 #: src/features/manage-billing/ui/usage-section.tsx
 #: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
 msgid "Usage data is not available yet."
+msgstr ""
+
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "Usage this period"
 msgstr ""
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
@@ -3232,6 +3292,10 @@ msgstr "Информацията за плащане се обработва с�
 #: src/pages/_app/billing/index.tsx
 #~ msgid "Your personal workspace doesn't require a subscription. Upgrade to an organization workspace to access additional features and team collaboration."
 #~ msgstr "Личното ви работно пространство не изисква абонамент. Надградете до организационно работно пространство, за да получите достъп до допълнителни функции и екипно сътрудничество."
+
+#: src/features/manage-billing/ui/plan-card.tsx
+msgid "Your plan"
+msgstr ""
 
 #: src/pages/_app/settings/account/security.tsx
 msgid "Your Roles"

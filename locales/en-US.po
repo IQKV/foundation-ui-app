@@ -36,8 +36,13 @@ msgstr "{0} – {1}"
 
 #. placeholder {0}: subscription.trialDaysLeft
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "{0} Days Left"
-msgstr "{0} Days Left"
+#~ msgid "{0} Days Left"
+#~ msgstr "{0} Days Left"
+
+#. placeholder {0}: subscription.trialDaysLeft
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "{0} days left in trial"
+msgstr "{0} days left in trial"
 
 #. placeholder {0}: memberLimit.toLocaleString()
 #: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
@@ -47,44 +52,52 @@ msgstr "{0} included"
 #. placeholder {0}: membersUsed.toLocaleString()
 #. placeholder {1}: memberLimit.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "{0} of {1}"
-msgstr "{0} of {1}"
+#~ msgid "{0} of {1}"
+#~ msgstr "{0} of {1}"
 
 #. placeholder {0}: membersUsed.toLocaleString()
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "{0} used"
-msgstr "{0} used"
+#~ msgid "{0} used"
+#~ msgstr "{0} used"
 
 #: src/pages/_app/settings/team.tsx
 msgid "{displayName} was removed from the team."
 msgstr "{displayName} was removed from the team."
 
 #: src/features/manage-billing/ui/plan-card.tsx
-msgid "{trialDays} Days Free Trial"
-msgstr "{trialDays} Days Free Trial"
+msgid "{trialDays} days free trial"
+msgstr "{trialDays} days free trial"
+
+#: src/features/manage-billing/ui/plan-card.tsx
+#~ msgid "{trialDays} Days Free Trial"
+#~ msgstr "{trialDays} Days Free Trial"
 
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "{usedFormatted} of {limitFormatted}"
-msgstr "{usedFormatted} of {limitFormatted}"
+#~ msgid "{usedFormatted} of {limitFormatted}"
+#~ msgstr "{usedFormatted} of {limitFormatted}"
 
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "{usedFormatted} used"
-msgstr "{usedFormatted} used"
+#~ msgid "{usedFormatted} used"
+#~ msgstr "{usedFormatted} used"
 
 #. placeholder {0}: plan.billingPeriod.toLowerCase()
 #: src/features/manage-billing/ui/plan-card.tsx
-msgid "/ {0}"
-msgstr "/ {0}"
+#~ msgid "/ {0}"
+#~ msgstr "/ {0}"
 
 #. placeholder {0}: plan.billingPeriod.toLowerCase()
 #: src/features/manage-billing/ui/plan-card.tsx
-msgid "/ seat / {0}"
-msgstr "/ seat / {0}"
+#~ msgid "/ seat / {0}"
+#~ msgstr "/ seat / {0}"
+
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "/ seat / month"
+msgstr "/ seat / month"
 
 #. placeholder {0}: plan.billingPeriod.toLowerCase()
 #: src/features/manage-billing/ui/plan-card.tsx
-msgid "/ unit / {0}"
-msgstr "/ unit / {0}"
+#~ msgid "/ unit / {0}"
+#~ msgstr "/ unit / {0}"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "• Everything is set up for you — no workspace or organization setup needed."
@@ -209,14 +222,13 @@ msgstr "Acme Inc."
 msgid "Actions"
 msgstr "Actions"
 
-#: src/features/manage-billing/ui/plan-card.tsx
+#: src/features/manage-billing/ui/current-subscription.tsx
 #: src/shared/ui/tenant-status-badge/tenant-status-badge.tsx
 #: src/shared/ui/user-status-badge/user-status-badge.tsx
 #: src/widgets/dashboard-signup-chart/ui/dashboard-signup-chart.tsx
 msgid "Active"
 msgstr "Active"
 
-#: src/features/manage-billing/ui/current-subscription.tsx
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "ACTIVE"
 msgstr "ACTIVE"
@@ -228,6 +240,10 @@ msgstr "Active members"
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "Add locale"
 msgstr "Add locale"
+
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "Add seats"
+msgstr "Add seats"
 
 #: src/pages/_app/addons/$addonPath.tsx
 msgid "Addon Page"
@@ -358,8 +374,8 @@ msgid "Automatic router integration via <0>router.subscribe()</0>"
 msgstr "Automatic router integration via <0>router.subscribe()</0>"
 
 #: src/pages/_app/billing/index.tsx
-msgid "Available Plans"
-msgstr "Available Plans"
+#~ msgid "Available Plans"
+#~ msgstr "Available Plans"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 #: src/pages/create-organization.tsx
@@ -477,6 +493,10 @@ msgstr "Change password"
 msgid "Change Password"
 msgstr "Change Password"
 
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "Change plan"
+msgstr "Change plan"
+
 #: src/pages/_app/settings/team.tsx
 msgid "Change role"
 msgstr "Change role"
@@ -554,6 +574,10 @@ msgstr "colleague@example.com"
 #: src/features/manage-billing/ui/billing-info.tsx
 msgid "Company Name"
 msgstr "Company Name"
+
+#: src/features/manage-billing/ui/plan-list.tsx
+msgid "Compare plans"
+msgstr "Compare plans"
 
 #: src/pages/loading-demo.tsx
 msgid "Complete"
@@ -828,8 +852,12 @@ msgstr "Current password"
 msgid "Current password is required"
 msgstr "Current password is required"
 
-#: src/features/manage-billing/ui/entitlements-card.tsx
+#: src/features/manage-billing/ui/current-subscription.tsx
 #: src/features/manage-billing/ui/plan-card.tsx
+msgid "Current plan"
+msgstr "Current plan"
+
+#: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "Current Plan"
 msgstr "Current Plan"
 
@@ -838,8 +866,8 @@ msgstr "Current Plan"
 #~ msgstr "Current plan limits:"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Current Subscription"
-msgstr "Current Subscription"
+#~ msgid "Current Subscription"
+#~ msgstr "Current Subscription"
 
 #: src/features/tenant-switcher/ui/tenant-switcher.tsx
 msgid "Current workspace"
@@ -915,6 +943,10 @@ msgstr "Display name is required"
 #: src/pages/sign-in.tsx
 msgid "Don't have an account? <0>Create one</0>"
 msgstr "Don't have an account? <0>Create one</0>"
+
+#: src/features/manage-billing/ui/plan-card.tsx
+msgid "Downgrade"
+msgstr "Downgrade"
 
 #: src/features/page-admin/model/types.ts
 #: src/pages/_app/cms-pages.index.tsx
@@ -1140,8 +1172,8 @@ msgstr "Fair"
 #~ msgstr "Feature Usage Examples"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Features"
-msgstr "Features"
+#~ msgid "Features"
+#~ msgstr "Features"
 
 #: src/features/complete-profile/ui/complete-profile-form.tsx
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
@@ -1425,8 +1457,8 @@ msgid "Leave blank to keep existing secret"
 msgstr "Leave blank to keep existing secret"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Limited support"
-msgstr "Limited support"
+#~ msgid "Limited support"
+#~ msgstr "Limited support"
 
 #: src/pages/verify-email.tsx
 msgid "Link expired or invalid"
@@ -1674,8 +1706,12 @@ msgid "Next"
 msgstr "Next"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Next Billing Date"
-msgstr "Next Billing Date"
+#~ msgid "Next Billing Date"
+#~ msgstr "Next Billing Date"
+
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "Next invoice"
+msgstr "Next invoice"
 
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "No active subscription found. Subscribe to a plan to access platform features."
@@ -2062,7 +2098,6 @@ msgstr "Personal Workspace"
 msgid "Pick a date and time"
 msgstr "Pick a date and time"
 
-#: src/features/manage-billing/ui/current-subscription.tsx
 #: src/features/manage-billing/ui/entitlements-card.tsx
 msgid "Plan"
 msgstr "Plan"
@@ -2103,6 +2138,10 @@ msgstr "Please wait while we verify your magic link."
 #: src/features/manage-billing/model/use-billing-portal.ts
 msgid "Portal error"
 msgstr "Portal error"
+
+#: src/features/manage-billing/ui/plan-list.tsx
+msgid "Prices per seat, billed monthly. Save 15% with annual billing."
+msgstr "Prices per seat, billed monthly. Save 15% with annual billing."
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
 #~ msgid "Priority Support"
@@ -2274,8 +2313,12 @@ msgid "Reset your password"
 msgstr "Reset your password"
 
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "Resource consumption for the current billing period."
-msgstr "Resource consumption for the current billing period."
+msgid "Resets on {resetDate}"
+msgstr "Resets on {resetDate}"
+
+#: src/features/manage-billing/ui/usage-section.tsx
+#~ msgid "Resource consumption for the current billing period."
+#~ msgstr "Resource consumption for the current billing period."
 
 #: src/features/ban-user/ui/unban-member-modal.tsx
 msgid "Restore access"
@@ -2386,6 +2429,7 @@ msgstr "Search teams…"
 msgid "Search…"
 msgstr "Search…"
 
+#: src/features/manage-billing/ui/current-subscription.tsx
 #: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
 msgid "Seats"
 msgstr "Seats"
@@ -2418,8 +2462,8 @@ msgid "Select language"
 msgstr "Select language"
 
 #: src/features/manage-billing/ui/plan-card.tsx
-msgid "Select Plan"
-msgstr "Select Plan"
+#~ msgid "Select Plan"
+#~ msgstr "Select Plan"
 
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/pages/_app/settings/team.tsx
@@ -2861,6 +2905,10 @@ msgstr "Title is required for the default locale"
 msgid "To access the billing portal, please complete your billing settings setup."
 msgstr "To access the billing portal, please complete your billing settings setup."
 
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "Token usage →"
+msgstr "Token usage →"
+
 #: src/features/magic-link/model/use-magic-link-initiate.ts
 msgid "Too many attempts. Please try again later."
 msgstr "Too many attempts. Please try again later."
@@ -2898,12 +2946,16 @@ msgid "Translations"
 msgstr "Translations"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Trial Active"
-msgstr "Trial Active"
+msgid "Trial active"
+msgstr "Trial active"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Trial Status"
-msgstr "Trial Status"
+#~ msgid "Trial Active"
+#~ msgstr "Trial Active"
+
+#: src/features/manage-billing/ui/current-subscription.tsx
+#~ msgid "Trial Status"
+#~ msgstr "Trial Status"
 
 #: src/shared/ui/auth-layout/auth-layout.tsx
 #~ msgid "Trusted by teams worldwide"
@@ -2968,6 +3020,10 @@ msgstr "Update your profile and preferences in account settings"
 msgid "Updated"
 msgstr "Updated"
 
+#: src/features/manage-billing/ui/plan-card.tsx
+msgid "Upgrade"
+msgstr "Upgrade"
+
 #: src/features/avatar/ui/avatar-upload.tsx
 #~ msgid "Upload avatar"
 #~ msgstr "Upload avatar"
@@ -2991,13 +3047,17 @@ msgid "URL path, e.g. about-us or blog/post"
 msgstr "URL path, e.g. about-us or blog/post"
 
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "Usage"
-msgstr "Usage"
+#~ msgid "Usage"
+#~ msgstr "Usage"
 
 #: src/features/manage-billing/ui/usage-section.tsx
 #: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
 msgid "Usage data is not available yet."
 msgstr "Usage data is not available yet."
+
+#: src/features/manage-billing/ui/usage-section.tsx
+msgid "Usage this period"
+msgstr "Usage this period"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Use the address you want invoices and receipts sent to."
@@ -3232,6 +3292,10 @@ msgstr "Your payment information is securely processed by our payment provider. 
 #: src/pages/_app/billing/index.tsx
 #~ msgid "Your personal workspace doesn't require a subscription. Upgrade to an organization workspace to access additional features and team collaboration."
 #~ msgstr "Your personal workspace doesn't require a subscription. Upgrade to an organization workspace to access additional features and team collaboration."
+
+#: src/features/manage-billing/ui/plan-card.tsx
+msgid "Your plan"
+msgstr "Your plan"
 
 #: src/pages/_app/settings/account/security.tsx
 msgid "Your Roles"
