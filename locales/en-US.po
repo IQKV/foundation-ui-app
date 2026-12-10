@@ -1176,6 +1176,7 @@ msgid "Forgot your"
 msgstr "Forgot your"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
+#: src/pages/_app/settings/org/general.tsx
 msgid "Free"
 msgstr "Free"
 
@@ -1792,6 +1793,10 @@ msgstr "Notifications{0}"
 msgid "Number"
 msgstr "Number"
 
+#: src/pages/_app/settings/org/general.tsx
+msgid "Number of used seats on plan:"
+msgstr "Number of used seats on plan:"
+
 #: src/features/page-admin/ui/page-translation-fields.tsx
 msgid "OG description"
 msgstr "OG description"
@@ -2065,6 +2070,10 @@ msgstr "Plan"
 #: src/features/manage-billing/ui/plan-entitlement.tsx
 msgid "Plan Features"
 msgstr "Plan Features"
+
+#: src/pages/_app/settings/org/general.tsx
+msgid "Plan: {planName}"
+msgstr "Plan: {planName}"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Platform Highlights"
