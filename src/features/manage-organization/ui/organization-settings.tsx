@@ -15,7 +15,12 @@ import { useForm } from "@mantine/form";
 import { CircleAlert, Save, Building, RefreshCw } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useEffect } from "react";
-import { useTenant, useUpdateTenant, useUpdateTenantProfile, useRetryProvisioning } from "../model/use-tenant";
+import {
+  useTenant,
+  useUpdateTenant,
+  useUpdateTenantProfile,
+  useRetryProvisioning,
+} from "../model/use-tenant";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 
 interface OrganizationSettingsProps {
@@ -96,16 +101,23 @@ export function OrganizationSettings({ tenantKey }: OrganizationSettingsProps) {
 
   const isProvisioningFailed = (tenant?.status as string) === "PROVISIONING_FAILED";
 
+  const handleSaveCompany = profileForm.onSubmit((profileValues) => {
+    const { hasErrors } = nameForm.validate();
+    if (hasErrors) return;
+    updateTenant({ name: nameForm.values.name });
+    updateProfile(profileValues);
+  });
+
   return (
     <Stack gap="md" data-testid={TestSelectors.ORGANIZATION_SETTINGS}>
-      {/* ── Entity identity ─────────────────────────────────────────────── */}
+      {/* ── Company information ─────────────────────────────────────────── */}
       <Paper withBorder p="xl" radius="md">
         <Stack gap="md">
           <Group justify="space-between">
             <Group gap="xs">
               <Building size={24} />
               <Title order={3}>
-                <Trans>Organization Settings</Trans>
+                <Trans>Company information</Trans>
               </Title>
             </Group>
             <Group gap="xs">
@@ -132,53 +144,26 @@ export function OrganizationSettings({ tenantKey }: OrganizationSettingsProps) {
               </Badge>
             </Group>
           </Group>
-
-          <form
-            onSubmit={nameForm.onSubmit((values) => updateTenant(values))}
-            data-testid={TestSelectors.ORGANIZATION_SETTINGS_FORM}
-          >
-            <Stack gap="sm">
-              <TextInput
-                label={t`Organization Name`}
-                placeholder={t`ACME Corp`}
-                data-testid={TestSelectors.ORGANIZATION_SETTINGS_NAME_INPUT}
-                {...nameForm.getInputProps("name")}
-              />
-              <TextInput
-                label={t`Organization Key`}
-                value={tenantKey}
-                disabled
-                description={t`The unique identifier for your organization. This cannot be changed.`}
-                data-testid={TestSelectors.ORGANIZATION_SETTINGS_KEY_INPUT}
-              />
-              <Group justify="flex-end" mt="md">
-                <Button
-                  type="submit"
-                  loading={isUpdating}
-                  leftSection={<Save size={16} />}
-                  data-testid={TestSelectors.ORGANIZATION_SETTINGS_SAVE_BUTTON}
-                >
-                  <Trans>Save Changes</Trans>
-                </Button>
-              </Group>
-            </Stack>
-          </form>
-        </Stack>
-      </Paper>
-
-      {/* ── Company information ─────────────────────────────────────────── */}
-      <Paper withBorder p="xl" radius="md">
-        <Stack gap="md">
-          <Title order={4}>
-            <Trans>Company information</Trans>
-          </Title>
           <Text size="sm" c="dimmed">
             <Trans>Used in emails, contracts, and certificates.</Trans>
           </Text>
 
-          <form onSubmit={profileForm.onSubmit((values) => updateProfile(values))}>
+          <form onSubmit={handleSaveCompany} data-testid={TestSelectors.ORGANIZATION_SETTINGS_FORM}>
             <Stack gap="sm">
               <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
+                <TextInput
+                  label={t`Organization Name`}
+                  placeholder={t`ACME Corp`}
+                  data-testid={TestSelectors.ORGANIZATION_SETTINGS_NAME_INPUT}
+                  {...nameForm.getInputProps("name")}
+                />
+                <TextInput
+                  label={t`Organization Key`}
+                  value={tenantKey}
+                  disabled
+                  description={t`The unique identifier for your organization. This cannot be changed.`}
+                  data-testid={TestSelectors.ORGANIZATION_SETTINGS_KEY_INPUT}
+                />
                 <TextInput
                   label={t`Company name`}
                   description={t`Used externally. Falls back to the entity name when empty.`}
@@ -189,41 +174,25 @@ export function OrganizationSettings({ tenantKey }: OrganizationSettingsProps) {
                   label={t`Street address`}
                   {...profileForm.getInputProps("streetAddress")}
                 />
-                <TextInput
-                  label={t`City`}
-                  {...profileForm.getInputProps("city")}
-                />
-                <TextInput
-                  label={t`State`}
-                  {...profileForm.getInputProps("state")}
-                />
-                <TextInput
-                  label={t`Zip code`}
-                  {...profileForm.getInputProps("zipCode")}
-                />
-                <TextInput
-                  label={t`Country`}
-                  {...profileForm.getInputProps("country")}
-                />
+                <TextInput label={t`City`} {...profileForm.getInputProps("city")} />
+                <TextInput label={t`State`} {...profileForm.getInputProps("state")} />
+                <TextInput label={t`Zip code`} {...profileForm.getInputProps("zipCode")} />
+                <TextInput label={t`Country`} {...profileForm.getInputProps("country")} />
                 <TextInput
                   label={t`Business Registration Number`}
                   {...profileForm.getInputProps("businessRegistrationNumber")}
                 />
-                <TextInput
-                  label={t`Website`}
-                  {...profileForm.getInputProps("website")}
-                />
-              </SimpleGrid>
-              <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
-                <TextInput
-                  label={t`Email`}
-                  type="email"
-                  {...profileForm.getInputProps("email")}
-                />
+                <TextInput label={t`Website`} {...profileForm.getInputProps("website")} />
+                <TextInput label={t`Email`} type="email" {...profileForm.getInputProps("email")} />
               </SimpleGrid>
               <Group justify="flex-end" mt="md">
-                <Button type="submit" loading={isUpdatingProfile} leftSection={<Save size={16} />}>
-                  <Trans>Save</Trans>
+                <Button
+                  type="submit"
+                  loading={isUpdating || isUpdatingProfile}
+                  leftSection={<Save size={16} />}
+                  data-testid={TestSelectors.ORGANIZATION_SETTINGS_SAVE_BUTTON}
+                >
+                  <Trans>Save Changes</Trans>
                 </Button>
               </Group>
             </Stack>
