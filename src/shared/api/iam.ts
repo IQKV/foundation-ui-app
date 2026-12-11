@@ -27,6 +27,7 @@ import type {
   CreateTenantResponse,
   UpdateTenantRequest,
   UpdateTenantStatusRequest,
+  UpdateTenantProfileRequest,
 } from "@/entities/tenant";
 import type {
   Invitation,
@@ -73,6 +74,7 @@ export type {
   CreateTenantResponse,
   UpdateTenantRequest,
   UpdateTenantStatusRequest,
+  UpdateTenantProfileRequest,
 };
 
 export interface TenantSsoConfigResponse {
@@ -166,6 +168,10 @@ export const iamApi = {
   /** Update the current tenant's name (rename). */
   updateTenant: (tenantKey: string, data: UpdateTenantRequest) =>
     httpClient.patch<Tenant>(`/v1/iam/tenants/${tenantKey}`, data).then((r) => r.data),
+
+  /** Update the current tenant's company profile and regional settings. */
+  updateTenantProfile: (tenantKey: string, data: UpdateTenantProfileRequest) =>
+    httpClient.patch<Tenant>(`/v1/iam/tenants/${tenantKey}/profile`, data).then((r) => r.data),
 
   /** Update the current tenant's status. */
   updateTenantStatus: (tenantKey: string, data: UpdateTenantStatusRequest) =>

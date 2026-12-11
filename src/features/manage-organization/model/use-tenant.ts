@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { iamApi } from "@/shared/api";
-import type { UpdateTenantRequest, UpdateTenantStatusRequest } from "@/shared/api";
+import type { UpdateTenantRequest, UpdateTenantStatusRequest, UpdateTenantProfileRequest } from "@/shared/api";
 
 export function useTenant(tenantKey: string | null) {
   return useQuery({
@@ -46,6 +46,20 @@ export function useRetryProvisioning(tenantKey: string | null) {
     mutationFn: () => {
       if (!tenantKey) throw new Error("No tenant key");
       return iamApi.retryProvisioning(tenantKey);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["tenant", tenantKey] });
+    },
+  });
+}
+
+export function useUpdateTenantProfile(tenantKey: string | null) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (data: UpdateTenantProfileRequest) => {
+      if (!tenantKey) throw new Error("No tenant key");
+      return iamApi.updateTenantProfile(tenantKey, data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["tenant", tenantKey] });
