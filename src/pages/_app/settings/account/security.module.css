@@ -16,7 +16,7 @@
 }
 
 .securityBanner {
-  height: 112px;
+  height: 72px;
   background: linear-gradient(
     112deg,
     color-mix(in srgb, var(--mantine-color-violet-5) 15%, var(--app-surface-bg)),
@@ -145,7 +145,7 @@
   }
 
   .securityBanner {
-    height: 88px;
+    height: 60px;
   }
 
   .passwordHeading {

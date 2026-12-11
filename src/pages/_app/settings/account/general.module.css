@@ -16,7 +16,7 @@
 }
 
 .profileBanner {
-  height: 92px;
+  height: 64px;
   background: linear-gradient(
     112deg,
     color-mix(in srgb, var(--mantine-color-violet-5) 15%, var(--app-surface-bg)),
@@ -122,7 +122,7 @@
   }
 
   .profileBanner {
-    height: 76px;
+    height: 56px;
   }
 
   .avatarSection {
