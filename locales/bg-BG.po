@@ -1692,8 +1692,8 @@ msgid "Name is required"
 msgstr ""
 
 #: src/features/manage-organization/ui/organization-settings.tsx
-msgid "Name is too short"
-msgstr "Наименованието е твърде кратко"
+#~ msgid "Name is too short"
+#~ msgstr "Наименованието е твърде кратко"
 
 #: src/pages/_app/settings/team.tsx
 msgid "Name must not exceed 100 characters"
