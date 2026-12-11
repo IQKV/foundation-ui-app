@@ -1087,6 +1087,10 @@ msgstr "Enter your password to confirm your identity and join."
 msgid "Enter your workspace"
 msgstr "Enter your workspace"
 
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Entity name can't be changed. Contact support if you need it updated."
+msgstr "Entity name can't be changed. Contact support if you need it updated."
+
 #: src/features/manage-billing/ui/billing-info.tsx
 #: src/features/manage-billing/ui/plan-list.tsx
 #: src/features/manage-billing/ui/refund-list.tsx
