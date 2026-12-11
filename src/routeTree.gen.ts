@@ -8,376 +8,372 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from "./pages/__root"
-import { Route as R404RouteImport } from "./pages/404"
-import { Route as R500RouteImport } from "./pages/500"
-import { Route as AppRouteImport } from "./pages/_app"
-import { Route as CompleteProfileRouteImport } from "./pages/complete-profile"
-import { Route as CreateOrganizationRouteImport } from "./pages/create-organization"
-import { Route as ForgotPasswordRouteImport } from "./pages/forgot-password"
-import { Route as LoadingDemoRouteImport } from "./pages/loading-demo"
-import { Route as MagicLinkRouteImport } from "./pages/magic-link"
-import { Route as ResetPasswordRouteImport } from "./pages/reset-password"
-import { Route as SignInRouteImport } from "./pages/sign-in"
-import { Route as SignupRouteImport } from "./pages/signup"
-import { Route as UnauthorizedRouteImport } from "./pages/unauthorized"
-import { Route as VerifyEmailRouteImport } from "./pages/verify-email"
-import { Route as AppIndexRouteImport } from "./pages/_app/index"
-import { Route as AppAddonsRouteImport } from "./pages/_app/addons"
-import { Route as AppCmsPagesRouteImport } from "./pages/_app/cms-pages"
-import { Route as AppVenuesRouteImport } from "./pages/_app/venues"
-import { Route as AuthCallbackRouteImport } from "./pages/auth.callback"
-import { Route as InviteTokenRouteImport } from "./pages/invite.$token"
-import { Route as MagicLinkIndexRouteImport } from "./pages/magic-link.index"
-import { Route as MagicLinkVerifyRouteImport } from "./pages/magic-link.verify"
-import { Route as AppAddonsAddonPathRouteImport } from "./pages/_app/addons/$addonPath"
-import { Route as AppBillingIndexRouteImport } from "./pages/_app/billing/index"
-import { Route as AppBillingFailureRouteImport } from "./pages/_app/billing/failure"
-import { Route as AppBillingSuccessRouteImport } from "./pages/_app/billing/success"
-import { Route as AppCmsPagesIndexRouteImport } from "./pages/_app/cms-pages.index"
-import { Route as AppCmsPagesPageIdRouteImport } from "./pages/_app/cms-pages.$pageId"
-import { Route as AppCmsPagesCreateRouteImport } from "./pages/_app/cms-pages.create"
-import { Route as AppSettingsTeamRouteImport } from "./pages/_app/settings/team"
-import { Route as AppVenuesIndexRouteImport } from "./pages/_app/venues.index"
-import { Route as AppVenuesVenueIdRouteImport } from "./pages/_app/venues.$venueId"
-import { Route as AppVenuesAddRouteImport } from "./pages/_app/venues.add"
-import { Route as AppVenuesCreateRouteImport } from "./pages/_app/venues.create"
-import { Route as AppSettingsAccountGeneralRouteImport } from "./pages/_app/settings/account/general"
-import { Route as AppSettingsAccountNotificationsRouteImport } from "./pages/_app/settings/account/notifications"
-import { Route as AppSettingsAccountSecurityRouteImport } from "./pages/_app/settings/account/security"
-import { Route as AppSettingsOrgGeneralRouteImport } from "./pages/_app/settings/org/general"
-import { Route as AppSettingsOrgMembersRouteImport } from "./pages/_app/settings/org/members"
-import { Route as AppVenuesVenueIdFilesRouteImport } from "./pages/_app/venues_.$venueId.files"
-import { Route as AppVenuesVenueIdResearchRouteImport } from "./pages/_app/venues_.$venueId.research"
+import { Route as rootRouteImport } from "./pages/__root";
+import { Route as R404RouteImport } from "./pages/404";
+import { Route as R500RouteImport } from "./pages/500";
+import { Route as AppRouteImport } from "./pages/_app";
+import { Route as CompleteProfileRouteImport } from "./pages/complete-profile";
+import { Route as CreateOrganizationRouteImport } from "./pages/create-organization";
+import { Route as ForgotPasswordRouteImport } from "./pages/forgot-password";
+import { Route as LoadingDemoRouteImport } from "./pages/loading-demo";
+import { Route as MagicLinkRouteImport } from "./pages/magic-link";
+import { Route as ResetPasswordRouteImport } from "./pages/reset-password";
+import { Route as SignInRouteImport } from "./pages/sign-in";
+import { Route as SignupRouteImport } from "./pages/signup";
+import { Route as UnauthorizedRouteImport } from "./pages/unauthorized";
+import { Route as VerifyEmailRouteImport } from "./pages/verify-email";
+import { Route as AppIndexRouteImport } from "./pages/_app/index";
+import { Route as AppAddonsRouteImport } from "./pages/_app/addons";
+import { Route as AppCmsPagesRouteImport } from "./pages/_app/cms-pages";
+import { Route as AppVenuesRouteImport } from "./pages/_app/venues";
+import { Route as AuthCallbackRouteImport } from "./pages/auth.callback";
+import { Route as InviteTokenRouteImport } from "./pages/invite.$token";
+import { Route as MagicLinkIndexRouteImport } from "./pages/magic-link.index";
+import { Route as MagicLinkVerifyRouteImport } from "./pages/magic-link.verify";
+import { Route as AppAddonsAddonPathRouteImport } from "./pages/_app/addons/$addonPath";
+import { Route as AppBillingIndexRouteImport } from "./pages/_app/billing/index";
+import { Route as AppBillingFailureRouteImport } from "./pages/_app/billing/failure";
+import { Route as AppBillingSuccessRouteImport } from "./pages/_app/billing/success";
+import { Route as AppCmsPagesIndexRouteImport } from "./pages/_app/cms-pages.index";
+import { Route as AppCmsPagesPageIdRouteImport } from "./pages/_app/cms-pages.$pageId";
+import { Route as AppCmsPagesCreateRouteImport } from "./pages/_app/cms-pages.create";
+import { Route as AppSettingsTeamRouteImport } from "./pages/_app/settings/team";
+import { Route as AppVenuesIndexRouteImport } from "./pages/_app/venues.index";
+import { Route as AppVenuesVenueIdRouteImport } from "./pages/_app/venues.$venueId";
+import { Route as AppVenuesAddRouteImport } from "./pages/_app/venues.add";
+import { Route as AppVenuesCreateRouteImport } from "./pages/_app/venues.create";
+import { Route as AppSettingsAccountGeneralRouteImport } from "./pages/_app/settings/account/general";
+import { Route as AppSettingsAccountNotificationsRouteImport } from "./pages/_app/settings/account/notifications";
+import { Route as AppSettingsAccountSecurityRouteImport } from "./pages/_app/settings/account/security";
+import { Route as AppSettingsOrgGeneralRouteImport } from "./pages/_app/settings/org/general";
+import { Route as AppSettingsOrgMembersRouteImport } from "./pages/_app/settings/org/members";
+import { Route as AppVenuesVenueIdFilesRouteImport } from "./pages/_app/venues_.$venueId.files";
+import { Route as AppVenuesVenueIdResearchRouteImport } from "./pages/_app/venues_.$venueId.research";
 
 const R404Route = R404RouteImport.update({
   id: "/404",
   path: "/404",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const R500Route = R500RouteImport.update({
   id: "/500",
   path: "/500",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AppRoute = AppRouteImport.update({
   id: "/_app",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const CompleteProfileRoute = CompleteProfileRouteImport.update({
   id: "/complete-profile",
   path: "/complete-profile",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const CreateOrganizationRoute = CreateOrganizationRouteImport.update({
   id: "/create-organization",
   path: "/create-organization",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   id: "/forgot-password",
   path: "/forgot-password",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const LoadingDemoRoute = LoadingDemoRouteImport.update({
   id: "/loading-demo",
   path: "/loading-demo",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const MagicLinkRoute = MagicLinkRouteImport.update({
   id: "/magic-link",
   path: "/magic-link",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: "/reset-password",
   path: "/reset-password",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const SignInRoute = SignInRouteImport.update({
   id: "/sign-in",
   path: "/sign-in",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const SignupRoute = SignupRouteImport.update({
   id: "/signup",
   path: "/signup",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const UnauthorizedRoute = UnauthorizedRouteImport.update({
   id: "/unauthorized",
   path: "/unauthorized",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const VerifyEmailRoute = VerifyEmailRouteImport.update({
   id: "/verify-email",
   path: "/verify-email",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AppIndexRoute = AppIndexRouteImport.update({
   id: "/",
   path: "/",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppAddonsRoute = AppAddonsRouteImport.update({
   id: "/addons",
   path: "/addons",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppCmsPagesRoute = AppCmsPagesRouteImport.update({
   id: "/cms-pages",
   path: "/cms-pages",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppVenuesRoute = AppVenuesRouteImport.update({
   id: "/venues",
   path: "/venues",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: "/auth/callback",
   path: "/auth/callback",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const InviteTokenRoute = InviteTokenRouteImport.update({
   id: "/invite/$token",
   path: "/invite/$token",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const MagicLinkIndexRoute = MagicLinkIndexRouteImport.update({
   id: "/",
   path: "/",
   getParentRoute: () => MagicLinkRoute,
-} as any)
+} as any);
 const MagicLinkVerifyRoute = MagicLinkVerifyRouteImport.update({
   id: "/verify",
   path: "/verify",
   getParentRoute: () => MagicLinkRoute,
-} as any)
+} as any);
 const AppAddonsAddonPathRoute = AppAddonsAddonPathRouteImport.update({
   id: "/$addonPath",
   path: "/$addonPath",
   getParentRoute: () => AppAddonsRoute,
-} as any)
+} as any);
 const AppBillingIndexRoute = AppBillingIndexRouteImport.update({
   id: "/billing/",
   path: "/billing/",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppBillingFailureRoute = AppBillingFailureRouteImport.update({
   id: "/billing/failure",
   path: "/billing/failure",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppBillingSuccessRoute = AppBillingSuccessRouteImport.update({
   id: "/billing/success",
   path: "/billing/success",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppCmsPagesIndexRoute = AppCmsPagesIndexRouteImport.update({
   id: "/",
   path: "/",
   getParentRoute: () => AppCmsPagesRoute,
-} as any)
+} as any);
 const AppCmsPagesPageIdRoute = AppCmsPagesPageIdRouteImport.update({
   id: "/$pageId",
   path: "/$pageId",
   getParentRoute: () => AppCmsPagesRoute,
-} as any)
+} as any);
 const AppCmsPagesCreateRoute = AppCmsPagesCreateRouteImport.update({
   id: "/create",
   path: "/create",
   getParentRoute: () => AppCmsPagesRoute,
-} as any)
+} as any);
 const AppSettingsTeamRoute = AppSettingsTeamRouteImport.update({
   id: "/settings/team",
   path: "/settings/team",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppVenuesIndexRoute = AppVenuesIndexRouteImport.update({
   id: "/",
   path: "/",
   getParentRoute: () => AppVenuesRoute,
-} as any)
+} as any);
 const AppVenuesVenueIdRoute = AppVenuesVenueIdRouteImport.update({
   id: "/$venueId",
   path: "/$venueId",
   getParentRoute: () => AppVenuesRoute,
-} as any)
+} as any);
 const AppVenuesAddRoute = AppVenuesAddRouteImport.update({
   id: "/add",
   path: "/add",
   getParentRoute: () => AppVenuesRoute,
-} as any)
+} as any);
 const AppVenuesCreateRoute = AppVenuesCreateRouteImport.update({
   id: "/create",
   path: "/create",
   getParentRoute: () => AppVenuesRoute,
-} as any)
-const AppSettingsAccountGeneralRoute =
-  AppSettingsAccountGeneralRouteImport.update({
-    id: "/settings/account/general",
-    path: "/settings/account/general",
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppSettingsAccountNotificationsRoute =
-  AppSettingsAccountNotificationsRouteImport.update({
-    id: "/settings/account/notifications",
-    path: "/settings/account/notifications",
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppSettingsAccountSecurityRoute =
-  AppSettingsAccountSecurityRouteImport.update({
-    id: "/settings/account/security",
-    path: "/settings/account/security",
-    getParentRoute: () => AppRoute,
-  } as any)
+} as any);
+const AppSettingsAccountGeneralRoute = AppSettingsAccountGeneralRouteImport.update({
+  id: "/settings/account/general",
+  path: "/settings/account/general",
+  getParentRoute: () => AppRoute,
+} as any);
+const AppSettingsAccountNotificationsRoute = AppSettingsAccountNotificationsRouteImport.update({
+  id: "/settings/account/notifications",
+  path: "/settings/account/notifications",
+  getParentRoute: () => AppRoute,
+} as any);
+const AppSettingsAccountSecurityRoute = AppSettingsAccountSecurityRouteImport.update({
+  id: "/settings/account/security",
+  path: "/settings/account/security",
+  getParentRoute: () => AppRoute,
+} as any);
 const AppSettingsOrgGeneralRoute = AppSettingsOrgGeneralRouteImport.update({
   id: "/settings/org/general",
   path: "/settings/org/general",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppSettingsOrgMembersRoute = AppSettingsOrgMembersRouteImport.update({
   id: "/settings/org/members",
   path: "/settings/org/members",
   getParentRoute: () => AppRoute,
-} as any)
+} as any);
 const AppVenuesVenueIdFilesRoute = AppVenuesVenueIdFilesRouteImport.update({
   id: "/venues_/$venueId/files",
   path: "/venues/$venueId/files",
   getParentRoute: () => AppRoute,
-} as any)
-const AppVenuesVenueIdResearchRoute =
-  AppVenuesVenueIdResearchRouteImport.update({
-    id: "/venues_/$venueId/research",
-    path: "/venues/$venueId/research",
-    getParentRoute: () => AppRoute,
-  } as any)
+} as any);
+const AppVenuesVenueIdResearchRoute = AppVenuesVenueIdResearchRouteImport.update({
+  id: "/venues_/$venueId/research",
+  path: "/venues/$venueId/research",
+  getParentRoute: () => AppRoute,
+} as any);
 
 export interface FileRoutesByFullPath {
-  "/404": typeof R404Route
-  "/500": typeof R500Route
-  "/": typeof AppIndexRoute
-  "/complete-profile": typeof CompleteProfileRoute
-  "/create-organization": typeof CreateOrganizationRoute
-  "/forgot-password": typeof ForgotPasswordRoute
-  "/loading-demo": typeof LoadingDemoRoute
-  "/magic-link": typeof MagicLinkRouteWithChildren
-  "/reset-password": typeof ResetPasswordRoute
-  "/sign-in": typeof SignInRoute
-  "/signup": typeof SignupRoute
-  "/unauthorized": typeof UnauthorizedRoute
-  "/verify-email": typeof VerifyEmailRoute
-  "/addons": typeof AppAddonsRouteWithChildren
-  "/cms-pages": typeof AppCmsPagesRouteWithChildren
-  "/venues": typeof AppVenuesRouteWithChildren
-  "/auth/callback": typeof AuthCallbackRoute
-  "/invite/$token": typeof InviteTokenRoute
-  "/magic-link/verify": typeof MagicLinkVerifyRoute
-  "/magic-link/": typeof MagicLinkIndexRoute
-  "/addons/$addonPath": typeof AppAddonsAddonPathRoute
-  "/billing/failure": typeof AppBillingFailureRoute
-  "/billing/success": typeof AppBillingSuccessRoute
-  "/cms-pages/$pageId": typeof AppCmsPagesPageIdRoute
-  "/cms-pages/create": typeof AppCmsPagesCreateRoute
-  "/settings/team": typeof AppSettingsTeamRoute
-  "/venues/$venueId": typeof AppVenuesVenueIdRoute
-  "/venues/add": typeof AppVenuesAddRoute
-  "/venues/create": typeof AppVenuesCreateRoute
-  "/billing/": typeof AppBillingIndexRoute
-  "/cms-pages/": typeof AppCmsPagesIndexRoute
-  "/venues/": typeof AppVenuesIndexRoute
-  "/settings/account/general": typeof AppSettingsAccountGeneralRoute
-  "/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute
-  "/settings/account/security": typeof AppSettingsAccountSecurityRoute
-  "/settings/org/general": typeof AppSettingsOrgGeneralRoute
-  "/settings/org/members": typeof AppSettingsOrgMembersRoute
-  "/venues/$venueId/files": typeof AppVenuesVenueIdFilesRoute
-  "/venues/$venueId/research": typeof AppVenuesVenueIdResearchRoute
+  "/404": typeof R404Route;
+  "/500": typeof R500Route;
+  "/": typeof AppIndexRoute;
+  "/complete-profile": typeof CompleteProfileRoute;
+  "/create-organization": typeof CreateOrganizationRoute;
+  "/forgot-password": typeof ForgotPasswordRoute;
+  "/loading-demo": typeof LoadingDemoRoute;
+  "/magic-link": typeof MagicLinkRouteWithChildren;
+  "/reset-password": typeof ResetPasswordRoute;
+  "/sign-in": typeof SignInRoute;
+  "/signup": typeof SignupRoute;
+  "/unauthorized": typeof UnauthorizedRoute;
+  "/verify-email": typeof VerifyEmailRoute;
+  "/addons": typeof AppAddonsRouteWithChildren;
+  "/cms-pages": typeof AppCmsPagesRouteWithChildren;
+  "/venues": typeof AppVenuesRouteWithChildren;
+  "/auth/callback": typeof AuthCallbackRoute;
+  "/invite/$token": typeof InviteTokenRoute;
+  "/magic-link/verify": typeof MagicLinkVerifyRoute;
+  "/magic-link/": typeof MagicLinkIndexRoute;
+  "/addons/$addonPath": typeof AppAddonsAddonPathRoute;
+  "/billing/failure": typeof AppBillingFailureRoute;
+  "/billing/success": typeof AppBillingSuccessRoute;
+  "/cms-pages/$pageId": typeof AppCmsPagesPageIdRoute;
+  "/cms-pages/create": typeof AppCmsPagesCreateRoute;
+  "/settings/team": typeof AppSettingsTeamRoute;
+  "/venues/$venueId": typeof AppVenuesVenueIdRoute;
+  "/venues/add": typeof AppVenuesAddRoute;
+  "/venues/create": typeof AppVenuesCreateRoute;
+  "/billing/": typeof AppBillingIndexRoute;
+  "/cms-pages/": typeof AppCmsPagesIndexRoute;
+  "/venues/": typeof AppVenuesIndexRoute;
+  "/settings/account/general": typeof AppSettingsAccountGeneralRoute;
+  "/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute;
+  "/settings/account/security": typeof AppSettingsAccountSecurityRoute;
+  "/settings/org/general": typeof AppSettingsOrgGeneralRoute;
+  "/settings/org/members": typeof AppSettingsOrgMembersRoute;
+  "/venues/$venueId/files": typeof AppVenuesVenueIdFilesRoute;
+  "/venues/$venueId/research": typeof AppVenuesVenueIdResearchRoute;
 }
 export interface FileRoutesByTo {
-  "/404": typeof R404Route
-  "/500": typeof R500Route
-  "/complete-profile": typeof CompleteProfileRoute
-  "/create-organization": typeof CreateOrganizationRoute
-  "/forgot-password": typeof ForgotPasswordRoute
-  "/loading-demo": typeof LoadingDemoRoute
-  "/reset-password": typeof ResetPasswordRoute
-  "/sign-in": typeof SignInRoute
-  "/signup": typeof SignupRoute
-  "/unauthorized": typeof UnauthorizedRoute
-  "/verify-email": typeof VerifyEmailRoute
-  "/addons": typeof AppAddonsRouteWithChildren
-  "/auth/callback": typeof AuthCallbackRoute
-  "/invite/$token": typeof InviteTokenRoute
-  "/magic-link/verify": typeof MagicLinkVerifyRoute
-  "/": typeof AppIndexRoute
-  "/magic-link": typeof MagicLinkIndexRoute
-  "/addons/$addonPath": typeof AppAddonsAddonPathRoute
-  "/billing/failure": typeof AppBillingFailureRoute
-  "/billing/success": typeof AppBillingSuccessRoute
-  "/cms-pages/$pageId": typeof AppCmsPagesPageIdRoute
-  "/cms-pages/create": typeof AppCmsPagesCreateRoute
-  "/settings/team": typeof AppSettingsTeamRoute
-  "/venues/$venueId": typeof AppVenuesVenueIdRoute
-  "/venues/add": typeof AppVenuesAddRoute
-  "/venues/create": typeof AppVenuesCreateRoute
-  "/billing": typeof AppBillingIndexRoute
-  "/cms-pages": typeof AppCmsPagesIndexRoute
-  "/venues": typeof AppVenuesIndexRoute
-  "/settings/account/general": typeof AppSettingsAccountGeneralRoute
-  "/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute
-  "/settings/account/security": typeof AppSettingsAccountSecurityRoute
-  "/settings/org/general": typeof AppSettingsOrgGeneralRoute
-  "/settings/org/members": typeof AppSettingsOrgMembersRoute
-  "/venues/$venueId/files": typeof AppVenuesVenueIdFilesRoute
-  "/venues/$venueId/research": typeof AppVenuesVenueIdResearchRoute
+  "/404": typeof R404Route;
+  "/500": typeof R500Route;
+  "/complete-profile": typeof CompleteProfileRoute;
+  "/create-organization": typeof CreateOrganizationRoute;
+  "/forgot-password": typeof ForgotPasswordRoute;
+  "/loading-demo": typeof LoadingDemoRoute;
+  "/reset-password": typeof ResetPasswordRoute;
+  "/sign-in": typeof SignInRoute;
+  "/signup": typeof SignupRoute;
+  "/unauthorized": typeof UnauthorizedRoute;
+  "/verify-email": typeof VerifyEmailRoute;
+  "/addons": typeof AppAddonsRouteWithChildren;
+  "/auth/callback": typeof AuthCallbackRoute;
+  "/invite/$token": typeof InviteTokenRoute;
+  "/magic-link/verify": typeof MagicLinkVerifyRoute;
+  "/": typeof AppIndexRoute;
+  "/magic-link": typeof MagicLinkIndexRoute;
+  "/addons/$addonPath": typeof AppAddonsAddonPathRoute;
+  "/billing/failure": typeof AppBillingFailureRoute;
+  "/billing/success": typeof AppBillingSuccessRoute;
+  "/cms-pages/$pageId": typeof AppCmsPagesPageIdRoute;
+  "/cms-pages/create": typeof AppCmsPagesCreateRoute;
+  "/settings/team": typeof AppSettingsTeamRoute;
+  "/venues/$venueId": typeof AppVenuesVenueIdRoute;
+  "/venues/add": typeof AppVenuesAddRoute;
+  "/venues/create": typeof AppVenuesCreateRoute;
+  "/billing": typeof AppBillingIndexRoute;
+  "/cms-pages": typeof AppCmsPagesIndexRoute;
+  "/venues": typeof AppVenuesIndexRoute;
+  "/settings/account/general": typeof AppSettingsAccountGeneralRoute;
+  "/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute;
+  "/settings/account/security": typeof AppSettingsAccountSecurityRoute;
+  "/settings/org/general": typeof AppSettingsOrgGeneralRoute;
+  "/settings/org/members": typeof AppSettingsOrgMembersRoute;
+  "/venues/$venueId/files": typeof AppVenuesVenueIdFilesRoute;
+  "/venues/$venueId/research": typeof AppVenuesVenueIdResearchRoute;
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-  "/404": typeof R404Route
-  "/500": typeof R500Route
-  "/_app": typeof AppRouteWithChildren
-  "/complete-profile": typeof CompleteProfileRoute
-  "/create-organization": typeof CreateOrganizationRoute
-  "/forgot-password": typeof ForgotPasswordRoute
-  "/loading-demo": typeof LoadingDemoRoute
-  "/magic-link": typeof MagicLinkRouteWithChildren
-  "/reset-password": typeof ResetPasswordRoute
-  "/sign-in": typeof SignInRoute
-  "/signup": typeof SignupRoute
-  "/unauthorized": typeof UnauthorizedRoute
-  "/verify-email": typeof VerifyEmailRoute
-  "/_app/addons": typeof AppAddonsRouteWithChildren
-  "/_app/cms-pages": typeof AppCmsPagesRouteWithChildren
-  "/_app/venues": typeof AppVenuesRouteWithChildren
-  "/auth/callback": typeof AuthCallbackRoute
-  "/invite/$token": typeof InviteTokenRoute
-  "/magic-link/verify": typeof MagicLinkVerifyRoute
-  "/_app/": typeof AppIndexRoute
-  "/magic-link/": typeof MagicLinkIndexRoute
-  "/_app/addons/$addonPath": typeof AppAddonsAddonPathRoute
-  "/_app/billing/failure": typeof AppBillingFailureRoute
-  "/_app/billing/success": typeof AppBillingSuccessRoute
-  "/_app/cms-pages/$pageId": typeof AppCmsPagesPageIdRoute
-  "/_app/cms-pages/create": typeof AppCmsPagesCreateRoute
-  "/_app/settings/team": typeof AppSettingsTeamRoute
-  "/_app/venues/$venueId": typeof AppVenuesVenueIdRoute
-  "/_app/venues/add": typeof AppVenuesAddRoute
-  "/_app/venues/create": typeof AppVenuesCreateRoute
-  "/_app/billing/": typeof AppBillingIndexRoute
-  "/_app/cms-pages/": typeof AppCmsPagesIndexRoute
-  "/_app/venues/": typeof AppVenuesIndexRoute
-  "/_app/settings/account/general": typeof AppSettingsAccountGeneralRoute
-  "/_app/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute
-  "/_app/settings/account/security": typeof AppSettingsAccountSecurityRoute
-  "/_app/settings/org/general": typeof AppSettingsOrgGeneralRoute
-  "/_app/settings/org/members": typeof AppSettingsOrgMembersRoute
-  "/_app/venues_/$venueId/files": typeof AppVenuesVenueIdFilesRoute
-  "/_app/venues_/$venueId/research": typeof AppVenuesVenueIdResearchRoute
+  __root__: typeof rootRouteImport;
+  "/404": typeof R404Route;
+  "/500": typeof R500Route;
+  "/_app": typeof AppRouteWithChildren;
+  "/complete-profile": typeof CompleteProfileRoute;
+  "/create-organization": typeof CreateOrganizationRoute;
+  "/forgot-password": typeof ForgotPasswordRoute;
+  "/loading-demo": typeof LoadingDemoRoute;
+  "/magic-link": typeof MagicLinkRouteWithChildren;
+  "/reset-password": typeof ResetPasswordRoute;
+  "/sign-in": typeof SignInRoute;
+  "/signup": typeof SignupRoute;
+  "/unauthorized": typeof UnauthorizedRoute;
+  "/verify-email": typeof VerifyEmailRoute;
+  "/_app/addons": typeof AppAddonsRouteWithChildren;
+  "/_app/cms-pages": typeof AppCmsPagesRouteWithChildren;
+  "/_app/venues": typeof AppVenuesRouteWithChildren;
+  "/auth/callback": typeof AuthCallbackRoute;
+  "/invite/$token": typeof InviteTokenRoute;
+  "/magic-link/verify": typeof MagicLinkVerifyRoute;
+  "/_app/": typeof AppIndexRoute;
+  "/magic-link/": typeof MagicLinkIndexRoute;
+  "/_app/addons/$addonPath": typeof AppAddonsAddonPathRoute;
+  "/_app/billing/failure": typeof AppBillingFailureRoute;
+  "/_app/billing/success": typeof AppBillingSuccessRoute;
+  "/_app/cms-pages/$pageId": typeof AppCmsPagesPageIdRoute;
+  "/_app/cms-pages/create": typeof AppCmsPagesCreateRoute;
+  "/_app/settings/team": typeof AppSettingsTeamRoute;
+  "/_app/venues/$venueId": typeof AppVenuesVenueIdRoute;
+  "/_app/venues/add": typeof AppVenuesAddRoute;
+  "/_app/venues/create": typeof AppVenuesCreateRoute;
+  "/_app/billing/": typeof AppBillingIndexRoute;
+  "/_app/cms-pages/": typeof AppCmsPagesIndexRoute;
+  "/_app/venues/": typeof AppVenuesIndexRoute;
+  "/_app/settings/account/general": typeof AppSettingsAccountGeneralRoute;
+  "/_app/settings/account/notifications": typeof AppSettingsAccountNotificationsRoute;
+  "/_app/settings/account/security": typeof AppSettingsAccountSecurityRoute;
+  "/_app/settings/org/general": typeof AppSettingsOrgGeneralRoute;
+  "/_app/settings/org/members": typeof AppSettingsOrgMembersRoute;
+  "/_app/venues_/$venueId/files": typeof AppVenuesVenueIdFilesRoute;
+  "/_app/venues_/$venueId/research": typeof AppVenuesVenueIdResearchRoute;
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
+  fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | "/404"
     | "/500"
@@ -417,8 +413,8 @@ export interface FileRouteTypes {
     | "/settings/org/general"
     | "/settings/org/members"
     | "/venues/$venueId/files"
-    | "/venues/$venueId/research"
-  fileRoutesByTo: FileRoutesByTo
+    | "/venues/$venueId/research";
+  fileRoutesByTo: FileRoutesByTo;
   to:
     | "/404"
     | "/500"
@@ -455,7 +451,7 @@ export interface FileRouteTypes {
     | "/settings/org/general"
     | "/settings/org/members"
     | "/venues/$venueId/files"
-    | "/venues/$venueId/research"
+    | "/venues/$venueId/research";
   id:
     | "__root__"
     | "/404"
@@ -497,345 +493,341 @@ export interface FileRouteTypes {
     | "/_app/settings/org/general"
     | "/_app/settings/org/members"
     | "/_app/venues_/$venueId/files"
-    | "/_app/venues_/$venueId/research"
-  fileRoutesById: FileRoutesById
+    | "/_app/venues_/$venueId/research";
+  fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  R404Route: typeof R404Route
-  R500Route: typeof R500Route
-  AppRoute: typeof AppRouteWithChildren
-  CompleteProfileRoute: typeof CompleteProfileRoute
-  CreateOrganizationRoute: typeof CreateOrganizationRoute
-  ForgotPasswordRoute: typeof ForgotPasswordRoute
-  LoadingDemoRoute: typeof LoadingDemoRoute
-  MagicLinkRoute: typeof MagicLinkRouteWithChildren
-  ResetPasswordRoute: typeof ResetPasswordRoute
-  SignInRoute: typeof SignInRoute
-  SignupRoute: typeof SignupRoute
-  UnauthorizedRoute: typeof UnauthorizedRoute
-  VerifyEmailRoute: typeof VerifyEmailRoute
-  AuthCallbackRoute: typeof AuthCallbackRoute
-  InviteTokenRoute: typeof InviteTokenRoute
+  R404Route: typeof R404Route;
+  R500Route: typeof R500Route;
+  AppRoute: typeof AppRouteWithChildren;
+  CompleteProfileRoute: typeof CompleteProfileRoute;
+  CreateOrganizationRoute: typeof CreateOrganizationRoute;
+  ForgotPasswordRoute: typeof ForgotPasswordRoute;
+  LoadingDemoRoute: typeof LoadingDemoRoute;
+  MagicLinkRoute: typeof MagicLinkRouteWithChildren;
+  ResetPasswordRoute: typeof ResetPasswordRoute;
+  SignInRoute: typeof SignInRoute;
+  SignupRoute: typeof SignupRoute;
+  UnauthorizedRoute: typeof UnauthorizedRoute;
+  VerifyEmailRoute: typeof VerifyEmailRoute;
+  AuthCallbackRoute: typeof AuthCallbackRoute;
+  InviteTokenRoute: typeof InviteTokenRoute;
 }
 
 declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
     "/404": {
-      id: "/404"
-      path: "/404"
-      fullPath: "/404"
-      preLoaderRoute: typeof R404RouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: "/404";
+      path: "/404";
+      fullPath: "/404";
+      preLoaderRoute: typeof R404RouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/500": {
-      id: "/500"
-      path: "/500"
-      fullPath: "/500"
-      preLoaderRoute: typeof R500RouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: "/500";
+      path: "/500";
+      fullPath: "/500";
+      preLoaderRoute: typeof R500RouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/_app": {
-      id: "/_app"
-      path: ""
-      fullPath: "/"
-      preLoaderRoute: typeof AppRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: "/_app";
+      path: "";
+      fullPath: "/";
+      preLoaderRoute: typeof AppRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/complete-profile": {
-      id: "/complete-profile"
-      path: "/complete-profile"
-      fullPath: "/complete-profile"
-      preLoaderRoute: typeof CompleteProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: "/complete-profile";
+      path: "/complete-profile";
+      fullPath: "/complete-profile";
+      preLoaderRoute: typeof CompleteProfileRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/create-organization": {
-      id: "/create-organization"
-      path: "/create-organization"
-      fullPath: "/create-organization"
-      preLoaderRoute: typeof CreateOrganizationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: "/create-organization";
+      path: "/create-organization";
+      fullPath: "/create-organization";
+      preLoaderRoute: typeof CreateOrganizationRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/forgot-password": {
-      id: "/forgot-password"
-      path: "/forgot-password"
-      fullPath: "/forgot-password"
-      preLoaderRoute: typeof ForgotPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: "/forgot-password";
+      path: "/forgot-password";
+      fullPath: "/forgot-password";
+      preLoaderRoute: typeof ForgotPasswordRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/loading-demo": {
-      id: "/loading-demo"
-      path: "/loading-demo"
-      fullPath: "/loading-demo"
-      preLoaderRoute: typeof LoadingDemoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: "/loading-demo";
+      path: "/loading-demo";
+      fullPath: "/loading-demo";
+      preLoaderRoute: typeof LoadingDemoRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/magic-link": {
-      id: "/magic-link"
-      path: "/magic-link"
-      fullPath: "/magic-link"
-      preLoaderRoute: typeof MagicLinkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: "/magic-link";
+      path: "/magic-link";
+      fullPath: "/magic-link";
+      preLoaderRoute: typeof MagicLinkRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/reset-password": {
-      id: "/reset-password"
-      path: "/reset-password"
-      fullPath: "/reset-password"
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: "/reset-password";
+      path: "/reset-password";
+      fullPath: "/reset-password";
+      preLoaderRoute: typeof ResetPasswordRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/sign-in": {
-      id: "/sign-in"
-      path: "/sign-in"
-      fullPath: "/sign-in"
-      preLoaderRoute: typeof SignInRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: "/sign-in";
+      path: "/sign-in";
+      fullPath: "/sign-in";
+      preLoaderRoute: typeof SignInRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/signup": {
-      id: "/signup"
-      path: "/signup"
-      fullPath: "/signup"
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: "/signup";
+      path: "/signup";
+      fullPath: "/signup";
+      preLoaderRoute: typeof SignupRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/unauthorized": {
-      id: "/unauthorized"
-      path: "/unauthorized"
-      fullPath: "/unauthorized"
-      preLoaderRoute: typeof UnauthorizedRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: "/unauthorized";
+      path: "/unauthorized";
+      fullPath: "/unauthorized";
+      preLoaderRoute: typeof UnauthorizedRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/verify-email": {
-      id: "/verify-email"
-      path: "/verify-email"
-      fullPath: "/verify-email"
-      preLoaderRoute: typeof VerifyEmailRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: "/verify-email";
+      path: "/verify-email";
+      fullPath: "/verify-email";
+      preLoaderRoute: typeof VerifyEmailRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/_app/": {
-      id: "/_app/"
-      path: "/"
-      fullPath: "/"
-      preLoaderRoute: typeof AppIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: "/_app/";
+      path: "/";
+      fullPath: "/";
+      preLoaderRoute: typeof AppIndexRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     "/_app/addons": {
-      id: "/_app/addons"
-      path: "/addons"
-      fullPath: "/addons"
-      preLoaderRoute: typeof AppAddonsRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: "/_app/addons";
+      path: "/addons";
+      fullPath: "/addons";
+      preLoaderRoute: typeof AppAddonsRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     "/_app/cms-pages": {
-      id: "/_app/cms-pages"
-      path: "/cms-pages"
-      fullPath: "/cms-pages"
-      preLoaderRoute: typeof AppCmsPagesRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: "/_app/cms-pages";
+      path: "/cms-pages";
+      fullPath: "/cms-pages";
+      preLoaderRoute: typeof AppCmsPagesRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     "/_app/venues": {
-      id: "/_app/venues"
-      path: "/venues"
-      fullPath: "/venues"
-      preLoaderRoute: typeof AppVenuesRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: "/_app/venues";
+      path: "/venues";
+      fullPath: "/venues";
+      preLoaderRoute: typeof AppVenuesRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     "/auth/callback": {
-      id: "/auth/callback"
-      path: "/auth/callback"
-      fullPath: "/auth/callback"
-      preLoaderRoute: typeof AuthCallbackRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: "/auth/callback";
+      path: "/auth/callback";
+      fullPath: "/auth/callback";
+      preLoaderRoute: typeof AuthCallbackRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/invite/$token": {
-      id: "/invite/$token"
-      path: "/invite/$token"
-      fullPath: "/invite/$token"
-      preLoaderRoute: typeof InviteTokenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: "/invite/$token";
+      path: "/invite/$token";
+      fullPath: "/invite/$token";
+      preLoaderRoute: typeof InviteTokenRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     "/magic-link/": {
-      id: "/magic-link/"
-      path: "/"
-      fullPath: "/magic-link/"
-      preLoaderRoute: typeof MagicLinkIndexRouteImport
-      parentRoute: typeof MagicLinkRoute
-    }
+      id: "/magic-link/";
+      path: "/";
+      fullPath: "/magic-link/";
+      preLoaderRoute: typeof MagicLinkIndexRouteImport;
+      parentRoute: typeof MagicLinkRoute;
+    };
     "/magic-link/verify": {
-      id: "/magic-link/verify"
-      path: "/verify"
-      fullPath: "/magic-link/verify"
-      preLoaderRoute: typeof MagicLinkVerifyRouteImport
-      parentRoute: typeof MagicLinkRoute
-    }
+      id: "/magic-link/verify";
+      path: "/verify";
+      fullPath: "/magic-link/verify";
+      preLoaderRoute: typeof MagicLinkVerifyRouteImport;
+      parentRoute: typeof MagicLinkRoute;
+    };
     "/_app/addons/$addonPath": {
-      id: "/_app/addons/$addonPath"
-      path: "/$addonPath"
-      fullPath: "/addons/$addonPath"
-      preLoaderRoute: typeof AppAddonsAddonPathRouteImport
-      parentRoute: typeof AppAddonsRoute
-    }
+      id: "/_app/addons/$addonPath";
+      path: "/$addonPath";
+      fullPath: "/addons/$addonPath";
+      preLoaderRoute: typeof AppAddonsAddonPathRouteImport;
+      parentRoute: typeof AppAddonsRoute;
+    };
     "/_app/billing/": {
-      id: "/_app/billing/"
-      path: "/billing"
-      fullPath: "/billing/"
-      preLoaderRoute: typeof AppBillingIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: "/_app/billing/";
+      path: "/billing";
+      fullPath: "/billing/";
+      preLoaderRoute: typeof AppBillingIndexRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     "/_app/billing/failure": {
-      id: "/_app/billing/failure"
-      path: "/billing/failure"
-      fullPath: "/billing/failure"
-      preLoaderRoute: typeof AppBillingFailureRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: "/_app/billing/failure";
+      path: "/billing/failure";
+      fullPath: "/billing/failure";
+      preLoaderRoute: typeof AppBillingFailureRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     "/_app/billing/success": {
-      id: "/_app/billing/success"
-      path: "/billing/success"
-      fullPath: "/billing/success"
-      preLoaderRoute: typeof AppBillingSuccessRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: "/_app/billing/success";
+      path: "/billing/success";
+      fullPath: "/billing/success";
+      preLoaderRoute: typeof AppBillingSuccessRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     "/_app/cms-pages/": {
-      id: "/_app/cms-pages/"
-      path: "/"
-      fullPath: "/cms-pages/"
-      preLoaderRoute: typeof AppCmsPagesIndexRouteImport
-      parentRoute: typeof AppCmsPagesRoute
-    }
+      id: "/_app/cms-pages/";
+      path: "/";
+      fullPath: "/cms-pages/";
+      preLoaderRoute: typeof AppCmsPagesIndexRouteImport;
+      parentRoute: typeof AppCmsPagesRoute;
+    };
     "/_app/cms-pages/$pageId": {
-      id: "/_app/cms-pages/$pageId"
-      path: "/$pageId"
-      fullPath: "/cms-pages/$pageId"
-      preLoaderRoute: typeof AppCmsPagesPageIdRouteImport
-      parentRoute: typeof AppCmsPagesRoute
-    }
+      id: "/_app/cms-pages/$pageId";
+      path: "/$pageId";
+      fullPath: "/cms-pages/$pageId";
+      preLoaderRoute: typeof AppCmsPagesPageIdRouteImport;
+      parentRoute: typeof AppCmsPagesRoute;
+    };
     "/_app/cms-pages/create": {
-      id: "/_app/cms-pages/create"
-      path: "/create"
-      fullPath: "/cms-pages/create"
-      preLoaderRoute: typeof AppCmsPagesCreateRouteImport
-      parentRoute: typeof AppCmsPagesRoute
-    }
+      id: "/_app/cms-pages/create";
+      path: "/create";
+      fullPath: "/cms-pages/create";
+      preLoaderRoute: typeof AppCmsPagesCreateRouteImport;
+      parentRoute: typeof AppCmsPagesRoute;
+    };
     "/_app/settings/team": {
-      id: "/_app/settings/team"
-      path: "/settings/team"
-      fullPath: "/settings/team"
-      preLoaderRoute: typeof AppSettingsTeamRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: "/_app/settings/team";
+      path: "/settings/team";
+      fullPath: "/settings/team";
+      preLoaderRoute: typeof AppSettingsTeamRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     "/_app/venues/": {
-      id: "/_app/venues/"
-      path: "/"
-      fullPath: "/venues/"
-      preLoaderRoute: typeof AppVenuesIndexRouteImport
-      parentRoute: typeof AppVenuesRoute
-    }
+      id: "/_app/venues/";
+      path: "/";
+      fullPath: "/venues/";
+      preLoaderRoute: typeof AppVenuesIndexRouteImport;
+      parentRoute: typeof AppVenuesRoute;
+    };
     "/_app/venues/$venueId": {
-      id: "/_app/venues/$venueId"
-      path: "/$venueId"
-      fullPath: "/venues/$venueId"
-      preLoaderRoute: typeof AppVenuesVenueIdRouteImport
-      parentRoute: typeof AppVenuesRoute
-    }
+      id: "/_app/venues/$venueId";
+      path: "/$venueId";
+      fullPath: "/venues/$venueId";
+      preLoaderRoute: typeof AppVenuesVenueIdRouteImport;
+      parentRoute: typeof AppVenuesRoute;
+    };
     "/_app/venues/add": {
-      id: "/_app/venues/add"
-      path: "/add"
-      fullPath: "/venues/add"
-      preLoaderRoute: typeof AppVenuesAddRouteImport
-      parentRoute: typeof AppVenuesRoute
-    }
+      id: "/_app/venues/add";
+      path: "/add";
+      fullPath: "/venues/add";
+      preLoaderRoute: typeof AppVenuesAddRouteImport;
+      parentRoute: typeof AppVenuesRoute;
+    };
     "/_app/venues/create": {
-      id: "/_app/venues/create"
-      path: "/create"
-      fullPath: "/venues/create"
-      preLoaderRoute: typeof AppVenuesCreateRouteImport
-      parentRoute: typeof AppVenuesRoute
-    }
+      id: "/_app/venues/create";
+      path: "/create";
+      fullPath: "/venues/create";
+      preLoaderRoute: typeof AppVenuesCreateRouteImport;
+      parentRoute: typeof AppVenuesRoute;
+    };
     "/_app/settings/account/general": {
-      id: "/_app/settings/account/general"
-      path: "/settings/account/general"
-      fullPath: "/settings/account/general"
-      preLoaderRoute: typeof AppSettingsAccountGeneralRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: "/_app/settings/account/general";
+      path: "/settings/account/general";
+      fullPath: "/settings/account/general";
+      preLoaderRoute: typeof AppSettingsAccountGeneralRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     "/_app/settings/account/notifications": {
-      id: "/_app/settings/account/notifications"
-      path: "/settings/account/notifications"
-      fullPath: "/settings/account/notifications"
-      preLoaderRoute: typeof AppSettingsAccountNotificationsRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: "/_app/settings/account/notifications";
+      path: "/settings/account/notifications";
+      fullPath: "/settings/account/notifications";
+      preLoaderRoute: typeof AppSettingsAccountNotificationsRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     "/_app/settings/account/security": {
-      id: "/_app/settings/account/security"
-      path: "/settings/account/security"
-      fullPath: "/settings/account/security"
-      preLoaderRoute: typeof AppSettingsAccountSecurityRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: "/_app/settings/account/security";
+      path: "/settings/account/security";
+      fullPath: "/settings/account/security";
+      preLoaderRoute: typeof AppSettingsAccountSecurityRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     "/_app/settings/org/general": {
-      id: "/_app/settings/org/general"
-      path: "/settings/org/general"
-      fullPath: "/settings/org/general"
-      preLoaderRoute: typeof AppSettingsOrgGeneralRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: "/_app/settings/org/general";
+      path: "/settings/org/general";
+      fullPath: "/settings/org/general";
+      preLoaderRoute: typeof AppSettingsOrgGeneralRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     "/_app/settings/org/members": {
-      id: "/_app/settings/org/members"
-      path: "/settings/org/members"
-      fullPath: "/settings/org/members"
-      preLoaderRoute: typeof AppSettingsOrgMembersRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: "/_app/settings/org/members";
+      path: "/settings/org/members";
+      fullPath: "/settings/org/members";
+      preLoaderRoute: typeof AppSettingsOrgMembersRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     "/_app/venues_/$venueId/files": {
-      id: "/_app/venues_/$venueId/files"
-      path: "/venues/$venueId/files"
-      fullPath: "/venues/$venueId/files"
-      preLoaderRoute: typeof AppVenuesVenueIdFilesRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: "/_app/venues_/$venueId/files";
+      path: "/venues/$venueId/files";
+      fullPath: "/venues/$venueId/files";
+      preLoaderRoute: typeof AppVenuesVenueIdFilesRouteImport;
+      parentRoute: typeof AppRoute;
+    };
     "/_app/venues_/$venueId/research": {
-      id: "/_app/venues_/$venueId/research"
-      path: "/venues/$venueId/research"
-      fullPath: "/venues/$venueId/research"
-      preLoaderRoute: typeof AppVenuesVenueIdResearchRouteImport
-      parentRoute: typeof AppRoute
-    }
+      id: "/_app/venues_/$venueId/research";
+      path: "/venues/$venueId/research";
+      fullPath: "/venues/$venueId/research";
+      preLoaderRoute: typeof AppVenuesVenueIdResearchRouteImport;
+      parentRoute: typeof AppRoute;
+    };
   }
 }
 
 interface AppAddonsRouteChildren {
-  AppAddonsAddonPathRoute: typeof AppAddonsAddonPathRoute
+  AppAddonsAddonPathRoute: typeof AppAddonsAddonPathRoute;
 }
 
 const AppAddonsRouteChildren: AppAddonsRouteChildren = {
   AppAddonsAddonPathRoute: AppAddonsAddonPathRoute,
-}
+};
 
-const AppAddonsRouteWithChildren = AppAddonsRoute._addFileChildren(
-  AppAddonsRouteChildren,
-)
+const AppAddonsRouteWithChildren = AppAddonsRoute._addFileChildren(AppAddonsRouteChildren);
 
 interface AppCmsPagesRouteChildren {
-  AppCmsPagesPageIdRoute: typeof AppCmsPagesPageIdRoute
-  AppCmsPagesCreateRoute: typeof AppCmsPagesCreateRoute
-  AppCmsPagesIndexRoute: typeof AppCmsPagesIndexRoute
+  AppCmsPagesPageIdRoute: typeof AppCmsPagesPageIdRoute;
+  AppCmsPagesCreateRoute: typeof AppCmsPagesCreateRoute;
+  AppCmsPagesIndexRoute: typeof AppCmsPagesIndexRoute;
 }
 
 const AppCmsPagesRouteChildren: AppCmsPagesRouteChildren = {
   AppCmsPagesPageIdRoute: AppCmsPagesPageIdRoute,
   AppCmsPagesCreateRoute: AppCmsPagesCreateRoute,
   AppCmsPagesIndexRoute: AppCmsPagesIndexRoute,
-}
+};
 
-const AppCmsPagesRouteWithChildren = AppCmsPagesRoute._addFileChildren(
-  AppCmsPagesRouteChildren,
-)
+const AppCmsPagesRouteWithChildren = AppCmsPagesRoute._addFileChildren(AppCmsPagesRouteChildren);
 
 interface AppVenuesRouteChildren {
-  AppVenuesVenueIdRoute: typeof AppVenuesVenueIdRoute
-  AppVenuesAddRoute: typeof AppVenuesAddRoute
-  AppVenuesCreateRoute: typeof AppVenuesCreateRoute
-  AppVenuesIndexRoute: typeof AppVenuesIndexRoute
+  AppVenuesVenueIdRoute: typeof AppVenuesVenueIdRoute;
+  AppVenuesAddRoute: typeof AppVenuesAddRoute;
+  AppVenuesCreateRoute: typeof AppVenuesCreateRoute;
+  AppVenuesIndexRoute: typeof AppVenuesIndexRoute;
 }
 
 const AppVenuesRouteChildren: AppVenuesRouteChildren = {
@@ -843,28 +835,26 @@ const AppVenuesRouteChildren: AppVenuesRouteChildren = {
   AppVenuesAddRoute: AppVenuesAddRoute,
   AppVenuesCreateRoute: AppVenuesCreateRoute,
   AppVenuesIndexRoute: AppVenuesIndexRoute,
-}
+};
 
-const AppVenuesRouteWithChildren = AppVenuesRoute._addFileChildren(
-  AppVenuesRouteChildren,
-)
+const AppVenuesRouteWithChildren = AppVenuesRoute._addFileChildren(AppVenuesRouteChildren);
 
 interface AppRouteChildren {
-  AppAddonsRoute: typeof AppAddonsRouteWithChildren
-  AppCmsPagesRoute: typeof AppCmsPagesRouteWithChildren
-  AppVenuesRoute: typeof AppVenuesRouteWithChildren
-  AppIndexRoute: typeof AppIndexRoute
-  AppBillingFailureRoute: typeof AppBillingFailureRoute
-  AppBillingSuccessRoute: typeof AppBillingSuccessRoute
-  AppSettingsTeamRoute: typeof AppSettingsTeamRoute
-  AppBillingIndexRoute: typeof AppBillingIndexRoute
-  AppSettingsAccountGeneralRoute: typeof AppSettingsAccountGeneralRoute
-  AppSettingsAccountNotificationsRoute: typeof AppSettingsAccountNotificationsRoute
-  AppSettingsAccountSecurityRoute: typeof AppSettingsAccountSecurityRoute
-  AppSettingsOrgGeneralRoute: typeof AppSettingsOrgGeneralRoute
-  AppSettingsOrgMembersRoute: typeof AppSettingsOrgMembersRoute
-  AppVenuesVenueIdFilesRoute: typeof AppVenuesVenueIdFilesRoute
-  AppVenuesVenueIdResearchRoute: typeof AppVenuesVenueIdResearchRoute
+  AppAddonsRoute: typeof AppAddonsRouteWithChildren;
+  AppCmsPagesRoute: typeof AppCmsPagesRouteWithChildren;
+  AppVenuesRoute: typeof AppVenuesRouteWithChildren;
+  AppIndexRoute: typeof AppIndexRoute;
+  AppBillingFailureRoute: typeof AppBillingFailureRoute;
+  AppBillingSuccessRoute: typeof AppBillingSuccessRoute;
+  AppSettingsTeamRoute: typeof AppSettingsTeamRoute;
+  AppBillingIndexRoute: typeof AppBillingIndexRoute;
+  AppSettingsAccountGeneralRoute: typeof AppSettingsAccountGeneralRoute;
+  AppSettingsAccountNotificationsRoute: typeof AppSettingsAccountNotificationsRoute;
+  AppSettingsAccountSecurityRoute: typeof AppSettingsAccountSecurityRoute;
+  AppSettingsOrgGeneralRoute: typeof AppSettingsOrgGeneralRoute;
+  AppSettingsOrgMembersRoute: typeof AppSettingsOrgMembersRoute;
+  AppVenuesVenueIdFilesRoute: typeof AppVenuesVenueIdFilesRoute;
+  AppVenuesVenueIdResearchRoute: typeof AppVenuesVenueIdResearchRoute;
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -883,23 +873,21 @@ const AppRouteChildren: AppRouteChildren = {
   AppSettingsOrgMembersRoute: AppSettingsOrgMembersRoute,
   AppVenuesVenueIdFilesRoute: AppVenuesVenueIdFilesRoute,
   AppVenuesVenueIdResearchRoute: AppVenuesVenueIdResearchRoute,
-}
+};
 
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren);
 
 interface MagicLinkRouteChildren {
-  MagicLinkVerifyRoute: typeof MagicLinkVerifyRoute
-  MagicLinkIndexRoute: typeof MagicLinkIndexRoute
+  MagicLinkVerifyRoute: typeof MagicLinkVerifyRoute;
+  MagicLinkIndexRoute: typeof MagicLinkIndexRoute;
 }
 
 const MagicLinkRouteChildren: MagicLinkRouteChildren = {
   MagicLinkVerifyRoute: MagicLinkVerifyRoute,
   MagicLinkIndexRoute: MagicLinkIndexRoute,
-}
+};
 
-const MagicLinkRouteWithChildren = MagicLinkRoute._addFileChildren(
-  MagicLinkRouteChildren,
-)
+const MagicLinkRouteWithChildren = MagicLinkRoute._addFileChildren(MagicLinkRouteChildren);
 
 const rootRouteChildren: RootRouteChildren = {
   R404Route: R404Route,
@@ -917,7 +905,7 @@ const rootRouteChildren: RootRouteChildren = {
   VerifyEmailRoute: VerifyEmailRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   InviteTokenRoute: InviteTokenRoute,
-}
+};
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();

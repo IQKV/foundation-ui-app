@@ -207,7 +207,6 @@ function DashboardPage() {
           </Stack>
         </div>
 
-
         {isMultiTenantMode && isTenantOwner && tenantKey && (
           <FeatureGate feature={BILLING_FEATURES.ADVANCED_ANALYTICS} showUpgradePrompt>
             <DashboardSignupChart

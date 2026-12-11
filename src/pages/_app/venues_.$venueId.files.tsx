@@ -1029,7 +1029,9 @@ function VenueFilesPage() {
         activeView="files"
         venueId={venueId}
         isRefreshing={isFetching}
-        onRefresh={() => void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] })}
+        onRefresh={() =>
+          void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] })
+        }
         actions={
           <>
             <TextInput

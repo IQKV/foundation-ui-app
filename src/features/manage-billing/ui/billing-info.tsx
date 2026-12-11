@@ -1,14 +1,4 @@
-import {
-  Box,
-  Paper,
-  Stack,
-  TextInput,
-  Group,
-  Button,
-  Skeleton,
-  Alert,
-  Text,
-} from "@mantine/core";
+import { Box, Paper, Stack, TextInput, Group, Button, Skeleton, Alert, Text } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { CircleAlert, Save } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
@@ -47,11 +37,7 @@ export function BillingInfo({ tenantKey, personal, footer }: BillingInfoProps) {
 
   const isNotFound = isError && isBillingSettingsNotFound(error);
 
-  const footerBlock = footer ? (
-    <Box mt="sm">
-      {footer}
-    </Box>
-  ) : null;
+  const footerBlock = footer ? <Box mt="sm">{footer}</Box> : null;
 
   const form = useForm({
     initialValues: {
@@ -87,7 +73,9 @@ export function BillingInfo({ tenantKey, personal, footer }: BillingInfoProps) {
             <Trans>Billing information</Trans>
           </Text>
           <Text size="xs" c="dimmed">
-            <Trans>No billing information configured yet. Fill in the details below to get started.</Trans>
+            <Trans>
+              No billing information configured yet. Fill in the details below to get started.
+            </Trans>
           </Text>
           <form
             onSubmit={form.onSubmit((values) =>

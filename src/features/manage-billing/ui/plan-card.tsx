@@ -16,7 +16,11 @@ interface PlanCardProps {
 function FeatureLine({ label }: { label: React.ReactNode }) {
   return (
     <Group gap={6} wrap="nowrap" align="flex-start">
-      <Check size={12} color="var(--mantine-color-green-6)" style={{ marginTop: 2, flexShrink: 0 }} />
+      <Check
+        size={12}
+        color="var(--mantine-color-green-6)"
+        style={{ marginTop: 2, flexShrink: 0 }}
+      />
       <Text size="xs" c="dimmed">
         {label}
       </Text>

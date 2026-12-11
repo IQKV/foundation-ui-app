@@ -17,7 +17,12 @@ interface CurrentSubscriptionProps {
   activePlan?: Plan;
 }
 
-export function CurrentSubscription({ tenantKey, personal, planDisplayName, activePlan }: CurrentSubscriptionProps) {
+export function CurrentSubscription({
+  tenantKey,
+  personal,
+  planDisplayName,
+  activePlan,
+}: CurrentSubscriptionProps) {
   const {
     data: subscription,
     isLoading,
@@ -58,7 +63,6 @@ export function CurrentSubscription({ tenantKey, personal, planDisplayName, acti
               <Trans>/ seat / month</Trans>
             </Text>
           </Text>
-
         </Stack>
       </Paper>
     );
@@ -66,10 +70,7 @@ export function CurrentSubscription({ tenantKey, personal, planDisplayName, acti
 
   const statusColor = getSubscriptionStatusColor(subscription.status);
   const periodLabel = activePlan?.billingPeriod?.toLowerCase() === "annual" ? "year" : "month";
-  const priceDisplay =
-    activePlan != null
-      ? `$${(activePlan.priceMinor / 100).toFixed(0)}`
-      : null;
+  const priceDisplay = activePlan != null ? `$${(activePlan.priceMinor / 100).toFixed(0)}` : null;
 
   return (
     <Paper withBorder p="md" radius="md" data-testid={TestSelectors.CURRENT_SUBSCRIPTION}>
@@ -98,7 +99,8 @@ export function CurrentSubscription({ tenantKey, personal, planDisplayName, acti
           <Text size="xl" fw={700}>
             {priceDisplay}
             <Text span size="xs" fw={400} c="dimmed">
-              {" / seat / "}{periodLabel}
+              {" / seat / "}
+              {periodLabel}
             </Text>
           </Text>
         )}
@@ -158,7 +160,6 @@ export function CurrentSubscription({ tenantKey, personal, planDisplayName, acti
             )}
           </Badge>
         )}
-
       </Stack>
     </Paper>
   );

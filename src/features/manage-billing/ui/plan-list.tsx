@@ -1,4 +1,13 @@
-import { Paper, SimpleGrid, Skeleton, Text, Alert, SegmentedControl, Stack, Group } from "@mantine/core";
+import {
+  Paper,
+  SimpleGrid,
+  Skeleton,
+  Text,
+  Alert,
+  SegmentedControl,
+  Stack,
+  Group,
+} from "@mantine/core";
 import { CircleAlert } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { useState } from "react";

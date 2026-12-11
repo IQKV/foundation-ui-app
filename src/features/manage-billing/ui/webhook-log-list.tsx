@@ -170,7 +170,12 @@ export function WebhookLogList() {
                           {log.status}
                         </Badge>
                         {log.status === "FAILED" && log.errorMessage && (
-                          <Tooltip label={errorCitation(log.errorMessage)} multiline maw={320} withArrow>
+                          <Tooltip
+                            label={errorCitation(log.errorMessage)}
+                            multiline
+                            maw={320}
+                            withArrow
+                          >
                             <ActionIcon
                               variant="subtle"
                               color="red"
