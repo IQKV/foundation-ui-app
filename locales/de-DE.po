@@ -565,6 +565,7 @@ msgid "close"
 msgstr ""
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
+#: src/pages/_app/settings/org/members.tsx
 msgid "Close"
 msgstr "Schließen"
 
@@ -1013,6 +1014,7 @@ msgstr "Profil bearbeiten"
 #: src/features/manage-organization/ui/organization-settings.tsx
 #: src/features/sign-in/ui/sign-in-form.tsx
 #: src/pages/_app/settings/account/general.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/invite.$token.tsx
 msgid "Email"
 msgstr "E-Mail"
@@ -1033,6 +1035,7 @@ msgstr "E-Mail-Adresse."
 msgid "Email is required"
 msgstr "E-Mail ist erforderlich"
 
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/verify-email.tsx
 msgid "Email verification"
 msgstr "E-Mail-Verifizierung"
@@ -1437,6 +1440,10 @@ msgstr "{0} beitreten"
 msgid "Join {0} and start collaborating with your team."
 msgstr "{0} beitreten und mit Ihrem Team zusammenarbeiten."
 
+#: src/pages/_app/settings/org/members.tsx
+msgid "Joined"
+msgstr ""
+
 #: src/pages/complete-profile.tsx
 msgid "Just a name to get started — everything else can wait."
 msgstr "Nur ein Name zum Starten — alles andere kann warten."
@@ -1483,6 +1490,10 @@ msgstr "Nachname ist erforderlich"
 #: src/features/signup/model/use-signup.ts
 msgid "Last name is too long"
 msgstr "Nachname ist zu lang"
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "Last updated"
+msgstr ""
 
 #: src/pages/_app/settings/account/security.tsx
 msgid "Leave blank to keep existing secret"
@@ -1622,6 +1633,10 @@ msgstr "Alle als gelesen markieren"
 msgid "Member"
 msgstr "Mitglied"
 
+#: src/pages/_app/settings/org/members.tsx
+msgid "Member details"
+msgstr ""
+
 #: src/pages/_app/settings/team.tsx
 msgid "Member removed"
 msgstr ""
@@ -1639,6 +1654,10 @@ msgstr "Mitglieder"
 
 #: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
 msgid "Members in your workspace"
+msgstr ""
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "Membership status"
 msgstr ""
 
 #: src/addons/platform-ai-chat/ui/chat-window.tsx
@@ -1849,6 +1868,10 @@ msgstr "Keine Webhook-Protokolle gefunden."
 #: src/pages/forgot-password.tsx
 msgid "No worries — enter your email and we'll send you a secure link to reset it."
 msgstr "Kein Problem — geben Sie Ihre E-Mail ein und wir senden Ihnen einen sicheren Link zum Zurücksetzen."
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "None"
+msgstr ""
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
@@ -2413,6 +2436,10 @@ msgstr ""
 
 #: src/pages/_app/settings/team.tsx
 msgid "Role updated for {displayName}."
+msgstr ""
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "Roles"
 msgstr ""
 
 #: src/features/manage-billing/ui/billing-info.tsx
@@ -3067,6 +3094,7 @@ msgid "Unlink failed"
 msgstr "Verknüpfung trennen fehlgeschlagen"
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
+#: src/pages/_app/settings/org/members.tsx
 msgid "Unverified"
 msgstr "Nicht verifiziert"
 
@@ -3150,6 +3178,7 @@ msgid "Using a corporate identity provider? <0>Sign in with Enterprise SSO</0>"
 msgstr "Verwenden Sie einen Unternehmensidentitätsanbieter? <0>Mit Enterprise-SSO anmelden</0>"
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
+#: src/pages/_app/settings/org/members.tsx
 msgid "Verified"
 msgstr "Verifiziert"
 

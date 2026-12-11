@@ -565,6 +565,7 @@ msgid "close"
 msgstr "close"
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
+#: src/pages/_app/settings/org/members.tsx
 msgid "Close"
 msgstr "Close"
 
@@ -1013,6 +1014,7 @@ msgstr "Edit Profile"
 #: src/features/manage-organization/ui/organization-settings.tsx
 #: src/features/sign-in/ui/sign-in-form.tsx
 #: src/pages/_app/settings/account/general.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/invite.$token.tsx
 msgid "Email"
 msgstr "Email"
@@ -1033,6 +1035,7 @@ msgstr "email address."
 msgid "Email is required"
 msgstr "Email is required"
 
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/verify-email.tsx
 msgid "Email verification"
 msgstr "Email verification"
@@ -1437,6 +1440,10 @@ msgstr "Join {0}"
 msgid "Join {0} and start collaborating with your team."
 msgstr "Join {0} and start collaborating with your team."
 
+#: src/pages/_app/settings/org/members.tsx
+msgid "Joined"
+msgstr "Joined"
+
 #: src/pages/complete-profile.tsx
 msgid "Just a name to get started — everything else can wait."
 msgstr "Just a name to get started — everything else can wait."
@@ -1483,6 +1490,10 @@ msgstr "Last name is required"
 #: src/features/signup/model/use-signup.ts
 msgid "Last name is too long"
 msgstr "Last name is too long"
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "Last updated"
+msgstr "Last updated"
 
 #: src/pages/_app/settings/account/security.tsx
 msgid "Leave blank to keep existing secret"
@@ -1622,6 +1633,10 @@ msgstr "Mark all as read"
 msgid "Member"
 msgstr "Member"
 
+#: src/pages/_app/settings/org/members.tsx
+msgid "Member details"
+msgstr "Member details"
+
 #: src/pages/_app/settings/team.tsx
 msgid "Member removed"
 msgstr "Member removed"
@@ -1640,6 +1655,10 @@ msgstr "Members"
 #: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
 msgid "Members in your workspace"
 msgstr "Members in your workspace"
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "Membership status"
+msgstr "Membership status"
 
 #: src/addons/platform-ai-chat/ui/chat-window.tsx
 msgid "Message exceeds {MAX_INPUT_CHARS} character limit"
@@ -1849,6 +1868,10 @@ msgstr "No webhook logs found."
 #: src/pages/forgot-password.tsx
 msgid "No worries — enter your email and we'll send you a secure link to reset it."
 msgstr "No worries — enter your email and we'll send you a secure link to reset it."
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "None"
+msgstr "None"
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
@@ -2414,6 +2437,10 @@ msgstr "Role updated"
 #: src/pages/_app/settings/team.tsx
 msgid "Role updated for {displayName}."
 msgstr "Role updated for {displayName}."
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "Roles"
+msgstr "Roles"
 
 #: src/features/manage-billing/ui/billing-info.tsx
 #: src/features/manage-organization/ui/organization-settings.tsx
@@ -3067,6 +3094,7 @@ msgid "Unlink failed"
 msgstr "Unlink failed"
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
+#: src/pages/_app/settings/org/members.tsx
 msgid "Unverified"
 msgstr "Unverified"
 
@@ -3150,6 +3178,7 @@ msgid "Using a corporate identity provider? <0>Sign in with Enterprise SSO</0>"
 msgstr "Using a corporate identity provider? <0>Sign in with Enterprise SSO</0>"
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
+#: src/pages/_app/settings/org/members.tsx
 msgid "Verified"
 msgstr "Verified"
 
