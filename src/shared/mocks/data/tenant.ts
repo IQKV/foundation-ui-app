@@ -12,6 +12,17 @@ export const MOCK_TENANT: Tenant = {
   isInternal: false,
   createdAt: "2026-05-17T10:00:00.000Z",
   updatedAt: "2026-05-17T10:00:00.000Z",
+  displayName: null,
+  streetAddress: null,
+  city: null,
+  state: null,
+  zipCode: null,
+  country: null,
+  businessRegistrationNumber: null,
+  website: null,
+  email: null,
+  timezone: "UTC",
+  currency: "USD",
 };
 
 export const MOCK_TENANT_MEMBERSHIPS: TenantMembershipSummary[] = [
