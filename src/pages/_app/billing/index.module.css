@@ -5,3 +5,44 @@
 .pageHeader {
   margin-block: var(--mantine-spacing-sm) var(--mantine-spacing-lg);
 }
+
+/* Promo-style banner for the billing portal entry point.
+   Reuses the violet→pink header palette from the account general profile banner. */
+.portalBanner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--app-card-border);
+}
+
+.portalBannerDecor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 14% 24%,
+      color-mix(in srgb, var(--mantine-color-violet-5) 34%, transparent) 0,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 86% 80%,
+      color-mix(in srgb, var(--mantine-color-pink-4) 30%, transparent) 0,
+      transparent 44%
+    ),
+    repeating-linear-gradient(
+      118deg,
+      transparent 0 20px,
+      color-mix(in srgb, var(--mantine-color-violet-6) 10%, transparent) 20px 21px
+    ),
+    linear-gradient(
+      112deg,
+      color-mix(in srgb, var(--mantine-color-violet-5) 20%, var(--app-surface-bg)),
+      color-mix(in srgb, var(--mantine-color-pink-4) 18%, var(--app-surface-bg))
+    );
+}
+
+.portalBannerContent {
+  position: relative;
+  z-index: 1;
+}
