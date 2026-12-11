@@ -453,6 +453,10 @@ msgstr "Portail de facturation"
 msgid "Billing Portal Unavailable"
 msgstr "Portail de facturation indisponible"
 
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Business Registration Number"
+msgstr ""
+
 #: src/features/ban-user/ui/ban-member-modal.tsx
 #: src/features/ban-user/ui/unban-member-modal.tsx
 #: src/features/change-password/ui/change-password-modal.tsx
@@ -535,6 +539,10 @@ msgstr "Choisissez un mot de passe"
 msgid "Choose a strong password with at least 8 characters, including uppercase, lowercase, a number, and a special character."
 msgstr "Choisissez un mot de passe fort d'au moins 8 caractères, incluant des majuscules, des minuscules, un chiffre et un caractère spécial."
 
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "City"
+msgstr ""
+
 #: src/features/notification-bell/ui/notification-bell.tsx
 #: src/pages/_app/settings/account/notifications.tsx
 msgid "Clear all"
@@ -576,7 +584,12 @@ msgstr "Pages CMS"
 msgid "colleague@example.com"
 msgstr "colleague@example.com"
 
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Company information"
+msgstr ""
+
 #: src/features/manage-billing/ui/billing-info.tsx
+#: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Company name"
 msgstr ""
 
@@ -776,6 +789,10 @@ msgstr "Impossible de mettre à jour la configuration SSO."
 msgid "Could not update the role. You may not have permission, or this is the last owner."
 msgstr ""
 
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Country"
+msgstr ""
+
 #: src/features/command-bar/ui/spotlight-modal.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "Create"
@@ -848,6 +865,7 @@ msgid "Creation failed"
 msgstr "La création a échoué"
 
 #: src/features/manage-billing/ui/billing-info.tsx
+#: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Currency"
 msgstr "Devise"
 
@@ -992,6 +1010,7 @@ msgstr "Modifier le profil"
 #: src/features/forgot-password/ui/forgot-password-form.tsx
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/magic-link/ui/magic-link-initiate-form.tsx
+#: src/features/manage-organization/ui/organization-settings.tsx
 #: src/features/sign-in/ui/sign-in-form.tsx
 #: src/pages/_app/settings/account/general.tsx
 #: src/pages/invite.$token.tsx
@@ -1966,8 +1985,8 @@ msgid "Organization name is too long"
 msgstr "Le nom de l'organisation est trop long"
 
 #: src/features/manage-organization/ui/organization-settings.tsx
-msgid "Organization Settings"
-msgstr "Paramètres de l'organisation"
+#~ msgid "Organization Settings"
+#~ msgstr "Paramètres de l'organisation"
 
 #: src/pages/_app/settings/account/general.tsx
 msgid "Organizations"
@@ -2254,6 +2273,10 @@ msgstr "Actualiser"
 msgid "Refund History"
 msgstr "Historique des remboursements"
 
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Regional settings"
+msgstr ""
+
 #: src/features/forgot-password/ui/forgot-password-form.tsx
 #: src/features/reset-password/ui/reset-password-form.tsx
 msgid "Remember your password? <0>Sign in</0>"
@@ -2389,6 +2412,7 @@ msgid "Role updated for {displayName}."
 msgstr ""
 
 #: src/features/manage-billing/ui/billing-info.tsx
+#: src/features/manage-organization/ui/organization-settings.tsx
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/pages/_app/settings/account/security.tsx
 #: src/pages/_app/settings/team.tsx
@@ -2726,6 +2750,10 @@ msgstr "Commencer"
 msgid "Start building"
 msgstr "Commencer à construire"
 
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "State"
+msgstr ""
+
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/manage-billing/ui/refund-list.tsx
 #: src/features/manage-billing/ui/webhook-log-list.tsx
@@ -2738,6 +2766,10 @@ msgstr "Statut"
 #: src/features/signup/ui/provisioning-wait.tsx
 msgid "Still setting up…"
 msgstr "Configuration en cours…"
+
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Street address"
+msgstr ""
 
 #: src/features/signup/ui/password-strength.tsx
 msgid "Strong"
@@ -2906,6 +2938,10 @@ msgstr "Ce modèle utilise les composants de chargement officiels de Mantine pou
 #: src/pages/verify-email.tsx
 msgid "This verification link has expired or has already been used. Request a new one from your account settings."
 msgstr "Ce lien de vérification a expiré ou a déjà été utilisé. Demandez-en un nouveau dans les paramètres de votre compte."
+
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Timezone"
+msgstr ""
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Tip"
@@ -3085,6 +3121,14 @@ msgstr ""
 msgid "Use the address you want invoices and receipts sent to."
 msgstr ""
 
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Used externally. Falls back to the entity name when empty."
+msgstr ""
+
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Used in emails, contracts, and certificates."
+msgstr ""
+
 #: src/shared/ui/app-layout/app-header.tsx
 msgid "User menu"
 msgstr "Menu utilisateur"
@@ -3153,6 +3197,10 @@ msgstr ""
 #: src/pages/_app/billing/index.tsx
 msgid "Webhook Logs"
 msgstr "Journaux de webhook"
+
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Website"
+msgstr ""
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Welcome"
@@ -3330,3 +3378,7 @@ msgstr "Votre session a expiré en raison d'inactivité."
 #: src/shared/ui/auth-layout/auth-layout.tsx
 #~ msgid "Your workspace,"
 #~ msgstr "Votre espace de travail,"
+
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Zip code"
+msgstr ""
