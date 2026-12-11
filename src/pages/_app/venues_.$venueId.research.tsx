@@ -168,6 +168,80 @@ function FieldChip({ label, value }: { label: React.ReactNode; value: React.Reac
   );
 }
 
+// ─── Preview delete control ───────────────────────────────────────────────────
+
+/**
+ * Red delete control for a preview dialog: a subtle trash icon that opens a small
+ * confirm popover, mirroring the per-row delete affordance.
+ */
+function PreviewDeleteButton({
+  name,
+  isPending,
+  onConfirm,
+}: {
+  name: string;
+  isPending: boolean;
+  onConfirm: () => void;
+}) {
+  const { t } = useLingui();
+  const [opened, setOpened] = useState(false);
+  return (
+    <Popover
+      opened={opened}
+      onClose={() => setOpened(false)}
+      position="bottom-end"
+      withArrow
+      shadow="md"
+      width={200}
+      withinPortal
+    >
+      <Popover.Target>
+        <ActionIcon
+          size="sm"
+          variant="subtle"
+          color="red"
+          aria-label={t`Delete`}
+          loading={isPending}
+          onClick={() => setOpened(true)}
+        >
+          <Trash2 size={14} />
+        </ActionIcon>
+      </Popover.Target>
+      <Popover.Dropdown>
+        <Stack gap={8}>
+          <Text size="sm" fw={600}>
+            <Trans>Delete this item?</Trans>
+          </Text>
+          <Text size="xs" c="dimmed" lineClamp={2}>
+            {name}
+          </Text>
+          <Group gap={6} justify="flex-end">
+            <Button
+              size="compact-xs"
+              variant="subtle"
+              color="gray"
+              onClick={() => setOpened(false)}
+            >
+              <Trans>Cancel</Trans>
+            </Button>
+            <Button
+              size="compact-xs"
+              color="red"
+              loading={isPending}
+              onClick={() => {
+                setOpened(false);
+                onConfirm();
+              }}
+            >
+              <Trans>Delete</Trans>
+            </Button>
+          </Group>
+        </Stack>
+      </Popover.Dropdown>
+    </Popover>
+  );
+}
+
 // ─── Photos tab ───────────────────────────────────────────────────────────────
 
 function PhotoGrid({
@@ -241,18 +315,45 @@ const PHOTO_GRID_SKELETON = Array.from({ length: 5 }).map((_, i) => (
 ));
 
 function PhotosTab({
+  venueId,
   photos,
   masterPhotos,
   isLoading,
   masterLoading,
+  canDelete,
 }: {
+  venueId: string;
   photos: VenueAssetPublic[];
   masterPhotos: VenueAssetPublic[];
   isLoading: boolean;
   masterLoading: boolean;
+  canDelete: boolean;
 }) {
   const { t } = useLingui();
+  const queryClient = useQueryClient();
   const [preview, setPreview] = useState<VenueAssetPublic | null>(null);
+
+  const deleteMutation = useMutation({
+    mutationFn: (assetId: string) => venueAssetApi.deleteAsset(venueId, assetId),
+    onSuccess: () => {
+      setPreview(null);
+      void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] });
+      void queryClient.invalidateQueries({ queryKey: ["billing", "usage", "me"] });
+      notifications.show({
+        message: t`Asset deleted.`,
+        color: "green",
+        icon: <Check size={16} />,
+      });
+    },
+    onError: (err) => {
+      notifications.show({
+        message: err instanceof Error ? err.message : t`Could not delete the asset.`,
+        color: "red",
+        icon: <TriangleAlert size={16} />,
+      });
+    },
+  });
+
   if (isLoading) {
     return (
       <SimpleGrid cols={{ base: 2, sm: 3, md: 4, lg: 5 }} spacing="sm">
@@ -307,9 +408,19 @@ function PhotosTab({
         }}
         title={
           preview && (
-            <Text fw={700} size="sm" lineClamp={1}>
-              {preview.label ?? preview.fileName ?? t`Photo`}
-            </Text>
+            <Group justify="space-between" wrap="nowrap" w="100%" gap="sm">
+              <Text fw={700} size="sm" lineClamp={1}>
+                {preview.label ?? preview.fileName ?? t`Photo`}
+              </Text>
+              {/* Master-catalog reference photos are not this venue's to delete. */}
+              {canDelete && photos.some((p) => p.id === preview.id) && (
+                <PreviewDeleteButton
+                  name={preview.label ?? preview.fileName ?? ""}
+                  isPending={deleteMutation.isPending}
+                  onConfirm={() => deleteMutation.mutate(preview.id)}
+                />
+              )}
+            </Group>
           )
         }
       >
@@ -373,6 +484,7 @@ function AssetsTab({
   const { t } = useLingui();
   const queryClient = useQueryClient();
   const [preview, setPreview] = useState<{
+    id: string;
     name: string;
     url: string | null;
     contentType: string | null;
@@ -403,7 +515,13 @@ function AssetsTab({
   });
 
   const openPreview = async (asset: VenueAsset, name: string) => {
-    setPreview({ name, url: null, contentType: asset.contentType, sizeBytes: asset.sizeBytes });
+    setPreview({
+      id: asset.id,
+      name,
+      url: null,
+      contentType: asset.contentType,
+      sizeBytes: asset.sizeBytes,
+    });
     try {
       const result = await venueAssetApi.previewUrl(venueId, asset.id);
       setPreview((current) =>
@@ -567,14 +685,23 @@ function AssetsTab({
         }}
         title={
           preview && (
-            <Stack gap={0}>
-              <Text fw={700} size="sm" lineClamp={1}>
-                {preview.name}
-              </Text>
-              <Text size="xs" c="dimmed" lineClamp={1}>
-                {preview.contentType ?? t`File`}
-              </Text>
-            </Stack>
+            <Group justify="space-between" wrap="nowrap" w="100%" gap="sm">
+              <Stack gap={0} style={{ minWidth: 0 }}>
+                <Text fw={700} size="sm" lineClamp={1}>
+                  {preview.name}
+                </Text>
+                <Text size="xs" c="dimmed" lineClamp={1}>
+                  {preview.contentType ?? t`File`}
+                </Text>
+              </Stack>
+              {canDelete && (
+                <PreviewDeleteButton
+                  name={preview.name}
+                  isPending={deleteMutation.isPending}
+                  onConfirm={() => deleteMutation.mutate(preview.id)}
+                />
+              )}
+            </Group>
           )
         }
       >
@@ -673,12 +800,15 @@ function sourceLabel(content: string): string {
 }
 
 function SourcesTab({
+  venueId,
   sources,
   isLoading,
   extractingFileName,
   preview,
   onPreview,
+  canDelete,
 }: {
+  venueId: string;
   sources: VenueTextContent[];
   isLoading: boolean;
   /** File name whose text is still being extracted by the worker, if any. */
@@ -686,8 +816,31 @@ function SourcesTab({
   /** Source whose preview modal is open — owned by the page so a citation can open it. */
   preview: VenueTextContent | null;
   onPreview: (source: VenueTextContent | null) => void;
+  canDelete: boolean;
 }) {
   const { t } = useLingui();
+  const queryClient = useQueryClient();
+
+  const deleteMutation = useMutation({
+    mutationFn: (sourceId: string) => catalogApi.deleteVenueTextContent(sourceId),
+    onSuccess: () => {
+      onPreview(null);
+      void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] });
+      void queryClient.invalidateQueries({ queryKey: ["billing", "usage", "me"] });
+      notifications.show({
+        message: t`Source deleted.`,
+        color: "green",
+        icon: <Check size={16} />,
+      });
+    },
+    onError: (err) => {
+      notifications.show({
+        message: err instanceof Error ? err.message : t`Could not delete the source.`,
+        color: "red",
+        icon: <TriangleAlert size={16} />,
+      });
+    },
+  });
 
   return (
     <>
@@ -780,14 +933,23 @@ function SourcesTab({
         }}
         title={
           preview && (
-            <Stack gap={0}>
-              <Text fw={700} size="sm" lineClamp={1}>
-                {preview.label ?? sourceLabel(preview.content)}
-              </Text>
-              <Text size="xs" c="dimmed" lineClamp={1}>
-                {dayjs(preview.createdAt).format("MMM D, YYYY HH:mm")}
-              </Text>
-            </Stack>
+            <Group justify="space-between" wrap="nowrap" w="100%" gap="sm">
+              <Stack gap={0} style={{ minWidth: 0 }}>
+                <Text fw={700} size="sm" lineClamp={1}>
+                  {preview.label ?? sourceLabel(preview.content)}
+                </Text>
+                <Text size="xs" c="dimmed" lineClamp={1}>
+                  {dayjs(preview.createdAt).format("MMM D, YYYY HH:mm")}
+                </Text>
+              </Stack>
+              {canDelete && (
+                <PreviewDeleteButton
+                  name={preview.label ?? sourceLabel(preview.content)}
+                  isPending={deleteMutation.isPending}
+                  onConfirm={() => deleteMutation.mutate(preview.id)}
+                />
+              )}
+            </Group>
           )
         }
       >
@@ -1499,10 +1661,12 @@ function VenueResearchPage() {
                 {venue && (
                   <Tabs.Panel value="photos" pt="sm">
                     <PhotosTab
+                      venueId={venueId}
                       photos={photos}
                       masterPhotos={masterPhotos}
                       isLoading={photosLoading}
                       masterLoading={masterPhotosLoading}
+                      canDelete={canDelete}
                     />
                   </Tabs.Panel>
                 )}
@@ -1524,11 +1688,13 @@ function VenueResearchPage() {
                 {venue && (
                   <Tabs.Panel value="sources" pt="sm">
                     <SourcesTab
+                      venueId={venueId}
                       sources={sources}
                       isLoading={sourcesLoading}
                       extractingFileName={extracting?.fileName ?? null}
                       preview={previewSource}
                       onPreview={setPreviewSource}
+                      canDelete={canDelete}
                     />
                   </Tabs.Panel>
                 )}

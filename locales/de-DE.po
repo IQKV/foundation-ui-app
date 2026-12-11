@@ -433,8 +433,8 @@ msgid "Apply all ({totalFound})"
 msgstr ""
 
 #: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
-msgid "Approved boards"
-msgstr ""
+#~ msgid "Approved boards"
+#~ msgstr ""
 
 #: src/features/page-admin/model/types.ts
 #: src/pages/_app/cms-pages.index.tsx
@@ -636,7 +636,11 @@ msgid "Billing Portal Unavailable"
 msgstr "Abrechnungsportal nicht verfügbar"
 
 #: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
-msgid "Boards"
+#~ msgid "Boards"
+#~ msgstr ""
+
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Business Registration Number"
 msgstr ""
 
 #: src/features/ban-user/ui/ban-member-modal.tsx
@@ -742,6 +746,7 @@ msgstr "Passwort wählen"
 msgid "Choose a strong password with at least 8 characters, including uppercase, lowercase, a number, and a special character."
 msgstr "Wählen Sie ein starkes Passwort mit mindestens 8 Zeichen, einschließlich Groß- und Kleinbuchstaben, einer Zahl und einem Sonderzeichen."
 
+#: src/features/manage-organization/ui/organization-settings.tsx
 #: src/features/manage-venue/ui/venue-fields.tsx
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 #: src/pages/_app/venues.index.tsx
@@ -808,7 +813,12 @@ msgstr "CMS-Seiten"
 msgid "colleague@example.com"
 msgstr "kollege@beispiel.de"
 
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Company information"
+msgstr ""
+
 #: src/features/manage-billing/ui/billing-info.tsx
+#: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Company name"
 msgstr ""
 
@@ -947,7 +957,11 @@ msgid "Could not delete the asset."
 msgstr ""
 
 #: src/pages/_app/venues_.$venueId.files.tsx
-msgid "Could not delete the document."
+#~ msgid "Could not delete the document."
+#~ msgstr ""
+
+#: src/pages/_app/venues_.$venueId.files.tsx
+msgid "Could not delete the item."
 msgstr ""
 
 #: src/features/page-admin/ui/delete-page-modal.tsx
@@ -956,6 +970,10 @@ msgstr "Seite konnte nicht gelöscht werden. Sie ist möglicherweise veröffentl
 
 #: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
 msgid "Could not delete the selected venues. Please try again."
+msgstr ""
+
+#: src/pages/_app/venues_.$venueId.research.tsx
+msgid "Could not delete the source."
 msgstr ""
 
 #: src/features/manage-venue/ui/delete-venue-modal.tsx
@@ -1079,6 +1097,10 @@ msgstr ""
 msgid "Could not upload the asset. Please try again."
 msgstr ""
 
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Country"
+msgstr ""
+
 #: src/features/command-bar/ui/spotlight-modal.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "Create"
@@ -1165,6 +1187,7 @@ msgid "Creation failed"
 msgstr "Erstellung fehlgeschlagen"
 
 #: src/features/manage-billing/ui/billing-info.tsx
+#: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Currency"
 msgstr "Währung"
 
@@ -1264,7 +1287,12 @@ msgid "Delete selected"
 msgstr ""
 
 #: src/pages/_app/venues_.$venueId.files.tsx
-msgid "Delete this document?"
+#~ msgid "Delete this document?"
+#~ msgstr ""
+
+#: src/pages/_app/venues_.$venueId.files.tsx
+#: src/pages/_app/venues_.$venueId.research.tsx
+msgid "Delete this item?"
 msgstr ""
 
 #: src/features/manage-venue/ui/delete-venue-modal.tsx
@@ -1416,6 +1444,7 @@ msgstr ""
 #: src/features/forgot-password/ui/forgot-password-form.tsx
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/magic-link/ui/magic-link-initiate-form.tsx
+#: src/features/manage-organization/ui/organization-settings.tsx
 #: src/features/sign-in/ui/sign-in-form.tsx
 #: src/pages/_app/settings/account/general.tsx
 #: src/pages/invite.$token.tsx
@@ -1491,6 +1520,10 @@ msgstr "Geben Sie Ihr Passwort ein, um Ihre Identität zu bestätigen und beizut
 #: src/features/signup/ui/verify-email-prompt.tsx
 msgid "Enter your workspace"
 msgstr "Workspace betreten"
+
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Entity name can't be changed. Contact support if you need it updated."
+msgstr ""
 
 #: src/features/manage-billing/ui/billing-info.tsx
 #: src/features/manage-billing/ui/plan-list.tsx
@@ -2742,8 +2775,8 @@ msgid "Organization name is too long"
 msgstr "Organisationsname ist zu lang"
 
 #: src/features/manage-organization/ui/organization-settings.tsx
-msgid "Organization Settings"
-msgstr "Organisationseinstellungen"
+#~ msgid "Organization Settings"
+#~ msgstr "Organisationseinstellungen"
 
 #: src/pages/_app/settings/account/general.tsx
 msgid "Organizations"
@@ -3147,6 +3180,10 @@ msgstr "Aktualisieren"
 msgid "Refund History"
 msgstr "Rückerstattungsverlauf"
 
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Regional settings"
+msgstr ""
+
 #: src/features/forgot-password/ui/forgot-password-form.tsx
 #: src/features/reset-password/ui/reset-password-form.tsx
 msgid "Remember your password? <0>Sign in</0>"
@@ -3319,6 +3356,7 @@ msgid "Sales rooms that feature this venue"
 msgstr ""
 
 #: src/features/manage-billing/ui/billing-info.tsx
+#: src/features/manage-organization/ui/organization-settings.tsx
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/pages/_app/settings/account/security.tsx
 #: src/pages/_app/settings/team.tsx
@@ -3559,8 +3597,8 @@ msgid "Share with a workspace member"
 msgstr ""
 
 #: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
-msgid "Shared Catalog and Salesroom activity across this workspace."
-msgstr ""
+#~ msgid "Shared Catalog and Salesroom activity across this workspace."
+#~ msgstr ""
 
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
 msgid "Sharing"
@@ -3709,6 +3747,11 @@ msgstr ""
 msgid "Source {0}"
 msgstr ""
 
+#: src/pages/_app/venues_.$venueId.files.tsx
+#: src/pages/_app/venues_.$venueId.research.tsx
+msgid "Source deleted."
+msgstr ""
+
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 msgid "Source document"
@@ -3760,6 +3803,10 @@ msgstr ""
 msgid "Start with your event requirements"
 msgstr ""
 
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "State"
+msgstr ""
+
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/manage-billing/ui/refund-list.tsx
 #: src/features/manage-billing/ui/webhook-log-list.tsx
@@ -3775,6 +3822,10 @@ msgstr "Wird immer noch eingerichtet…"
 
 #: src/pages/_app/venues.index.tsx
 msgid "Storage used:"
+msgstr ""
+
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Street address"
 msgstr ""
 
 #: src/features/signup/ui/password-strength.tsx
@@ -4005,6 +4056,10 @@ msgstr ""
 msgid "This verification link has expired or has already been used. Request a new one from your account settings."
 msgstr "Dieser Verifizierungslink ist abgelaufen oder wurde bereits verwendet. Fordern Sie einen neuen in Ihren Kontoeinstellungen an."
 
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Timezone"
+msgstr ""
+
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Tip"
 msgstr ""
@@ -4234,6 +4289,14 @@ msgstr ""
 msgid "Use the address you want invoices and receipts sent to."
 msgstr ""
 
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Used externally. Falls back to the entity name when empty."
+msgstr ""
+
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Used in emails, contracts, and certificates."
+msgstr ""
+
 #: src/shared/ui/app-layout/app-header.tsx
 msgid "User menu"
 msgstr "Benutzermenü"
@@ -4279,7 +4342,6 @@ msgstr ""
 #: src/pages/_app/venues.create.tsx
 #: src/pages/_app/venues.index.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
-#: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
 msgid "Venues"
 msgstr ""
 
@@ -4359,6 +4421,10 @@ msgstr ""
 #: src/pages/_app/billing/index.tsx
 msgid "Webhook Logs"
 msgstr "Webhook-Protokolle"
+
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Website"
+msgstr ""
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Welcome"
@@ -4475,8 +4541,8 @@ msgid "Workspace members who can access this venue."
 msgstr ""
 
 #: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
-msgid "Workspace pulse"
-msgstr ""
+#~ msgid "Workspace pulse"
+#~ msgstr ""
 
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/venues.index.tsx
@@ -4602,3 +4668,7 @@ msgstr "Ihre Sitzung ist aufgrund von Inaktivität abgelaufen."
 #: src/shared/ui/auth-layout/auth-layout.tsx
 #~ msgid "Your workspace,"
 #~ msgstr "Ihr Arbeitsbereich,"
+
+#: src/features/manage-organization/ui/organization-settings.tsx
+msgid "Zip code"
+msgstr ""

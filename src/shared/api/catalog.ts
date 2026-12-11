@@ -221,6 +221,10 @@ export const catalogApi = {
       .get<VenueTextContentListResponse>(`/v1/catalog/venue-text-contents/venue/${venueId}`)
       .then((r) => r.data),
 
+  // Delete one extracted source chunk — TENANT_OWNER / ADMIN.
+  deleteVenueTextContent: (id: string): Promise<void> =>
+    httpClient.delete(`/v1/catalog/venue-text-contents/${id}`).then(() => undefined),
+
   // Count-only endpoints — avoids loading full collections just for badge/stat numbers.
   countVenueAssets: (venueId: string) =>
     httpClient

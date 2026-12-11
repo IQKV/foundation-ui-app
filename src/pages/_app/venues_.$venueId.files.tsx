@@ -66,11 +66,15 @@ export const Route = createFileRoute("/_app/venues_/$venueId/files")({
 type FileTypeFilter = "all" | "photos" | "documents" | "sources";
 
 interface AssetPreview {
+  id: string;
   name: string;
   url: string | null;
   contentType: string | null;
   sizeBytes: number | null;
 }
+
+/** What the shared delete-confirmation modal is about to remove. */
+type DeleteTarget = { id: string; kind: "asset" | "source" };
 
 // ─── Preview tokens (mirrors venues.$venueId.tsx) ────────────────────────────
 
@@ -759,11 +763,10 @@ function VenueFilesPage() {
   const [sourcePage, setSourcePage] = useState<number | null>(null);
   const sourceScrollRef = useRef<HTMLDivElement>(null);
 
-  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const assetFileInputRef = useRef<HTMLInputElement>(null);
 
-  const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
 
   const queryClient = useQueryClient();
 
@@ -838,21 +841,23 @@ function VenueFilesPage() {
   }, [activeType, sources.length, sourcesLoading]);
 
   const deleteMutation = useMutation({
-    mutationFn: (assetId: string) => venueAssetApi.deleteAsset(venueId, assetId),
-    onSuccess: () => {
-      setDeleteConfirmId(null);
-      setDeletingId(null);
+    mutationFn: (target: DeleteTarget) =>
+      target.kind === "source"
+        ? catalogApi.deleteVenueTextContent(target.id)
+        : venueAssetApi.deleteAsset(venueId, target.id),
+    onSuccess: (_data, target) => {
+      setDeleteTarget(null);
       void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] });
       void queryClient.invalidateQueries({ queryKey: ["billing", "usage", "me"] });
       notifications.show({
-        message: t`Document deleted.`,
+        message: target.kind === "source" ? t`Source deleted.` : t`Document deleted.`,
         color: "green",
         icon: <Check size={16} />,
       });
     },
     onError: (err) => {
       notifications.show({
-        message: err instanceof Error ? err.message : t`Could not delete the document.`,
+        message: err instanceof Error ? err.message : t`Could not delete the item.`,
         color: "red",
         icon: <TriangleAlert size={16} />,
       });
@@ -862,6 +867,7 @@ function VenueFilesPage() {
   const openAssetPreview = async (asset: VenueAsset) => {
     const name = asset.label ?? asset.fileName ?? asset.id;
     setAssetPreview({
+      id: asset.id,
       name,
       url: null,
       contentType: asset.contentType,
@@ -1146,8 +1152,8 @@ function VenueFilesPage() {
                   documents={visibleDocuments}
                   isLoading={sectionLoading.documents}
                   onPreview={openAssetPreview}
-                  onDelete={(asset) => setDeleteConfirmId(asset.id)}
-                  deletingId={deleteConfirmId}
+                  onDelete={(asset) => setDeleteTarget({ id: asset.id, kind: "asset" })}
+                  deletingId={deleteTarget?.kind === "asset" ? deleteTarget.id : null}
                   isDeleting={deleteMutation.isPending}
                 />
               </FileSection>
@@ -1181,9 +1187,24 @@ function VenueFilesPage() {
         styles={PREVIEW_MODAL_STYLES}
         title={
           photoPreview && (
-            <Text fw={700} size="sm" lineClamp={1}>
-              {photoPreview.label ?? photoPreview.fileName ?? t`Photo`}
-            </Text>
+            <Group justify="space-between" wrap="nowrap" w="100%" gap="sm">
+              <Text fw={700} size="sm" lineClamp={1}>
+                {photoPreview.label ?? photoPreview.fileName ?? t`Photo`}
+              </Text>
+              <ActionIcon
+                size="sm"
+                variant="subtle"
+                color="red"
+                aria-label={t`Delete`}
+                onClick={() => {
+                  const id = photoPreview.id;
+                  setPhotoPreview(null);
+                  setDeleteTarget({ id, kind: "asset" });
+                }}
+              >
+                <Trash2 size={14} />
+              </ActionIcon>
+            </Group>
           )
         }
       >
@@ -1209,14 +1230,29 @@ function VenueFilesPage() {
         styles={PREVIEW_MODAL_STYLES}
         title={
           assetPreview && (
-            <Stack gap={0}>
-              <Text fw={700} size="sm" lineClamp={1}>
-                {assetPreview.name}
-              </Text>
-              <Text size="xs" c="dimmed" lineClamp={1}>
-                {assetPreview.contentType ?? t`File`}
-              </Text>
-            </Stack>
+            <Group justify="space-between" wrap="nowrap" w="100%" gap="sm">
+              <Stack gap={0} style={{ minWidth: 0 }}>
+                <Text fw={700} size="sm" lineClamp={1}>
+                  {assetPreview.name}
+                </Text>
+                <Text size="xs" c="dimmed" lineClamp={1}>
+                  {assetPreview.contentType ?? t`File`}
+                </Text>
+              </Stack>
+              <ActionIcon
+                size="sm"
+                variant="subtle"
+                color="red"
+                aria-label={t`Delete`}
+                onClick={() => {
+                  const id = assetPreview.id;
+                  setAssetPreview(null);
+                  setDeleteTarget({ id, kind: "asset" });
+                }}
+              >
+                <Trash2 size={14} />
+              </ActionIcon>
+            </Group>
           )
         }
       >
@@ -1318,14 +1354,30 @@ function VenueFilesPage() {
         styles={PREVIEW_MODAL_STYLES}
         title={
           sourcePreview && (
-            <Stack gap={0}>
-              <Text fw={700} size="sm" lineClamp={1}>
-                {sourcePreview.label ?? sourceLabel(sourcePreview.content)}
-              </Text>
-              <Text size="xs" c="dimmed" lineClamp={1}>
-                {dayjs(sourcePreview.createdAt).format("MMM D, YYYY HH:mm")}
-              </Text>
-            </Stack>
+            <Group justify="space-between" wrap="nowrap" w="100%" gap="sm">
+              <Stack gap={0} style={{ minWidth: 0 }}>
+                <Text fw={700} size="sm" lineClamp={1}>
+                  {sourcePreview.label ?? sourceLabel(sourcePreview.content)}
+                </Text>
+                <Text size="xs" c="dimmed" lineClamp={1}>
+                  {dayjs(sourcePreview.createdAt).format("MMM D, YYYY HH:mm")}
+                </Text>
+              </Stack>
+              <ActionIcon
+                size="sm"
+                variant="subtle"
+                color="red"
+                aria-label={t`Delete`}
+                onClick={() => {
+                  const id = sourcePreview.id;
+                  setSourcePreview(null);
+                  setSourcePage(null);
+                  setDeleteTarget({ id, kind: "source" });
+                }}
+              >
+                <Trash2 size={14} />
+              </ActionIcon>
+            </Group>
           )
         }
       >
@@ -1370,8 +1422,8 @@ function VenueFilesPage() {
 
       {/* Delete confirmation */}
       <Modal
-        opened={deleteConfirmId !== null}
-        onClose={() => setDeleteConfirmId(null)}
+        opened={deleteTarget !== null}
+        onClose={() => setDeleteTarget(null)}
         size="sm"
         centered
         withCloseButton={false}
@@ -1382,24 +1434,21 @@ function VenueFilesPage() {
               <Trash2 size={20} />
             </ThemeIcon>
             <Text fw={700}>
-              <Trans>Delete this document?</Trans>
+              <Trans>Delete this item?</Trans>
             </Text>
           </Group>
           <Text size="sm" c="dimmed">
             <Trans>This action cannot be undone.</Trans>
           </Text>
           <Group justify="flex-end" gap="sm">
-            <Button variant="subtle" color="gray" onClick={() => setDeleteConfirmId(null)}>
+            <Button variant="subtle" color="gray" onClick={() => setDeleteTarget(null)}>
               <Trans>Cancel</Trans>
             </Button>
             <Button
               color="red"
               loading={deleteMutation.isPending}
               onClick={() => {
-                if (deleteConfirmId) {
-                  setDeletingId(deleteConfirmId);
-                  deleteMutation.mutate(deleteConfirmId);
-                }
+                if (deleteTarget) deleteMutation.mutate(deleteTarget);
               }}
             >
               <Trans>Delete</Trans>
