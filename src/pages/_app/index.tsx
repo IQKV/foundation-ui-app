@@ -178,29 +178,28 @@ function DashboardPage() {
           <div className={classes.contentGrid}>
             <Stack gap="md" className={classes.mainColumn}>
               <VenueIntelligencePanel tenantKey={tenantKey} />
+              <RecentCatalogCard tenantKey={tenantKey} />
+            </Stack>
+
+            <Stack gap="md" className={classes.sideColumn}>
+              {/* Subscription + seat/file usage vs plan allowance — visible to all tenant members */}
+              {(tenantKey || isPersonalWorkspace) && (
+                <DashboardSubscriptionCard
+                  tenantKey={tenantKey}
+                  personal={isPersonalWorkspace}
+                  canManage={canManageSubscription}
+                  showUsage={isMultiTenantMode && !isPersonalWorkspace}
+                />
+              )}
+
+              {isMultiTenantMode && isPersonalWorkspace && <PersonalWorkspaceCard />}
             </Stack>
           </div>
         )}
 
-        <div className={classes.contentGrid}>
-          <Stack gap="md" className={classes.mainColumn}>
-            {tenantKey && <RecentCatalogCard tenantKey={tenantKey} />}
-          </Stack>
-
-          <Stack gap="md" className={classes.sideColumn}>
-            {/* Subscription + seat/file usage vs plan allowance — visible to all tenant members */}
-            {(tenantKey || isPersonalWorkspace) && (
-              <DashboardSubscriptionCard
-                tenantKey={tenantKey}
-                personal={isPersonalWorkspace}
-                canManage={canManageSubscription}
-                showUsage={isMultiTenantMode && !isPersonalWorkspace}
-              />
-            )}
-
-            {isMultiTenantMode && isPersonalWorkspace && <PersonalWorkspaceCard />}
-          </Stack>
-        </div>
+        {!tenantKey && isPersonalWorkspace && (
+          <PersonalWorkspaceCard />
+        )}
 
         {isMultiTenantMode && isTenantOwner && tenantKey && (
           <FeatureGate feature={BILLING_FEATURES.ADVANCED_ANALYTICS} showUpgradePrompt>
