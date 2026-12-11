@@ -15,12 +15,7 @@ import { useForm } from "@mantine/form";
 import { CircleAlert, Save, Building, RefreshCw } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useEffect } from "react";
-import {
-  useTenant,
-  useUpdateTenant,
-  useUpdateTenantProfile,
-  useRetryProvisioning,
-} from "../model/use-tenant";
+import { useTenant, useUpdateTenantProfile, useRetryProvisioning } from "../model/use-tenant";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 
 interface OrganizationSettingsProps {
@@ -30,15 +25,11 @@ interface OrganizationSettingsProps {
 export function OrganizationSettings({ tenantKey }: OrganizationSettingsProps) {
   const { t } = useLingui();
   const { data: tenant, isLoading, isError } = useTenant(tenantKey);
-  const { mutate: updateTenant, isPending: isUpdating } = useUpdateTenant(tenantKey);
   const { mutate: updateProfile, isPending: isUpdatingProfile } = useUpdateTenantProfile(tenantKey);
   const retryProvisioning = useRetryProvisioning(tenantKey);
 
   const nameForm = useForm({
     initialValues: { name: "" },
-    validate: {
-      name: (value) => (value.length < 2 ? t`Name is too short` : null),
-    },
   });
 
   const profileForm = useForm({
@@ -102,9 +93,6 @@ export function OrganizationSettings({ tenantKey }: OrganizationSettingsProps) {
   const isProvisioningFailed = (tenant?.status as string) === "PROVISIONING_FAILED";
 
   const handleSaveCompany = profileForm.onSubmit((profileValues) => {
-    const { hasErrors } = nameForm.validate();
-    if (hasErrors) return;
-    updateTenant({ name: nameForm.values.name });
     updateProfile(profileValues);
   });
 
@@ -190,7 +178,7 @@ export function OrganizationSettings({ tenantKey }: OrganizationSettingsProps) {
               <Group justify="flex-end" mt="md">
                 <Button
                   type="submit"
-                  loading={isUpdating || isUpdatingProfile}
+                  loading={isUpdatingProfile}
                   leftSection={<Save size={16} />}
                   data-testid={TestSelectors.ORGANIZATION_SETTINGS_SAVE_BUTTON}
                 >
