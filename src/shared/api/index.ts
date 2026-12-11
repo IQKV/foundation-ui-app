@@ -38,6 +38,7 @@ export type {
   CreateTenantResponse,
   UpdateTenantRequest,
   UpdateTenantStatusRequest,
+  UpdateTenantProfileRequest,
   TenantSsoConfigResponse,
   TenantSsoConfigRequest,
 } from "./iam";
