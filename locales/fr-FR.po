@@ -189,12 +189,12 @@ msgid "<0>Update your profile</0> with your name and avatar."
 msgstr "<0>Mettez à jour votre profil</0> avec votre nom et votre avatar."
 
 #: src/pages/loading-demo.tsx
-msgid "1. Initial Page Load"
-msgstr "1. Chargement initial de la page"
+#~ msgid "1. Initial Page Load"
+#~ msgstr "1. Chargement initial de la page"
 
 #: src/pages/loading-demo.tsx
-msgid "2. Page Transitions"
-msgstr "2. Transitions de page"
+#~ msgid "2. Page Transitions"
+#~ msgstr "2. Transitions de page"
 
 #. placeholder {0}: defaultLocale ?? "default"
 #: src/pages/_app/cms-pages.$pageId.tsx
@@ -227,8 +227,8 @@ msgid "Access Denied"
 msgstr "Accès refusé"
 
 #: src/pages/loading-demo.tsx
-msgid "Accessible with proper keyboard handling"
-msgstr "Accessible avec une gestion correcte du clavier"
+#~ msgid "Accessible with proper keyboard handling"
+#~ msgstr "Accessible avec une gestion correcte du clavier"
 
 #: src/shared/ui/settings-layout/settings-nav-config.tsx
 msgid "Account"
@@ -538,8 +538,8 @@ msgid "Authentication failed"
 msgstr "L'authentification a échoué"
 
 #: src/pages/loading-demo.tsx
-msgid "Automatic router integration via <0>router.subscribe()</0>"
-msgstr "Intégration automatique du routeur via <0>router.subscribe()</0>"
+#~ msgid "Automatic router integration via <0>router.subscribe()</0>"
+#~ msgstr "Intégration automatique du routeur via <0>router.subscribe()</0>"
 
 #: src/pages/_app/billing/index.tsx
 #~ msgid "Available Plans"
@@ -624,8 +624,8 @@ msgstr ""
 #~ msgstr "Informations de facturation"
 
 #: src/pages/-billing-example.tsx
-msgid "Billing Integration Example"
-msgstr "Exemple d'intégration de facturation"
+#~ msgid "Billing Integration Example"
+#~ msgstr "Exemple d'intégration de facturation"
 
 #: src/pages/_app/billing/index.tsx
 msgid "Billing Portal"
@@ -793,6 +793,7 @@ msgstr ""
 
 #: src/features/invite-member/ui/invitation-details-modal.tsx
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Close"
 msgstr "Fermer"
@@ -835,8 +836,8 @@ msgid "complete"
 msgstr ""
 
 #: src/pages/loading-demo.tsx
-msgid "Complete"
-msgstr "Terminé"
+#~ msgid "Complete"
+#~ msgstr "Terminé"
 
 #: src/pages/complete-profile.tsx
 msgid "Complete your profile"
@@ -886,8 +887,8 @@ msgid "Connected Accounts"
 msgstr "Comptes connectés"
 
 #: src/pages/-billing-example.tsx
-msgid "Contact Support"
-msgstr "Contacter le support"
+#~ msgid "Contact Support"
+#~ msgstr "Contacter le support"
 
 #: src/features/page-admin/ui/page-translation-fields.tsx
 #: src/pages/_app/cms-pages.index.tsx
@@ -1129,8 +1130,8 @@ msgid "Create page"
 msgstr "Créer une page"
 
 #: src/pages/-billing-example.tsx
-msgid "Create Project"
-msgstr "Create Project"
+#~ msgid "Create Project"
+#~ msgstr "Create Project"
 
 #: src/pages/_app/settings/team.tsx
 msgid "Create team"
@@ -1211,8 +1212,8 @@ msgid "Current Plan"
 msgstr "Plan actuel"
 
 #: src/pages/-billing-example.tsx
-msgid "Current plan limits:"
-msgstr "Limites du plan actuel :"
+#~ msgid "Current plan limits:"
+#~ msgstr "Limites du plan actuel :"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
 #~ msgid "Current Subscription"
@@ -1314,12 +1315,12 @@ msgid "Demo environment"
 msgstr "Environnement de démonstration"
 
 #: src/pages/loading-demo.tsx
-msgid "Demo LoadingOverlay (2s)"
-msgstr "Chargement de démonstration (2s)"
+#~ msgid "Demo LoadingOverlay (2s)"
+#~ msgstr "Chargement de démonstration (2s)"
 
 #: src/pages/loading-demo.tsx
-msgid "Demo Progress Bar"
-msgstr "Barre de progression de démonstration"
+#~ msgid "Demo Progress Bar"
+#~ msgstr "Barre de progression de démonstration"
 
 #: src/features/manage-venue/ui/venue-fields.tsx
 msgid "Description"
@@ -1447,6 +1448,7 @@ msgstr ""
 #: src/features/manage-organization/ui/organization-settings.tsx
 #: src/features/sign-in/ui/sign-in-form.tsx
 #: src/pages/_app/settings/account/general.tsx
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/invite.$token.tsx
 msgid "Email"
 msgstr "Email"
@@ -1467,6 +1469,7 @@ msgstr "adresse email."
 msgid "Email is required"
 msgstr "L'email est requis"
 
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/verify-email.tsx
 msgid "Email verification"
 msgstr "Vérification de l'email"
@@ -1670,12 +1673,12 @@ msgid "Faster when you already know the space — you can add the venue file lat
 msgstr ""
 
 #: src/pages/-billing-example.tsx
-msgid "Feature Gate Examples"
-msgstr "Exemples de Feature Gate"
+#~ msgid "Feature Gate Examples"
+#~ msgstr "Exemples de Feature Gate"
 
 #: src/pages/-billing-example.tsx
-msgid "Feature Usage Examples"
-msgstr "Exemples d'utilisation des fonctionnalités"
+#~ msgid "Feature Usage Examples"
+#~ msgstr "Exemples d'utilisation des fonctionnalités"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
 #~ msgid "Features"
@@ -1774,8 +1777,8 @@ msgid "Free"
 msgstr "Gratuit"
 
 #: src/pages/loading-demo.tsx
-msgid "Full-screen centered loader shown on first app load (while locale initializes)."
-msgstr "Chargeur plein écran centré affiché au premier chargement de l'application (pendant l'initialisation de la langue)."
+#~ msgid "Full-screen centered loader shown on first app load (while locale initializes)."
+#~ msgstr "Chargeur plein écran centré affiché au premier chargement de l'application (pendant l'initialisation de la langue)."
 
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -1921,8 +1924,8 @@ msgid "If <0>{0}</0> is registered, you'll receive a password reset link shortly
 msgstr "Si <0>{0}</0> est enregistré, vous recevrez bientôt un lien de réinitialisation de mot de passe. Vérifiez votre dossier spam si vous ne le voyez pas."
 
 #: src/pages/loading-demo.tsx
-msgid "Implementation Details"
-msgstr "Détails de mise en œuvre"
+#~ msgid "Implementation Details"
+#~ msgstr "Détails de mise en œuvre"
 
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "Import venue details"
@@ -1988,8 +1991,8 @@ msgid "Invite member"
 msgstr "Inviter un membre"
 
 #: src/pages/-billing-example.tsx
-msgid "Invite Members"
-msgstr "Inviter des membres"
+#~ msgid "Invite Members"
+#~ msgstr "Inviter des membres"
 
 #: src/pages/invite.$token.tsx
 msgid "invited."
@@ -2018,6 +2021,10 @@ msgstr "Rejoindre {0}"
 #: src/pages/invite.$token.tsx
 msgid "Join {0} and start collaborating with your team."
 msgstr "Rejoignez {0} et commencez à collaborer avec votre équipe."
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "Joined"
+msgstr ""
 
 #: src/pages/complete-profile.tsx
 msgid "Just a name to get started — everything else can wait."
@@ -2066,6 +2073,7 @@ msgstr "Le nom de famille est requis"
 msgid "Last name is too long"
 msgstr "Le nom de famille est trop long"
 
+#: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Last updated"
 msgstr ""
@@ -2119,12 +2127,12 @@ msgstr ""
 #~ msgstr "Chargement des informations de facturation…"
 
 #: src/pages/loading-demo.tsx
-msgid "Loading Demo"
-msgstr "Chargement de la démonstration"
+#~ msgid "Loading Demo"
+#~ msgstr "Chargement de la démonstration"
 
 #: src/pages/loading-demo.tsx
-msgid "Loading States Demo"
-msgstr "Démonstration des états de chargement"
+#~ msgid "Loading States Demo"
+#~ msgstr "Démonstration des états de chargement"
 
 #: src/pages/invite.$token.tsx
 msgid "Loading your invitation…"
@@ -2256,18 +2264,22 @@ msgid "Mark all as read"
 msgstr "Tout marquer comme lu"
 
 #: src/pages/-billing-example.tsx
-msgid "Max Projects:"
-msgstr "Projets max :"
+#~ msgid "Max Projects:"
+#~ msgstr "Projets max :"
 
 #: src/pages/-billing-example.tsx
-msgid "Max Users:"
-msgstr "Utilisateurs max :"
+#~ msgid "Max Users:"
+#~ msgstr "Utilisateurs max :"
 
 #: src/features/invite-member/model/types.ts
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "Member"
 msgstr "Membre"
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "Member details"
+msgstr ""
 
 #: src/pages/_app/settings/team.tsx
 msgid "Member removed"
@@ -2287,6 +2299,10 @@ msgstr "Membres"
 #: src/widgets/dashboard-usage/ui/dashboard-usage.tsx
 #~ msgid "Members in your workspace"
 #~ msgstr ""
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "Membership status"
+msgstr ""
 
 #: src/addons/platform-ai-chat/ui/chat-window.tsx
 msgid "Message exceeds {MAX_INPUT_CHARS} character limit"
@@ -2604,6 +2620,10 @@ msgstr "Aucun journal de webhook trouvé."
 #: src/pages/forgot-password.tsx
 msgid "No worries — enter your email and we'll send you a secure link to reset it."
 msgstr "Pas de problème — entrez votre email et nous vous enverrons un lien sécurisé pour le réinitialiser."
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "None"
+msgstr ""
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
@@ -3042,16 +3062,16 @@ msgstr ""
 #~ msgstr "Support prioritaire"
 
 #: src/pages/-billing-example.tsx
-msgid "Priority Support (Upgrade Required)"
-msgstr "Support prioritaire (mise à niveau requise)"
+#~ msgid "Priority Support (Upgrade Required)"
+#~ msgstr "Support prioritaire (mise à niveau requise)"
 
 #: src/pages/-billing-example.tsx
-msgid "Priority Support Available"
-msgstr "Support prioritaire disponible"
+#~ msgid "Priority Support Available"
+#~ msgstr "Support prioritaire disponible"
 
 #: src/pages/-billing-example.tsx
-msgid "Priority Support:"
-msgstr "Support prioritaire :"
+#~ msgid "Priority Support:"
+#~ msgstr "Support prioritaire :"
 
 #: src/features/manage-venue/ui/venue-fields.tsx
 #: src/features/manage-venue/ui/venue-visibility-badge.tsx
@@ -3080,8 +3100,8 @@ msgstr ""
 #~ msgstr "Photo de profil"
 
 #: src/pages/-billing-example.tsx
-msgid "Project Management"
-msgstr "Gestion de projet"
+#~ msgid "Project Management"
+#~ msgstr "Gestion de projet"
 
 #: src/features/manage-billing/ui/plan-entitlement.tsx
 msgid "Projects"
@@ -3345,6 +3365,10 @@ msgstr ""
 
 #: src/pages/_app/settings/team.tsx
 msgid "Role updated for {displayName}."
+msgstr ""
+
+#: src/pages/_app/settings/org/members.tsx
+msgid "Roles"
 msgstr ""
 
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
@@ -3678,8 +3702,8 @@ msgid "Signing you in…"
 msgstr "Connexion en cours…"
 
 #: src/pages/loading-demo.tsx
-msgid "Slim top progress bar for navigation between pages (automatic with router)."
-msgstr "Barre de progression supérieure mince pour la navigation entre les pages (automatique avec le routeur)."
+#~ msgid "Slim top progress bar for navigation between pages (automatic with router)."
+#~ msgstr "Barre de progression supérieure mince pour la navigation entre les pages (automatique avec le routeur)."
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
@@ -3788,8 +3812,8 @@ msgstr "Configuration SSO mise à jour."
 #~ msgstr ""
 
 #: src/pages/loading-demo.tsx
-msgid "Start"
-msgstr "Commencer"
+#~ msgid "Start"
+#~ msgstr "Commencer"
 
 #: src/pages/signup.tsx
 msgid "Start building"
@@ -3911,8 +3935,8 @@ msgid "Team created"
 msgstr ""
 
 #: src/pages/-billing-example.tsx
-msgid "Team Management"
-msgstr "Gestion d'équipe"
+#~ msgid "Team Management"
+#~ msgstr "Gestion d'équipe"
 
 #: src/pages/_app/index.tsx
 #~ msgid "Team members"
@@ -3997,8 +4021,8 @@ msgid "The venue's name and address as it appears in your workspace."
 msgstr ""
 
 #: src/pages/loading-demo.tsx
-msgid "Theme-aware (respects dark mode and color scheme)"
-msgstr "Thème adaptatif (respecte le mode sombre et le schéma de couleurs)"
+#~ msgid "Theme-aware (respects dark mode and color scheme)"
+#~ msgstr "Thème adaptatif (respecte le mode sombre et le schéma de couleurs)"
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Thinking…"
@@ -4029,8 +4053,8 @@ msgid "This link is missing a verification token. Please use the link from your 
 msgstr "Ce lien ne contient pas de jeton de vérification. Veuillez utiliser le lien de votre e-mail."
 
 #: src/pages/-billing-example.tsx
-msgid "This page demonstrates how to integrate the billing entitlements API for plan-based feature access control in your React application."
-msgstr "Cette page montre comment intégrer l'API des droits de facturation pour le contrôle d'accès aux fonctionnalités basé sur les plans dans votre application React."
+#~ msgid "This page demonstrates how to integrate the billing entitlements API for plan-based feature access control in your React application."
+#~ msgstr "Cette page montre comment intégrer l'API des droits de facturation pour le contrôle d'accès aux fonctionnalités basé sur les plans dans votre application React."
 
 #: src/features/reset-password/ui/reset-password-form.tsx
 msgid "This password reset link is missing a token. Please request a new one."
@@ -4041,8 +4065,8 @@ msgid "This reset link is invalid or has expired. Please request a new one."
 msgstr "Ce lien de réinitialisation est invalide ou a expiré. Veuillez en demander un nouveau."
 
 #: src/pages/loading-demo.tsx
-msgid "This template uses Mantine's official loading components for optimal UX."
-msgstr "Ce modèle utilise les composants de chargement officiels de Mantine pour une UX optimale."
+#~ msgid "This template uses Mantine's official loading components for optimal UX."
+#~ msgstr "Ce modèle utilise les composants de chargement officiels de Mantine pour une UX optimale."
 
 #: src/pages/_app/venues.$venueId.tsx
 msgid "This venue is not part of any sales room yet."
@@ -4204,6 +4228,7 @@ msgid "Unpin note"
 msgstr ""
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
+#: src/pages/_app/settings/org/members.tsx
 msgid "Unverified"
 msgstr "Non vérifié"
 
@@ -4302,12 +4327,12 @@ msgid "User menu"
 msgstr "Menu utilisateur"
 
 #: src/pages/loading-demo.tsx
-msgid "Uses <0>@mantine/nprogress</0> for top loading bar"
-msgstr "Utilise <0>@mantine/nprogress</0> pour la barre de chargement supérieure"
+#~ msgid "Uses <0>@mantine/nprogress</0> for top loading bar"
+#~ msgstr "Utilise <0>@mantine/nprogress</0> pour la barre de chargement supérieure"
 
 #: src/pages/loading-demo.tsx
-msgid "Uses <0>LoadingOverlay</0> component for full-screen loading"
-msgstr "Utilise le composant <0>LoadingOverlay</0> pour le chargement plein écran"
+#~ msgid "Uses <0>LoadingOverlay</0> component for full-screen loading"
+#~ msgstr "Utilise le composant <0>LoadingOverlay</0> pour le chargement plein écran"
 
 #: src/pages/sign-in.tsx
 msgid "Using a corporate identity provider? <0>Sign in with Enterprise SSO</0>"
@@ -4350,6 +4375,7 @@ msgid "Venues in your personal workspace are private to you. Share them with spe
 msgstr ""
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
+#: src/pages/_app/settings/org/members.tsx
 msgid "Verified"
 msgstr "Vérifié"
 

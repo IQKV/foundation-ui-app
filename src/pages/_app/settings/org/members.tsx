@@ -16,6 +16,8 @@ import {
   Badge,
   CloseButton,
   Title,
+  Modal,
+  Divider,
 } from "@mantine/core";
 import { useDisclosure, useDebouncedValue } from "@mantine/hooks";
 import { useQuery } from "@tanstack/react-query";
@@ -25,7 +27,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
 import { iamApi } from "@/shared/api";
-import type { Invitation, TenantMember } from "@/shared/api";
+import type { Invitation, MemberStatus, TenantMember } from "@/shared/api";
 import { InvitationStatusBadge, TenantOwnerOnly, SettingsLayout } from "@/shared/ui";
 import { useSession } from "@/processes/session";
 import { SendInvitationModal, InvitationDetailsModal } from "@/features/invite-member";
@@ -56,6 +58,143 @@ function initials(first: string, last: string): string {
   return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase();
 }
 
+function memberStatusColor(status: MemberStatus): string {
+  switch (status) {
+    case "ACTIVE":
+      return "teal";
+    case "SUSPENDED":
+      return "orange";
+    case "REMOVED":
+      return "red";
+    default:
+      return "gray";
+  }
+}
+
+// ─── Member details (read-only) ───────────────────────────────────────────────
+
+function MemberDetailsModal({
+  member,
+  opened,
+  onClose,
+}: {
+  member: TenantMember | null;
+  opened: boolean;
+  onClose: () => void;
+}) {
+  const { t } = useLingui();
+  const readOnly = {
+    input: {
+      cursor: "default",
+      color: "var(--mantine-color-dimmed)",
+      background: "var(--mantine-color-default-hover)",
+    },
+  } as const;
+
+  return (
+    <Modal
+      opened={opened}
+      onClose={onClose}
+      title={
+        <Text fw={600} size="md">
+          <Trans>Member details</Trans>
+        </Text>
+      }
+      size="sm"
+      centered
+    >
+      {member && (
+        <Stack gap="md">
+          <Group gap="sm">
+            <Avatar size={44} radius="xl" color={avatarColor(member.email)} variant="filled">
+              {initials(member.firstName, member.lastName)}
+            </Avatar>
+            <Stack gap={2}>
+              <Text fw={600}>
+                {member.firstName} {member.lastName}
+              </Text>
+              <Text size="xs" c="dimmed">
+                {member.email}
+              </Text>
+            </Stack>
+          </Group>
+
+          <TextInput label={t`Email`} value={member.email} readOnly styles={readOnly} />
+
+          <Stack gap={4}>
+            <Text size="sm" fw={500}>
+              <Trans>Email verification</Trans>
+            </Text>
+            <Badge
+              variant="light"
+              color={member.emailVerified ? "teal" : "orange"}
+              size="sm"
+              radius="sm"
+            >
+              {member.emailVerified ? <Trans>Verified</Trans> : <Trans>Unverified</Trans>}
+            </Badge>
+          </Stack>
+
+          <Stack gap={4}>
+            <Text size="sm" fw={500}>
+              <Trans>Membership status</Trans>
+            </Text>
+            <Badge
+              variant="light"
+              color={memberStatusColor(member.membershipStatus)}
+              size="sm"
+              radius="sm"
+            >
+              {member.membershipStatus}
+            </Badge>
+          </Stack>
+
+          <Stack gap={4}>
+            <Text size="sm" fw={500}>
+              <Trans>Roles</Trans>
+            </Text>
+            <Group gap={6}>
+              {(member.tenantAuthorities ?? []).length > 0 ? (
+                member.tenantAuthorities.map((auth) => (
+                  <Badge key={auth} variant="light" color="violet" size="sm" radius="sm">
+                    {auth}
+                  </Badge>
+                ))
+              ) : (
+                <Text size="sm" c="dimmed">
+                  <Trans>None</Trans>
+                </Text>
+              )}
+            </Group>
+          </Stack>
+
+          <TextInput
+            label={t`Joined`}
+            value={dayjs(member.createdAt).format("MMM D, YYYY HH:mm")}
+            readOnly
+            styles={readOnly}
+          />
+
+          <TextInput
+            label={t`Last updated`}
+            value={dayjs(member.updatedAt).format("MMM D, YYYY HH:mm")}
+            readOnly
+            styles={readOnly}
+          />
+
+          <Divider />
+
+          <Group justify="flex-end">
+            <Button variant="subtle" color="gray" onClick={onClose}>
+              <Trans>Close</Trans>
+            </Button>
+          </Group>
+        </Stack>
+      )}
+    </Modal>
+  );
+}
+
 // ─── Members panel ────────────────────────────────────────────────────────────
 
 interface MembersPanelProps {
@@ -70,6 +209,7 @@ function MembersPanel({ tenantKey }: MembersPanelProps) {
   const isOwner = authorities.includes("TENANT_OWNER");
   const [search, setSearch] = useState("");
   const [debouncedSearch] = useDebouncedValue(search, 300);
+  const [selectedMember, setSelectedMember] = useState<TenantMember | null>(null);
 
   const { data, isLoading, isError, refetch, isFetching } = useQuery({
     queryKey: ["members", tenantKey, debouncedSearch],
@@ -185,6 +325,16 @@ function MembersPanel({ tenantKey }: MembersPanelProps) {
                   <Text size="xs" c="dimmed">
                     {dayjs(member.createdAt).format("MMM D, YYYY")}
                   </Text>
+                  <Tooltip label={t`View details`} withArrow>
+                    <ActionIcon
+                      variant="subtle"
+                      color="gray"
+                      size="sm"
+                      onClick={() => setSelectedMember(member)}
+                    >
+                      <Eye size={15} />
+                    </ActionIcon>
+                  </Tooltip>
                   {isOwner && (
                     <MemberActions
                       tenantKey={tenantKey}
@@ -198,6 +348,12 @@ function MembersPanel({ tenantKey }: MembersPanelProps) {
           ))}
         </Stack>
       )}
+
+      <MemberDetailsModal
+        member={selectedMember}
+        opened={selectedMember !== null}
+        onClose={() => setSelectedMember(null)}
+      />
     </Paper>
   );
 }
