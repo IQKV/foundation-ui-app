@@ -150,11 +150,7 @@ function BillingPage() {
         <Tabs.Panel value="settings">
           <Stack gap="lg">
             {/* Top row: Current plan (left) + Usage this period (right) */}
-            <SimpleGrid
-              cols={{ base: 1, md: 2 }}
-              spacing="lg"
-              style={{ alignItems: "start" }}
-            >
+            <SimpleGrid cols={{ base: 1, md: 2 }} spacing="lg" style={{ alignItems: "start" }}>
               <CurrentSubscription
                 tenantKey={tenantKey ?? undefined}
                 personal={personal}
@@ -192,14 +188,14 @@ function BillingPage() {
                   <Text size="sm">
                     {paymentGatewayType === "STRIPE" ? (
                       <Trans>
-                        Selecting a new plan will redirect you to Stripe Checkout. Any unused
-                        time on your current plan is prorated and credited automatically. Your
-                        new plan takes effect immediately.
+                        Selecting a new plan will redirect you to Stripe Checkout. Any unused time
+                        on your current plan is prorated and credited automatically. Your new plan
+                        takes effect immediately.
                       </Trans>
                     ) : (
                       <Trans>
-                        Selecting a new plan will redirect you to the checkout page. Your new
-                        plan takes effect immediately after payment.
+                        Selecting a new plan will redirect you to the checkout page. Your new plan
+                        takes effect immediately after payment.
                       </Trans>
                     )}
                   </Text>
@@ -217,8 +213,8 @@ function BillingPage() {
                   <Info size={18} color="var(--mantine-color-blue-filled)" />
                   <Text size="xs" c="blue">
                     <Trans>
-                      Your payment information is securely processed by our payment provider. We
-                      do not store your payment details on our servers.
+                      Your payment information is securely processed by our payment provider. We do
+                      not store your payment details on our servers.
                     </Trans>
                   </Text>
                 </Group>

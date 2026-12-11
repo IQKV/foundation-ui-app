@@ -103,7 +103,13 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
     {
       id: "account",
       label: <Trans>Operate</Trans>,
-      prefixes: ["/settings/account", "/cms-pages", "/team", "/settings/org/general", "/settings/org/members"],
+      prefixes: [
+        "/settings/account",
+        "/cms-pages",
+        "/team",
+        "/settings/org/general",
+        "/settings/org/members",
+      ],
       items: accountItems,
     },
   ];

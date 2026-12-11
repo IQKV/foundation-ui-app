@@ -242,8 +242,8 @@ msgid "Add locale"
 msgstr "Gebietsschema hinzufügen"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Add seats"
-msgstr ""
+#~ msgid "Add seats"
+#~ msgstr ""
 
 #: src/pages/_app/addons/$addonPath.tsx
 msgid "Addon Page"
@@ -424,17 +424,22 @@ msgstr "Das Sperren dieses Mitglieds macht alle aktiven Sitzungen sofort ungült
 msgid "Billing"
 msgstr "Abrechnung"
 
+#: src/features/manage-billing/ui/billing-info.tsx
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Billing email"
 msgstr ""
 
 #: src/features/manage-billing/ui/billing-info.tsx
-msgid "Billing Email"
-msgstr "Abrechnungs-E-Mail"
+#~ msgid "Billing Email"
+#~ msgstr "Abrechnungs-E-Mail"
 
 #: src/features/manage-billing/ui/billing-info.tsx
-msgid "Billing Information"
-msgstr "Abrechnungsinformationen"
+msgid "Billing information"
+msgstr ""
+
+#: src/features/manage-billing/ui/billing-info.tsx
+#~ msgid "Billing Information"
+#~ msgstr "Abrechnungsinformationen"
 
 #: src/pages/-billing-example.tsx
 #~ msgid "Billing Integration Example"
@@ -494,8 +499,8 @@ msgid "Change Password"
 msgstr "Passwort ändern"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Change plan"
-msgstr ""
+#~ msgid "Change plan"
+#~ msgstr ""
 
 #: src/pages/_app/settings/team.tsx
 msgid "Change role"
@@ -572,8 +577,12 @@ msgid "colleague@example.com"
 msgstr "kollege@beispiel.de"
 
 #: src/features/manage-billing/ui/billing-info.tsx
-msgid "Company Name"
-msgstr "Firmenname"
+msgid "Company name"
+msgstr ""
+
+#: src/features/manage-billing/ui/billing-info.tsx
+#~ msgid "Company Name"
+#~ msgstr "Firmenname"
 
 #: src/features/manage-billing/ui/plan-list.tsx
 msgid "Compare plans"
@@ -1519,17 +1528,25 @@ msgstr "Kleinbuchstabe"
 msgid "Magic link is invalid or has expired. Please request a new one."
 msgstr "Der Magic Link ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen an."
 
+#: src/pages/_app/billing/index.tsx
+msgid "Manage billing info, view invoice history, and update payment methods via our secure portal."
+msgstr ""
+
+#: src/pages/_app/billing/index.tsx
+msgid "Manage billing info, view order history, and update payment methods via our secure portal."
+msgstr ""
+
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Manage user roles, permissions & access"
 msgstr "Benutzerrollen, Berechtigungen und Zugriff verwalten"
 
 #: src/pages/_app/billing/index.tsx
-msgid "Manage your billing information, view invoice history, and update your payment methods directly via our secure billing portal."
-msgstr "Verwalten Sie Ihre Abrechnungsinformationen, zeigen Sie den Rechnungsverlauf an und aktualisieren Sie Ihre Zahlungsmethoden direkt über unser sicheres Abrechnungsportal."
+#~ msgid "Manage your billing information, view invoice history, and update your payment methods directly via our secure billing portal."
+#~ msgstr "Verwalten Sie Ihre Abrechnungsinformationen, zeigen Sie den Rechnungsverlauf an und aktualisieren Sie Ihre Zahlungsmethoden direkt über unser sicheres Abrechnungsportal."
 
 #: src/pages/_app/billing/index.tsx
-msgid "Manage your billing information, view order history, and update your payment methods directly via our secure billing portal."
-msgstr "Verwalten Sie Ihre Abrechnungsinformationen, zeigen Sie den Bestellverlauf an und aktualisieren Sie Ihre Zahlungsmethoden direkt über unser sicheres Abrechnungsportal."
+#~ msgid "Manage your billing information, view order history, and update your payment methods directly via our secure billing portal."
+#~ msgstr "Verwalten Sie Ihre Abrechnungsinformationen, zeigen Sie den Bestellverlauf an und aktualisieren Sie Ihre Zahlungsmethoden direkt über unser sicheres Abrechnungsportal."
 
 #: src/pages/_app/settings/org/general.tsx
 msgid "Manage your organization's basic information."
@@ -1722,8 +1739,12 @@ msgid "No active tenant memberships found for this account"
 msgstr "Für dieses Konto wurden keine aktiven Mandantenmitgliedschaften gefunden"
 
 #: src/features/manage-billing/ui/billing-info.tsx
-msgid "No billing information has been configured yet. Fill in the details below to get started."
-msgstr "Es wurden noch keine Abrechnungsinformationen konfiguriert. Füllen Sie die folgenden Details aus, um zu beginnen."
+msgid "No billing information configured yet. Fill in the details below to get started."
+msgstr ""
+
+#: src/features/manage-billing/ui/billing-info.tsx
+#~ msgid "No billing information has been configured yet. Fill in the details below to get started."
+#~ msgstr "Es wurden noch keine Abrechnungsinformationen konfiguriert. Füllen Sie die folgenden Details aus, um zu beginnen."
 
 #: src/addons/platform-ai-chat/ui/sessions-panel.tsx
 msgid "No conversations yet. Start a new chat."
@@ -2367,6 +2388,7 @@ msgstr ""
 msgid "Role updated for {displayName}."
 msgstr ""
 
+#: src/features/manage-billing/ui/billing-info.tsx
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/pages/_app/settings/account/security.tsx
 #: src/pages/_app/settings/team.tsx
@@ -2374,15 +2396,15 @@ msgid "Save"
 msgstr "Speichern"
 
 #: src/features/manage-billing/ui/billing-info.tsx
-msgid "Save Billing Information"
-msgstr "Abrechnungsinformationen speichern"
+#~ msgid "Save Billing Information"
+#~ msgstr "Abrechnungsinformationen speichern"
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
+#: src/features/manage-billing/ui/billing-info.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Save changes"
 msgstr "Änderungen speichern"
 
-#: src/features/manage-billing/ui/billing-info.tsx
 #: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Save Changes"
 msgstr "Änderungen speichern"
@@ -2536,8 +2558,8 @@ msgid "Set new password"
 msgstr "Neues Passwort festlegen"
 
 #: src/features/manage-billing/ui/billing-info.tsx
-msgid "Set Up Billing Information"
-msgstr "Abrechnungsinformationen einrichten"
+#~ msgid "Set Up Billing Information"
+#~ msgstr "Abrechnungsinformationen einrichten"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Set up subscriptions & billing instantly"
@@ -2906,8 +2928,8 @@ msgid "To access the billing portal, please complete your billing settings setup
 msgstr "Um auf das Abrechnungsportal zuzugreifen, schließen Sie bitte die Einrichtung Ihrer Abrechnungseinstellungen ab."
 
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "Token usage →"
-msgstr ""
+#~ msgid "Token usage →"
+#~ msgstr ""
 
 #: src/features/magic-link/model/use-magic-link-initiate.ts
 msgid "Too many attempts. Please try again later."

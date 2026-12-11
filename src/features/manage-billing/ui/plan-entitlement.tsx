@@ -2,11 +2,7 @@ import { Stack, Group, Text, ThemeIcon, Badge } from "@mantine/core";
 import { Check, X, Users, Folder } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import type { PlanEntitlement as PlanEntitlementType } from "@/shared/api";
-import {
-  PLATFORM_MEMBERS_METRIC,
-  formatUsageValue,
-  metricDisplayLabel,
-} from "@/entities/usage";
+import { PLATFORM_MEMBERS_METRIC, formatUsageValue, metricDisplayLabel } from "@/entities/usage";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 
 interface PlanEntitlementProps {

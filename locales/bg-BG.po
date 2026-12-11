@@ -242,8 +242,8 @@ msgid "Add locale"
 msgstr "Добави локал"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Add seats"
-msgstr ""
+#~ msgid "Add seats"
+#~ msgstr ""
 
 #: src/pages/_app/addons/$addonPath.tsx
 msgid "Addon Page"
@@ -424,17 +424,22 @@ msgstr "Забраняването на този член незабавно щ�
 msgid "Billing"
 msgstr "Фактуриране"
 
+#: src/features/manage-billing/ui/billing-info.tsx
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Billing email"
 msgstr ""
 
 #: src/features/manage-billing/ui/billing-info.tsx
-msgid "Billing Email"
-msgstr "Имейл за фактуриране"
+#~ msgid "Billing Email"
+#~ msgstr "Имейл за фактуриране"
 
 #: src/features/manage-billing/ui/billing-info.tsx
-msgid "Billing Information"
-msgstr "Информация за фактуриране"
+msgid "Billing information"
+msgstr ""
+
+#: src/features/manage-billing/ui/billing-info.tsx
+#~ msgid "Billing Information"
+#~ msgstr "Информация за фактуриране"
 
 #: src/pages/-billing-example.tsx
 #~ msgid "Billing Integration Example"
@@ -494,8 +499,8 @@ msgid "Change Password"
 msgstr "Промяна на парола"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "Change plan"
-msgstr ""
+#~ msgid "Change plan"
+#~ msgstr ""
 
 #: src/pages/_app/settings/team.tsx
 msgid "Change role"
@@ -572,8 +577,12 @@ msgid "colleague@example.com"
 msgstr "колега@example.com"
 
 #: src/features/manage-billing/ui/billing-info.tsx
-msgid "Company Name"
-msgstr "Наименование на компанията"
+msgid "Company name"
+msgstr ""
+
+#: src/features/manage-billing/ui/billing-info.tsx
+#~ msgid "Company Name"
+#~ msgstr "Наименование на компанията"
 
 #: src/features/manage-billing/ui/plan-list.tsx
 msgid "Compare plans"
@@ -1519,17 +1528,25 @@ msgstr "Малка буква"
 msgid "Magic link is invalid or has expired. Please request a new one."
 msgstr "Магическата връзка е невалидна или е изтекла. Моля, поискайте нова."
 
+#: src/pages/_app/billing/index.tsx
+msgid "Manage billing info, view invoice history, and update payment methods via our secure portal."
+msgstr ""
+
+#: src/pages/_app/billing/index.tsx
+msgid "Manage billing info, view order history, and update payment methods via our secure portal."
+msgstr ""
+
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Manage user roles, permissions & access"
 msgstr "Управлявайте потребителски роли, разрешения и достъп"
 
 #: src/pages/_app/billing/index.tsx
-msgid "Manage your billing information, view invoice history, and update your payment methods directly via our secure billing portal."
-msgstr "Управлявайте информацията за фактуриране, преглеждайте историята на фактурите и актуализирайте методите за плащане директно чрез сигурния портал за фактуриране."
+#~ msgid "Manage your billing information, view invoice history, and update your payment methods directly via our secure billing portal."
+#~ msgstr "Управлявайте информацията за фактуриране, преглеждайте историята на фактурите и актуализирайте методите за плащане директно чрез сигурния портал за фактуриране."
 
 #: src/pages/_app/billing/index.tsx
-msgid "Manage your billing information, view order history, and update your payment methods directly via our secure billing portal."
-msgstr "Управлявайте информацията за фактуриране, преглеждайте историята на поръчките и актуализирайте методите за плащане директно чрез сигурния портал за фактуриране."
+#~ msgid "Manage your billing information, view order history, and update your payment methods directly via our secure billing portal."
+#~ msgstr "Управлявайте информацията за фактуриране, преглеждайте историята на поръчките и актуализирайте методите за плащане директно чрез сигурния портал за фактуриране."
 
 #: src/pages/_app/settings/org/general.tsx
 msgid "Manage your organization's basic information."
@@ -1722,8 +1739,12 @@ msgid "No active tenant memberships found for this account"
 msgstr "Не са намерени активни членства за наематели за този акаунт"
 
 #: src/features/manage-billing/ui/billing-info.tsx
-msgid "No billing information has been configured yet. Fill in the details below to get started."
-msgstr "Все още не е конфигурирана информация за фактуриране. Попълнете данните по-долу, за да започнете."
+msgid "No billing information configured yet. Fill in the details below to get started."
+msgstr ""
+
+#: src/features/manage-billing/ui/billing-info.tsx
+#~ msgid "No billing information has been configured yet. Fill in the details below to get started."
+#~ msgstr "Все още не е конфигурирана информация за фактуриране. Попълнете данните по-долу, за да започнете."
 
 #: src/addons/platform-ai-chat/ui/sessions-panel.tsx
 msgid "No conversations yet. Start a new chat."
@@ -2367,6 +2388,7 @@ msgstr ""
 msgid "Role updated for {displayName}."
 msgstr ""
 
+#: src/features/manage-billing/ui/billing-info.tsx
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
 #: src/pages/_app/settings/account/security.tsx
 #: src/pages/_app/settings/team.tsx
@@ -2374,15 +2396,15 @@ msgid "Save"
 msgstr "Запази"
 
 #: src/features/manage-billing/ui/billing-info.tsx
-msgid "Save Billing Information"
-msgstr "Запази информацията за фактуриране"
+#~ msgid "Save Billing Information"
+#~ msgstr "Запази информацията за фактуриране"
 
 #: src/features/edit-profile/ui/edit-profile-modal.tsx
+#: src/features/manage-billing/ui/billing-info.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Save changes"
 msgstr "Запази промените"
 
-#: src/features/manage-billing/ui/billing-info.tsx
 #: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Save Changes"
 msgstr "Запази промените"
@@ -2536,8 +2558,8 @@ msgid "Set new password"
 msgstr "Задайте нова парола"
 
 #: src/features/manage-billing/ui/billing-info.tsx
-msgid "Set Up Billing Information"
-msgstr "Настройте информацията за фактуриране"
+#~ msgid "Set Up Billing Information"
+#~ msgstr "Настройте информацията за фактуриране"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Set up subscriptions & billing instantly"
@@ -2906,8 +2928,8 @@ msgid "To access the billing portal, please complete your billing settings setup
 msgstr "За достъп до портала за фактуриране, моля, завършете настройките за фактуриране."
 
 #: src/features/manage-billing/ui/usage-section.tsx
-msgid "Token usage →"
-msgstr ""
+#~ msgid "Token usage →"
+#~ msgstr ""
 
 #: src/features/magic-link/model/use-magic-link-initiate.ts
 msgid "Too many attempts. Please try again later."

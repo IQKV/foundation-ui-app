@@ -1,11 +1,4 @@
-import {
-  Group,
-  Paper,
-  Progress,
-  Skeleton,
-  Stack,
-  Text,
-} from "@mantine/core";
+import { Group, Paper, Progress, Skeleton, Stack, Text } from "@mantine/core";
 import { Trans } from "@lingui/react/macro";
 
 import { PLATFORM_MEMBERS_METRIC, formatUsageValue, metricDisplayLabel } from "@/entities/usage";
@@ -31,7 +24,10 @@ export function UsageSection() {
 
   // Derive reset date from currentPeriodEnd if available
   const resetDate = data?.currentPeriodEnd
-    ? new Date(data.currentPeriodEnd).toLocaleDateString("en-US", { month: "short", day: "numeric" })
+    ? new Date(data.currentPeriodEnd).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+      })
     : null;
 
   return (
