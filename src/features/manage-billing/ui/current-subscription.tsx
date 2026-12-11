@@ -42,7 +42,13 @@ export function CurrentSubscription({
 
   if (isError || !subscription) {
     return (
-      <Paper withBorder p="md" radius="md" data-testid={TestSelectors.CURRENT_SUBSCRIPTION}>
+      <Paper
+        withBorder
+        p="md"
+        radius="md"
+        className={classes.currentPlanCard}
+        data-testid={TestSelectors.CURRENT_SUBSCRIPTION}
+      >
         <Stack gap="xs">
           <Group justify="space-between" align="center">
             <Text size="sm" fw={600} c="dimmed">
@@ -78,7 +84,13 @@ export function CurrentSubscription({
   const priceDisplay = activePlan != null ? `$${(activePlan.priceMinor / 100).toFixed(0)}` : null;
 
   return (
-    <Paper withBorder p="md" radius="md" data-testid={TestSelectors.CURRENT_SUBSCRIPTION}>
+    <Paper
+      withBorder
+      p="md"
+      radius="md"
+      className={classes.currentPlanCard}
+      data-testid={TestSelectors.CURRENT_SUBSCRIPTION}
+    >
       <Stack gap="xs">
         <Group justify="space-between" align="center">
           <Text size="sm" fw={600} c="dimmed">

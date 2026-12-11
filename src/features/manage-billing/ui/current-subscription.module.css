@@ -2,6 +2,16 @@
   flex: 1;
 }
 
+/* Soft violet→pink tint, layered over the Paper's own surface colour so the
+   card keeps adapting to light and dark themes. */
+.currentPlanCard {
+  background-image: linear-gradient(
+    112deg,
+    color-mix(in srgb, var(--mantine-color-violet-5) 14%, transparent),
+    color-mix(in srgb, var(--mantine-color-pink-4) 12%, transparent)
+  );
+}
+
 .inlineLabel {
   min-width: 72px;
 }
