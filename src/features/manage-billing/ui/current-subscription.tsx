@@ -3,7 +3,9 @@ import { Calendar } from "lucide-react";
 import { Trans } from "@lingui/react/macro";
 import { dayjs } from "@/shared/lib/date-utils";
 import { getSubscriptionStatusColor } from "@/shared/lib/color-utils";
+import { PLATFORM_MEMBERS_METRIC } from "@/entities/usage";
 import { useActiveSubscription } from "../model/use-subscription";
+import { useEntitlementsContext } from "../model/entitlements-context";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import type { Plan } from "@/shared/api";
 import classes from "./current-subscription.module.css";
@@ -28,6 +30,9 @@ export function CurrentSubscription({
     isLoading,
     isError,
   } = useActiveSubscription(tenantKey ?? null, personal);
+
+  const { entitlements } = useEntitlementsContext();
+  const membersUsed = entitlements.data?.consumed?.[PLATFORM_MEMBERS_METRIC];
 
   if (isLoading) {
     return (
@@ -113,7 +118,7 @@ export function CurrentSubscription({
                   <Trans>Seats</Trans>
                 </Text>
                 <Text size="xs">
-                  {subscription.quantity} of {subscription.quantity} used
+                  {membersUsed != null ? membersUsed : "–"} of {subscription.quantity} used
                 </Text>
               </Group>
             )}
