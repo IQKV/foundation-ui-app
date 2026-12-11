@@ -75,12 +75,13 @@ function BillingPage() {
 
   // Rendered inside the Billing Information card so both live in a single card.
   const billingPortalFooter = billingSettings ? (
-    <Paper radius="md" p="lg" bg="var(--mantine-color-dark-6)" style={{ textAlign: "center" }}>
-      <Stack gap="xs" align="center">
-        <Text size="sm" fw={600} c="white">
+    <Paper radius="md" p="lg" className={classes.portalBanner}>
+      <Box className={classes.portalBannerDecor} aria-hidden="true" />
+      <Stack gap="xs" align="center" className={classes.portalBannerContent}>
+        <Text size="md" fw={700}>
           <Trans>Billing Portal</Trans>
         </Text>
-        <Text size="xs" c="gray.4" ta="center" maw={300}>
+        <Text size="xs" c="dimmed" ta="center" maw={320}>
           {paymentGatewayType === "LEMON_SQUEEZY" ? (
             <Trans>
               Manage billing info, view order history, and update payment methods via our secure
@@ -98,7 +99,7 @@ function BillingPage() {
           personal={personal}
           size="sm"
           variant="white"
-          mt={4}
+          mt={6}
         />
       </Stack>
     </Paper>
