@@ -27,7 +27,6 @@ import { BILLING_FEATURES, isMultiTenantMode } from "@/app/config";
 import {
   DashboardSubscriptionCard,
   DashboardSignupChart,
-  DashboardWorkspacePulse,
   PersonalWorkspaceCard,
   RecentCatalogCard,
   VenueIntelligencePanel,
@@ -179,10 +178,6 @@ function DashboardPage() {
           <div className={classes.contentGrid}>
             <Stack gap="md" className={classes.mainColumn}>
               <VenueIntelligencePanel tenantKey={tenantKey} />
-            </Stack>
-
-            <Stack gap="md" className={classes.sideColumn}>
-              <DashboardWorkspacePulse tenantKey={tenantKey} />
             </Stack>
           </div>
         )}
