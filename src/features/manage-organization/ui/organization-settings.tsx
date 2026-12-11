@@ -154,6 +154,8 @@ export function OrganizationSettings({ tenantKey }: OrganizationSettingsProps) {
                 <TextInput
                   label={t`Organization Name`}
                   placeholder={t`ACME Corp`}
+                  disabled
+                  description={t`Entity name can't be changed. Contact support if you need it updated.`}
                   data-testid={TestSelectors.ORGANIZATION_SETTINGS_NAME_INPUT}
                   {...nameForm.getInputProps("name")}
                 />
