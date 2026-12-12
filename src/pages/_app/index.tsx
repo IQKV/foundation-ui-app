@@ -197,9 +197,7 @@ function DashboardPage() {
           </div>
         )}
 
-        {!tenantKey && isPersonalWorkspace && (
-          <PersonalWorkspaceCard />
-        )}
+        {!tenantKey && isPersonalWorkspace && <PersonalWorkspaceCard />}
 
         {isMultiTenantMode && isTenantOwner && tenantKey && (
           <FeatureGate feature={BILLING_FEATURES.ADVANCED_ANALYTICS} showUpgradePrompt>
