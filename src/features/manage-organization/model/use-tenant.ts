@@ -1,6 +1,10 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { iamApi } from "@/shared/api";
-import type { UpdateTenantRequest, UpdateTenantStatusRequest, UpdateTenantProfileRequest } from "@/shared/api";
+import type {
+  UpdateTenantRequest,
+  UpdateTenantStatusRequest,
+  UpdateTenantProfileRequest,
+} from "@/shared/api";
 
 export function useTenant(tenantKey: string | null) {
   return useQuery({
