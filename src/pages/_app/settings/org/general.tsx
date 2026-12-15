@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Stack, Group, Box, Title, Text } from "@mantine/core";
+import { Stack, Group, Box, Title, Text, Paper, Skeleton } from "@mantine/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
 import { SettingsLayout, TenantOwnerOnly } from "@/shared/ui";
 import { useSession } from "@/processes/session";
-import { OrganizationSettings } from "@/features/manage-organization";
+import { OrganizationSettings, useTenant } from "@/features/manage-organization";
+import { LogoUpload } from "@/features/tenant-logo";
 import { PlanSummary } from "@/features/manage-billing";
 import { isMultiTenantMode } from "@/app/config";
 import { guardMultiTenantRoute } from "@/app/config";
@@ -19,6 +20,35 @@ export const Route = createFileRoute("/_app/settings/org/general")({
   },
   component: OrganizationGeneralPage,
 });
+
+// ─── Company logo card ────────────────────────────────────────────────────────
+
+function OrganizationLogoCard({ tenantKey }: { tenantKey: string }) {
+  const { data: tenant, isLoading } = useTenant(tenantKey);
+
+  return (
+    <Paper withBorder radius="lg" className={classes.logoCard}>
+      <Box className={classes.logoBanner} aria-hidden="true" />
+      <Box className={classes.logoBody}>
+        <Box className={classes.logoSection}>
+          {isLoading ? (
+            <Skeleton height={88} width={88} radius="md" />
+          ) : (
+            <LogoUpload tenantKey={tenantKey} logoUrl={tenant?.logoUrl ?? null} />
+          )}
+        </Box>
+        <Box className={classes.logoIdentity}>
+          <Title order={3} size="h4" fw={700}>
+            {tenant?.displayName || tenant?.name}
+          </Title>
+          <Text size="sm" c="dimmed" mt={2}>
+            {tenantKey}
+          </Text>
+        </Box>
+      </Box>
+    </Paper>
+  );
+}
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
@@ -45,7 +75,12 @@ function OrganizationGeneralPage() {
 
       <Stack gap="md">
         <TenantOwnerOnly>
-          {tenantKey && isMultiTenantMode && <OrganizationSettings tenantKey={tenantKey} />}
+          {tenantKey && isMultiTenantMode && (
+            <>
+              <OrganizationLogoCard tenantKey={tenantKey} />
+              <OrganizationSettings tenantKey={tenantKey} />
+            </>
+          )}
         </TenantOwnerOnly>
       </Stack>
     </SettingsLayout>

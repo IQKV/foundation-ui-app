@@ -2318,6 +2318,10 @@ msgstr "Entfernen"
 msgid "Remove {displayName} from this team? They will lose access immediately."
 msgstr ""
 
+#: src/features/tenant-logo/ui/logo-upload.tsx
+msgid "Remove company logo"
+msgstr ""
+
 #: src/pages/_app/settings/team.tsx
 msgid "Remove from team"
 msgstr ""
@@ -3117,6 +3121,10 @@ msgstr ""
 #: src/features/avatar/ui/avatar-upload.tsx
 #~ msgid "Upload avatar"
 #~ msgstr "Avatar hochladen"
+
+#: src/features/tenant-logo/ui/logo-upload.tsx
+msgid "Upload logo"
+msgstr ""
 
 #: src/features/avatar/ui/avatar-upload.tsx
 msgid "Upload photo"
