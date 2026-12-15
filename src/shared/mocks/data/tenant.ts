@@ -13,6 +13,7 @@ export const MOCK_TENANT: Tenant = {
   createdAt: "2026-05-17T10:00:00.000Z",
   updatedAt: "2026-05-17T10:00:00.000Z",
   displayName: null,
+  logoUrl: null,
   streetAddress: null,
   city: null,
   state: null,
