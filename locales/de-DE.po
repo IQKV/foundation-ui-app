@@ -1680,6 +1680,10 @@ msgstr ""
 #~ msgid "Feature Usage Examples"
 #~ msgstr "Beispiele zur Feature-Nutzung"
 
+#: src/pages/_app/venues.$venueId.tsx
+msgid "Featured"
+msgstr ""
+
 #: src/features/manage-billing/ui/current-subscription.tsx
 #~ msgid "Features"
 #~ msgstr "Funktionen"
@@ -2111,8 +2115,8 @@ msgid "Leave blank to keep existing secret"
 msgstr "Leer lassen, um das bestehende Secret beizubehalten"
 
 #: src/pages/_app/venues.$venueId.tsx
-msgid "less"
-msgstr ""
+#~ msgid "less"
+#~ msgstr ""
 
 #: src/features/manage-billing/ui/current-subscription.tsx
 #~ msgid "Limited support"

@@ -23,7 +23,7 @@ import {
   Badge,
   Avatar,
   Pill,
-  Spoiler,
+  Code,
   TextInput as MantineTextInput,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
@@ -964,6 +964,48 @@ function FocusEmpty({ children }: { children: ReactNode }) {
   );
 }
 
+/**
+ * Two-line focus row: a primary title (with optional trailing chips) over a meta
+ * line, so every "Today's focus" item shares one typographic scale.
+ */
+function FocusRow({
+  title,
+  titleTooltip,
+  trailing,
+  children,
+}: {
+  title: ReactNode;
+  /** Optional hover hint — keeps low-priority context out of the row itself. */
+  titleTooltip?: string;
+  trailing?: ReactNode;
+  children: ReactNode;
+}) {
+  const titleNode = (
+    <Text size="sm" fw={600} lineClamp={1} style={{ minWidth: 0 }}>
+      {title}
+    </Text>
+  );
+  return (
+    <Stack gap={2}>
+      <Group gap="xs" wrap="nowrap" justify="space-between">
+        {titleTooltip ? (
+          <Tooltip label={titleTooltip} withArrow openDelay={200}>
+            {titleNode}
+          </Tooltip>
+        ) : (
+          titleNode
+        )}
+        {trailing && (
+          <Group gap={6} wrap="nowrap">
+            {trailing}
+          </Group>
+        )}
+      </Group>
+      {children}
+    </Stack>
+  );
+}
+
 function FocusSection({
   label,
   action,
@@ -1058,22 +1100,22 @@ function VenueLatestAssets({ venueId }: { venueId: string }) {
   return (
     <Stack gap={8}>
       {assets.map((asset) => (
-        <Group key={asset.id} gap="xs" wrap="nowrap" justify="space-between">
-          <Text size="sm" lineClamp={1} style={{ minWidth: 0 }}>
-            {asset.fileName ?? asset.label ?? asset.assetType}
-          </Text>
-          <Group gap={6} wrap="nowrap">
-            {asset.status && (
+        <FocusRow
+          key={asset.id}
+          title={asset.fileName ?? asset.label ?? asset.assetType}
+          trailing={
+            asset.status && (
               <TonePill color={assetStatusColor(asset.status)}>{asset.status}</TonePill>
-            )}
-            <Text size="xs" c="dimmed" tt="lowercase" style={{ whiteSpace: "nowrap" }}>
-              {asset.assetType}
-            </Text>
+            )
+          }
+        >
+          <Group gap={6} wrap="nowrap">
+            <Code>{asset.assetType.toLowerCase()}</Code>
             <Text size="xs" c="dimmed" style={{ whiteSpace: "nowrap" }}>
               {dayjs(asset.createdAt).fromNow()}
             </Text>
           </Group>
-        </Group>
+        </FocusRow>
       ))}
     </Stack>
   );
@@ -1104,18 +1146,25 @@ function VenueSalesroomFocus({ venueId }: { venueId: string }) {
   return (
     <Stack gap={8}>
       {boards.map((board) => (
-        <Group key={board.id} gap="xs" wrap="nowrap" justify="space-between">
-          <Text size="sm" fw={500} lineClamp={1} style={{ minWidth: 0 }}>
-            {board.title}
-          </Text>
+        <FocusRow
+          key={board.id}
+          title={board.title}
+          trailing={<TonePill color={boardStatusColor(board.status)}>{board.status}</TonePill>}
+        >
           <Group gap={6} wrap="nowrap">
-            {board.selectedVenueId === venueId && <TonePill color="teal">•</TonePill>}
-            <TonePill color={boardStatusColor(board.status)}>{board.status}</TonePill>
+            {board.selectedVenueId === venueId && (
+              <Group gap={3} wrap="nowrap">
+                <Pin size={11} color="var(--mantine-color-teal-6)" />
+                <Text size="xs" c="teal.7">
+                  <Trans>Featured</Trans>
+                </Text>
+              </Group>
+            )}
             <Text size="xs" c="dimmed" style={{ whiteSpace: "nowrap" }}>
               {dayjs(board.updatedAt).fromNow()}
             </Text>
           </Group>
-        </Group>
+        </FocusRow>
       ))}
       {total > boards.length && (
         <Text size="xs" c="dimmed">
@@ -1152,35 +1201,33 @@ function VenueMetadataChanges({ venueId }: { venueId: string }) {
       {changes.map((change) => {
         const field = describeMetadataField(change.fieldGroup, change.fieldName);
         return (
-          <Stack key={change.id} gap={2}>
-            <Group gap="xs" wrap="nowrap" justify="space-between">
-              <Text size="sm" lineClamp={1} style={{ minWidth: 0 }}>
-                <Text span c="dimmed">
-                  {field.section} ·{" "}
-                </Text>
-                {field.field}
-              </Text>
-              <Group gap={6} wrap="nowrap">
+          <FocusRow
+            key={change.id}
+            title={field.field}
+            titleTooltip={field.section}
+            trailing={
+              <>
                 <TonePill color={changeSourceColor(change.changeSource)}>
                   {change.changeSource}
                 </TonePill>
                 <Text size="xs" c="dimmed" style={{ whiteSpace: "nowrap" }}>
                   {dayjs(change.createdAt).fromNow()}
                 </Text>
-              </Group>
-            </Group>
-            <Spoiler
-              maxHeight={18}
-              showLabel={<Trans>more</Trans>}
-              hideLabel={<Trans>less</Trans>}
-              transitionDuration={0}
-            >
-              <Text size="xs" c="dimmed">
-                {formatMetadataChangeValue(change.oldValue)} →{" "}
+              </>
+            }
+          >
+            <Group gap={6} wrap="nowrap" align="baseline">
+              <Text size="xs" c="dimmed" lineClamp={1} style={{ minWidth: 0 }}>
+                {formatMetadataChangeValue(change.oldValue)}
+              </Text>
+              <Text size="xs" c="dimmed" style={{ flexShrink: 0 }}>
+                →
+              </Text>
+              <Text size="xs" fw={600} lineClamp={1} style={{ minWidth: 0 }}>
                 {formatMetadataChangeValue(change.newValue)}
               </Text>
-            </Spoiler>
-          </Stack>
+            </Group>
+          </FocusRow>
         );
       })}
     </Stack>

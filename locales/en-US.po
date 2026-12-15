@@ -1680,6 +1680,10 @@ msgstr "Faster when you already know the space — you can add the venue file la
 #~ msgid "Feature Usage Examples"
 #~ msgstr "Feature Usage Examples"
 
+#: src/pages/_app/venues.$venueId.tsx
+msgid "Featured"
+msgstr "Featured"
+
 #: src/features/manage-billing/ui/current-subscription.tsx
 #~ msgid "Features"
 #~ msgstr "Features"
@@ -2111,8 +2115,8 @@ msgid "Leave blank to keep existing secret"
 msgstr "Leave blank to keep existing secret"
 
 #: src/pages/_app/venues.$venueId.tsx
-msgid "less"
-msgstr "less"
+#~ msgid "less"
+#~ msgstr "less"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
 #~ msgid "Limited support"
