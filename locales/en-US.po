@@ -2079,6 +2079,14 @@ msgid "Last updated"
 msgstr "Last updated"
 
 #: src/pages/_app/venues.$venueId.tsx
+msgid "Latest activity on this venue"
+msgstr "Latest activity on this venue"
+
+#: src/pages/_app/venues.$venueId.tsx
+msgid "Latest assets"
+msgstr "Latest assets"
+
+#: src/pages/_app/venues.$venueId.tsx
 msgid "Latest changes on this venue"
 msgstr "Latest changes on this venue"
 
@@ -2093,6 +2101,10 @@ msgstr "Latitude must be a number"
 #: src/pages/_app/settings/account/security.tsx
 msgid "Leave blank to keep existing secret"
 msgstr "Leave blank to keep existing secret"
+
+#: src/pages/_app/venues.$venueId.tsx
+msgid "less"
+msgstr "less"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
 #~ msgid "Limited support"
@@ -2320,6 +2332,10 @@ msgstr "Meta description for search engines"
 msgid "Metadata"
 msgstr "Metadata"
 
+#: src/pages/_app/venues.$venueId.tsx
+msgid "Metadata changes"
+msgstr "Metadata changes"
+
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 msgid "Metadata is not a supported document — section editing is disabled. Use the raw viewer below."
 msgstr "Metadata is not a supported document — section editing is disabled. Use the raw viewer below."
@@ -2336,6 +2352,10 @@ msgstr "Misc"
 #: src/widgets/dashboard-signup-chart/ui/dashboard-signup-chart.tsx
 msgid "Monthly"
 msgstr "Monthly"
+
+#: src/pages/_app/venues.$venueId.tsx
+msgid "more"
+msgstr "more"
 
 #: src/features/invite-member/model/types.ts
 #: src/pages/_app/settings/team.tsx
@@ -2485,6 +2505,10 @@ msgstr "No address on record"
 msgid "No assets for this venue."
 msgstr "No assets for this venue."
 
+#: src/pages/_app/venues.$venueId.tsx
+msgid "No assets uploaded yet."
+msgstr "No assets uploaded yet."
+
 #: src/features/manage-billing/ui/billing-info.tsx
 msgid "No billing information configured yet. Fill in the details below to get started."
 msgstr "No billing information configured yet. Fill in the details below to get started."
@@ -2527,6 +2551,10 @@ msgstr "No members found."
 #: src/pages/_app/settings/team.tsx
 msgid "No members match the search."
 msgstr "No members match the search."
+
+#: src/pages/_app/venues.$venueId.tsx
+msgid "No metadata changes recorded yet."
+msgstr "No metadata changes recorded yet."
 
 #: src/pages/_app/venues.$venueId.tsx
 msgid "No notes yet. Add the first one below."
@@ -3376,8 +3404,12 @@ msgid "Run"
 msgstr "Run"
 
 #: src/pages/_app/venues.$venueId.tsx
-msgid "Sales rooms that feature this venue"
-msgstr "Sales rooms that feature this venue"
+msgid "Sales room activity"
+msgstr "Sales room activity"
+
+#: src/pages/_app/venues.$venueId.tsx
+#~ msgid "Sales rooms that feature this venue"
+#~ msgstr "Sales rooms that feature this venue"
 
 #: src/features/manage-billing/ui/billing-info.tsx
 #: src/features/manage-organization/ui/organization-settings.tsx
@@ -3517,8 +3549,8 @@ msgid "Selected"
 msgstr "Selected"
 
 #: src/pages/_app/venues.$venueId.tsx
-msgid "Selected venue"
-msgstr "Selected venue"
+#~ msgid "Selected venue"
+#~ msgstr "Selected venue"
 
 #: src/pages/_app/billing/index.tsx
 msgid "Selecting a new plan will redirect you to Stripe Checkout. Any unused time on your current plan is prorated and credited automatically. Your new plan takes effect immediately."
@@ -4250,7 +4282,6 @@ msgstr "Update your profile and preferences in account settings"
 
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
-#: src/pages/_app/venues.$venueId.tsx
 #: src/pages/_app/venues.index.tsx
 msgid "Updated"
 msgstr "Updated"

@@ -22,6 +22,8 @@ import {
   SimpleGrid,
   Badge,
   Avatar,
+  Pill,
+  Spoiler,
   TextInput as MantineTextInput,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
@@ -626,9 +628,9 @@ function VenueOverviewPage() {
             <DashboardCard
               icon={<Focus size={18} />}
               title={<Trans>Today's focus</Trans>}
-              subtitle={<Trans>Sales rooms that feature this venue</Trans>}
+              subtitle={<Trans>Latest activity on this venue</Trans>}
             >
-              <VenueSalesroomFocus venueId={venueId} />
+              <VenueFocusMix venueId={venueId} />
             </DashboardCard>
 
             <DashboardCard
@@ -901,6 +903,146 @@ function boardStatusColor(status: string): string {
   }
 }
 
+function assetStatusColor(status: string): string {
+  switch (status) {
+    case "EXTRACTED":
+      return "green";
+    case "FAILED":
+      return "red";
+    case "PARSING":
+    case "UPLOADED":
+      return "blue";
+    default:
+      return "gray";
+  }
+}
+
+function changeSourceColor(source: string): string {
+  switch (source) {
+    case "IMPORT":
+      return "indigo";
+    case "ENRICHMENT":
+      return "violet";
+    default:
+      return "gray"; // MANUAL
+  }
+}
+
+/** Compact coloured indicator pill — mirrors Badge's light variant using theme CSS vars. */
+function TonePill({ color, children }: { color: string; children: ReactNode }) {
+  return (
+    <Pill
+      size="sm"
+      style={{
+        backgroundColor: `var(--mantine-color-${color}-light)`,
+        color: `var(--mantine-color-${color}-light-color)`,
+      }}
+    >
+      {children}
+    </Pill>
+  );
+}
+
+function FocusRowsSkeleton() {
+  return (
+    <Stack gap={8}>
+      {[0, 1, 2].map((i) => (
+        <Skeleton key={i} height={18} radius="sm" />
+      ))}
+    </Stack>
+  );
+}
+
+function FocusEmpty({ children }: { children: ReactNode }) {
+  return (
+    <Text size="xs" c="dimmed" fs="italic">
+      {children}
+    </Text>
+  );
+}
+
+function FocusSection({ label, children }: { label: ReactNode; children: ReactNode }) {
+  return (
+    <Stack gap={6}>
+      <Text size="xs" fw={700} tt="uppercase" c="dimmed" style={{ letterSpacing: "0.04em" }}>
+        {label}
+      </Text>
+      {children}
+    </Stack>
+  );
+}
+
+/**
+ * Compact "Today's focus" mix — the newest few of three independent streams:
+ * assets, sales-room activity and metadata changes. Each stream lists at most
+ * three rows; metadata history is paginated and only the newest few are shown.
+ */
+function VenueFocusMix({ venueId }: { venueId: string }) {
+  return (
+    <Stack gap="sm">
+      <FocusSection label={<Trans>Latest assets</Trans>}>
+        <VenueLatestAssets venueId={venueId} />
+      </FocusSection>
+      <Divider />
+      <FocusSection label={<Trans>Sales room activity</Trans>}>
+        <VenueSalesroomFocus venueId={venueId} />
+      </FocusSection>
+      <Divider />
+      <FocusSection label={<Trans>Metadata changes</Trans>}>
+        <VenueMetadataChanges venueId={venueId} />
+      </FocusSection>
+    </Stack>
+  );
+}
+
+/** Three most recent venues assets (photos and documents) — newest first. */
+function VenueLatestAssets({ venueId }: { venueId: string }) {
+  const { data, isLoading } = useQuery({
+    queryKey: ["tenant", "venue", venueId, "assets", "focus"],
+    queryFn: () => catalogApi.listVenueAssets(venueId),
+  });
+
+  if (isLoading) {
+    return <FocusRowsSkeleton />;
+  }
+
+  const assets = (data?.items ?? [])
+    .slice()
+    .sort((a, b) => dayjs(b.createdAt).valueOf() - dayjs(a.createdAt).valueOf())
+    .slice(0, 3);
+
+  if (assets.length === 0) {
+    return (
+      <FocusEmpty>
+        <Trans>No assets uploaded yet.</Trans>
+      </FocusEmpty>
+    );
+  }
+
+  return (
+    <Stack gap={8}>
+      {assets.map((asset) => (
+        <Group key={asset.id} gap="xs" wrap="nowrap" justify="space-between">
+          <Text size="sm" lineClamp={1} style={{ minWidth: 0 }}>
+            {asset.fileName ?? asset.label ?? asset.assetType}
+          </Text>
+          <Group gap={6} wrap="nowrap">
+            {asset.status && (
+              <TonePill color={assetStatusColor(asset.status)}>{asset.status}</TonePill>
+            )}
+            <Text size="xs" c="dimmed" tt="lowercase" style={{ whiteSpace: "nowrap" }}>
+              {asset.assetType}
+            </Text>
+            <Text size="xs" c="dimmed" style={{ whiteSpace: "nowrap" }}>
+              {dayjs(asset.createdAt).fromNow()}
+            </Text>
+          </Group>
+        </Group>
+      ))}
+    </Stack>
+  );
+}
+
 /** Latest sales rooms (boards) this catalog venue appears in, newest first. */
 function VenueSalesroomFocus({ venueId }: { venueId: string }) {
   const { data, isLoading } = useQuery({
@@ -909,29 +1051,7 @@ function VenueSalesroomFocus({ venueId }: { venueId: string }) {
   });
 
   if (isLoading) {
-    return (
-      <Stack gap="sm">
-        {[0, 1, 2].map((i) => (
-          <Group
-            key={i}
-            gap="sm"
-            align="flex-start"
-            p="sm"
-            style={{
-              border: "1px solid var(--mantine-color-default-border)",
-              borderRadius: "var(--mantine-radius-sm)",
-            }}
-          >
-            <Skeleton height={20} width={20} radius="sm" />
-            <Stack gap={4} style={{ flex: 1 }}>
-              <Skeleton height={14} width="60%" radius="sm" />
-              <Skeleton height={12} width="40%" radius="sm" />
-            </Stack>
-            <Skeleton height={20} width={56} radius="sm" />
-          </Group>
-        ))}
-      </Stack>
-    );
+    return <FocusRowsSkeleton />;
   }
 
   const boards = data?.items ?? [];
@@ -939,47 +1059,26 @@ function VenueSalesroomFocus({ venueId }: { venueId: string }) {
 
   if (boards.length === 0) {
     return (
-      <Text size="sm" c="dimmed" fs="italic" py="sm">
+      <FocusEmpty>
         <Trans>This venue is not part of any sales room yet.</Trans>
-      </Text>
+      </FocusEmpty>
     );
   }
 
   return (
-    <Stack gap="sm">
+    <Stack gap={8}>
       {boards.map((board) => (
-        <Group
-          key={board.id}
-          gap="sm"
-          align="flex-start"
-          p="sm"
-          wrap="nowrap"
-          style={{
-            border: "1px solid var(--mantine-color-default-border)",
-            borderRadius: "var(--mantine-radius-sm)",
-          }}
-        >
-          <ThemeIcon size={20} radius="sm" variant="light" color="gray">
-            <Focus size={12} />
-          </ThemeIcon>
-          <Stack gap={2} style={{ flex: 1, minWidth: 0 }}>
-            <Group gap={6} wrap="nowrap">
-              <Text fw={600} size="sm" lineClamp={1}>
-                {board.title}
-              </Text>
-              {board.selectedVenueId === venueId && (
-                <Badge size="xs" radius="sm" variant="light" color="teal">
-                  <Trans>Selected venue</Trans>
-                </Badge>
-              )}
-            </Group>
-            <Text size="xs" c="dimmed">
-              <Trans>Updated</Trans> {dayjs(board.updatedAt).fromNow()}
+        <Group key={board.id} gap="xs" wrap="nowrap" justify="space-between">
+          <Text size="sm" fw={500} lineClamp={1} style={{ minWidth: 0 }}>
+            {board.title}
+          </Text>
+          <Group gap={6} wrap="nowrap">
+            {board.selectedVenueId === venueId && <TonePill color="teal">•</TonePill>}
+            <TonePill color={boardStatusColor(board.status)}>{board.status}</TonePill>
+            <Text size="xs" c="dimmed" style={{ whiteSpace: "nowrap" }}>
+              {dayjs(board.updatedAt).fromNow()}
             </Text>
-          </Stack>
-          <Badge size="sm" radius="sm" variant="light" color={boardStatusColor(board.status)}>
-            {board.status}
-          </Badge>
+          </Group>
         </Group>
       ))}
       {total > boards.length && (
@@ -987,6 +1086,79 @@ function VenueSalesroomFocus({ venueId }: { venueId: string }) {
           <Trans>and {total - boards.length} more</Trans>
         </Text>
       )}
+    </Stack>
+  );
+}
+
+/** Unwrap a raw JSON metadata value for display; null becomes an em dash. */
+function formatChangeValue(value: string | null): string {
+  if (value == null) {
+    return "—";
+  }
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (parsed == null) {
+      return "—";
+    }
+    return typeof parsed === "string" ? parsed : JSON.stringify(parsed);
+  } catch {
+    return value;
+  }
+}
+
+/** Newest metadata changes on the venue, newest first — newest few only. */
+function VenueMetadataChanges({ venueId }: { venueId: string }) {
+  const { data, isLoading } = useQuery({
+    queryKey: ["tenant", "venue", venueId, "metadata-changes", "focus"],
+    queryFn: () => catalogApi.getVenueMetadataChanges(venueId, { limit: 3 }),
+  });
+
+  if (isLoading) {
+    return <FocusRowsSkeleton />;
+  }
+
+  const changes = data?.items ?? [];
+
+  if (changes.length === 0) {
+    return (
+      <FocusEmpty>
+        <Trans>No metadata changes recorded yet.</Trans>
+      </FocusEmpty>
+    );
+  }
+
+  return (
+    <Stack gap={8}>
+      {changes.map((change) => (
+        <Stack key={change.id} gap={2}>
+          <Group gap="xs" wrap="nowrap" justify="space-between">
+            <Text size="sm" lineClamp={1} style={{ minWidth: 0 }}>
+              <Text span c="dimmed">
+                {change.fieldGroup} ·{" "}
+              </Text>
+              {change.fieldName}
+            </Text>
+            <Group gap={6} wrap="nowrap">
+              <TonePill color={changeSourceColor(change.changeSource)}>
+                {change.changeSource}
+              </TonePill>
+              <Text size="xs" c="dimmed" style={{ whiteSpace: "nowrap" }}>
+                {dayjs(change.createdAt).fromNow()}
+              </Text>
+            </Group>
+          </Group>
+          <Spoiler
+            maxHeight={18}
+            showLabel={<Trans>more</Trans>}
+            hideLabel={<Trans>less</Trans>}
+            transitionDuration={0}
+          >
+            <Text size="xs" c="dimmed">
+              {formatChangeValue(change.oldValue)} → {formatChangeValue(change.newValue)}
+            </Text>
+          </Spoiler>
+        </Stack>
+      ))}
     </Stack>
   );
 }

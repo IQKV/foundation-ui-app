@@ -205,3 +205,30 @@ export interface VenueFieldExtractionResponse {
   evidence: string | null;
   found: boolean;
 }
+
+// ─── Metadata change history ──────────────────────────────────────────────────
+
+/**
+ * One recorded metadata change (mirrors the catalog service VenueMetadataChangeResponse).
+ * The metadata document is replaced whole, so each entry records one field's value before
+ * and after the edit.
+ */
+export interface VenueMetadataChange {
+  id: string;
+  venueId: string;
+  /** Metadata group the changed field belongs to. */
+  fieldGroup: string;
+  fieldName: string;
+  /** Raw JSON of the value before the edit; null on the first set. */
+  oldValue: string | null;
+  /** Raw JSON of the value after the edit; null when the field is cleared. */
+  newValue: string | null;
+  /** MANUAL | ENRICHMENT | IMPORT. */
+  changeSource: string;
+  createdBy: string | null;
+  createdAt: string;
+}
+
+export interface VenueMetadataChangeListResponse {
+  items: VenueMetadataChange[];
+}

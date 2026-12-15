@@ -22,6 +22,8 @@ import type {
   VenueEnrichmentApplyRequest,
   VenueFieldExtractionRequest,
   VenueFieldExtractionResponse,
+  VenueMetadataChange,
+  VenueMetadataChangeListResponse,
 } from "@/entities/venue";
 
 export type {
@@ -47,6 +49,8 @@ export type {
   VenueEnrichmentApplyRequest,
   VenueFieldExtractionRequest,
   VenueFieldExtractionResponse,
+  VenueMetadataChange,
+  VenueMetadataChangeListResponse,
 } from "@/entities/venue";
 
 // ─── Tenant-scoped Catalog API ────────────────────────────────────────────────
@@ -234,6 +238,15 @@ export const catalogApi = {
   countVenueTextContents: (venueId: string) =>
     httpClient
       .get<VenueTextContentCountResponse>(`/v1/catalog/venue-text-contents/venue/${venueId}/count`)
+      .then((r) => r.data),
+
+  // Venue-wide metadata change history, newest first — TENANT_OWNER / MEMBER.
+  // Paginated; the compact "Today's focus" view only requests the newest few.
+  getVenueMetadataChanges: (venueId: string, params?: { limit?: number; offset?: number }) =>
+    httpClient
+      .get<VenueMetadataChangeListResponse>(`/v1/catalog/venues/${venueId}/metadata-changes`, {
+        params,
+      })
       .then((r) => r.data),
 
   // AI enrichment — suggestions and atomic apply.
