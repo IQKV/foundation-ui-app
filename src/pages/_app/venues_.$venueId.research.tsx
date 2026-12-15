@@ -36,6 +36,7 @@ import {
   ExternalLink,
   Eye,
   FileText,
+  History,
   Image,
   Link2,
   MapPin,
@@ -65,6 +66,8 @@ import {
   overallCompleteness,
   parseMetadata,
   useVenueEnrichment,
+  describeMetadataField,
+  formatMetadataChangeValue,
 } from "@/features/manage-venue";
 import { dayjs } from "@/shared/lib/date-utils";
 import { TestSelectors } from "@/shared/lib/test-selectors";
@@ -75,7 +78,12 @@ import accentClasses from "@/features/manage-venue/ui/section-accent.module.css"
 
 export const Route = createFileRoute("/_app/venues_/$venueId/research")({
   // `source` is set when an AI citation links here from the ask-ai drawer.
-  validateSearch: z.object({ fromUpload: z.boolean().optional(), source: z.string().optional() }),
+  // `tab` deep-links straight to a tab (e.g. the venue detail's "Full history" link).
+  validateSearch: z.object({
+    fromUpload: z.boolean().optional(),
+    source: z.string().optional(),
+    tab: z.string().optional(),
+  }),
   component: VenueResearchPage,
 });
 
@@ -991,6 +999,143 @@ function SourcesTab({
   );
 }
 
+// ─── History tab ──────────────────────────────────────────────────────────────
+
+/** Rows per page in the detailed metadata change history. */
+const HISTORY_PAGE_SIZE = 20;
+
+/** Colour for a change's origin badge: manual / enrichment / import. */
+function changeSourceColor(source: string): string {
+  switch (source) {
+    case "IMPORT":
+      return "indigo";
+    case "ENRICHMENT":
+      return "violet";
+    default:
+      return "gray"; // MANUAL
+  }
+}
+
+/**
+ * Detailed, pageable metadata change history for the venue — one row per recorded
+ * field edit, newest first. The endpoint is a plain offset list (no total count),
+ * so paging is previous/next with a disabled Next on the last short page.
+ */
+function HistoryTab({ venueId }: { venueId: string }) {
+  const { t } = useLingui();
+  const [page, setPage] = useState(0);
+
+  const { data, isLoading } = useQuery({
+    queryKey: ["tenant", "venue", venueId, "metadata-changes", "history", page],
+    queryFn: () =>
+      catalogApi.getVenueMetadataChanges(venueId, {
+        limit: HISTORY_PAGE_SIZE,
+        offset: page * HISTORY_PAGE_SIZE,
+      }),
+  });
+
+  const changes = data?.items ?? [];
+  const hasPrevious = page > 0;
+  const hasNext = changes.length === HISTORY_PAGE_SIZE;
+
+  if (isLoading) {
+    return (
+      <Stack gap={6}>
+        {[0, 1, 2, 3].map((i) => (
+          <Skeleton key={i} height={54} radius="md" />
+        ))}
+      </Stack>
+    );
+  }
+
+  if (changes.length === 0) {
+    return (
+      <Paper
+        withBorder
+        p="xl"
+        radius="md"
+        style={{ textAlign: "center", background: "var(--mantine-color-gray-0)" }}
+      >
+        <Stack align="center" gap="sm">
+          <History size={40} color="var(--mantine-color-gray-4)" />
+          <Text size="sm" c="dimmed">
+            {page === 0 ? t`No metadata changes recorded yet.` : t`No more changes.`}
+          </Text>
+        </Stack>
+      </Paper>
+    );
+  }
+
+  return (
+    <Stack gap="md">
+      <Stack gap={6}>
+        {changes.map((change) => {
+          const field = describeMetadataField(change.fieldGroup, change.fieldName);
+          return (
+            <Paper
+              key={change.id}
+              withBorder
+              p="sm"
+              radius="md"
+              classNames={{ root: accentClasses.assetRow }}
+            >
+              <Group justify="space-between" wrap="nowrap" gap="sm">
+                <Stack gap={2} style={{ minWidth: 0 }}>
+                  <Text size="sm" fw={500} lineClamp={1}>
+                    <Text span c="dimmed">
+                      {field.section} ·{" "}
+                    </Text>
+                    {field.field}
+                  </Text>
+                  <Text size="xs" c="dimmed" style={{ wordBreak: "break-word" }}>
+                    {formatMetadataChangeValue(change.oldValue)} →{" "}
+                    {formatMetadataChangeValue(change.newValue)}
+                  </Text>
+                </Stack>
+                <Stack gap={4} align="flex-end" style={{ flexShrink: 0 }}>
+                  <Badge
+                    variant="light"
+                    color={changeSourceColor(change.changeSource)}
+                    radius="sm"
+                    size="xs"
+                  >
+                    {change.changeSource}
+                  </Badge>
+                  <Text size="xs" c="dimmed" style={{ whiteSpace: "nowrap" }}>
+                    {dayjs(change.createdAt).format("MMM D, YYYY HH:mm")}
+                  </Text>
+                </Stack>
+              </Group>
+            </Paper>
+          );
+        })}
+      </Stack>
+
+      <Group justify="space-between">
+        <Button
+          variant="default"
+          size="compact-sm"
+          disabled={!hasPrevious}
+          onClick={() => setPage((current) => Math.max(0, current - 1))}
+        >
+          {t`Previous`}
+        </Button>
+        <Text size="xs" c="dimmed">
+          {t`Page ${page + 1}`}
+        </Text>
+        <Button
+          variant="default"
+          size="compact-sm"
+          disabled={!hasNext}
+          onClick={() => setPage((current) => current + 1)}
+        >
+          {t`Next`}
+        </Button>
+      </Group>
+    </Stack>
+  );
+}
+
 // ─── Quality control bar — slim banner at the top of the right column ─────────
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
@@ -1004,7 +1149,7 @@ function VenueResearchPage() {
   const { t } = useLingui();
   const navigate = useNavigate();
   const { venueId } = Route.useParams();
-  const { fromUpload, source: sourceParam } = Route.useSearch();
+  const { fromUpload, source: sourceParam, tab: tabParam } = Route.useSearch();
   const { payload, isPersonalWorkspace } = useSession();
   const authorities = payload?.authorities ?? [];
   // Any tenant member may edit venue fields and metadata; deleting stays with owners and admins.
@@ -1119,8 +1264,20 @@ function VenueResearchPage() {
     });
   }, [sourceParam, sourcesLoading, sources, navigate, venueId]);
 
-  const hasPhoto = Boolean(venue?.primaryPhotoUrl);
+  // Deep link from the venue detail "Full history" link: open the requested tab, then
+  // drop the param so subsequent manual tab switches are not overridden.
+  useEffect(() => {
+    if (!tabParam) return;
+    setActiveTab(tabParam);
+    void navigate({
+      to: "/venues/$venueId/research",
+      params: { venueId },
+      search: {},
+      replace: true,
+    });
+  }, [tabParam, navigate, venueId]);
 
+  const hasPhoto = Boolean(venue?.primaryPhotoUrl);
   /** Drives the master-match icon in the profile card header. */
   const isMasterLinked = Boolean(venue?.masterVenueId);
 
@@ -1542,6 +1699,15 @@ function VenueResearchPage() {
                       <Trans>Sources</Trans>
                     </Tabs.Tab>
                   )}
+                  {venue && (
+                    <Tabs.Tab
+                      value="history"
+                      leftSection={<History size={15} />}
+                      classNames={{ tab: classes.tab }}
+                    >
+                      <Trans>History</Trans>
+                    </Tabs.Tab>
+                  )}
                 </Tabs.List>
 
                 {/* ── Details tab ──────────────────────────────────────────────── */}
@@ -1696,6 +1862,13 @@ function VenueResearchPage() {
                       onPreview={setPreviewSource}
                       canDelete={canDelete}
                     />
+                  </Tabs.Panel>
+                )}
+
+                {/* ── History tab ──────────────────────────── */}
+                {venue && (
+                  <Tabs.Panel value="history" pt="sm">
+                    <HistoryTab venueId={venueId} />
                   </Tabs.Panel>
                 )}
               </Tabs>

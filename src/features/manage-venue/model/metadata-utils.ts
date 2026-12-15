@@ -175,3 +175,54 @@ export function overallCompleteness(
     sections: rows,
   };
 }
+
+// ─── Presentation helpers for metadata change history ─────────────────────────
+
+/** Render one metadata value (any JSON shape) as plain text; null becomes an em dash. */
+export function formatMetadataValue(value: unknown): string {
+  if (value == null) return "—";
+  if (typeof value === "string") return value;
+  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  if (Array.isArray(value)) return value.map(formatMetadataValue).join(", ");
+  // A structured row (e.g. a record_array line `{name, amount, unit}`) reads as `name: amount unit`.
+  const record = value as Record<string, unknown>;
+  const label = typeof record.name === "string" ? record.name : "";
+  const unit = typeof record.unit === "string" ? record.unit : "";
+  const body = Object.entries(record)
+    .filter(([key, entry]) => key !== "name" && key !== "unit" && entry != null && entry !== "")
+    .map(([, entry]) => formatMetadataValue(entry))
+    .join(", ");
+  const withUnit = unit ? (body ? `${body} ${unit}` : unit) : body;
+  return (label ? (withUnit ? `${label}: ${withUnit}` : label) : withUnit) || "—";
+}
+
+/**
+ * Human-readable text for a raw JSON metadata value.
+ * `{"name":"per person for cocktail party","unit":"GBP","amount":20}` renders as
+ * `per person for cocktail party: 20 GBP`. Non-JSON text is returned unchanged.
+ */
+export function formatMetadataChangeValue(value: string | null): string {
+  if (value == null) return "—";
+  try {
+    return formatMetadataValue(JSON.parse(value));
+  } catch {
+    return value;
+  }
+}
+
+/**
+ * Resolve a change's group/field to display labels, falling back to the raw keys.
+ * The group is the first segment of a field key (`profile.category` → group `profile`),
+ * which is not the section key (`venue_profile`), so we match on the reconstructed key.
+ */
+export function describeMetadataField(
+  group: string,
+  field: string,
+): { section: string; field: string } {
+  const key = `${group}.${field}`;
+  for (const section of METADATA_SECTIONS) {
+    const match = section.fields.find((candidate) => candidate.key === key);
+    if (match) return { section: section.label, field: match.label };
+  }
+  return { section: group, field };
+}

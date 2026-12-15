@@ -25,6 +25,9 @@ export type {
   MetadataSectionDefinition,
 } from "./metadata-spec";
 export {
+  describeMetadataField,
+  formatMetadataChangeValue,
+  formatMetadataValue,
   isAutoFillEligible,
   isFieldEmpty,
   overallCompleteness,

@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { METADATA_CARD_GROUPS, METADATA_SECTIONS } from "./metadata-spec";
 import type { MetadataFieldDefinition } from "./metadata-spec";
 import {
+  describeMetadataField,
+  formatMetadataChangeValue,
+  formatMetadataValue,
   overallCompleteness,
   parseMetadata,
   resolveFieldValue,
@@ -105,5 +108,42 @@ describe("overallCompleteness", () => {
     const parsed = parseMetadata(JSON.stringify(saved));
 
     expect(resolveFieldValue(parsed, field)).toEqual(rows);
+  });
+});
+
+describe("metadata change presentation helpers", () => {
+  it("renders a structured row as `name: amount unit`", () => {
+    expect(
+      formatMetadataValue({ name: "per person for cocktail party", unit: "GBP", amount: 20 }),
+    ).toBe("per person for cocktail party: 20 GBP");
+  });
+
+  it("renders scalars, arrays and empty values", () => {
+    expect(formatMetadataValue("plain")).toBe("plain");
+    expect(formatMetadataValue(0)).toBe("0");
+    expect(formatMetadataValue(["a", "b"])).toBe("a, b");
+    expect(formatMetadataValue(null)).toBe("—");
+    expect(formatMetadataValue({})).toBe("—");
+  });
+
+  it("parses a raw JSON change value and passes non-JSON through", () => {
+    expect(formatMetadataChangeValue('{"name":"Main floor","amount":300,"unit":"per day"}')).toBe(
+      "Main floor: 300 per day",
+    );
+    expect(formatMetadataChangeValue("not json")).toBe("not json");
+    expect(formatMetadataChangeValue(null)).toBe("—");
+  });
+
+  it("resolves display labels for a known field and falls back for unknown keys", () => {
+    const section = METADATA_SECTIONS.find((candidate) => candidate.fields.length > 0);
+    const field = section?.fields[0];
+    if (!section || !field) throw new Error("metadata spec has no fields");
+    const [group, ...rest] = field.key.split(".");
+
+    expect(describeMetadataField(group, rest.join("."))).toEqual({
+      section: section.label,
+      field: field.label,
+    });
+    expect(describeMetadataField("nope", "nope")).toEqual({ section: "nope", field: "nope" });
   });
 });

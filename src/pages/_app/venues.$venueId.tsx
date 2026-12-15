@@ -39,6 +39,7 @@ import {
   ArrowUpNarrowWide,
   Check,
   ChevronDown,
+  ChevronRight,
   CircleAlert,
   ExternalLink,
   FileText,
@@ -76,6 +77,8 @@ import {
   EditVenueModal,
   VenueSharingPanel,
   VenueVisibilityBadge,
+  describeMetadataField,
+  formatMetadataChangeValue,
 } from "@/features/manage-venue";
 import type { MetadataDocument, MetadataFieldDefinition } from "@/features/manage-venue";
 import {
@@ -932,7 +935,7 @@ function changeSourceColor(source: string): string {
 function TonePill({ color, children }: { color: string; children: ReactNode }) {
   return (
     <Pill
-      size="sm"
+      size="xs"
       style={{
         backgroundColor: `var(--mantine-color-${color}-light)`,
         color: `var(--mantine-color-${color}-light-color)`,
@@ -961,12 +964,24 @@ function FocusEmpty({ children }: { children: ReactNode }) {
   );
 }
 
-function FocusSection({ label, children }: { label: ReactNode; children: ReactNode }) {
+function FocusSection({
+  label,
+  action,
+  children,
+}: {
+  label: ReactNode;
+  /** Optional right-aligned control in the section header, e.g. a deep link. */
+  action?: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <Stack gap={6}>
-      <Text size="xs" fw={700} tt="uppercase" c="dimmed" style={{ letterSpacing: "0.04em" }}>
-        {label}
-      </Text>
+      <Group justify="space-between" wrap="nowrap" gap="xs">
+        <Text size="xs" fw={700} tt="uppercase" c="dimmed" style={{ letterSpacing: "0.04em" }}>
+          {label}
+        </Text>
+        {action}
+      </Group>
       {children}
     </Stack>
   );
@@ -974,21 +989,42 @@ function FocusSection({ label, children }: { label: ReactNode; children: ReactNo
 
 /**
  * Compact "Today's focus" mix — the newest few of three independent streams:
- * assets, sales-room activity and metadata changes. Each stream lists at most
- * three rows; metadata history is paginated and only the newest few are shown.
+ * sales-room activity, assets and metadata changes. Each stream lists only its
+ * newest rows; metadata history is paginated and only the newest two are shown.
  */
 function VenueFocusMix({ venueId }: { venueId: string }) {
+  const navigate = useNavigate();
   return (
     <Stack gap="sm">
-      <FocusSection label={<Trans>Latest assets</Trans>}>
-        <VenueLatestAssets venueId={venueId} />
-      </FocusSection>
-      <Divider />
       <FocusSection label={<Trans>Sales room activity</Trans>}>
         <VenueSalesroomFocus venueId={venueId} />
       </FocusSection>
       <Divider />
-      <FocusSection label={<Trans>Metadata changes</Trans>}>
+      <FocusSection label={<Trans>Latest assets</Trans>}>
+        <VenueLatestAssets venueId={venueId} />
+      </FocusSection>
+      <Divider />
+      <FocusSection
+        label={<Trans>Metadata changes</Trans>}
+        action={
+          <Anchor
+            component="button"
+            type="button"
+            size="xs"
+            style={{ display: "inline-flex", alignItems: "center", gap: 2 }}
+            onClick={() =>
+              void navigate({
+                to: "/venues/$venueId/research",
+                params: { venueId },
+                search: { tab: "history" },
+              })
+            }
+          >
+            <Trans>more</Trans>
+            <ChevronRight size={12} />
+          </Anchor>
+        }
+      >
         <VenueMetadataChanges venueId={venueId} />
       </FocusSection>
     </Stack>
@@ -1090,27 +1126,11 @@ function VenueSalesroomFocus({ venueId }: { venueId: string }) {
   );
 }
 
-/** Unwrap a raw JSON metadata value for display; null becomes an em dash. */
-function formatChangeValue(value: string | null): string {
-  if (value == null) {
-    return "—";
-  }
-  try {
-    const parsed: unknown = JSON.parse(value);
-    if (parsed == null) {
-      return "—";
-    }
-    return typeof parsed === "string" ? parsed : JSON.stringify(parsed);
-  } catch {
-    return value;
-  }
-}
-
-/** Newest metadata changes on the venue, newest first — newest few only. */
+/** Two most recent metadata changes on the venue, newest first. */
 function VenueMetadataChanges({ venueId }: { venueId: string }) {
   const { data, isLoading } = useQuery({
     queryKey: ["tenant", "venue", venueId, "metadata-changes", "focus"],
-    queryFn: () => catalogApi.getVenueMetadataChanges(venueId, { limit: 3 }),
+    queryFn: () => catalogApi.getVenueMetadataChanges(venueId, { limit: 2 }),
   });
 
   if (isLoading) {
@@ -1129,36 +1149,40 @@ function VenueMetadataChanges({ venueId }: { venueId: string }) {
 
   return (
     <Stack gap={8}>
-      {changes.map((change) => (
-        <Stack key={change.id} gap={2}>
-          <Group gap="xs" wrap="nowrap" justify="space-between">
-            <Text size="sm" lineClamp={1} style={{ minWidth: 0 }}>
-              <Text span c="dimmed">
-                {change.fieldGroup} ·{" "}
+      {changes.map((change) => {
+        const field = describeMetadataField(change.fieldGroup, change.fieldName);
+        return (
+          <Stack key={change.id} gap={2}>
+            <Group gap="xs" wrap="nowrap" justify="space-between">
+              <Text size="sm" lineClamp={1} style={{ minWidth: 0 }}>
+                <Text span c="dimmed">
+                  {field.section} ·{" "}
+                </Text>
+                {field.field}
               </Text>
-              {change.fieldName}
-            </Text>
-            <Group gap={6} wrap="nowrap">
-              <TonePill color={changeSourceColor(change.changeSource)}>
-                {change.changeSource}
-              </TonePill>
-              <Text size="xs" c="dimmed" style={{ whiteSpace: "nowrap" }}>
-                {dayjs(change.createdAt).fromNow()}
-              </Text>
+              <Group gap={6} wrap="nowrap">
+                <TonePill color={changeSourceColor(change.changeSource)}>
+                  {change.changeSource}
+                </TonePill>
+                <Text size="xs" c="dimmed" style={{ whiteSpace: "nowrap" }}>
+                  {dayjs(change.createdAt).fromNow()}
+                </Text>
+              </Group>
             </Group>
-          </Group>
-          <Spoiler
-            maxHeight={18}
-            showLabel={<Trans>more</Trans>}
-            hideLabel={<Trans>less</Trans>}
-            transitionDuration={0}
-          >
-            <Text size="xs" c="dimmed">
-              {formatChangeValue(change.oldValue)} → {formatChangeValue(change.newValue)}
-            </Text>
-          </Spoiler>
-        </Stack>
-      ))}
+            <Spoiler
+              maxHeight={18}
+              showLabel={<Trans>more</Trans>}
+              hideLabel={<Trans>less</Trans>}
+              transitionDuration={0}
+            >
+              <Text size="xs" c="dimmed">
+                {formatMetadataChangeValue(change.oldValue)} →{" "}
+                {formatMetadataChangeValue(change.newValue)}
+              </Text>
+            </Spoiler>
+          </Stack>
+        );
+      })}
     </Stack>
   );
 }

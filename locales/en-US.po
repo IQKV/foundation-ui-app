@@ -1776,6 +1776,10 @@ msgstr "Forgot your"
 msgid "Free"
 msgstr "Free"
 
+#: src/pages/_app/venues.$venueId.tsx
+#~ msgid "Full history"
+#~ msgstr "Full history"
+
 #: src/pages/loading-demo.tsx
 #~ msgid "Full-screen centered loader shown on first app load (while locale initializes)."
 #~ msgstr "Full-screen centered loader shown on first app load (while locale initializes)."
@@ -1873,6 +1877,10 @@ msgstr "Hierarchy"
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Highlights"
 msgstr "Highlights"
+
+#: src/pages/_app/venues_.$venueId.research.tsx
+msgid "History"
+msgstr "History"
 
 #: src/pages/_app/addons/$addonPath.tsx
 #: src/pages/_app/cms-pages.$pageId.tsx
@@ -2477,6 +2485,7 @@ msgid "Newest first — click for oldest first"
 msgstr "Newest first — click for oldest first"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
+#: src/pages/_app/venues_.$venueId.research.tsx
 msgid "Next"
 msgstr "Next"
 
@@ -2552,9 +2561,14 @@ msgstr "No members found."
 msgid "No members match the search."
 msgstr "No members match the search."
 
+#: src/pages/_app/venues_.$venueId.research.tsx
 #: src/pages/_app/venues.$venueId.tsx
 msgid "No metadata changes recorded yet."
 msgstr "No metadata changes recorded yet."
+
+#: src/pages/_app/venues_.$venueId.research.tsx
+msgid "No more changes."
+msgstr "No more changes."
 
 #: src/pages/_app/venues.$venueId.tsx
 msgid "No notes yet. Add the first one below."
@@ -2851,6 +2865,11 @@ msgstr "OWNER cannot be granted via invitation"
 msgid "Page"
 msgstr "Page"
 
+#. placeholder {0}: page + 1
+#: src/pages/_app/venues_.$venueId.research.tsx
+msgid "Page {0}"
+msgstr "Page {0}"
+
 #: src/pages/404.tsx
 msgid "Page Not Found"
 msgstr "Page Not Found"
@@ -3080,6 +3099,10 @@ msgstr "Press Enter to search"
 #: src/pages/_app/venues_.$venueId.research.tsx
 msgid "Preview"
 msgstr "Preview"
+
+#: src/pages/_app/venues_.$venueId.research.tsx
+msgid "Previous"
+msgstr "Previous"
 
 #: src/features/manage-billing/ui/plan-list.tsx
 msgid "Prices per seat, billed monthly. Save 15% with annual billing."

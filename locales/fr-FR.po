@@ -1776,6 +1776,10 @@ msgstr "Vous avez oublié votre"
 msgid "Free"
 msgstr "Gratuit"
 
+#: src/pages/_app/venues.$venueId.tsx
+#~ msgid "Full history"
+#~ msgstr ""
+
 #: src/pages/loading-demo.tsx
 #~ msgid "Full-screen centered loader shown on first app load (while locale initializes)."
 #~ msgstr "Chargeur plein écran centré affiché au premier chargement de l'application (pendant l'initialisation de la langue)."
@@ -1872,6 +1876,10 @@ msgstr "Hiérarchie"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
 msgid "Highlights"
+msgstr ""
+
+#: src/pages/_app/venues_.$venueId.research.tsx
+msgid "History"
 msgstr ""
 
 #: src/pages/_app/addons/$addonPath.tsx
@@ -2477,6 +2485,7 @@ msgid "Newest first — click for oldest first"
 msgstr ""
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
+#: src/pages/_app/venues_.$venueId.research.tsx
 msgid "Next"
 msgstr ""
 
@@ -2552,8 +2561,13 @@ msgstr "Aucun membre trouvé."
 msgid "No members match the search."
 msgstr "Aucun membre ne correspond à la recherche."
 
+#: src/pages/_app/venues_.$venueId.research.tsx
 #: src/pages/_app/venues.$venueId.tsx
 msgid "No metadata changes recorded yet."
+msgstr ""
+
+#: src/pages/_app/venues_.$venueId.research.tsx
+msgid "No more changes."
 msgstr ""
 
 #: src/pages/_app/venues.$venueId.tsx
@@ -2851,6 +2865,11 @@ msgstr ""
 msgid "Page"
 msgstr "Page"
 
+#. placeholder {0}: page + 1
+#: src/pages/_app/venues_.$venueId.research.tsx
+msgid "Page {0}"
+msgstr ""
+
 #: src/pages/404.tsx
 msgid "Page Not Found"
 msgstr "Page non trouvée"
@@ -3079,6 +3098,10 @@ msgstr ""
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
 msgid "Preview"
+msgstr ""
+
+#: src/pages/_app/venues_.$venueId.research.tsx
+msgid "Previous"
 msgstr ""
 
 #: src/features/manage-billing/ui/plan-list.tsx
