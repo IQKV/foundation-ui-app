@@ -677,6 +677,12 @@ const SORT_OPTIONS = [
 
 type SortOption = (typeof SORT_OPTIONS)[number]["value"];
 
+/** Icon-less stat, centred inside its grid cell. */
+const CENTERED_STAT: React.ComponentProps<typeof Stat>["styles"] = {
+  root: { justifyContent: "center" },
+  body: { alignItems: "center" },
+};
+
 function VenueFilesPage() {
   const { t } = useLingui();
   const navigate = useNavigate();
@@ -1068,25 +1074,25 @@ function VenueFilesPage() {
             <Paper withBorder radius="md" p="md" shadow="sm">
               <SimpleGrid cols={{ base: 2, sm: 4 }} spacing="md">
                 <Stat
-                  icon={<Folder size={18} />}
+                  styles={CENTERED_STAT}
                   label={t`Total files`}
                   value={counts.all}
                   color="gray"
                 />
                 <Stat
-                  icon={<FileText size={18} />}
+                  styles={CENTERED_STAT}
                   label={t`Sources`}
                   value={counts.sources}
                   color="green"
                 />
                 <Stat
-                  icon={<Paperclip size={18} />}
+                  styles={CENTERED_STAT}
                   label={t`Documents`}
                   value={counts.documents}
                   color="violet"
                 />
                 <Stat
-                  icon={<Image size={18} />}
+                  styles={CENTERED_STAT}
                   label={t`Gallery`}
                   value={counts.photos}
                   color="blue"
