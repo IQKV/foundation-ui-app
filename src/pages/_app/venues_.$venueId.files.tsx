@@ -677,9 +677,8 @@ const SORT_OPTIONS = [
 
 type SortOption = (typeof SORT_OPTIONS)[number]["value"];
 
-/** Icon-less stat, centred inside its grid cell. */
+/** Icon-less stat whose label and value stack centred. */
 const CENTERED_STAT: React.ComponentProps<typeof Stat>["styles"] = {
-  root: { justifyContent: "center" },
   body: { alignItems: "center" },
 };
 
@@ -1072,7 +1071,7 @@ function VenueFilesPage() {
           <Stack gap="md">
             {/* Stats card — one card, four indicators */}
             <Paper withBorder radius="md" p="md" shadow="sm">
-              <SimpleGrid cols={{ base: 2, sm: 4 }} spacing="md">
+              <Group justify="center" gap="xl">
                 <Stat
                   styles={CENTERED_STAT}
                   label={t`Total files`}
@@ -1097,7 +1096,7 @@ function VenueFilesPage() {
                   value={counts.photos}
                   color="blue"
                 />
-              </SimpleGrid>
+              </Group>
             </Paper>
 
             {/* Content sections */}
