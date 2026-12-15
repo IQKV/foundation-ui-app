@@ -1,4 +1,5 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
+import axios from "axios";
 import { billingApi } from "@/shared/api";
 import type { CreateCheckoutSessionRequest } from "@/shared/api";
 
@@ -17,6 +18,12 @@ export function useActiveSubscription(tenantKey: string | null, personal: boolea
           ? billingApi.getActiveSubscription(tenantKey)
           : Promise.reject("No tenant key"),
     enabled: personal || !!tenantKey,
+    // A missing subscription (free/personal tier) is a normal state, not a
+    // transient error — a 404 must not be retried.
+    retry: (failureCount, error) => {
+      if (axios.isAxiosError(error) && error.response?.status === 404) return false;
+      return failureCount < 3;
+    },
   });
 }
 
