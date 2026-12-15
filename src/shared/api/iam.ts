@@ -28,6 +28,9 @@ import type {
   UpdateTenantRequest,
   UpdateTenantStatusRequest,
   UpdateTenantProfileRequest,
+  LogoUploadInitResponse,
+  LogoConfirmRequest,
+  LogoResponse,
 } from "@/entities/tenant";
 import type {
   Invitation,
@@ -75,6 +78,9 @@ export type {
   UpdateTenantRequest,
   UpdateTenantStatusRequest,
   UpdateTenantProfileRequest,
+  LogoUploadInitResponse,
+  LogoConfirmRequest,
+  LogoResponse,
 };
 
 export interface TenantSsoConfigResponse {
@@ -180,6 +186,22 @@ export const iamApi = {
   /** Retry tenant provisioning. */
   retryProvisioning: (tenantKey: string) =>
     httpClient.post<Tenant>(`/v1/iam/tenants/${tenantKey}/retry-provisioning`).then((r) => r.data),
+
+  /** Initiate company logo upload — get presigned PUT URL. */
+  initiateLogoUpload: (tenantKey: string) =>
+    httpClient
+      .post<LogoUploadInitResponse>(`/v1/iam/tenants/${tenantKey}/logo`)
+      .then((r) => r.data),
+
+  /** Confirm company logo upload after file is uploaded to S3. */
+  confirmLogoUpload: (tenantKey: string, data: LogoConfirmRequest) =>
+    httpClient
+      .post<LogoResponse>(`/v1/iam/tenants/${tenantKey}/logo/confirm`, data)
+      .then((r) => r.data),
+
+  /** Delete the company logo. */
+  deleteLogo: (tenantKey: string): Promise<void> =>
+    httpClient.delete(`/v1/iam/tenants/${tenantKey}/logo`).then(() => undefined),
 
   getTenantSsoConfig: () =>
     httpClient.get<TenantSsoConfigResponse | null>("/v1/iam/tenants/sso").then((r) => r.data),

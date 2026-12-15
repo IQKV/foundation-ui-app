@@ -1,3 +1,46 @@
 .pageHeader {
   margin-block: var(--mantine-spacing-sm) var(--mantine-spacing-lg);
 }
+
+.logoCard {
+  overflow: hidden;
+  background: var(--app-surface-bg);
+  box-shadow:
+    0 2px 6px rgb(18 24 40 / 5%),
+    0 14px 36px rgb(18 24 40 / 6%);
+}
+
+.logoBanner {
+  height: 64px;
+  background: linear-gradient(
+    112deg,
+    color-mix(in srgb, var(--mantine-color-violet-5) 15%, var(--app-surface-bg)),
+    color-mix(in srgb, var(--mantine-color-pink-4) 14%, var(--app-surface-bg))
+  );
+  border-bottom: 1px solid var(--app-card-border);
+}
+
+.logoBody {
+  padding: 0 clamp(16px, 4vw, 32px) 22px;
+}
+
+.logoSection {
+  display: flex;
+  align-items: flex-start;
+  margin-top: -44px;
+  margin-bottom: 12px;
+}
+
+.logoIdentity {
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .logoBanner {
+    height: 56px;
+  }
+
+  .logoSection {
+    margin-top: -38px;
+  }
+}

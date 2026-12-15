@@ -98,10 +98,6 @@ msgid "{min}+ guests"
 msgstr ""
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-#~ msgid "{projectLimit, plural, one {# project} other {# projects}}"
-#~ msgstr ""
-
-#: src/features/manage-billing/ui/current-subscription.tsx
 msgid "{seatLimit, plural, one {# seat} other {# seats}}"
 msgstr ""
 
@@ -440,10 +436,6 @@ msgstr ""
 msgid "Apply all ({totalFound})"
 msgstr ""
 
-#: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
-#~ msgid "Approved boards"
-#~ msgstr ""
-
 #: src/features/page-admin/model/types.ts
 #: src/pages/_app/cms-pages.index.tsx
 msgid "Archived"
@@ -642,10 +634,6 @@ msgstr "Portail de facturation"
 #: src/pages/_app/billing/index.tsx
 msgid "Billing Portal Unavailable"
 msgstr "Portail de facturation indisponible"
-
-#: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
-#~ msgid "Boards"
-#~ msgstr ""
 
 #: src/features/manage-organization/ui/organization-settings.tsx
 msgid "Business Registration Number"
@@ -964,10 +952,6 @@ msgstr "Impossible de supprimer la configuration SSO."
 #: src/pages/_app/venues_.$venueId.research.tsx
 msgid "Could not delete the asset."
 msgstr ""
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-#~ msgid "Could not delete the document."
-#~ msgstr ""
 
 #: src/pages/_app/venues_.$venueId.files.tsx
 msgid "Could not delete the item."
@@ -1294,10 +1278,6 @@ msgstr "Supprimer la page"
 #: src/pages/_app/venues.index.tsx
 msgid "Delete selected"
 msgstr ""
-
-#: src/pages/_app/venues_.$venueId.files.tsx
-#~ msgid "Delete this document?"
-#~ msgstr ""
 
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
@@ -1788,10 +1768,6 @@ msgstr "Vous avez oublié votre"
 msgid "Free"
 msgstr "Gratuit"
 
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Full history"
-#~ msgstr ""
-
 #: src/pages/loading-demo.tsx
 #~ msgid "Full-screen centered loader shown on first app load (while locale initializes)."
 #~ msgstr "Chargeur plein écran centré affiché au premier chargement de l'application (pendant l'initialisation de la langue)."
@@ -2121,10 +2097,6 @@ msgstr ""
 #: src/pages/_app/settings/account/security.tsx
 msgid "Leave blank to keep existing secret"
 msgstr "Laissez vide pour conserver le secret existant"
-
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "less"
-#~ msgstr ""
 
 #: src/features/manage-billing/ui/current-subscription.tsx
 #~ msgid "Limited support"
@@ -3285,6 +3257,10 @@ msgstr "Retirer"
 msgid "Remove {displayName} from this team? They will lose access immediately."
 msgstr ""
 
+#: src/features/tenant-logo/ui/logo-upload.tsx
+msgid "Remove company logo"
+msgstr ""
+
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 msgid "Remove contact"
 msgstr ""
@@ -3446,10 +3422,6 @@ msgstr ""
 msgid "Sales room activity"
 msgstr ""
 
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Sales rooms that feature this venue"
-#~ msgstr ""
-
 #: src/features/manage-billing/ui/billing-info.tsx
 #: src/features/manage-organization/ui/organization-settings.tsx
 #: src/features/member-role/ui/update-member-authorities-modal.tsx
@@ -3587,10 +3559,6 @@ msgstr ""
 msgid "Selected"
 msgstr ""
 
-#: src/pages/_app/venues.$venueId.tsx
-#~ msgid "Selected venue"
-#~ msgstr ""
-
 #: src/pages/_app/billing/index.tsx
 msgid "Selecting a new plan will redirect you to Stripe Checkout. Any unused time on your current plan is prorated and credited automatically. Your new plan takes effect immediately."
 msgstr ""
@@ -3690,10 +3658,6 @@ msgstr ""
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
 msgid "Share with a workspace member"
 msgstr ""
-
-#: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
-#~ msgid "Shared Catalog and Salesroom activity across this workspace."
-#~ msgstr ""
 
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
 msgid "Sharing"
@@ -4287,10 +4251,6 @@ msgid "Unlimited"
 msgstr "Illimité"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-#~ msgid "Unlimited projects"
-#~ msgstr ""
-
-#: src/features/manage-billing/ui/current-subscription.tsx
 msgid "Unlimited seats"
 msgstr ""
 
@@ -4352,6 +4312,10 @@ msgstr ""
 
 #: src/pages/_app/venues_.$venueId.files.tsx
 msgid "Upload file"
+msgstr ""
+
+#: src/features/tenant-logo/ui/logo-upload.tsx
+msgid "Upload logo"
 msgstr ""
 
 #: src/features/avatar/ui/avatar-upload.tsx
@@ -4643,10 +4607,6 @@ msgstr ""
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
 msgid "Workspace members who can access this venue."
 msgstr ""
-
-#: src/widgets/dashboard-workspace-pulse/ui/dashboard-workspace-pulse.tsx
-#~ msgid "Workspace pulse"
-#~ msgstr ""
 
 #: src/pages/_app/cms-pages.index.tsx
 #: src/pages/_app/venues.index.tsx

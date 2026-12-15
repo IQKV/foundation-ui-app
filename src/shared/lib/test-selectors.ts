@@ -265,6 +265,13 @@ export const TestSelectors = {
   AVATAR_UPLOAD_UPLOAD_BUTTON: "avatar-upload-upload-button",
   AVATAR_UPLOAD_DELETE_BUTTON: "avatar-upload-delete-button",
 
+  // Tenant Logo
+  TENANT_LOGO_UPLOAD: "tenant-logo-upload",
+  TENANT_LOGO_UPLOAD_FILE_INPUT: "tenant-logo-upload-file-input",
+  TENANT_LOGO_UPLOAD_IMAGE: "tenant-logo-upload-image",
+  TENANT_LOGO_UPLOAD_UPLOAD_BUTTON: "tenant-logo-upload-upload-button",
+  TENANT_LOGO_UPLOAD_DELETE_BUTTON: "tenant-logo-upload-delete-button",
+
   // Tenant Switcher
   TENANT_SWITCHER_TRIGGER: "tenant-switcher-trigger",
   TENANT_SWITCHER_DROPDOWN: "tenant-switcher-dropdown",
