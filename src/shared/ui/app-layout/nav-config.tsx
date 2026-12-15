@@ -91,7 +91,7 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
       : []),
     // Team: personal squad — visible only in personal workspace
     ...(isMultiTenantMode && isPersonalWorkspace
-      ? [{ label: <Trans>Team</Trans>, icon: Users, to: "/team" }]
+      ? [{ label: <Trans>Team</Trans>, icon: Users, to: "/settings/team" }]
       : []),
   ];
 
@@ -108,7 +108,7 @@ export function buildNavSections(flags: NavSessionFlags, addonItems: NavItem[] =
       prefixes: [
         "/settings/account",
         "/cms-pages",
-        "/team",
+        "/settings/team",
         "/settings/org/general",
         "/settings/org/members",
       ],
