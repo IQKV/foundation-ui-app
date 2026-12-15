@@ -1,6 +1,6 @@
-import { Paper, Group, Stack, Text, Badge, Skeleton } from "@mantine/core";
+import { Paper, Group, Stack, Text, Badge, Skeleton, Pill } from "@mantine/core";
 import { Calendar } from "lucide-react";
-import { Trans } from "@lingui/react/macro";
+import { Trans, Plural } from "@lingui/react/macro";
 import { dayjs } from "@/shared/lib/date-utils";
 import { getSubscriptionStatusColor } from "@/shared/lib/color-utils";
 import { PLATFORM_MEMBERS_METRIC } from "@/entities/usage";
@@ -31,7 +31,7 @@ export function CurrentSubscription({
     isError,
   } = useActiveSubscription(tenantKey ?? null, personal);
 
-  const { entitlements } = useEntitlementsContext();
+  const { entitlements, getQuota } = useEntitlementsContext();
   const membersUsed = entitlements.data?.consumed?.[PLATFORM_MEMBERS_METRIC];
 
   if (isLoading) {
@@ -41,6 +41,9 @@ export function CurrentSubscription({
   }
 
   if (isError || !subscription) {
+    // No active subscription — the free/personal tier. The backend returns no
+    // price or period for it, so present the plan name and its included seats.
+    const seatLimit = getQuota("maxUsers");
     return (
       <Paper
         withBorder
@@ -64,15 +67,24 @@ export function CurrentSubscription({
             </Badge>
           </Group>
 
-          <Text size="sm" c="dimmed" data-testid={TestSelectors.CURRENT_SUBSCRIPTION_PLAN}>
+          <Text size="xl" fw={700} data-testid={TestSelectors.CURRENT_SUBSCRIPTION_PLAN}>
             <Trans>Free</Trans>
           </Text>
-          <Text size="xl" fw={700}>
-            $0
-            <Text span size="xs" fw={400} c="dimmed">
-              {" "}
-              <Trans>/ seat / month</Trans>
-            </Text>
+
+          <Group gap={6}>
+            <Pill size="sm">
+              {seatLimit === 0 ? (
+                <Trans>Unlimited seats</Trans>
+              ) : (
+                <Plural value={seatLimit} one="# seat" other="# seats" />
+              )}
+            </Pill>
+          </Group>
+
+          <Text size="xs" c="dimmed">
+            <Trans>
+              No payment required — upgrade any time to add seats and unlock more features.
+            </Trans>
           </Text>
         </Stack>
       </Paper>

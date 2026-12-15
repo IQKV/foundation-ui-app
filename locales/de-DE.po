@@ -97,6 +97,14 @@ msgstr ""
 msgid "{min}+ guests"
 msgstr ""
 
+#: src/features/manage-billing/ui/current-subscription.tsx
+#~ msgid "{projectLimit, plural, one {# project} other {# projects}}"
+#~ msgstr ""
+
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "{seatLimit, plural, one {# seat} other {# seats}}"
+msgstr ""
+
 #: src/pages/_app/venues.index.tsx
 msgid "{selectedCount} selected"
 msgstr ""
@@ -132,8 +140,8 @@ msgstr ""
 #~ msgstr "/ Platz / {0}"
 
 #: src/features/manage-billing/ui/current-subscription.tsx
-msgid "/ seat / month"
-msgstr ""
+#~ msgid "/ seat / month"
+#~ msgstr ""
 
 #. placeholder {0}: plan.billingPeriod.toLowerCase()
 #: src/features/manage-billing/ui/plan-card.tsx
@@ -2603,6 +2611,10 @@ msgstr "Keine Seiten entsprechen dem aktuellen Filter"
 msgid "No password? <0>Email me a sign-in link</0>"
 msgstr "Kein Passwort? <0>Anmeldelink per E-Mail senden</0>"
 
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "No payment required — upgrade any time to add seats and unlock more features."
+msgstr ""
+
 #: src/pages/_app/settings/org/members.tsx
 #: src/pages/_app/settings/team.tsx
 msgid "No pending invitations."
@@ -4273,6 +4285,14 @@ msgstr "Eindeutiger Bezeichner für diesen SSO-Anbieter"
 #: src/features/manage-billing/ui/plan-entitlement.tsx
 msgid "Unlimited"
 msgstr "Unbegrenzt"
+
+#: src/features/manage-billing/ui/current-subscription.tsx
+#~ msgid "Unlimited projects"
+#~ msgstr ""
+
+#: src/features/manage-billing/ui/current-subscription.tsx
+msgid "Unlimited seats"
+msgstr ""
 
 #: src/pages/_app/settings/account/security.tsx
 msgid "Unlink failed"
