@@ -14,6 +14,7 @@ import {
   ActionIcon,
   Tooltip,
   SimpleGrid,
+  Stat,
   Anchor,
   Loader,
   ThemeIcon,
@@ -301,38 +302,6 @@ function FileTypeNav({
           );
         })}
       </Stack>
-    </Paper>
-  );
-}
-
-// ─── Stats cards ─────────────────────────────────────────────────────────────
-
-function StatCard({
-  label,
-  value,
-  icon,
-  color,
-}: {
-  label: string;
-  value: number;
-  icon: React.ReactNode;
-  color: string;
-}) {
-  return (
-    <Paper withBorder radius="md" p="md" shadow="sm">
-      <Group justify="space-between" wrap="nowrap">
-        <Stack gap={2}>
-          <Text size="xs" c="dimmed" tt="uppercase" fw={600} style={{ letterSpacing: "0.05em" }}>
-            {label}
-          </Text>
-          <Text fw={800} size="xl">
-            {value}
-          </Text>
-        </Stack>
-        <ThemeIcon size={40} radius="md" variant="light" color={color}>
-          {icon}
-        </ThemeIcon>
-      </Group>
     </Paper>
   );
 }
@@ -1095,35 +1064,35 @@ function VenueFilesPage() {
         {/* ── Right column: stats + content ─────────────────────────── */}
         <Grid.Col span={{ base: 12, lg: 9 }}>
           <Stack gap="md">
-            {/* Stats row */}
-            <SimpleGrid cols={{ base: 2, sm: counts.sources > 0 ? 4 : 3 }} spacing="sm">
-              <StatCard
-                label={t`Total files`}
-                value={counts.all}
-                icon={<Folder size={20} />}
-                color="gray"
-              />
-              {counts.sources > 0 && (
-                <StatCard
+            {/* Stats card — one card, four indicators */}
+            <Paper withBorder radius="md" p="md" shadow="sm">
+              <SimpleGrid cols={{ base: 2, sm: 4 }} spacing="md">
+                <Stat
+                  icon={<Folder size={18} />}
+                  label={t`Total files`}
+                  value={counts.all}
+                  color="gray"
+                />
+                <Stat
+                  icon={<FileText size={18} />}
                   label={t`Sources`}
                   value={counts.sources}
-                  icon={<FileText size={20} />}
                   color="green"
                 />
-              )}
-              <StatCard
-                label={t`Documents`}
-                value={counts.documents}
-                icon={<Paperclip size={20} />}
-                color="violet"
-              />
-              <StatCard
-                label={t`Gallery`}
-                value={counts.photos}
-                icon={<Image size={20} />}
-                color="blue"
-              />
-            </SimpleGrid>
+                <Stat
+                  icon={<Paperclip size={18} />}
+                  label={t`Documents`}
+                  value={counts.documents}
+                  color="violet"
+                />
+                <Stat
+                  icon={<Image size={18} />}
+                  label={t`Gallery`}
+                  value={counts.photos}
+                  color="blue"
+                />
+              </SimpleGrid>
+            </Paper>
 
             {/* Content sections */}
             {counts.sources > 0 && (activeType === "all" || activeType === "sources") && (
