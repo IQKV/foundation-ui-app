@@ -243,8 +243,16 @@ function SuggestionsSection({ actions, onSelect }: SuggestionsSectionProps) {
 
 export function AskAiDrawer() {
   const { t } = useLingui();
-  const { isOpen, close, sessionId, setSessionId, clearSession, contextActions, endpoints, venueId } =
-    useAskAiPanelStore();
+  const {
+    isOpen,
+    close,
+    sessionId,
+    setSessionId,
+    clearSession,
+    contextActions,
+    endpoints,
+    venueId,
+  } = useAskAiPanelStore();
   const navigate = useNavigate();
 
   // Catalog mode: active when a venue page registers its venueId.
@@ -307,7 +315,11 @@ export function AskAiDrawer() {
     if (!trimmed || isOverLimit || isPending) return;
     addToHistory(trimmed);
     if (isCatalogMode) {
-      catalogSend.mutate({ sessionId: sessionId ?? undefined, venueId: venueId!, content: trimmed });
+      catalogSend.mutate({
+        sessionId: sessionId ?? undefined,
+        venueId: venueId!,
+        content: trimmed,
+      });
     } else {
       addonSend.mutate({ sessionId: sessionId ?? undefined, content: trimmed });
     }
@@ -317,7 +329,11 @@ export function AskAiDrawer() {
     addToHistory(message);
     setContent("");
     if (isCatalogMode) {
-      catalogSend.mutate({ sessionId: sessionId ?? undefined, venueId: venueId!, content: message });
+      catalogSend.mutate({
+        sessionId: sessionId ?? undefined,
+        venueId: venueId!,
+        content: message,
+      });
     } else {
       addonSend.mutate({ sessionId: sessionId ?? undefined, content: message });
     }
@@ -446,7 +462,12 @@ export function AskAiDrawer() {
                       key={i}
                       className={classes.pendingDot}
                       animate={{ opacity: [0.25, 1, 0.25], y: [0, -5, 0] }}
-                      transition={{ duration: 1, repeat: Infinity, delay: i * 0.2, ease: "easeInOut" }}
+                      transition={{
+                        duration: 1,
+                        repeat: Infinity,
+                        delay: i * 0.2,
+                        ease: "easeInOut",
+                      }}
                     />
                   ))}
                 </Group>
@@ -477,7 +498,12 @@ export function AskAiDrawer() {
                       key={i}
                       className={classes.typingDot}
                       animate={{ opacity: [0.3, 1, 0.3], y: [0, -4, 0] }}
-                      transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.18, ease: "easeInOut" }}
+                      transition={{
+                        duration: 0.9,
+                        repeat: Infinity,
+                        delay: i * 0.18,
+                        ease: "easeInOut",
+                      }}
                     />
                   ))}
                 </Group>
