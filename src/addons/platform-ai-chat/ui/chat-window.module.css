@@ -129,9 +129,21 @@
   backface-visibility: visible;
 }
 
-.cubeFront  { transform: translateZ(9px); }
-.cubeBack   { transform: rotateY(180deg) translateZ(9px); }
-.cubeLeft   { transform: rotateY(-90deg) translateZ(9px); }
-.cubeRight  { transform: rotateY(90deg) translateZ(9px); }
-.cubeTop    { transform: rotateX(90deg) translateZ(9px); }
-.cubeBottom { transform: rotateX(-90deg) translateZ(9px); }
+.cubeFront {
+  transform: translateZ(9px);
+}
+.cubeBack {
+  transform: rotateY(180deg) translateZ(9px);
+}
+.cubeLeft {
+  transform: rotateY(-90deg) translateZ(9px);
+}
+.cubeRight {
+  transform: rotateY(90deg) translateZ(9px);
+}
+.cubeTop {
+  transform: rotateX(90deg) translateZ(9px);
+}
+.cubeBottom {
+  transform: rotateX(-90deg) translateZ(9px);
+}

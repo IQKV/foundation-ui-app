@@ -89,14 +89,7 @@ function MessageBubble({ message }: { message: ChatMessage }) {
     return (
       <motion.div variants={bubbleVariants} initial="hidden" animate="visible">
         <Group justify="flex-end">
-          <Paper
-            bg="blue.6"
-            c="white"
-            p="sm"
-            radius="md"
-            maw="80%"
-            className={classes.userBubble}
-          >
+          <Paper bg="blue.6" c="white" p="sm" radius="md" maw="80%" className={classes.userBubble}>
             <Text size="sm" className={classes.userText}>
               {message.content}
             </Text>

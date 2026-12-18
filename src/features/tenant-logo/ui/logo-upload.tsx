@@ -14,12 +14,7 @@ interface LogoUploadProps {
 export function LogoUpload({ tenantKey, logoUrl }: LogoUploadProps) {
   const { t } = useLingui();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const {
-    upload,
-    delete: deleteLogo,
-    isUploading,
-    isDeleting,
-  } = useLogoUpload(tenantKey);
+  const { upload, delete: deleteLogo, isUploading, isDeleting } = useLogoUpload(tenantKey);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
