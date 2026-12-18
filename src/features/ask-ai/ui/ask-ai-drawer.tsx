@@ -12,13 +12,15 @@ import {
   ScrollArea,
   Alert,
   ThemeIcon,
+  Paper,
 } from "@mantine/core";
-import { Sparkles, ArrowUp, CircleAlert, ArrowLeft } from "lucide-react";
+import { Sparkles, ArrowUp, CircleAlert, ArrowLeft, Bot } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { motion, AnimatePresence } from "framer-motion";
+import ReactMarkdown from "react-markdown";
 import { useMessages, useSendMessage, useChatInputHistory } from "@/addons/platform-ai-chat/model";
 import type { ChatMessage } from "@/addons/platform-ai-chat/api/ai-chat-api";
-import { MessageBubble } from "@/addons/platform-ai-chat/ui/message-bubble";
+import type { VenueChatMessage } from "@/shared/api";
 import { useAskAiPanelStore } from "../model/ask-ai-panel.store";
 import type { AiContextAction } from "../model/ask-ai-panel.store";
 import { useSendCatalogMessage, useCatalogChatMessages } from "../model/use-catalog-chat";
@@ -26,6 +28,159 @@ import { CitationChips } from "./citation-chips";
 import classes from "./ask-ai-drawer.module.css";
 
 const MAX_INPUT_CHARS = 4000;
+
+const bubbleVariants = {
+  hidden: { opacity: 0, y: 6, scale: 0.97 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { type: "spring" as const, stiffness: 320, damping: 28 },
+  },
+};
+
+// ─── Markdown renderer ────────────────────────────────────────────────────────
+
+function MdContent({ content }: { content: string }) {
+  return (
+    <div className={classes.markdown}>
+      <ReactMarkdown
+        components={{
+          p: ({ children }) => <p className={classes.mdP}>{children}</p>,
+          code: ({ children, className }) =>
+            className?.includes("language-") ? (
+              <pre className={classes.mdPre}>
+                <code>{children}</code>
+              </pre>
+            ) : (
+              <code className={classes.mdCode}>{children}</code>
+            ),
+          strong: ({ children }) => <strong className={classes.mdStrong}>{children}</strong>,
+          ul: ({ children }) => <ul className={classes.mdList}>{children}</ul>,
+          ol: ({ children }) => <ol className={classes.mdList}>{children}</ol>,
+          li: ({ children }) => <li>{children}</li>,
+          h1: ({ children }) => <p className={classes.mdH}>{children}</p>,
+          h2: ({ children }) => <p className={classes.mdH}>{children}</p>,
+          h3: ({ children }) => <p className={classes.mdH}>{children}</p>,
+          blockquote: ({ children }) => (
+            <blockquote className={classes.mdBlockquote}>{children}</blockquote>
+          ),
+          hr: () => <hr className={classes.mdHr} />,
+        }}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
+  );
+}
+
+// ─── Message bubbles ──────────────────────────────────────────────────────────
+
+function GenericMessageBubble({ message }: { message: ChatMessage }) {
+  const timeStr = new Date(message.createdAt).toLocaleTimeString();
+
+  if (message.role === "SYSTEM") {
+    return (
+      <motion.div variants={bubbleVariants} initial="hidden" animate="visible">
+        <Text size="xs" c="dimmed" ta="center" py="xs">
+          {message.content}
+        </Text>
+      </motion.div>
+    );
+  }
+
+  if (message.role === "USER") {
+    return (
+      <motion.div variants={bubbleVariants} initial="hidden" animate="visible">
+        <Group justify="flex-end">
+          <Paper bg="blue.6" c="white" p="sm" radius="md" maw="80%" className={classes.userBubble}>
+            <Text size="sm" className={classes.userText}>
+              {message.content}
+            </Text>
+            <Text size="xs" c="white" opacity={0.7} ta="right" mt={4}>
+              {timeStr}
+            </Text>
+          </Paper>
+        </Group>
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div variants={bubbleVariants} initial="hidden" animate="visible">
+      <Group justify="flex-start" align="flex-start">
+        <Paper
+          bg="var(--mantine-color-default-hover)"
+          p={6}
+          radius="xl"
+          className={classes.assistantAvatar}
+        >
+          <Bot size={14} />
+        </Paper>
+        <Paper
+          bg="var(--mantine-color-default-hover)"
+          p="sm"
+          radius="md"
+          maw="80%"
+          className={classes.assistantBubble}
+        >
+          <MdContent content={message.content} />
+          <Text size="xs" c="dimmed" mt={4}>
+            {timeStr}
+          </Text>
+        </Paper>
+      </Group>
+    </motion.div>
+  );
+}
+
+function CatalogMessageBubble({ message }: { message: VenueChatMessage }) {
+  const timeStr = new Date(message.createdAt).toLocaleTimeString();
+
+  if (message.role === "USER") {
+    return (
+      <motion.div variants={bubbleVariants} initial="hidden" animate="visible">
+        <Group justify="flex-end">
+          <Paper bg="blue.6" c="white" p="sm" radius="md" maw="80%" className={classes.userBubble}>
+            <Text size="sm" className={classes.userText}>
+              {message.content}
+            </Text>
+            <Text size="xs" c="white" opacity={0.7} ta="right" mt={4}>
+              {timeStr}
+            </Text>
+          </Paper>
+        </Group>
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div variants={bubbleVariants} initial="hidden" animate="visible">
+      <Group justify="flex-start" align="flex-start">
+        <Paper
+          bg="var(--mantine-color-default-hover)"
+          p={6}
+          radius="xl"
+          className={classes.assistantAvatar}
+        >
+          <Bot size={14} />
+        </Paper>
+        <Paper
+          bg="var(--mantine-color-default-hover)"
+          p="sm"
+          radius="md"
+          maw="80%"
+          className={classes.assistantBubble}
+        >
+          <MdContent content={message.content} />
+          <Text size="xs" c="dimmed" mt={4}>
+            {timeStr}
+          </Text>
+        </Paper>
+      </Group>
+    </motion.div>
+  );
+}
 
 // ─── Suggestion card ──────────────────────────────────────────────────────────
 
@@ -88,26 +243,17 @@ function SuggestionsSection({ actions, onSelect }: SuggestionsSectionProps) {
 
 export function AskAiDrawer() {
   const { t } = useLingui();
-  const {
-    isOpen,
-    close,
-    sessionId,
-    setSessionId,
-    clearSession,
-    contextActions,
-    endpoints,
-    venueId,
-  } = useAskAiPanelStore();
+  const { isOpen, close, sessionId, setSessionId, clearSession, contextActions, endpoints, venueId } =
+    useAskAiPanelStore();
   const navigate = useNavigate();
 
-  // Catalog mode: endpoints are registered by a venue page pointing at /v1/catalog/chat.
-  // Generic mode: no endpoints set, falls through to the platform-ai-chat addon hooks.
-  const isCatalogMode = endpoints !== null;
+  // Catalog mode: active when a venue page registers its venueId.
+  const isCatalogMode = venueId !== null;
 
   const [content, setContent] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // ── Catalog mode data ──────────────────────────────────────────────────────
+  // ── Catalog mode ───────────────────────────────────────────────────────────
   const catalogMessages = useCatalogChatMessages(isCatalogMode ? sessionId : null);
   const catalogSend = useSendCatalogMessage({
     onSuccess: (r) => {
@@ -116,24 +262,11 @@ export function AskAiDrawer() {
     },
   });
 
-  // ── Addon (generic) mode data ──────────────────────────────────────────────
+  // ── Generic mode ───────────────────────────────────────────────────────────
   const { data: addonMessagesData } = useMessages(
     isCatalogMode ? "" : (sessionId ?? ""),
     isCatalogMode ? undefined : (endpoints ?? undefined),
   );
-
-  const {
-    addToHistory,
-    handleKeyDown: handleHistoryKeyDown,
-    resetNavigation,
-  } = useChatInputHistory(
-    content,
-    setContent,
-    isCatalogMode
-      ? (catalogMessages.data?.items as ChatMessage[] | undefined)
-      : addonMessagesData?.items,
-  );
-
   const addonSend = useSendMessage({
     endpoints: isCatalogMode ? undefined : (endpoints ?? undefined),
     onSuccess: (r) => {
@@ -142,35 +275,39 @@ export function AskAiDrawer() {
     },
   });
 
-  // Unified view of messages and pending state across both modes
-  const messages = isCatalogMode
-    ? (catalogMessages.data?.items as ChatMessage[] | undefined)
-    : addonMessagesData?.items;
-  const hasMessages = (messages?.length ?? 0) > 0;
+  // ── Unified state ──────────────────────────────────────────────────────────
+  const catalogItems = catalogMessages.data?.items;
+  const genericItems = addonMessagesData?.items;
+  const hasMessages = isCatalogMode
+    ? (catalogItems?.length ?? 0) > 0
+    : (genericItems?.length ?? 0) > 0;
   const isPending = isCatalogMode ? catalogSend.isPending : addonSend.isPending;
   const sendError = isCatalogMode ? catalogSend.error : addonSend.error;
+  // First USER message used as header subtitle while a conversation is active
+  const firstUserContent = isCatalogMode
+    ? catalogItems?.find((m) => m.role === "USER")?.content
+    : genericItems?.find((m) => m.role === "USER")?.content;
+
+  const {
+    addToHistory,
+    handleKeyDown: handleHistoryKeyDown,
+    resetNavigation,
+  } = useChatInputHistory(content, setContent, isCatalogMode ? undefined : genericItems);
 
   const charsLeft = MAX_INPUT_CHARS - content.length;
   const isOverLimit = charsLeft < 0;
   const canSend = Boolean(content.trim()) && !isOverLimit && !isPending;
 
-  // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
-    }
-  }, [messages?.length]);
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+  }, [catalogItems?.length, genericItems?.length, isPending]);
 
   function handleSubmit() {
     const trimmed = content.trim();
     if (!trimmed || isOverLimit || isPending) return;
     addToHistory(trimmed);
     if (isCatalogMode) {
-      catalogSend.mutate({
-        sessionId: sessionId ?? undefined,
-        venueId: venueId ?? undefined,
-        content: trimmed,
-      });
+      catalogSend.mutate({ sessionId: sessionId ?? undefined, venueId: venueId!, content: trimmed });
     } else {
       addonSend.mutate({ sessionId: sessionId ?? undefined, content: trimmed });
     }
@@ -180,11 +317,7 @@ export function AskAiDrawer() {
     addToHistory(message);
     setContent("");
     if (isCatalogMode) {
-      catalogSend.mutate({
-        sessionId: sessionId ?? undefined,
-        venueId: venueId ?? undefined,
-        content: message,
-      });
+      catalogSend.mutate({ sessionId: sessionId ?? undefined, venueId: venueId!, content: message });
     } else {
       addonSend.mutate({ sessionId: sessionId ?? undefined, content: message });
     }
@@ -195,18 +328,16 @@ export function AskAiDrawer() {
     setContent("");
   }
 
-  // A citation opens that source's preview on the venue's Files page, at the cited page.
+  // Opens the cited source on the venue's Files page at the cited page number.
   function openCitation(sourceTextId: string, page: number | null) {
-    if (!venueId) return;
     close();
     void navigate({
       to: "/venues/$venueId/files",
-      params: { venueId },
+      params: { venueId: venueId! },
       search: { source: sourceTextId, page: page ?? undefined },
     });
   }
 
-  // Show suggestions only when no messages yet and not waiting for the first reply.
   const showSuggestions = !hasMessages && !isPending && contextActions.length > 0;
 
   return (
@@ -233,10 +364,10 @@ export function AskAiDrawer() {
               </Text>
               <Text size="xs" c="dimmed" lineClamp={1}>
                 {hasMessages || isPending
-                  ? (messages?.find((m) => m.role === "USER")?.content ?? t`Thinking…`)
+                  ? (firstUserContent ?? t`Thinking…`)
                   : venueId
                     ? t`Ask about this venue`
-                    : t`Ask about your venues`}
+                    : t`Ask about your workspace, team or settings`}
               </Text>
             </Box>
           </Group>
@@ -298,7 +429,7 @@ export function AskAiDrawer() {
             <SuggestionsSection actions={contextActions} onSelect={handleSuggestionSelect} />
           )}
 
-          {/* Centred spinner shown while waiting for the very first reply */}
+          {/* Centred dots shown while waiting for the very first reply */}
           {isPending && !hasMessages && (
             <AnimatePresence>
               <motion.div
@@ -315,12 +446,7 @@ export function AskAiDrawer() {
                       key={i}
                       className={classes.pendingDot}
                       animate={{ opacity: [0.25, 1, 0.25], y: [0, -5, 0] }}
-                      transition={{
-                        duration: 1,
-                        repeat: Infinity,
-                        delay: i * 0.2,
-                        ease: "easeInOut",
-                      }}
+                      transition={{ duration: 1, repeat: Infinity, delay: i * 0.2, ease: "easeInOut" }}
                     />
                   ))}
                 </Group>
@@ -335,15 +461,15 @@ export function AskAiDrawer() {
           {hasMessages && (
             <Stack gap="xs" px="md">
               {isCatalogMode
-                ? catalogMessages.data?.items.map((m) => (
+                ? catalogItems!.map((m) => (
                     <Box key={m.id}>
-                      <MessageBubble message={m} />
+                      <CatalogMessageBubble message={m} />
                       {m.role === "ASSISTANT" && (
                         <CitationChips sources={m.sources} onOpen={openCitation} />
                       )}
                     </Box>
                   ))
-                : messages!.map((m) => <MessageBubble key={m.id} message={m} />)}
+                : genericItems!.map((m) => <GenericMessageBubble key={m.id} message={m} />)}
               {isPending && (
                 <Group gap="xs" pl={44}>
                   {[0, 1, 2].map((i) => (
@@ -351,12 +477,7 @@ export function AskAiDrawer() {
                       key={i}
                       className={classes.typingDot}
                       animate={{ opacity: [0.3, 1, 0.3], y: [0, -4, 0] }}
-                      transition={{
-                        duration: 0.9,
-                        repeat: Infinity,
-                        delay: i * 0.18,
-                        ease: "easeInOut",
-                      }}
+                      transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.18, ease: "easeInOut" }}
                     />
                   ))}
                 </Group>
@@ -400,7 +521,7 @@ export function AskAiDrawer() {
               }
               handleHistoryKeyDown(e);
             }}
-            disabled={isPending && hasMessages}
+            disabled={isPending}
             error={isOverLimit ? t`Message too long` : undefined}
             classNames={{ input: classes.textareaInput }}
             data-testid="ask-ai-input"
