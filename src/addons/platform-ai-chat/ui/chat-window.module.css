@@ -6,10 +6,6 @@
   backdrop-filter: blur(8px);
 }
 
-.blob {
-  flex-shrink: 0;
-}
-
 .markdown {
   font-size: var(--mantine-font-size-sm);
   line-height: 1.6;
