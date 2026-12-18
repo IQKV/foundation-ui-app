@@ -148,7 +148,31 @@ function MessageBubble({ message }: { message: ChatMessage }) {
   );
 }
 
-interface ChatWindowProps {
+function ThinkingIndicator() {
+  return (
+    <div className={classes.thinkingRow}>
+      <div className={classes.cubeScene}>
+        <motion.div
+          className={classes.cube}
+          animate={{ rotateX: [0, 360], rotateY: [0, 360] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+        >
+          <div className={`${classes.cubeFace} ${classes.cubeFront}`} />
+          <div className={`${classes.cubeFace} ${classes.cubeBack}`} />
+          <div className={`${classes.cubeFace} ${classes.cubeLeft}`} />
+          <div className={`${classes.cubeFace} ${classes.cubeRight}`} />
+          <div className={`${classes.cubeFace} ${classes.cubeTop}`} />
+          <div className={`${classes.cubeFace} ${classes.cubeBottom}`} />
+        </motion.div>
+      </div>
+      <Text size="sm" c="dimmed">
+        <Trans>Thinking…</Trans>
+      </Text>
+    </div>
+  );
+}
+
+
   sessionId: string | null;
   onSessionCreated: (sessionId: string) => void;
 }
@@ -172,7 +196,7 @@ export function ChatWindow({ sessionId, onSessionCreated }: ChatWindowProps) {
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
-  }, [messagesData?.items.length]);
+  }, [messagesData?.items.length, sendMutation.isPending]);
 
   const sendMutation = useSendMessage({
     onSuccess: (r) => {
@@ -213,6 +237,7 @@ export function ChatWindow({ sessionId, onSessionCreated }: ChatWindowProps) {
           {messagesData?.items.map((m) => (
             <MessageBubble key={m.id} message={m} />
           ))}
+          {sendMutation.isPending && <ThinkingIndicator />}
         </Stack>
       </ScrollArea>
 
