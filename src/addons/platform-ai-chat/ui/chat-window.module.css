@@ -101,3 +101,41 @@
 .assistantBubble {
   border-bottom-left-radius: 4px;
 }
+
+/* Thinking indicator */
+.thinkingRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.cubeScene {
+  width: 18px;
+  height: 18px;
+  perspective: 60px;
+  flex-shrink: 0;
+}
+
+.cube {
+  width: 18px;
+  height: 18px;
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.cubeFace {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--mantine-color-blue-5);
+  background: light-dark(rgb(84 101 245 / 12%), rgb(84 101 245 / 20%));
+  backface-visibility: visible;
+}
+
+.cubeFront  { transform: translateZ(9px); }
+.cubeBack   { transform: rotateY(180deg) translateZ(9px); }
+.cubeLeft   { transform: rotateY(-90deg) translateZ(9px); }
+.cubeRight  { transform: rotateY(90deg) translateZ(9px); }
+.cubeTop    { transform: rotateX(90deg) translateZ(9px); }
+.cubeBottom { transform: rotateX(-90deg) translateZ(9px); }
