@@ -12,34 +12,11 @@ import {
 } from "@mantine/core";
 import { Send, CircleAlert, Bot } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { MoodBlob } from "mood-blobs";
 import { motion } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import { useMessages, useSendMessage, useChatInputHistory } from "../model";
 import type { ChatMessage } from "../api/ai-chat-api";
 import classes from "./chat-window.module.css";
-
-type BlobMood = "excited" | "happy" | "surprised" | "cool" | "sad";
-
-function resolveMood(opts: {
-  isPending: boolean;
-  isError: boolean;
-  justCreated: boolean;
-}): BlobMood {
-  if (opts.isError) return "sad";
-  if (opts.isPending) return "cool";
-  if (opts.justCreated) return "surprised";
-  return "excited";
-}
-
-// Colors tuned to the app's slate-indigo palette (src/app/theme.ts)
-const BLOB_COLORS: Record<BlobMood, string> = {
-  excited: "#5465f5", // blue-5 — primary, "ready"
-  cool: "#8896aa", // gray-5 — calm slate while sending
-  surprised: "#7280f8", // blue-4 — soft primary for new-session flash
-  sad: "#FF6B6B", // keep coral red — clear error signal
-  happy: "#55EFC4", // mint — warm success (unused path, kept for completeness)
-};
 
 const MAX_INPUT_CHARS = 4000;
 
@@ -172,7 +149,7 @@ function ThinkingIndicator() {
   );
 }
 
-
+interface ChatWindowProps {
   sessionId: string | null;
   onSessionCreated: (sessionId: string) => void;
 }
@@ -180,7 +157,6 @@ function ThinkingIndicator() {
 export function ChatWindow({ sessionId, onSessionCreated }: ChatWindowProps) {
   const { t } = useLingui();
   const [content, setContent] = useState("");
-  const [justCreated, setJustCreated] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const { data: messagesData } = useMessages(sessionId ?? "");
@@ -194,20 +170,18 @@ export function ChatWindow({ sessionId, onSessionCreated }: ChatWindowProps) {
   const charsLeft = MAX_INPUT_CHARS - content.length;
   const isOverLimit = charsLeft < 0;
 
-  useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
-  }, [messagesData?.items.length, sendMutation.isPending]);
-
   const sendMutation = useSendMessage({
     onSuccess: (r) => {
       if (!sessionId) {
         onSessionCreated(r.sessionId);
-        setJustCreated(true);
-        setTimeout(() => setJustCreated(false), 2000);
       }
       setContent("");
     },
   });
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+  }, [messagesData?.items.length, sendMutation.isPending]);
 
   function handleSubmit() {
     if (!content.trim() || isOverLimit) return;
@@ -218,12 +192,6 @@ export function ChatWindow({ sessionId, onSessionCreated }: ChatWindowProps) {
       content: trimmed,
     });
   }
-
-  const blobMood = resolveMood({
-    isPending: sendMutation.isPending,
-    isError: !!sendMutation.error,
-    justCreated,
-  });
 
   return (
     <Stack h="100%" gap={0}>
@@ -248,12 +216,6 @@ export function ChatWindow({ sessionId, onSessionCreated }: ChatWindowProps) {
           </Alert>
         )}
         <Group align="flex-end" gap="sm">
-          <MoodBlob
-            mood={blobMood}
-            color={BLOB_COLORS[blobMood]}
-            size="xs"
-            className={classes.blob}
-          />
           <Stack flex={1} gap={4}>
             <Textarea
               autosize
