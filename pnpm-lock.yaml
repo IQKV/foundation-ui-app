@@ -18,8 +18,8 @@ importers:
         specifier: 6.12.0
         version: 6.12.0(@babel/core@7.29.19)
       '@lingui/format-po':
-        specifier: 6.12.0
-        version: 6.12.0
+        specifier: 6.13.0
+        version: 6.13.0
       '@lingui/react':
         specifier: 6.13.0
         version: 6.13.0(@babel/core@7.29.19)(react@19.3.1)
@@ -1195,10 +1195,6 @@ packages:
     peerDependenciesMeta:
       babel-plugin-macros:
         optional: true
-
-  '@lingui/format-po@6.12.0':
-    resolution: {integrity: sha512-rdMwkwmoVv5gfG4k7nVjbmIdv/4F3WkiCyW2Ur0s1+5oVGVZz7OYbo/i5QiVQnCHy8c/wi+hBFsZwqiZQxL9eg==}
-    engines: {node: '>=22.19.0'}
 
   '@lingui/format-po@6.13.0':
     resolution: {integrity: sha512-zbYxFYqRPFjrFE2+P+jkmWhBCwAEEqb3bxe/sI3sqHPnz8HDvaU/HJPQPASvH70GvsSb7K2eYszbeEm0CAtQgQ==}
@@ -7540,12 +7536,6 @@ snapshots:
       '@lingui/message-utils': 6.13.0
     transitivePeerDependencies:
       - '@babel/core'
-
-  '@lingui/format-po@6.12.0':
-    dependencies:
-      '@lingui/conf': 6.12.0
-      '@lingui/message-utils': 6.12.0
-      pofile-ts: 4.0.3
 
   '@lingui/format-po@6.13.0':
     dependencies:
