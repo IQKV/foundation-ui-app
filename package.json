@@ -52,7 +52,7 @@
     "@hookform/resolvers": "^7.0.16",
     "@lingui/core": "6.12.0",
     "@lingui/format-po": "6.12.0",
-    "@lingui/react": "6.12.0",
+    "@lingui/react": "6.13.0",
     "@mantine/carousel": "^9.9.1",
     "@mantine/charts": "^9.9.1",
     "@mantine/core": "^9.9.1",
