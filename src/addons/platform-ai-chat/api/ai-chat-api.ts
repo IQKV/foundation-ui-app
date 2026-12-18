@@ -97,7 +97,7 @@ export const aiChatApi = {
 
   sendMessage(body: SendMessageRequest, endpoints?: ChatEndpoints): Promise<ChatResponse> {
     return client()
-      .post<ChatResponse>(resolveChatEndpoints(endpoints).send, body)
+      .post<ChatResponse>(resolveChatEndpoints(endpoints).send, body, { timeout: 25_000 })
       .then((r) => r.data);
   },
 
