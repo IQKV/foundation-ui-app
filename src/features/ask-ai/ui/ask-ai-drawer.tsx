@@ -11,17 +11,131 @@ import {
   ScrollArea,
   Alert,
   ThemeIcon,
+  Paper,
 } from "@mantine/core";
-import { Sparkles, ArrowUp, CircleAlert, ArrowLeft } from "lucide-react";
+import { Sparkles, ArrowUp, CircleAlert, ArrowLeft, Bot } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { motion, AnimatePresence } from "framer-motion";
+import ReactMarkdown from "react-markdown";
 import { useMessages, useSendMessage, useChatInputHistory } from "@/addons/platform-ai-chat/model";
-import { MessageBubble } from "@/addons/platform-ai-chat/ui/message-bubble";
+import type { ChatMessage } from "@/addons/platform-ai-chat/api/ai-chat-api";
 import { useAskAiPanelStore } from "../model/ask-ai-panel.store";
 import type { AiContextAction } from "../model/ask-ai-panel.store";
 import classes from "./ask-ai-drawer.module.css";
 
 const MAX_INPUT_CHARS = 4000;
+
+const bubbleVariants = {
+  hidden: { opacity: 0, y: 6, scale: 0.97 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { type: "spring" as const, stiffness: 320, damping: 28 },
+  },
+};
+
+// ─── Minimal markdown renderer scoped to drawer bubble size ──────────────────
+
+function MdContent({ content }: { content: string }) {
+  return (
+    <div className={classes.markdown}>
+      <ReactMarkdown
+        components={{
+          p: ({ children }) => <p className={classes.mdP}>{children}</p>,
+          code: ({ children, className }) =>
+            className?.includes("language-") ? (
+              <pre className={classes.mdPre}>
+                <code>{children}</code>
+              </pre>
+            ) : (
+              <code className={classes.mdCode}>{children}</code>
+            ),
+          strong: ({ children }) => <strong className={classes.mdStrong}>{children}</strong>,
+          ul: ({ children }) => <ul className={classes.mdList}>{children}</ul>,
+          ol: ({ children }) => <ol className={classes.mdList}>{children}</ol>,
+          li: ({ children }) => <li>{children}</li>,
+          h1: ({ children }) => <p className={classes.mdH}>{children}</p>,
+          h2: ({ children }) => <p className={classes.mdH}>{children}</p>,
+          h3: ({ children }) => <p className={classes.mdH}>{children}</p>,
+          blockquote: ({ children }) => (
+            <blockquote className={classes.mdBlockquote}>{children}</blockquote>
+          ),
+          hr: () => <hr className={classes.mdHr} />,
+        }}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
+  );
+}
+
+// ─── Message bubble ───────────────────────────────────────────────────────────
+
+function MessageBubble({ message }: { message: ChatMessage }) {
+  const timeStr = new Date(message.createdAt).toLocaleTimeString();
+
+  if (message.role === "SYSTEM") {
+    return (
+      <motion.div variants={bubbleVariants} initial="hidden" animate="visible">
+        <Text size="xs" c="dimmed" ta="center" py="xs">
+          {message.content}
+        </Text>
+      </motion.div>
+    );
+  }
+
+  if (message.role === "USER") {
+    return (
+      <motion.div variants={bubbleVariants} initial="hidden" animate="visible">
+        <Group justify="flex-end">
+          <Paper
+            bg="blue.6"
+            c="white"
+            p="sm"
+            radius="md"
+            maw="80%"
+            className={classes.userBubble}
+          >
+            <Text size="sm" className={classes.userText}>
+              {message.content}
+            </Text>
+            <Text size="xs" c="white" opacity={0.7} ta="right" mt={4}>
+              {timeStr}
+            </Text>
+          </Paper>
+        </Group>
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div variants={bubbleVariants} initial="hidden" animate="visible">
+      <Group justify="flex-start" align="flex-start">
+        <Paper
+          bg="var(--mantine-color-default-hover)"
+          p={6}
+          radius="xl"
+          className={classes.assistantAvatar}
+        >
+          <Bot size={14} />
+        </Paper>
+        <Paper
+          bg="var(--mantine-color-default-hover)"
+          p="sm"
+          radius="md"
+          maw="80%"
+          className={classes.assistantBubble}
+        >
+          <MdContent content={message.content} />
+          <Text size="xs" c="dimmed" mt={4}>
+            {timeStr}
+          </Text>
+        </Paper>
+      </Group>
+    </motion.div>
+  );
+}
 
 // ─── Suggestion card ──────────────────────────────────────────────────────────
 
@@ -114,12 +228,11 @@ export function AskAiDrawer() {
 
   const canSend = Boolean(content.trim()) && !isOverLimit && !sendMutation.isPending;
 
-  // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
     }
-  }, [messagesData?.items.length]);
+  }, [messagesData?.items.length, sendMutation.isPending]);
 
   function handleSubmit() {
     const trimmed = content.trim();
@@ -139,7 +252,6 @@ export function AskAiDrawer() {
     setContent("");
   }
 
-  // Show suggestions only when no messages yet and not waiting for the first reply.
   const showSuggestions = !hasMessages && !sendMutation.isPending && contextActions.length > 0;
 
   return (
@@ -324,7 +436,7 @@ export function AskAiDrawer() {
               }
               handleHistoryKeyDown(e);
             }}
-            disabled={sendMutation.isPending && hasMessages}
+            disabled={sendMutation.isPending}
             error={isOverLimit ? t`Message too long` : undefined}
             classNames={{ input: classes.textareaInput }}
             data-testid="ask-ai-input"

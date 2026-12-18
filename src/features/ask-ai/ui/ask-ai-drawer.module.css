@@ -110,3 +110,83 @@
 .sendButtonActive {
   background: linear-gradient(135deg, #c44b0a 0%, #e8541a 100%);
 }
+
+/* ─── Message bubbles ──────────────────────────────────────────────────────── */
+
+.userBubble {
+  border-bottom-right-radius: 4px;
+}
+
+.userText {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.assistantAvatar {
+  margin-top: 6px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+.assistantBubble {
+  border-bottom-left-radius: 4px;
+}
+
+/* ─── Markdown inside assistant bubble ────────────────────────────────────── */
+
+.markdown {
+  font-size: var(--mantine-font-size-sm);
+  line-height: 1.6;
+}
+
+.mdP {
+  margin: 0 0 0.5em;
+}
+
+.mdPre {
+  background: var(--mantine-color-default-hover);
+  border-radius: 6px;
+  padding: 0.5em 0.7em;
+  overflow-x: auto;
+  font-size: 0.84em;
+  margin: 0.4em 0;
+}
+
+.mdCode {
+  background: var(--mantine-color-default-hover);
+  border-radius: 3px;
+  padding: 0.1em 0.3em;
+  font-size: 0.87em;
+  font-family: var(--mantine-font-family-monospace);
+}
+
+.mdStrong {
+  font-weight: 600;
+}
+
+.mdList {
+  margin: 0.25em 0;
+  padding-left: 1.3em;
+}
+
+.mdH {
+  font-weight: 600;
+  margin: 0.35em 0 0.15em;
+}
+
+.mdBlockquote {
+  border-left: 3px solid var(--mantine-color-default-border);
+  padding-left: 0.75em;
+  margin: 0.4em 0;
+  opacity: 0.8;
+}
+
+.mdHr {
+  border: none;
+  border-top: 1px solid var(--app-card-border);
+  margin: 0.5em 0;
+}
