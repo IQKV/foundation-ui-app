@@ -940,8 +940,8 @@ import { testId } from "@/shared/lib";
 - **OxFmt** (`pnpm formatter:check`) — enforced in pre-commit via lint-staged
 - **Stylelint** (`pnpm lint:stylelint`) — for CSS files
 
-Pre-commit hook runs `oxfmt --check` on all staged files and `sort-package-json` on
-`package.json` changes.
+Pre-commit hook runs `oxfmt --check` on all staged files (lingui catalogs under `locales/`
+are excluded via `.oxfmtrc.json`).
 
 ### Commit Standards
 
