@@ -303,14 +303,14 @@ In development, the app uses `baseURL: /api` and Vite proxies to `VITE_API_SERVE
 
 ## Environment variables
 
-| Variable                    | Default (`.env.example`)    | Description                                           |
-| --------------------------- | --------------------------- | ----------------------------------------------------- |
+| Variable                    | Default (`.env.example`)        | Description                                           |
+| --------------------------- | ------------------------------- | ----------------------------------------------------- |
 | `VITE_API_SERVER_URL`       | `https://api.demo.iqkv.com/api` | API base URL (origin + path prefix)                   |
-| `VITE_LOG_LEVEL`            | `info`                      | Client log level: `silent`, `info`, `debug`           |
-| `VITE_ROLLOUT_MODE`         | `MULTI_TENANT`              | Operational mode: `MULTI_TENANT` or `SINGLE_TENANT`   |
-| `VITE_DEMO_MODE`            | `false`                     | Show demo helpers in auth flows (non-production only) |
-| `VITE_ENABLE_MAGIC_LINK`    | `true`                      | Enable magic link auth routes (`/magic-link/*`)       |
-| `VITE_PAYMENT_GATEWAY_TYPE` | `STRIPE`                    | Billing UI mode: `STRIPE` or `LEMON_SQUEEZY`          |
+| `VITE_LOG_LEVEL`            | `info`                          | Client log level: `silent`, `info`, `debug`           |
+| `VITE_ROLLOUT_MODE`         | `MULTI_TENANT`                  | Operational mode: `MULTI_TENANT` or `SINGLE_TENANT`   |
+| `VITE_DEMO_MODE`            | `false`                         | Show demo helpers in auth flows (non-production only) |
+| `VITE_ENABLE_MAGIC_LINK`    | `true`                          | Enable magic link auth routes (`/magic-link/*`)       |
+| `VITE_PAYMENT_GATEWAY_TYPE` | `STRIPE`                        | Billing UI mode: `STRIPE` or `LEMON_SQUEEZY`          |
 
 Copy `.env.example` to `.env.local` for local overrides. For runtime overrides without a rebuild, copy `public/config.js.example` to `public/config.js` and set `window.VITE_*` values.
 
