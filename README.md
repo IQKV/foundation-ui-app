@@ -299,7 +299,7 @@ In development, the app uses `baseURL: /api` and Vite proxies to `VITE_API_SERVE
 
 | Variable                    | Default (`.env.example`)    | Description                                           |
 | --------------------------- | --------------------------- | ----------------------------------------------------- |
-| `VITE_API_SERVER_URL`       | `https://api.iqkv.site/api` | API base URL (origin + path prefix)                   |
+| `VITE_API_SERVER_URL`       | `https://api.demo.iqkv.com/api` | API base URL (origin + path prefix)                   |
 | `VITE_LOG_LEVEL`            | `info`                      | Client log level: `silent`, `info`, `debug`           |
 | `VITE_ROLLOUT_MODE`         | `MULTI_TENANT`              | Operational mode: `MULTI_TENANT` or `SINGLE_TENANT`   |
 | `VITE_DEMO_MODE`            | `false`                     | Show demo helpers in auth flows (non-production only) |

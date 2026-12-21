@@ -643,7 +643,7 @@ const payload = decodeJwt(accessToken); // JwtPayload | null
 
 ```env
 # Backend API Configuration
-VITE_API_SERVER_URL=https://api.iqkv.site/api   # Full API URL (production)
+VITE_API_SERVER_URL=https://api.demo.iqkv.com/api   # Full API URL (production)
                                                   # Dev uses /api proxy — no config needed
 
 # Application Configuration

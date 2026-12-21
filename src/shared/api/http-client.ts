@@ -17,7 +17,7 @@ import { getConfig } from "@/app/config";
  * PRODUCTION / CI:
  *   Uses window.VITE_API_SERVER_URL (runtime override via public/config.js) or
  *   import.meta.env.VITE_API_SERVER_URL (build-time .env).
- *   Must be the full API origin + base path, e.g. "https://api.iqkv.site/api".
+ *   Must be the full API origin + base path, e.g. "https://api.demo.iqkv.com/api".
  *   The server must respond with Access-Control-Allow-Credentials: true and an
  *   exact (non-wildcard) Access-Control-Allow-Origin for withCredentials to work.
  */

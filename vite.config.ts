@@ -9,12 +9,12 @@ const isTest = typeof process !== "undefined" && process.env.NODE_ENV === "test"
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
-  const apiTarget = env.VITE_API_SERVER_URL ?? "https://api.iqkv.site/api";
+  const apiTarget = env.VITE_API_SERVER_URL ?? "https://api.demo.iqkv.com/api";
 
   // Strip the path prefix from the target so we proxy to the origin only.
-  // e.g. "https://api.iqkv.site/api" → target "https://api.iqkv.site", rewrite "/api" → ""
+  // e.g. "https://api.demo.iqkv.com/api" → target "https://api.demo.iqkv.com", rewrite "/api" → ""
   const url = new URL(apiTarget);
-  const proxyTarget = url.origin; // https://api.iqkv.site
+  const proxyTarget = url.origin; // https://api.demo.iqkv.com
   const apiBasePath = url.pathname; // /api
 
   return {
