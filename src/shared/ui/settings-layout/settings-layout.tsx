@@ -80,9 +80,9 @@ function SettingsNavItemRenderer({
 export function SettingsLayout({ children }: SettingsLayoutProps) {
   const routerState = useRouterState();
   const currentPath = routerState.location.pathname;
-  const { isTenantOwner } = useSession();
+  const { isTenantOwner, isPersonalWorkspace } = useSession();
 
-  const sections = buildSettingsNavSections({ isMultiTenantMode, isTenantOwner });
+  const sections = buildSettingsNavSections({ isMultiTenantMode, isTenantOwner, isPersonalWorkspace });
 
   return (
     <div className={classes.root}>
