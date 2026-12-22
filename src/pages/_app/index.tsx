@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Container, SimpleGrid, Skeleton, Stack, Text } from "@mantine/core";
-import { Users, UserCheck, UserX } from "lucide-react";
+import { UserCheck, UserX } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 
@@ -41,14 +41,6 @@ function DashboardPage() {
     retry: false,
   });
 
-  // Fetch member count — not relevant for personal workspaces or single-tenant mode.
-  const { data: membersPage, isLoading: membersLoading } = useQuery({
-    queryKey: ["tenant", tenantKey, "members"],
-    queryFn: () => iamApi.listMembers(tenantKey!, { size: 1 }),
-    enabled: !!tenantKey && !isPersonalWorkspace && isMultiTenantMode,
-    retry: false,
-  });
-
   // Fetch aggregate stats snapshot (counts only, no series) — TENANT_OWNER only, requires advanced_analytics.
   // Uses the same query key root as DashboardSignupChart so TanStack Query deduplicates
   // requests when both run with the same granularity.
@@ -70,8 +62,6 @@ function DashboardPage() {
     staleTime: 5 * 60 * 1000,
     retry: false,
   });
-
-  const memberCount = membersPage?.totalElements;
 
   return (
     <Container size="xl" py={0}>
@@ -101,22 +91,7 @@ function DashboardPage() {
           )}
 
           {/* Stat cards */}
-          <SimpleGrid cols={{ base: 1, sm: 2, lg: isTenantOwner ? 3 : 1 }} spacing="md">
-            {isMultiTenantMode && (
-              <DashboardStatCard
-                icon={<Users size={20} />}
-                color="blue"
-                value={
-                  membersLoading ? (
-                    <Skeleton height={28} width={48} radius="sm" />
-                  ) : (
-                    (memberCount?.toLocaleString() ?? "—")
-                  )
-                }
-                label={<Trans>Staff</Trans>}
-              />
-            )}
-
+          <SimpleGrid cols={{ base: 1, sm: 2, lg: 2 }} spacing="md">
             {/* Additional stat cards visible to TENANT_OWNER, requires advanced_analytics feature */}
             {isMultiTenantMode && isTenantOwner && tenantKey && (
               <FeatureGate feature={BILLING_FEATURES.ADVANCED_ANALYTICS}>
