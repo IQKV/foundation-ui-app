@@ -36,6 +36,7 @@ export interface SettingsNavSection {
 export interface SettingsNavFlags {
   isMultiTenantMode: boolean;
   isTenantOwner: boolean;
+  isPersonalWorkspace: boolean;
 }
 
 // ΓöÇΓöÇΓöÇ Builder ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
@@ -47,7 +48,8 @@ export interface SettingsNavFlags {
  * never need conditional logic ΓÇö they render whatever this returns.
  */
 export function buildSettingsNavSections(flags: SettingsNavFlags): SettingsNavSection[] {
-  const { isMultiTenantMode, isTenantOwner } = flags;
+  const { isMultiTenantMode, isTenantOwner, isPersonalWorkspace } = flags;
+  const canManageBilling = isPersonalWorkspace || isTenantOwner;
 
   const accountItems: SettingsNavItem[] = [
     {
@@ -82,12 +84,16 @@ export function buildSettingsNavSections(flags: SettingsNavFlags): SettingsNavSe
           } satisfies SettingsNavItem,
         ]
       : []),
-    {
-      id: "billing",
-      label: <Trans>Billing</Trans>,
-      icon: CreditCard,
-      to: "/billing",
-    },
+    ...(canManageBilling
+      ? [
+          {
+            id: "billing",
+            label: <Trans>Billing</Trans>,
+            icon: CreditCard,
+            to: "/billing",
+          } satisfies SettingsNavItem,
+        ]
+      : []),
   ];
 
   const sections: SettingsNavSection[] = [
