@@ -211,7 +211,7 @@ export const cssVariablesResolver: CSSVariablesResolver = () => ({
   },
   light: {
     "--app-shell-bg": "#f4f6f9",
-    "--app-canvas-tint": "#e4e8ff",
+    "--app-canvas-tint": "#e9ecf0",
     "--app-header-bg": "#ffffff",
     "--app-surface-bg": "#ffffff",
     "--app-card-border": "#e4e8ef",
@@ -222,7 +222,7 @@ export const cssVariablesResolver: CSSVariablesResolver = () => ({
   },
   dark: {
     "--app-shell-bg": "#0f1621",
-    "--app-canvas-tint": "#182542",
+    "--app-canvas-tint": "#1a1e24",
     "--app-header-bg": "#151d2b",
     "--app-surface-bg": "#1a2436",
     "--app-card-border": "rgba(255,255,255,0.08)",
