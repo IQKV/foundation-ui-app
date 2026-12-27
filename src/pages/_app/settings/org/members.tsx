@@ -23,6 +23,7 @@ import { useDisclosure, useDebouncedValue } from "@mantine/hooks";
 import { useQuery } from "@tanstack/react-query";
 import { Search, RefreshCw, CircleAlert, Mail, Plus, Eye, Lock } from "lucide-react";
 import { dayjs } from "@/shared/lib/date-utils";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
@@ -209,7 +210,7 @@ function MembersPanel({ tenantKey }: MembersPanelProps) {
   const isOwner = authorities.includes("TENANT_OWNER");
   const [search, setSearch] = useState("");
   const [debouncedSearch] = useDebouncedValue(search, 300);
-  const [selectedMember, setSelectedMember] = useState<TenantMember | null>(null);
+  const memberDetails = useModalState<TenantMember>();
 
   const { data, isLoading, isError, refetch, isFetching } = useQuery({
     queryKey: ["members", tenantKey, debouncedSearch],
@@ -330,7 +331,7 @@ function MembersPanel({ tenantKey }: MembersPanelProps) {
                       variant="subtle"
                       color="gray"
                       size="sm"
-                      onClick={() => setSelectedMember(member)}
+                      onClick={() => memberDetails.open(member)}
                     >
                       <Eye size={15} />
                     </ActionIcon>
@@ -350,9 +351,9 @@ function MembersPanel({ tenantKey }: MembersPanelProps) {
       )}
 
       <MemberDetailsModal
-        member={selectedMember}
-        opened={selectedMember !== null}
-        onClose={() => setSelectedMember(null)}
+        member={memberDetails.item}
+        opened={memberDetails.opened}
+        onClose={memberDetails.close}
       />
     </Paper>
   );
@@ -366,8 +367,7 @@ interface InvitationsPanelProps {
 
 function InvitationsPanel({ tenantKey }: InvitationsPanelProps) {
   const { t } = useLingui();
-  const [detailsOpened, { open: openDetails, close: closeDetails }] = useDisclosure(false);
-  const [selectedInvitation, setSelectedInvitation] = useState<Invitation | null>(null);
+  const invitationDetails = useModalState<Invitation>();
 
   const {
     data: invitations = [],
@@ -380,16 +380,6 @@ function InvitationsPanel({ tenantKey }: InvitationsPanelProps) {
     queryFn: () => iamApi.listInvitations(tenantKey),
     enabled: !!tenantKey,
   });
-
-  const handleViewDetails = (invitation: Invitation) => {
-    setSelectedInvitation(invitation);
-    openDetails();
-  };
-
-  const handleCloseDetails = () => {
-    closeDetails();
-    setTimeout(() => setSelectedInvitation(null), 300);
-  };
 
   return (
     <>
@@ -480,7 +470,7 @@ function InvitationsPanel({ tenantKey }: InvitationsPanelProps) {
                         variant="subtle"
                         color="gray"
                         size="sm"
-                        onClick={() => handleViewDetails(inv)}
+                        onClick={() => invitationDetails.open(inv)}
                       >
                         <Eye size={15} />
                       </ActionIcon>
@@ -494,10 +484,10 @@ function InvitationsPanel({ tenantKey }: InvitationsPanelProps) {
       </Paper>
 
       <InvitationDetailsModal
-        invitation={selectedInvitation}
+        invitation={invitationDetails.item}
         tenantKey={tenantKey}
-        opened={detailsOpened}
-        onClose={handleCloseDetails}
+        opened={invitationDetails.opened}
+        onClose={invitationDetails.close}
       />
     </>
   );

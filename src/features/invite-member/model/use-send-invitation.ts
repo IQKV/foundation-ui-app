@@ -1,8 +1,6 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check, X } from "lucide-react";
-import { createElement } from "react";
+import { t } from "@lingui/core/macro";
 import { iamApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import type { SendInvitationFormValues } from "./types";
 
 interface UseSendInvitationOptions {
@@ -16,31 +14,21 @@ interface UseSendInvitationOptions {
  * Invalidates ["invitations", tenantKey] on success.
  */
 export function useSendInvitation({ tenantKey, onSuccess }: UseSendInvitationOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (values: SendInvitationFormValues) =>
       iamApi.sendInvitation(tenantKey, {
         email: values.email.trim(),
         authority: values.authority,
       }),
-    onSuccess: (invitation) => {
-      notifications.show({
-        title: "Invitation sent",
-        message: `Invitation sent to ${invitation.email}.`,
-        color: "green",
-        icon: createElement(Check, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["invitations", tenantKey] });
-      onSuccess();
+    invalidateKeys: [["invitations", tenantKey]],
+    onSuccess,
+    successNotification: {
+      title: t`Invitation sent`,
+      message: (invitation) => t`Invitation sent to ${invitation.email}.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Failed to send invitation",
-        message: "Could not send the invitation. Please try again.",
-        color: "red",
-        icon: createElement(X, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Failed to send invitation`,
+      message: t`Could not send the invitation. Please try again.`,
     },
   });
 }

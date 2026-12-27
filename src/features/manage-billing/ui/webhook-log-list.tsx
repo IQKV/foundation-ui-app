@@ -23,6 +23,7 @@ import { CircleAlert, Webhook, Search } from "lucide-react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { dayjs } from "@/shared/lib/date-utils";
 import { getWebhookLogStatusColor } from "@/shared/lib/color-utils";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { useWebhookLogs } from "../model/use-webhook-logs";
 import { TestSelectors } from "@/shared/lib/test-selectors";
 import classes from "./webhook-log-list.module.css";
@@ -51,7 +52,7 @@ export function WebhookLogList() {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [debouncedSearch] = useDebouncedValue(search, 300);
-  const [selectedError, setSelectedError] = useState<string | null>(null);
+  const errorDetails = useModalState<string>();
 
   const { data, isLoading, isError } = useWebhookLogs({
     page: page - 1,
@@ -182,7 +183,7 @@ export function WebhookLogList() {
                               size="sm"
                               aria-label={t`View error details`}
                               data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_ERROR_ICON(log.id)}
-                              onClick={() => setSelectedError(log.errorMessage)}
+                              onClick={() => errorDetails.open(log.errorMessage)}
                             >
                               <CircleAlert size={16} />
                             </ActionIcon>
@@ -205,15 +206,15 @@ export function WebhookLogList() {
       </Stack>
 
       <Modal
-        opened={selectedError !== null}
-        onClose={() => setSelectedError(null)}
+        opened={errorDetails.opened}
+        onClose={errorDetails.close}
         title={<Trans>Webhook error</Trans>}
         size="lg"
         data-testid={TestSelectors.WEBHOOK_LOG_ERROR_MODAL}
       >
         <ScrollArea h={400}>
           <Code block color="red" className={classes.errorBlock}>
-            {selectedError}
+            {errorDetails.item}
           </Code>
         </ScrollArea>
       </Modal>

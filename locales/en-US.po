@@ -76,9 +76,21 @@ msgstr "{0}% match"
 msgid "{acceptedCount} of {totalFound} accepted"
 msgstr "{acceptedCount} of {totalFound} accepted"
 
+#: src/features/ban-user/model/use-ban-member.ts
+msgid "{displayName} has been banned from this tenant. All their sessions have been invalidated."
+msgstr "{displayName} has been banned from this tenant. All their sessions have been invalidated."
+
+#: src/features/ban-user/model/use-unban-member.ts
+msgid "{displayName} has been unbanned and can now access this tenant again."
+msgstr "{displayName} has been unbanned and can now access this tenant again."
+
 #: src/pages/_app/settings/team.tsx
 msgid "{displayName} was removed from the team."
 msgstr "{displayName} was removed from the team."
+
+#: src/features/member-role/model/use-update-member-authorities.ts
+msgid "{displayName}'s role has been updated successfully."
+msgstr "{displayName}'s role has been updated successfully."
 
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
 msgid "{doneCount} / {totalSections} sections"
@@ -474,12 +486,12 @@ msgid "Ask about this venue"
 msgstr "Ask about this venue"
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
-msgid "Ask about your venues"
-msgstr "Ask about your venues"
+#~ msgid "Ask about your venues"
+#~ msgstr "Ask about your venues"
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
-#~ msgid "Ask about your workspace, team or settings"
-#~ msgstr "Ask about your workspace, team or settings"
+msgid "Ask about your workspace, team or settings"
+msgstr "Ask about your workspace, team or settings"
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Ask about your workspace…"
@@ -578,6 +590,10 @@ msgstr "Back to sign-in"
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Back to suggestions"
 msgstr "Back to suggestions"
+
+#: src/features/ban-user/model/use-ban-member.ts
+msgid "Ban failed"
+msgstr "Ban failed"
 
 #: src/features/ban-user/ui/ban-member-modal.tsx
 msgid "Ban member"
@@ -933,9 +949,21 @@ msgstr "Copied!"
 msgid "Copy"
 msgstr "Copy"
 
+#: src/features/ban-user/model/use-ban-member.ts
+msgid "Could not ban the member. Please try again."
+msgstr "Could not ban the member. Please try again."
+
+#: src/features/change-password/model/use-change-password.ts
+msgid "Could not change your password. Please try again."
+msgstr "Could not change your password. Please try again."
+
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Could not create the page. Please check the form and try again."
 msgstr "Could not create the page. Please check the form and try again."
+
+#: src/features/page-admin/model/use-create-page.ts
+msgid "Could not create the page. Please try again."
+msgstr "Could not create the page. Please try again."
 
 #: src/pages/_app/settings/team.tsx
 msgid "Could not create the team. Please try again."
@@ -960,6 +988,10 @@ msgstr "Could not delete the item."
 #: src/features/page-admin/ui/delete-page-modal.tsx
 msgid "Could not delete the page. It may be published."
 msgstr "Could not delete the page. It may be published."
+
+#: src/features/page-admin/model/use-delete-page.ts
+msgid "Could not delete the page. Please try again."
+msgstr "Could not delete the page. Please try again."
 
 #: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
 msgid "Could not delete the selected venues. Please try again."
@@ -1029,6 +1061,7 @@ msgstr "Could not remove the member. You may not have permission, or this is the
 msgid "Could not revoke access"
 msgstr "Could not revoke access"
 
+#: src/features/invite-member/model/use-revoke-invitation.ts
 #: src/pages/_app/settings/team.tsx
 msgid "Could not revoke the invitation. Please try again."
 msgstr "Could not revoke the invitation. Please try again."
@@ -1041,9 +1074,17 @@ msgstr "Could not save note."
 msgid "Could not save the page. Please check the form and try again."
 msgstr "Could not save the page. Please check the form and try again."
 
+#: src/features/page-admin/model/use-update-page.ts
+msgid "Could not save the page. Please try again."
+msgstr "Could not save the page. Please try again."
+
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
 msgid "Could not save. Please try again."
 msgstr "Could not save. Please try again."
+
+#: src/features/invite-member/model/use-send-invitation.ts
+msgid "Could not send the invitation. Please try again."
+msgstr "Could not send the invitation. Please try again."
 
 #: src/pages/_app/settings/team.tsx
 msgid "Could not send the invitation. The user may already be a member."
@@ -1065,6 +1106,14 @@ msgstr "Could not switch organization."
 msgid "Could not switch organization. Please try again."
 msgstr "Could not switch organization. Please try again."
 
+#: src/features/member-role/model/use-transfer-ownership.ts
+msgid "Could not transfer ownership. Please try again."
+msgstr "Could not transfer ownership. Please try again."
+
+#: src/features/ban-user/model/use-unban-member.ts
+msgid "Could not unban the member. Please try again."
+msgstr "Could not unban the member. Please try again."
+
 #: src/pages/_app/settings/account/security.tsx
 msgid "Could not unlink this provider."
 msgstr "Could not unlink this provider."
@@ -1073,6 +1122,10 @@ msgstr "Could not unlink this provider."
 msgid "Could not update SSO configuration."
 msgstr "Could not update SSO configuration."
 
+#: src/features/member-role/model/use-update-member-authorities.ts
+msgid "Could not update the member's role. Please try again."
+msgstr "Could not update the member's role. Please try again."
+
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
 msgid "Could not update the role"
 msgstr "Could not update the role"
@@ -1080,6 +1133,10 @@ msgstr "Could not update the role"
 #: src/pages/_app/settings/team.tsx
 msgid "Could not update the role. You may not have permission, or this is the last owner."
 msgstr "Could not update the role. You may not have permission, or this is the last owner."
+
+#: src/features/edit-profile/model/use-edit-profile.ts
+msgid "Could not update your profile. Please try again."
+msgstr "Could not update your profile. Please try again."
 
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Could not upload the asset."
@@ -1175,6 +1232,7 @@ msgstr "Created"
 msgid "Creating your account"
 msgstr "Creating your account"
 
+#: src/features/page-admin/model/use-create-page.ts
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Creation failed"
 msgstr "Creation failed"
@@ -1188,6 +1246,10 @@ msgstr "Currency"
 #: src/pages/_app/settings/account/security.tsx
 msgid "Current password"
 msgstr "Current password"
+
+#: src/features/change-password/model/use-change-password.ts
+msgid "Current password is incorrect. Please try again."
+msgstr "Current password is incorrect. Please try again."
 
 #: src/features/change-password/model/types.ts
 #: src/pages/_app/settings/account/security.tsx
@@ -1262,6 +1324,7 @@ msgstr "Delete document"
 
 #: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
 #: src/features/manage-venue/ui/delete-venue-modal.tsx
+#: src/features/page-admin/model/use-delete-page.ts
 #: src/features/page-admin/ui/delete-page-modal.tsx
 #: src/pages/_app/settings/account/security.tsx
 msgid "Delete failed"
@@ -1632,6 +1695,7 @@ msgstr "Failed to remove member"
 msgid "Failed to revoke invitation"
 msgstr "Failed to revoke invitation"
 
+#: src/features/invite-member/model/use-send-invitation.ts
 #: src/pages/_app/settings/team.tsx
 msgid "Failed to send invitation"
 msgstr "Failed to send invitation"
@@ -1959,19 +2023,26 @@ msgstr "Invalid verification link"
 msgid "Invitation details"
 msgstr "Invitation details"
 
+#: src/features/invite-member/model/use-revoke-invitation.ts
+msgid "Invitation for {email} has been revoked."
+msgstr "Invitation for {email} has been revoked."
+
 #: src/pages/invite.$token.tsx
 msgid "Invitation not found"
 msgstr "Invitation not found"
 
+#: src/features/invite-member/model/use-revoke-invitation.ts
 #: src/pages/_app/settings/team.tsx
 msgid "Invitation revoked"
 msgstr "Invitation revoked"
 
+#: src/features/invite-member/model/use-send-invitation.ts
 #: src/pages/_app/settings/team.tsx
 msgid "Invitation sent"
 msgstr "Invitation sent"
 
 #. placeholder {0}: invitation.email
+#: src/features/invite-member/model/use-send-invitation.ts
 #: src/pages/_app/settings/team.tsx
 msgid "Invitation sent to {0}."
 msgstr "Invitation sent to {0}."
@@ -2281,6 +2352,10 @@ msgstr "Mark all as read"
 msgid "Member"
 msgstr "Member"
 
+#: src/features/ban-user/model/use-ban-member.ts
+msgid "Member banned"
+msgstr "Member banned"
+
 #: src/pages/_app/settings/org/members.tsx
 msgid "Member details"
 msgstr "Member details"
@@ -2292,6 +2367,10 @@ msgstr "Member removed"
 #: src/widgets/dashboard-signup-chart/ui/dashboard-signup-chart.tsx
 msgid "Member Signups"
 msgstr "Member Signups"
+
+#: src/features/ban-user/model/use-unban-member.ts
+msgid "Member unbanned"
+msgstr "Member unbanned"
 
 #: src/features/manage-billing/ui/usage-section.tsx
 #: src/pages/_app/settings/org/members.tsx
@@ -2849,6 +2928,14 @@ msgstr "Owner"
 msgid "OWNER cannot be granted via invitation"
 msgstr "OWNER cannot be granted via invitation"
 
+#: src/features/member-role/model/use-transfer-ownership.ts
+msgid "Ownership has been transferred to {displayName}. You are now a member."
+msgstr "Ownership has been transferred to {displayName}. You are now a member."
+
+#: src/features/member-role/model/use-transfer-ownership.ts
+msgid "Ownership transferred"
+msgstr "Ownership transferred"
+
 #: src/pages/_app/cms-pages.index.tsx
 msgid "Page"
 msgstr "Page"
@@ -2858,6 +2945,14 @@ msgstr "Page"
 msgid "Page {0}"
 msgstr "Page {0}"
 
+#: src/features/page-admin/model/use-create-page.ts
+msgid "Page created"
+msgstr "Page created"
+
+#: src/features/page-admin/model/use-delete-page.ts
+msgid "Page deleted"
+msgstr "Page deleted"
+
 #: src/pages/404.tsx
 msgid "Page Not Found"
 msgstr "Page Not Found"
@@ -2865,6 +2960,10 @@ msgstr "Page Not Found"
 #: src/pages/404.tsx
 msgid "Page not found."
 msgstr "Page not found."
+
+#: src/features/page-admin/model/use-update-page.ts
+msgid "Page saved"
+msgstr "Page saved"
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
@@ -2894,6 +2993,14 @@ msgstr "Parent page"
 #: src/pages/invite.$token.tsx
 msgid "Password"
 msgstr "Password"
+
+#: src/features/change-password/model/use-change-password.ts
+msgid "Password change failed"
+msgstr "Password change failed"
+
+#: src/features/change-password/model/use-change-password.ts
+msgid "Password changed"
+msgstr "Password changed"
 
 #: src/features/sign-in/model/use-sign-in.ts
 msgid "Password is required"
@@ -3137,6 +3244,10 @@ msgstr "Profile completeness"
 #: src/pages/_app/settings/account/general.tsx
 #~ msgid "Profile Picture"
 #~ msgstr "Profile Picture"
+
+#: src/features/edit-profile/model/use-edit-profile.ts
+msgid "Profile updated"
+msgstr "Profile updated"
 
 #: src/pages/-billing-example.tsx
 #~ msgid "Project Management"
@@ -3383,6 +3494,10 @@ msgstr "Revoke"
 msgid "Revoke access"
 msgstr "Revoke access"
 
+#: src/features/invite-member/model/use-revoke-invitation.ts
+msgid "Revoke failed"
+msgstr "Revoke failed"
+
 #: src/pages/_app/settings/team.tsx
 msgid "Revoke invitation"
 msgstr "Revoke invitation"
@@ -3402,6 +3517,7 @@ msgstr "Revoking this invitation will prevent the recipient from accepting it."
 msgid "Role"
 msgstr "Role"
 
+#: src/features/member-role/model/use-update-member-authorities.ts
 #: src/pages/_app/settings/team.tsx
 msgid "Role updated"
 msgstr "Role updated"
@@ -3445,6 +3561,7 @@ msgstr "Save changes"
 msgid "Save Changes"
 msgstr "Save Changes"
 
+#: src/features/page-admin/model/use-update-page.ts
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/settings/account/security.tsx
 msgid "Save failed"
@@ -4033,6 +4150,18 @@ msgstr "Text extraction is taking longer than expected — refresh the Sources t
 msgid "Thank you for your subscription. Your account has been upgraded."
 msgstr "Thank you for your subscription. Your account has been upgraded."
 
+#: src/features/page-admin/model/use-create-page.ts
+msgid "The CMS page has been created successfully."
+msgstr "The CMS page has been created successfully."
+
+#: src/features/page-admin/model/use-delete-page.ts
+msgid "The CMS page has been deleted."
+msgstr "The CMS page has been deleted."
+
+#: src/features/page-admin/model/use-update-page.ts
+msgid "The CMS page has been updated successfully."
+msgstr "The CMS page has been updated successfully."
+
 #: src/pages/_app/settings/team.tsx
 msgid "The invitation has been revoked."
 msgstr "The invitation has been revoked."
@@ -4059,6 +4188,7 @@ msgstr "The venue's name and address as it appears in your workspace."
 #~ msgid "Theme-aware (respects dark mode and color scheme)"
 #~ msgstr "Theme-aware (respects dark mode and color scheme)"
 
+#: src/addons/platform-ai-chat/ui/chat-window.tsx
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Thinking…"
 msgstr "Thinking…"
@@ -4171,6 +4301,10 @@ msgstr "Total files"
 msgid "Track all activity with built-in audit trails"
 msgstr "Track all activity with built-in audit trails"
 
+#: src/features/member-role/model/use-transfer-ownership.ts
+msgid "Transfer failed"
+msgstr "Transfer failed"
+
 #: src/features/member-role/ui/transfer-ownership-modal.tsx
 msgid "Transfer ownership"
 msgstr "Transfer ownership"
@@ -4229,6 +4363,10 @@ msgstr "Unable to load signup data."
 msgid "Unable to load subscription information. Please try again later."
 msgstr "Unable to load subscription information. Please try again later."
 
+#: src/features/ban-user/model/use-unban-member.ts
+msgid "Unban failed"
+msgstr "Unban failed"
+
 #: src/features/ban-user/ui/unban-member-modal.tsx
 msgid "Unban member"
 msgstr "Unban member"
@@ -4274,6 +4412,11 @@ msgstr "Unverified"
 #: src/features/venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
 msgid "up to {max} guests"
 msgstr "up to {max} guests"
+
+#: src/features/edit-profile/model/use-edit-profile.ts
+#: src/features/member-role/model/use-update-member-authorities.ts
+msgid "Update failed"
+msgstr "Update failed"
 
 #: src/pages/_app/settings/account/security.tsx
 msgid "Update your password to keep your account secure"
@@ -4709,6 +4852,10 @@ msgstr "Your password"
 msgid "Your password has been changed successfully. You'll be redirected to sign in shortly."
 msgstr "Your password has been changed successfully. You'll be redirected to sign in shortly."
 
+#: src/features/change-password/model/use-change-password.ts
+msgid "Your password has been updated. All other sessions have been invalidated."
+msgstr "Your password has been updated. All other sessions have been invalidated."
+
 #: src/pages/_app/billing/index.tsx
 msgid "Your payment information is securely processed by our payment provider. We do not store your payment details on our servers."
 msgstr "Your payment information is securely processed by our payment provider. We do not store your payment details on our servers."
@@ -4720,6 +4867,10 @@ msgstr "Your payment information is securely processed by our payment provider. 
 #: src/features/manage-billing/ui/plan-card.tsx
 msgid "Your plan"
 msgstr "Your plan"
+
+#: src/features/edit-profile/model/use-edit-profile.ts
+msgid "Your profile has been saved."
+msgstr "Your profile has been saved."
 
 #: src/pages/_app/settings/account/security.tsx
 msgid "Your Roles"

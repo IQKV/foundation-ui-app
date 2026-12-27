@@ -1,8 +1,6 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check, X } from "lucide-react";
-import { createElement } from "react";
+import { t } from "@lingui/core/macro";
 import { iamApi, type UpdateMemberAuthoritiesRequest } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 
 interface UseUpdateMemberAuthoritiesOptions {
   userId: string;
@@ -17,28 +15,18 @@ export function useUpdateMemberAuthorities({
   displayName,
   onSuccess,
 }: UseUpdateMemberAuthoritiesOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (data: UpdateMemberAuthoritiesRequest) =>
       iamApi.updateMemberAuthorities(tenantKey, userId, data),
-    onSuccess: () => {
-      notifications.show({
-        title: "Role updated",
-        message: `${displayName}'s role has been updated successfully.`,
-        color: "green",
-        icon: createElement(Check, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["members", tenantKey] });
-      onSuccess();
+    invalidateKeys: [["members", tenantKey]],
+    onSuccess,
+    successNotification: {
+      title: t`Role updated`,
+      message: t`${displayName}'s role has been updated successfully.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Update failed",
-        message: "Could not update the member's role. Please try again.",
-        color: "red",
-        icon: createElement(X, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Update failed`,
+      message: t`Could not update the member's role. Please try again.`,
     },
   });
 }

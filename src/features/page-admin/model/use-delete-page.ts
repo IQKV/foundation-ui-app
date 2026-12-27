@@ -1,35 +1,23 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check, X } from "lucide-react";
-import { createElement } from "react";
+import { t } from "@lingui/core/macro";
 import { cmsApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 
 interface UseDeletePageOptions {
   onSuccess: () => void;
 }
 
 export function useDeletePage({ onSuccess }: UseDeletePageOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (pageId: string) => cmsApi.deletePage(pageId),
-    onSuccess: () => {
-      notifications.show({
-        title: "Page deleted",
-        message: "The CMS page has been deleted.",
-        color: "green",
-        icon: createElement(Check, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["tenant", "cms-pages"] });
-      onSuccess();
+    invalidateKeys: [["tenant", "cms-pages"]],
+    onSuccess,
+    successNotification: {
+      title: t`Page deleted`,
+      message: t`The CMS page has been deleted.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Delete failed",
-        message: "Could not delete the page. Please try again.",
-        color: "red",
-        icon: createElement(X, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Delete failed`,
+      message: t`Could not delete the page. Please try again.`,
     },
   });
 }

@@ -20,15 +20,15 @@ import {
   Title,
   SimpleGrid,
 } from "@mantine/core";
-import { CircleAlert, Check, CircleCheck, Key, Link, ShieldHalf, Trash2 } from "lucide-react";
+import { CircleAlert, CircleCheck, Key, Link, ShieldHalf, Trash2 } from "lucide-react";
 import { IconBrandGithub, IconBrandGoogle, IconBrandWindows } from "@tabler/icons-react";
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useForm } from "@mantine/form";
 import { useEffect } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { iamApi, oauth2Api } from "@/shared/api";
 import { SettingsLayout } from "@/shared/ui";
 import { useChangePassword } from "@/features/change-password";
@@ -45,7 +45,6 @@ const PASSWORD_PATTERN = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).+$/;
 
 function SecuritySettingsPage() {
   const { t } = useLingui();
-  const queryClient = useQueryClient();
   const { canManageTenantSso, tenantKey } = useSession();
 
   const {
@@ -71,40 +70,30 @@ function SecuritySettingsPage() {
 
   const linkedProviders = new Set(linkedIdentities.map((i) => i.provider));
 
-  const linkMutation = useMutation({
+  const linkMutation = useFormMutation({
     mutationFn: (provider: string) => oauth2Api.getLinkAuthorizationUrl(provider),
     onSuccess: (url) => {
       storePostAuthRedirect("/_app/settings/account/security");
       window.location.href = url;
     },
-    onError: () => {
-      notifications.show({
-        title: t`Link failed`,
-        message: t`Could not start the linking flow.`,
-        color: "red",
-        icon: <CircleAlert size={16} />,
-      });
+    errorNotification: {
+      title: t`Link failed`,
+      message: t`Could not start the linking flow.`,
+      icon: <CircleAlert size={16} />,
     },
   });
 
-  const unlinkMutation = useMutation({
+  const unlinkMutation = useFormMutation({
     mutationFn: (provider: string) => oauth2Api.unlinkProvider(provider),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["oauth2", "identities"] });
-      notifications.show({
-        title: t`Account unlinked`,
-        message: t`The provider was disconnected.`,
-        color: "green",
-        icon: <Check size={16} />,
-      });
+    invalidateKeys: [["oauth2", "identities"]],
+    successNotification: {
+      title: t`Account unlinked`,
+      message: t`The provider was disconnected.`,
     },
-    onError: () => {
-      notifications.show({
-        title: t`Unlink failed`,
-        message: t`Could not unlink this provider.`,
-        color: "red",
-        icon: <CircleAlert size={16} />,
-      });
+    errorNotification: {
+      title: t`Unlink failed`,
+      message: t`Could not unlink this provider.`,
+      icon: <CircleAlert size={16} />,
     },
   });
 
@@ -174,7 +163,7 @@ function SecuritySettingsPage() {
     ssoForm.resetDirty();
   }, [tenantSso]);
 
-  const saveSsoMutation = useMutation({
+  const saveSsoMutation = useFormMutation({
     mutationFn: async (values: typeof ssoForm.values) => {
       await iamApi.updateTenantSsoConfig({
         displayName: values.displayName,
@@ -185,45 +174,33 @@ function SecuritySettingsPage() {
         enabled: values.enabled,
       });
     },
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["tenant-sso"] });
+    invalidateKeys: [["tenant-sso"]],
+    onSuccess: () => {
       ssoForm.setFieldValue("clientSecret", "");
       ssoForm.resetDirty();
-      notifications.show({
-        title: t`Saved`,
-        message: t`SSO configuration updated.`,
-        color: "green",
-        icon: <Check size={16} />,
-      });
     },
-    onError: () => {
-      notifications.show({
-        title: t`Save failed`,
-        message: t`Could not update SSO configuration.`,
-        color: "red",
-        icon: <CircleAlert size={16} />,
-      });
+    successNotification: {
+      title: t`Saved`,
+      message: t`SSO configuration updated.`,
+    },
+    errorNotification: {
+      title: t`Save failed`,
+      message: t`Could not update SSO configuration.`,
+      icon: <CircleAlert size={16} />,
     },
   });
 
-  const deleteSsoMutation = useMutation({
+  const deleteSsoMutation = useFormMutation({
     mutationFn: () => iamApi.deleteTenantSsoConfig(),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["tenant-sso"] });
-      notifications.show({
-        title: t`Deleted`,
-        message: t`SSO configuration removed.`,
-        color: "green",
-        icon: <Check size={16} />,
-      });
+    invalidateKeys: [["tenant-sso"]],
+    successNotification: {
+      title: t`Deleted`,
+      message: t`SSO configuration removed.`,
     },
-    onError: () => {
-      notifications.show({
-        title: t`Delete failed`,
-        message: t`Could not delete SSO configuration.`,
-        color: "red",
-        icon: <CircleAlert size={16} />,
-      });
+    errorNotification: {
+      title: t`Delete failed`,
+      message: t`Could not delete SSO configuration.`,
+      icon: <CircleAlert size={16} />,
     },
   });
 

@@ -25,8 +25,7 @@ import {
   Title,
 } from "@mantine/core";
 import { useDisclosure, useDebouncedValue } from "@mantine/hooks";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { notifications } from "@mantine/notifications";
+import { useQuery } from "@tanstack/react-query";
 import { useForm } from "@mantine/form";
 import {
   Search,
@@ -37,8 +36,6 @@ import {
   Trash2,
   UserCog,
   Ellipsis,
-  Check,
-  X,
 } from "lucide-react";
 import { z } from "zod";
 import { t } from "@lingui/core/macro";
@@ -47,6 +44,8 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { PageTitle } from "@/shared/lib/page-title";
 import { dayjs } from "@/shared/lib/date-utils";
 import { validateWithZod } from "@/shared/lib/zod-form-validation";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { teamApi } from "@/shared/api";
 import type { Team, TeamMember, TeamInvitation, TeamRole } from "@/shared/api";
 import { useSession } from "@/processes/session";
@@ -310,8 +309,8 @@ function TeamMembersPanel({
   const { t } = useLingui();
   const [search, setSearch] = useState("");
   const [debouncedSearch] = useDebouncedValue(search, 300);
-  const [roleMember, setRoleMember] = useState<TeamMember | null>(null);
-  const [removeTarget, setRemoveTarget] = useState<TeamMember | null>(null);
+  const roleModal = useModalState<TeamMember>();
+  const removeModal = useModalState<TeamMember>();
 
   const filtered = useMemo(() => {
     const query = debouncedSearch.trim().toLowerCase();
@@ -456,7 +455,7 @@ function TeamMembersPanel({
                         <Menu.Dropdown>
                           <Menu.Item
                             leftSection={<UserCog size={14} />}
-                            onClick={() => setRoleMember(member)}
+                            onClick={() => roleModal.open(member)}
                           >
                             <Trans>Change role</Trans>
                           </Menu.Item>
@@ -464,7 +463,7 @@ function TeamMembersPanel({
                             color="red"
                             leftSection={<Trash2 size={14} />}
                             disabled={member.userId === currentUserId}
-                            onClick={() => setRemoveTarget(member)}
+                            onClick={() => removeModal.open(member)}
                           >
                             <Trans>Remove from team</Trans>
                           </Menu.Item>
@@ -481,15 +480,15 @@ function TeamMembersPanel({
 
       <ChangeTeamMemberRoleModal
         teamId={teamId}
-        member={roleMember}
-        opened={roleMember !== null}
-        onClose={() => setRoleMember(null)}
+        member={roleModal.item}
+        opened={roleModal.opened}
+        onClose={roleModal.close}
       />
       <RemoveTeamMemberModal
         teamId={teamId}
-        member={removeTarget}
-        opened={removeTarget !== null}
-        onClose={() => setRemoveTarget(null)}
+        member={removeModal.item}
+        opened={removeModal.opened}
+        onClose={removeModal.close}
       />
     </>
   );
@@ -504,7 +503,6 @@ interface TeamInvitationsPanelProps {
 
 function TeamInvitationsPanel({ teamId, canManage }: TeamInvitationsPanelProps) {
   const { t } = useLingui();
-  const queryClient = useQueryClient();
 
   const {
     data: invitations = [],
@@ -518,24 +516,16 @@ function TeamInvitationsPanel({ teamId, canManage }: TeamInvitationsPanelProps) 
     enabled: !!teamId,
   });
 
-  const revokeMutation = useMutation({
+  const revokeMutation = useFormMutation({
     mutationFn: (invitationId: string) => teamApi.revokeInvitation(teamId, invitationId),
-    onSuccess: () => {
-      notifications.show({
-        title: t`Invitation revoked`,
-        message: t`The invitation has been revoked.`,
-        color: "green",
-        icon: <Check size={16} />,
-      });
-      void queryClient.invalidateQueries({ queryKey: ["teamInvitations", teamId] });
+    invalidateKeys: [["teamInvitations", teamId]],
+    successNotification: {
+      title: t`Invitation revoked`,
+      message: t`The invitation has been revoked.`,
     },
-    onError: () => {
-      notifications.show({
-        title: t`Failed to revoke invitation`,
-        message: t`Could not revoke the invitation. Please try again.`,
-        color: "red",
-        icon: <X size={16} />,
-      });
+    errorNotification: {
+      title: t`Failed to revoke invitation`,
+      message: t`Could not revoke the invitation. Please try again.`,
     },
   });
 
@@ -666,33 +656,26 @@ interface CreateTeamModalProps {
 
 function CreateTeamModal({ opened, onClose, onCreated }: CreateTeamModalProps) {
   const { t } = useLingui();
-  const queryClient = useQueryClient();
 
   const form = useForm<CreateTeamFormValues>({
     initialValues: { name: "" },
     validate: (values) => validateWithZod(buildCreateTeamSchema(), values),
   });
 
-  const mutation = useMutation({
+  const mutation = useFormMutation({
     mutationFn: (values: CreateTeamFormValues) => teamApi.createTeam({ name: values.name.trim() }),
+    invalidateKeys: [["teams"]],
     onSuccess: (team) => {
-      notifications.show({
-        title: t`Team created`,
-        message: t`Team "${team.name}" is ready.`,
-        color: "green",
-        icon: <Check size={16} />,
-      });
-      void queryClient.invalidateQueries({ queryKey: ["teams"] });
       onCreated(team);
       handleClose();
     },
-    onError: () => {
-      notifications.show({
-        title: t`Failed to create team`,
-        message: t`Could not create the team. Please try again.`,
-        color: "red",
-        icon: <X size={16} />,
-      });
+    successNotification: {
+      title: t`Team created`,
+      message: (team) => t`Team "${team.name}" is ready.`,
+    },
+    errorNotification: {
+      title: t`Failed to create team`,
+      message: t`Could not create the team. Please try again.`,
     },
   });
 
@@ -762,33 +745,24 @@ interface SendTeamInvitationModalProps {
 
 function SendTeamInvitationModal({ teamId, opened, onClose }: SendTeamInvitationModalProps) {
   const { t } = useLingui();
-  const queryClient = useQueryClient();
 
   const form = useForm<SendTeamInvitationFormValues>({
     initialValues: { email: "", role: "MEMBER" },
     validate: (values) => validateWithZod(buildSendTeamInvitationSchema(), values),
   });
 
-  const mutation = useMutation({
+  const mutation = useFormMutation({
     mutationFn: (values: SendTeamInvitationFormValues) =>
       teamApi.sendInvitation(teamId, { email: values.email.trim(), role: values.role }),
-    onSuccess: (invitation) => {
-      notifications.show({
-        title: t`Invitation sent`,
-        message: t`Invitation sent to ${invitation.email}.`,
-        color: "green",
-        icon: <Check size={16} />,
-      });
-      void queryClient.invalidateQueries({ queryKey: ["teamInvitations", teamId] });
-      handleClose();
+    invalidateKeys: [["teamInvitations", teamId]],
+    onSuccess: () => handleClose(),
+    successNotification: {
+      title: t`Invitation sent`,
+      message: (invitation) => t`Invitation sent to ${invitation.email}.`,
     },
-    onError: () => {
-      notifications.show({
-        title: t`Failed to send invitation`,
-        message: t`Could not send the invitation. The user may already be a member.`,
-        color: "red",
-        icon: <X size={16} />,
-      });
+    errorNotification: {
+      title: t`Failed to send invitation`,
+      message: t`Could not send the invitation. The user may already be a member.`,
     },
   });
 
@@ -866,7 +840,6 @@ function ChangeTeamMemberRoleModal({
   onClose,
 }: ChangeTeamMemberRoleModalProps) {
   const { t } = useLingui();
-  const queryClient = useQueryClient();
 
   const form = useForm<{ role: TeamRole }>({ initialValues: { role: "MEMBER" } });
 
@@ -879,26 +852,18 @@ function ChangeTeamMemberRoleModal({
 
   const displayName = member ? `${member.userFirstName} ${member.userLastName}`.trim() : "";
 
-  const mutation = useMutation({
+  const mutation = useFormMutation({
     mutationFn: (role: TeamRole) =>
       teamApi.updateMemberRole(teamId, member?.userId ?? "", { role }),
-    onSuccess: () => {
-      notifications.show({
-        title: t`Role updated`,
-        message: t`Role updated for ${displayName}.`,
-        color: "green",
-        icon: <Check size={16} />,
-      });
-      void queryClient.invalidateQueries({ queryKey: ["team", teamId] });
-      handleClose();
+    invalidateKeys: [["team", teamId]],
+    onSuccess: () => handleClose(),
+    successNotification: {
+      title: t`Role updated`,
+      message: t`Role updated for ${displayName}.`,
     },
-    onError: () => {
-      notifications.show({
-        title: t`Failed to update role`,
-        message: t`Could not update the role. You may not have permission, or this is the last owner.`,
-        color: "red",
-        icon: <X size={16} />,
-      });
+    errorNotification: {
+      title: t`Failed to update role`,
+      message: t`Could not update the role. You may not have permission, or this is the last owner.`,
     },
   });
 
@@ -968,29 +933,20 @@ interface RemoveTeamMemberModalProps {
 
 function RemoveTeamMemberModal({ teamId, member, opened, onClose }: RemoveTeamMemberModalProps) {
   const { t } = useLingui();
-  const queryClient = useQueryClient();
 
   const displayName = member ? `${member.userFirstName} ${member.userLastName}`.trim() : "";
 
-  const mutation = useMutation({
+  const mutation = useFormMutation({
     mutationFn: () => teamApi.removeMember(teamId, member?.userId ?? ""),
-    onSuccess: () => {
-      notifications.show({
-        title: t`Member removed`,
-        message: t`${displayName} was removed from the team.`,
-        color: "green",
-        icon: <Check size={16} />,
-      });
-      void queryClient.invalidateQueries({ queryKey: ["team", teamId] });
-      handleClose();
+    invalidateKeys: [["team", teamId]],
+    onSuccess: () => handleClose(),
+    successNotification: {
+      title: t`Member removed`,
+      message: t`${displayName} was removed from the team.`,
     },
-    onError: () => {
-      notifications.show({
-        title: t`Failed to remove member`,
-        message: t`Could not remove the member. You may not have permission, or this is the last owner.`,
-        color: "red",
-        icon: <X size={16} />,
-      });
+    errorNotification: {
+      title: t`Failed to remove member`,
+      message: t`Could not remove the member. You may not have permission, or this is the last owner.`,
     },
   });
 

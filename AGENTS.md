@@ -405,8 +405,17 @@ export function SignInForm({ redirectTo }: { redirectTo?: string }) {
 ### Form Handling Standards
 
 The project uses **`@mantine/form`** directly combined with `validateWithZod` from `shared/lib`.
-There is no shared `FormField` wrapper component, no `formSchemas` proxy, and no `useFormMutation`
-hook — use Mantine form and TanStack Query `useMutation` directly.
+There is no shared `FormField` wrapper component and no `formSchemas` proxy.
+
+Feature mutation hooks use **`useFormMutation`** from `shared/lib`
+(`shared/lib/use-form-mutation.ts`) — a thin wrapper over TanStack Query `useMutation` that
+centralises the `notifications.show` + `queryClient.invalidateQueries` pattern. Pass
+`mutationFn`, optional `invalidateKeys`, optional `onSuccess`, and optional
+`successNotification` / `errorNotification`. A notification `message` is normally a string;
+pass a callback when the text depends on the response (`(data, variables) => …`) or the error
+(`(error) => …`). Build all user-facing text with `t` from `@lingui/core/macro`.
+Modal state that pairs a selected item with open/close lives in **`useModalState`**
+(`shared/lib/use-modal-state.ts`).
 
 **Real pattern (from `features/sign-in/model/use-sign-in.ts`):**
 

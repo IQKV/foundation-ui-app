@@ -76,8 +76,20 @@ msgstr ""
 msgid "{acceptedCount} of {totalFound} accepted"
 msgstr ""
 
+#: src/features/ban-user/model/use-ban-member.ts
+msgid "{displayName} has been banned from this tenant. All their sessions have been invalidated."
+msgstr ""
+
+#: src/features/ban-user/model/use-unban-member.ts
+msgid "{displayName} has been unbanned and can now access this tenant again."
+msgstr ""
+
 #: src/pages/_app/settings/team.tsx
 msgid "{displayName} was removed from the team."
+msgstr ""
+
+#: src/features/member-role/model/use-update-member-authorities.ts
+msgid "{displayName}'s role has been updated successfully."
 msgstr ""
 
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
@@ -474,12 +486,12 @@ msgid "Ask about this venue"
 msgstr ""
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
-msgid "Ask about your venues"
-msgstr ""
+#~ msgid "Ask about your venues"
+#~ msgstr ""
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
-#~ msgid "Ask about your workspace, team or settings"
-#~ msgstr ""
+msgid "Ask about your workspace, team or settings"
+msgstr ""
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Ask about your workspace…"
@@ -577,6 +589,10 @@ msgstr "Обратно към вход"
 
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Back to suggestions"
+msgstr ""
+
+#: src/features/ban-user/model/use-ban-member.ts
+msgid "Ban failed"
 msgstr ""
 
 #: src/features/ban-user/ui/ban-member-modal.tsx
@@ -933,9 +949,21 @@ msgstr "Копирано!"
 msgid "Copy"
 msgstr "Копирай"
 
+#: src/features/ban-user/model/use-ban-member.ts
+msgid "Could not ban the member. Please try again."
+msgstr ""
+
+#: src/features/change-password/model/use-change-password.ts
+msgid "Could not change your password. Please try again."
+msgstr ""
+
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Could not create the page. Please check the form and try again."
 msgstr "Не може да се създаде страницата. Моля, проверете формуляра и опитайте отново."
+
+#: src/features/page-admin/model/use-create-page.ts
+msgid "Could not create the page. Please try again."
+msgstr ""
 
 #: src/pages/_app/settings/team.tsx
 msgid "Could not create the team. Please try again."
@@ -960,6 +988,10 @@ msgstr ""
 #: src/features/page-admin/ui/delete-page-modal.tsx
 msgid "Could not delete the page. It may be published."
 msgstr "Не може да се изтрие страницата. Тя може да е публикувана."
+
+#: src/features/page-admin/model/use-delete-page.ts
+msgid "Could not delete the page. Please try again."
+msgstr ""
 
 #: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
 msgid "Could not delete the selected venues. Please try again."
@@ -1029,6 +1061,7 @@ msgstr ""
 msgid "Could not revoke access"
 msgstr ""
 
+#: src/features/invite-member/model/use-revoke-invitation.ts
 #: src/pages/_app/settings/team.tsx
 msgid "Could not revoke the invitation. Please try again."
 msgstr ""
@@ -1041,8 +1074,16 @@ msgstr ""
 msgid "Could not save the page. Please check the form and try again."
 msgstr "Не може да се запази страницата. Моля, проверете формуляра и опитайте отново."
 
+#: src/features/page-admin/model/use-update-page.ts
+msgid "Could not save the page. Please try again."
+msgstr ""
+
 #: src/features/manage-venue/ui/venue-ai-enrich-modal.tsx
 msgid "Could not save. Please try again."
+msgstr ""
+
+#: src/features/invite-member/model/use-send-invitation.ts
+msgid "Could not send the invitation. Please try again."
 msgstr ""
 
 #: src/pages/_app/settings/team.tsx
@@ -1065,6 +1106,14 @@ msgstr "Не може да се смени организацията."
 msgid "Could not switch organization. Please try again."
 msgstr "Не може да се смени организацията. Моля, опитайте отново."
 
+#: src/features/member-role/model/use-transfer-ownership.ts
+msgid "Could not transfer ownership. Please try again."
+msgstr ""
+
+#: src/features/ban-user/model/use-unban-member.ts
+msgid "Could not unban the member. Please try again."
+msgstr ""
+
 #: src/pages/_app/settings/account/security.tsx
 msgid "Could not unlink this provider."
 msgstr "Не може да се разкачи този доставчик."
@@ -1073,12 +1122,20 @@ msgstr "Не може да се разкачи този доставчик."
 msgid "Could not update SSO configuration."
 msgstr "Не може да се актуализира SSO конфигурацията."
 
+#: src/features/member-role/model/use-update-member-authorities.ts
+msgid "Could not update the member's role. Please try again."
+msgstr ""
+
 #: src/features/manage-venue/ui/venue-sharing-panel.tsx
 msgid "Could not update the role"
 msgstr ""
 
 #: src/pages/_app/settings/team.tsx
 msgid "Could not update the role. You may not have permission, or this is the last owner."
+msgstr ""
+
+#: src/features/edit-profile/model/use-edit-profile.ts
+msgid "Could not update your profile. Please try again."
 msgstr ""
 
 #: src/pages/_app/venues.$venueId.tsx
@@ -1175,6 +1232,7 @@ msgstr ""
 msgid "Creating your account"
 msgstr "Създаване на акаунта ви"
 
+#: src/features/page-admin/model/use-create-page.ts
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Creation failed"
 msgstr "Създаването не успя"
@@ -1188,6 +1246,10 @@ msgstr "Валута"
 #: src/pages/_app/settings/account/security.tsx
 msgid "Current password"
 msgstr "Текуща парола"
+
+#: src/features/change-password/model/use-change-password.ts
+msgid "Current password is incorrect. Please try again."
+msgstr ""
 
 #: src/features/change-password/model/types.ts
 #: src/pages/_app/settings/account/security.tsx
@@ -1262,6 +1324,7 @@ msgstr ""
 
 #: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
 #: src/features/manage-venue/ui/delete-venue-modal.tsx
+#: src/features/page-admin/model/use-delete-page.ts
 #: src/features/page-admin/ui/delete-page-modal.tsx
 #: src/pages/_app/settings/account/security.tsx
 msgid "Delete failed"
@@ -1632,6 +1695,7 @@ msgstr ""
 msgid "Failed to revoke invitation"
 msgstr ""
 
+#: src/features/invite-member/model/use-send-invitation.ts
 #: src/pages/_app/settings/team.tsx
 msgid "Failed to send invitation"
 msgstr ""
@@ -1959,19 +2023,26 @@ msgstr "Невалидна връзка за потвърждение"
 msgid "Invitation details"
 msgstr "Детайли на поканата"
 
+#: src/features/invite-member/model/use-revoke-invitation.ts
+msgid "Invitation for {email} has been revoked."
+msgstr ""
+
 #: src/pages/invite.$token.tsx
 msgid "Invitation not found"
 msgstr "Поканата не е намерена"
 
+#: src/features/invite-member/model/use-revoke-invitation.ts
 #: src/pages/_app/settings/team.tsx
 msgid "Invitation revoked"
 msgstr ""
 
+#: src/features/invite-member/model/use-send-invitation.ts
 #: src/pages/_app/settings/team.tsx
 msgid "Invitation sent"
 msgstr ""
 
 #. placeholder {0}: invitation.email
+#: src/features/invite-member/model/use-send-invitation.ts
 #: src/pages/_app/settings/team.tsx
 msgid "Invitation sent to {0}."
 msgstr ""
@@ -2281,6 +2352,10 @@ msgstr "Маркирай всички като прочетени"
 msgid "Member"
 msgstr "Член"
 
+#: src/features/ban-user/model/use-ban-member.ts
+msgid "Member banned"
+msgstr ""
+
 #: src/pages/_app/settings/org/members.tsx
 msgid "Member details"
 msgstr ""
@@ -2292,6 +2367,10 @@ msgstr ""
 #: src/widgets/dashboard-signup-chart/ui/dashboard-signup-chart.tsx
 msgid "Member Signups"
 msgstr "Регистрации на членове"
+
+#: src/features/ban-user/model/use-unban-member.ts
+msgid "Member unbanned"
+msgstr ""
 
 #: src/features/manage-billing/ui/usage-section.tsx
 #: src/pages/_app/settings/org/members.tsx
@@ -2849,6 +2928,14 @@ msgstr ""
 msgid "OWNER cannot be granted via invitation"
 msgstr ""
 
+#: src/features/member-role/model/use-transfer-ownership.ts
+msgid "Ownership has been transferred to {displayName}. You are now a member."
+msgstr ""
+
+#: src/features/member-role/model/use-transfer-ownership.ts
+msgid "Ownership transferred"
+msgstr ""
+
 #: src/pages/_app/cms-pages.index.tsx
 msgid "Page"
 msgstr "Страница"
@@ -2858,6 +2945,14 @@ msgstr "Страница"
 msgid "Page {0}"
 msgstr ""
 
+#: src/features/page-admin/model/use-create-page.ts
+msgid "Page created"
+msgstr ""
+
+#: src/features/page-admin/model/use-delete-page.ts
+msgid "Page deleted"
+msgstr ""
+
 #: src/pages/404.tsx
 msgid "Page Not Found"
 msgstr "Страницата не е намерена"
@@ -2865,6 +2960,10 @@ msgstr "Страницата не е намерена"
 #: src/pages/404.tsx
 msgid "Page not found."
 msgstr "Страницата не е намерена."
+
+#: src/features/page-admin/model/use-update-page.ts
+msgid "Page saved"
+msgstr ""
 
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/cms-pages.create.tsx
@@ -2894,6 +2993,14 @@ msgstr "Родителска страница"
 #: src/pages/invite.$token.tsx
 msgid "Password"
 msgstr "Парола"
+
+#: src/features/change-password/model/use-change-password.ts
+msgid "Password change failed"
+msgstr ""
+
+#: src/features/change-password/model/use-change-password.ts
+msgid "Password changed"
+msgstr ""
 
 #: src/features/sign-in/model/use-sign-in.ts
 msgid "Password is required"
@@ -3137,6 +3244,10 @@ msgstr ""
 #: src/pages/_app/settings/account/general.tsx
 #~ msgid "Profile Picture"
 #~ msgstr "Снимка на профила"
+
+#: src/features/edit-profile/model/use-edit-profile.ts
+msgid "Profile updated"
+msgstr ""
 
 #: src/pages/-billing-example.tsx
 #~ msgid "Project Management"
@@ -3383,6 +3494,10 @@ msgstr "Отмени"
 msgid "Revoke access"
 msgstr ""
 
+#: src/features/invite-member/model/use-revoke-invitation.ts
+msgid "Revoke failed"
+msgstr ""
+
 #: src/pages/_app/settings/team.tsx
 msgid "Revoke invitation"
 msgstr ""
@@ -3402,6 +3517,7 @@ msgstr "Отмяната на тази покана ще попречи на п�
 msgid "Role"
 msgstr "Роля"
 
+#: src/features/member-role/model/use-update-member-authorities.ts
 #: src/pages/_app/settings/team.tsx
 msgid "Role updated"
 msgstr ""
@@ -3445,6 +3561,7 @@ msgstr "Запази промените"
 msgid "Save Changes"
 msgstr "Запази промените"
 
+#: src/features/page-admin/model/use-update-page.ts
 #: src/pages/_app/cms-pages.$pageId.tsx
 #: src/pages/_app/settings/account/security.tsx
 msgid "Save failed"
@@ -4033,6 +4150,18 @@ msgstr ""
 msgid "Thank you for your subscription. Your account has been upgraded."
 msgstr "Благодарим ви за абонамента. Акаунтът ви е надграден."
 
+#: src/features/page-admin/model/use-create-page.ts
+msgid "The CMS page has been created successfully."
+msgstr ""
+
+#: src/features/page-admin/model/use-delete-page.ts
+msgid "The CMS page has been deleted."
+msgstr ""
+
+#: src/features/page-admin/model/use-update-page.ts
+msgid "The CMS page has been updated successfully."
+msgstr ""
+
 #: src/pages/_app/settings/team.tsx
 msgid "The invitation has been revoked."
 msgstr ""
@@ -4059,6 +4188,7 @@ msgstr ""
 #~ msgid "Theme-aware (respects dark mode and color scheme)"
 #~ msgstr "Отчита темата (поддържа тъмен режим и цветова схема)"
 
+#: src/addons/platform-ai-chat/ui/chat-window.tsx
 #: src/features/ask-ai/ui/ask-ai-drawer.tsx
 msgid "Thinking…"
 msgstr ""
@@ -4171,6 +4301,10 @@ msgstr ""
 msgid "Track all activity with built-in audit trails"
 msgstr "Проследявайте всяка дейност с вградени одитни следи"
 
+#: src/features/member-role/model/use-transfer-ownership.ts
+msgid "Transfer failed"
+msgstr ""
+
 #: src/features/member-role/ui/transfer-ownership-modal.tsx
 msgid "Transfer ownership"
 msgstr "Прехвърли собствеността"
@@ -4229,6 +4363,10 @@ msgstr "Не може да се заредят данните за регист�
 msgid "Unable to load subscription information. Please try again later."
 msgstr "Не може да се зареди информацията за абонамента. Моля, опитайте отново по-късно."
 
+#: src/features/ban-user/model/use-unban-member.ts
+msgid "Unban failed"
+msgstr ""
+
 #: src/features/ban-user/ui/unban-member-modal.tsx
 msgid "Unban member"
 msgstr "Разблокирай член"
@@ -4273,6 +4411,11 @@ msgstr "Непотвърден"
 
 #: src/features/venue-semantic-search/ui/SemanticSearchFiltersSummary.tsx
 msgid "up to {max} guests"
+msgstr ""
+
+#: src/features/edit-profile/model/use-edit-profile.ts
+#: src/features/member-role/model/use-update-member-authorities.ts
+msgid "Update failed"
 msgstr ""
 
 #: src/pages/_app/settings/account/security.tsx
@@ -4709,6 +4852,10 @@ msgstr "Вашата парола"
 msgid "Your password has been changed successfully. You'll be redirected to sign in shortly."
 msgstr "Паролата ви е сменена успешно. Ще бъдете пренасочени към входа скоро."
 
+#: src/features/change-password/model/use-change-password.ts
+msgid "Your password has been updated. All other sessions have been invalidated."
+msgstr ""
+
 #: src/pages/_app/billing/index.tsx
 msgid "Your payment information is securely processed by our payment provider. We do not store your payment details on our servers."
 msgstr "Информацията за плащане се обработва сигурно от нашия доставчик на разплащания. Не съхраняваме данните за плащане на нашите сървъри."
@@ -4719,6 +4866,10 @@ msgstr "Информацията за плащане се обработва с�
 
 #: src/features/manage-billing/ui/plan-card.tsx
 msgid "Your plan"
+msgstr ""
+
+#: src/features/edit-profile/model/use-edit-profile.ts
+msgid "Your profile has been saved."
 msgstr ""
 
 #: src/pages/_app/settings/account/security.tsx

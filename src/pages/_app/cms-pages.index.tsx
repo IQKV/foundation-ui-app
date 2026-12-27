@@ -16,7 +16,6 @@ import {
   Select,
   Menu,
 } from "@mantine/core";
-import { useDisclosure } from "@mantine/hooks";
 import { useQuery } from "@tanstack/react-query";
 import { DataTable } from "mantine-datatable";
 import {
@@ -31,6 +30,7 @@ import {
 } from "lucide-react";
 import { dayjs } from "@/shared/lib/date-utils";
 import { getCmsPageStatusColor } from "@/shared/lib/color-utils";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageTitle } from "@/shared/lib/page-title";
@@ -72,8 +72,7 @@ function CmsPagesPage() {
 
   const [page, setPage] = useState(1);
   const [statusFilter, setStatusFilter] = useState<CmsPageStatus | null>(null);
-  const [deleteOpened, { open: openDelete, close: closeDelete }] = useDisclosure(false);
-  const [selectedPage, setSelectedPage] = useState<CmsPageSummary | null>(null);
+  const deletePage = useModalState<CmsPageSummary>();
 
   const offset = (page - 1) * PAGE_SIZE;
 
@@ -88,16 +87,6 @@ function CmsPagesPage() {
   const totalElements = statusFilter ? filteredItems.length : (data?.totalElements ?? 0);
   const rangeStart = totalElements === 0 ? 0 : offset + 1;
   const rangeEnd = Math.min(offset + PAGE_SIZE, totalElements);
-
-  const handleDelete = (p: CmsPageSummary) => {
-    setSelectedPage(p);
-    openDelete();
-  };
-
-  const handleCloseDelete = () => {
-    closeDelete();
-    setTimeout(() => setSelectedPage(null), 300);
-  };
 
   const handleStatusChange = (value: string | null) => {
     setStatusFilter(value as CmsPageStatus | null);
@@ -347,7 +336,7 @@ function CmsPagesPage() {
                           leftSection={<Trash2 size={14} />}
                           color="red"
                           disabled={p.status === "PUBLISHED"}
-                          onClick={() => handleDelete(p)}
+                          onClick={() => deletePage.open(p)}
                           data-testid={TestSelectors.CMS_PAGE_DELETE_BUTTON(p.id)}
                         >
                           <Trans>Delete</Trans>
@@ -362,7 +351,11 @@ function CmsPagesPage() {
         </Paper>
       </Stack>
 
-      <DeletePageModal page={selectedPage} opened={deleteOpened} onClose={handleCloseDelete} />
+      <DeletePageModal
+        page={deletePage.item}
+        opened={deletePage.opened}
+        onClose={deletePage.close}
+      />
     </Container>
   );
 }
