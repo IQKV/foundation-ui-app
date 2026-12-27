@@ -1,8 +1,6 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation } from "@tanstack/react-query";
-import { Check, X } from "lucide-react";
-import { createElement } from "react";
+import { t } from "@lingui/core/macro";
 import { iamApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 
 interface UseChangePasswordOptions {
   onSuccess: () => void;
@@ -14,29 +12,22 @@ interface UseChangePasswordOptions {
  * On success, all existing sessions are invalidated server-side.
  */
 export function useChangePassword({ onSuccess }: UseChangePasswordOptions) {
-  return useMutation({
+  return useFormMutation({
     mutationFn: (data: { currentPassword: string; newPassword: string }) =>
       iamApi.changePassword(data),
-    onSuccess: () => {
-      notifications.show({
-        title: "Password changed",
-        message: "Your password has been updated. All other sessions have been invalidated.",
-        color: "green",
-        icon: createElement(Check, { size: 16 }),
-      });
-      onSuccess();
+    onSuccess,
+    successNotification: {
+      title: t`Password changed`,
+      message: t`Your password has been updated. All other sessions have been invalidated.`,
     },
-    onError: (error: unknown) => {
-      const status = (error as { response?: { status?: number } })?.response?.status;
-      notifications.show({
-        title: "Password change failed",
-        message:
-          status === 401
-            ? "Current password is incorrect. Please try again."
-            : "Could not change your password. Please try again.",
-        color: "red",
-        icon: createElement(X, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Password change failed`,
+      message: (error) => {
+        const status = (error as { response?: { status?: number } })?.response?.status;
+        return status === 401
+          ? t`Current password is incorrect. Please try again.`
+          : t`Could not change your password. Please try again.`;
+      },
     },
   });
 }

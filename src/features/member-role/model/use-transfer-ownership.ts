@@ -1,8 +1,6 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check, X } from "lucide-react";
-import { createElement } from "react";
+import { t } from "@lingui/core/macro";
 import { iamApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 
 interface UseTransferOwnershipOptions {
   userId: string;
@@ -17,27 +15,17 @@ export function useTransferOwnership({
   displayName,
   onSuccess,
 }: UseTransferOwnershipOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: () => iamApi.transferOwnership(tenantKey, userId),
-    onSuccess: () => {
-      notifications.show({
-        title: "Ownership transferred",
-        message: `Ownership has been transferred to ${displayName}. You are now a member.`,
-        color: "green",
-        icon: createElement(Check, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["members", tenantKey] });
-      onSuccess();
+    invalidateKeys: [["members", tenantKey]],
+    onSuccess,
+    successNotification: {
+      title: t`Ownership transferred`,
+      message: t`Ownership has been transferred to ${displayName}. You are now a member.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Transfer failed",
-        message: "Could not transfer ownership. Please try again.",
-        color: "red",
-        icon: createElement(X, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Transfer failed`,
+      message: t`Could not transfer ownership. Please try again.`,
     },
   });
 }

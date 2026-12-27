@@ -1,8 +1,6 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check, X } from "lucide-react";
-import { createElement } from "react";
+import { t } from "@lingui/core/macro";
 import { iamApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 
 interface UseUnbanMemberOptions {
   userId: string;
@@ -17,27 +15,17 @@ export function useUnbanMember({
   displayName,
   onSuccess,
 }: UseUnbanMemberOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: () => iamApi.unbanMember(tenantKey, userId),
-    onSuccess: () => {
-      notifications.show({
-        title: "Member unbanned",
-        message: `${displayName} has been unbanned and can now access this tenant again.`,
-        color: "green",
-        icon: createElement(Check, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["members", tenantKey] });
-      onSuccess();
+    invalidateKeys: [["members", tenantKey]],
+    onSuccess,
+    successNotification: {
+      title: t`Member unbanned`,
+      message: t`${displayName} has been unbanned and can now access this tenant again.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Unban failed",
-        message: "Could not unban the member. Please try again.",
-        color: "red",
-        icon: createElement(X, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Unban failed`,
+      message: t`Could not unban the member. Please try again.`,
     },
   });
 }

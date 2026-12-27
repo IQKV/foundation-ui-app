@@ -1,4 +1,4 @@
-import { createElement, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   Stack,
@@ -20,9 +20,8 @@ import {
   Tooltip,
   CloseButton,
 } from "@mantine/core";
-import { Building, Check, CircleAlert, ArrowRight, RefreshCw, Search, X } from "lucide-react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { notifications } from "@mantine/notifications";
+import { Building, Check, CircleAlert, ArrowRight, RefreshCw, Search } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "@mantine/form";
 import { Trans, useLingui } from "@lingui/react/macro";
 
@@ -33,6 +32,7 @@ import { useEditProfile, type EditProfileFormValues } from "@/features/edit-prof
 import { AvatarUpload } from "@/features/avatar";
 import { useSession, setTokens } from "@/processes/session";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 import { isMultiTenantMode } from "@/app/config";
 import classes from "./general.module.css";
 
@@ -101,24 +101,21 @@ function GeneralSettingsPage() {
     );
   }, [orgMemberships, search]);
 
-  const exchangeMutation = useMutation({
+  const exchangeMutation = useFormMutation({
     mutationFn: ({ tenantKey }: { tenantKey: string; isPersonal: boolean }) =>
       authApi.exchangeTenant(tenantKey),
     onSuccess: async (res, { isPersonal }) => {
       setTokens(res.accessToken, res.refreshToken, res.tenantKey, isPersonal);
       queryClient.removeQueries();
+      setSwitchingTenantKey(null);
       void navigate({ to: "/settings/org/general" });
     },
     onError: () => {
-      notifications.show({
-        title: t`Switch failed`,
-        message: t`Could not switch organization.`,
-        color: "red",
-        icon: createElement(X, { size: 16 }),
-      });
-    },
-    onSettled: () => {
       setSwitchingTenantKey(null);
+    },
+    errorNotification: {
+      title: t`Switch failed`,
+      message: t`Could not switch organization.`,
     },
   });
 
