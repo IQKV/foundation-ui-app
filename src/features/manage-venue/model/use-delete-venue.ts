@@ -1,36 +1,26 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { createElement } from "react";
+import { t } from "@lingui/core/macro";
 import { catalogApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 
 interface UseDeleteVenueOptions {
   onSuccess: () => void;
 }
 
 export function useDeleteVenue({ onSuccess }: UseDeleteVenueOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (id: string) => catalogApi.deleteVenue(id),
-    onSuccess: () => {
-      notifications.show({
-        title: "Venue deleted",
-        message: "The venue has been deleted.",
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["tenant", "venues"] });
-      void queryClient.invalidateQueries({ queryKey: ["billing", "usage", "me"] });
-      onSuccess();
+    invalidateKeys: [
+      ["tenant", "venues"],
+      ["billing", "usage", "me"],
+    ],
+    onSuccess,
+    successNotification: {
+      title: t`Venue deleted`,
+      message: t`The venue has been deleted.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Delete failed",
-        message: "Could not delete the venue. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Delete failed`,
+      message: t`Could not delete the venue. Please try again.`,
     },
   });
 }

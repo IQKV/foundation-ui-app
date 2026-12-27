@@ -67,6 +67,11 @@ msgstr ""
 #~ msgid "{0} used"
 #~ msgstr ""
 
+#. placeholder {0}: ids.length
+#: src/features/manage-venue/model/use-bulk-delete-venues.ts
+msgid "{0} venues have been deleted."
+msgstr ""
+
 #. placeholder {0}: Math.round(venue.similarity * 100)
 #: src/widgets/dashboard-my-day/ui/dashboard-my-day-panels.tsx
 msgid "{0}% match"
@@ -111,6 +116,10 @@ msgstr ""
 
 #: src/features/manage-billing/ui/current-subscription.tsx
 msgid "{seatLimit, plural, one {# seat} other {# seats}}"
+msgstr ""
+
+#: src/features/manage-venue/model/use-update-venue-metadata.ts
+msgid "{sectionLabel} saved."
 msgstr ""
 
 #: src/pages/_app/venues.index.tsx
@@ -969,6 +978,10 @@ msgstr ""
 msgid "Could not create the team. Please try again."
 msgstr ""
 
+#: src/features/manage-venue/model/use-create-venue.ts
+msgid "Could not create the venue. Please try again."
+msgstr ""
+
 #: src/pages/_app/venues.$venueId.tsx
 msgid "Could not delete note."
 msgstr ""
@@ -993,6 +1006,7 @@ msgstr "Не може да се изтрие страницата. Тя може
 msgid "Could not delete the page. Please try again."
 msgstr ""
 
+#: src/features/manage-venue/model/use-bulk-delete-venues.ts
 #: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
 msgid "Could not delete the selected venues. Please try again."
 msgstr ""
@@ -1001,6 +1015,7 @@ msgstr ""
 msgid "Could not delete the source."
 msgstr ""
 
+#: src/features/manage-venue/model/use-delete-venue.ts
 #: src/features/manage-venue/ui/delete-venue-modal.tsx
 msgid "Could not delete the venue. Please try again."
 msgstr ""
@@ -1070,6 +1085,10 @@ msgstr ""
 msgid "Could not save note."
 msgstr ""
 
+#: src/features/manage-venue/model/use-update-venue-metadata.ts
+msgid "Could not save the metadata. Please try again."
+msgstr ""
+
 #: src/pages/_app/cms-pages.$pageId.tsx
 msgid "Could not save the page. Please check the form and try again."
 msgstr "Не може да се запази страницата. Моля, проверете формуляра и опитайте отново."
@@ -1132,6 +1151,10 @@ msgstr ""
 
 #: src/pages/_app/settings/team.tsx
 msgid "Could not update the role. You may not have permission, or this is the last owner."
+msgstr ""
+
+#: src/features/manage-venue/model/use-update-venue.ts
+msgid "Could not update the venue. Please try again."
 msgstr ""
 
 #: src/features/edit-profile/model/use-edit-profile.ts
@@ -1232,6 +1255,7 @@ msgstr ""
 msgid "Creating your account"
 msgstr "Създаване на акаунта ви"
 
+#: src/features/manage-venue/model/use-create-venue.ts
 #: src/features/page-admin/model/use-create-page.ts
 #: src/pages/_app/cms-pages.create.tsx
 msgid "Creation failed"
@@ -1322,6 +1346,8 @@ msgstr ""
 msgid "Delete document"
 msgstr ""
 
+#: src/features/manage-venue/model/use-bulk-delete-venues.ts
+#: src/features/manage-venue/model/use-delete-venue.ts
 #: src/features/manage-venue/ui/bulk-delete-venues-modal.tsx
 #: src/features/manage-venue/ui/delete-venue-modal.tsx
 #: src/features/page-admin/model/use-delete-page.ts
@@ -2409,6 +2435,10 @@ msgstr ""
 
 #: src/features/manage-venue/ui/venue-metadata-sections.tsx
 msgid "Metadata is not a supported document — section editing is disabled. Use the raw viewer below."
+msgstr ""
+
+#: src/features/manage-venue/model/use-update-venue-metadata.ts
+msgid "Metadata updated"
 msgstr ""
 
 #: src/pages/_app/settings/account/security.tsx
@@ -4180,6 +4210,19 @@ msgstr "Уникалният идентификатор на организац�
 msgid "The venue could not be found or the API is unavailable."
 msgstr ""
 
+#: src/features/manage-venue/model/use-create-venue.ts
+msgid "The venue has been created successfully."
+msgstr ""
+
+#: src/features/manage-venue/model/use-bulk-delete-venues.ts
+#: src/features/manage-venue/model/use-delete-venue.ts
+msgid "The venue has been deleted."
+msgstr ""
+
+#: src/features/manage-venue/model/use-update-venue.ts
+msgid "The venue has been updated successfully."
+msgstr ""
+
 #: src/features/manage-venue/ui/venue-fields.tsx
 msgid "The venue's name and address as it appears in your workspace."
 msgstr ""
@@ -4414,6 +4457,8 @@ msgid "up to {max} guests"
 msgstr ""
 
 #: src/features/edit-profile/model/use-edit-profile.ts
+#: src/features/manage-venue/model/use-update-venue-metadata.ts
+#: src/features/manage-venue/model/use-update-venue.ts
 #: src/features/member-role/model/use-update-member-authorities.ts
 msgid "Update failed"
 msgstr ""
@@ -4529,6 +4574,14 @@ msgstr ""
 msgid "Venue"
 msgstr ""
 
+#: src/features/manage-venue/model/use-create-venue.ts
+msgid "Venue created"
+msgstr ""
+
+#: src/features/manage-venue/model/use-delete-venue.ts
+msgid "Venue deleted"
+msgstr ""
+
 #: src/pages/_app/venues_.$venueId.research.tsx
 msgid "Venue ID"
 msgstr ""
@@ -4545,6 +4598,10 @@ msgstr ""
 msgid "Venue notes"
 msgstr ""
 
+#: src/features/manage-venue/model/use-update-venue.ts
+msgid "Venue updated"
+msgstr ""
+
 #: src/pages/_app/venues_.$venueId.files.tsx
 #: src/pages/_app/venues_.$venueId.research.tsx
 #: src/pages/_app/venues.$venueId.tsx
@@ -4553,6 +4610,10 @@ msgstr ""
 #: src/pages/_app/venues.index.tsx
 #: src/shared/ui/app-layout/nav-config.tsx
 msgid "Venues"
+msgstr ""
+
+#: src/features/manage-venue/model/use-bulk-delete-venues.ts
+msgid "Venues deleted"
 msgstr ""
 
 #: src/features/manage-venue/ui/venue-fields.tsx

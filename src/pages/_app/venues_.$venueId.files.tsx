@@ -53,6 +53,7 @@ import { catalogApi, venueAssetApi, uploadFileToPresignedUrl } from "@/shared/ap
 import { VenueDetailHeader, useVenue } from "@/features/manage-venue";
 import { dayjs } from "@/shared/lib/date-utils";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { useAiContextActions } from "@/features/ask-ai";
 import type { ChatEndpoints } from "@/features/ask-ai";
 
@@ -730,9 +731,11 @@ function VenueFilesPage() {
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<SortOption>("newest");
 
+  // Asset preview loads its URL after opening, so it keeps a raw state with a
+  // functional update instead of useModalState (which would reopen on late resolve).
   const [assetPreview, setAssetPreview] = useState<AssetPreview | null>(null);
-  const [photoPreview, setPhotoPreview] = useState<VenueAssetPublic | null>(null);
-  const [sourcePreview, setSourcePreview] = useState<VenueTextContent | null>(null);
+  const photoModal = useModalState<VenueAssetPublic>();
+  const sourceModal = useModalState<VenueTextContent>();
   // The cited page to scroll the source preview to; null when the citation had no page.
   const [sourcePage, setSourcePage] = useState<number | null>(null);
   const sourceScrollRef = useRef<HTMLDivElement>(null);
@@ -740,7 +743,12 @@ function VenueFilesPage() {
   const [uploading, setUploading] = useState(false);
   const assetFileInputRef = useRef<HTMLInputElement>(null);
 
-  const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
+  const deleteModal = useModalState<DeleteTarget>();
+
+  // The item each modal currently shows (useModalState keeps it during the close animation).
+  const photoPreview = photoModal.item;
+  const sourcePreview = sourceModal.item;
+  const deleteTarget = deleteModal.item;
 
   const queryClient = useQueryClient();
 
@@ -781,7 +789,7 @@ function VenueFilesPage() {
     if (!sourceParam || sourcesLoading) return;
     const cited = sources.find((s) => s.id === sourceParam);
     if (cited) {
-      setSourcePreview(cited);
+      sourceModal.open(cited);
       setSourcePage(sourcePageParam ?? null);
       setActiveType("sources");
     }
@@ -791,14 +799,14 @@ function VenueFilesPage() {
       search: {},
       replace: true,
     });
-  }, [sourceParam, sourcePageParam, sourcesLoading, sources, navigate, venueId]);
+  }, [sourceParam, sourcePageParam, sourcesLoading, sources, navigate, venueId, sourceModal.open]);
 
   // Jump to the cited page once the preview is mounted.
   useEffect(() => {
-    if (sourcePreview === null || sourcePage === null) return;
+    if (sourceModal.item === null || sourcePage === null) return;
     const target = sourceScrollRef.current?.querySelector(`[data-source-page="${sourcePage}"]`);
     target?.scrollIntoView({ block: "start" });
-  }, [sourcePreview, sourcePage]);
+  }, [sourceModal.item, sourcePage]);
 
   const counts: Record<FileTypeFilter, number> = {
     all: photos.length + masterPhotos.length + documents.length + sources.length,
@@ -820,7 +828,7 @@ function VenueFilesPage() {
         ? catalogApi.deleteVenueTextContent(target.id)
         : venueAssetApi.deleteAsset(venueId, target.id),
     onSuccess: (_data, target) => {
-      setDeleteTarget(null);
+      deleteModal.close();
       void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] });
       void queryClient.invalidateQueries({ queryKey: ["billing", "usage", "me"] });
       notifications.show({
@@ -1110,7 +1118,7 @@ function VenueFilesPage() {
                 <SourcesSection
                   sources={visibleSources}
                   isLoading={sectionLoading.sources}
-                  onPreview={setSourcePreview}
+                  onPreview={sourceModal.open}
                 />
               </FileSection>
             )}
@@ -1126,8 +1134,8 @@ function VenueFilesPage() {
                   documents={visibleDocuments}
                   isLoading={sectionLoading.documents}
                   onPreview={openAssetPreview}
-                  onDelete={(asset) => setDeleteTarget({ id: asset.id, kind: "asset" })}
-                  deletingId={deleteTarget?.kind === "asset" ? deleteTarget.id : null}
+                  onDelete={(asset) => deleteModal.open({ id: asset.id, kind: "asset" })}
+                  deletingId={deleteModal.item?.kind === "asset" ? deleteModal.item.id : null}
                   isDeleting={deleteMutation.isPending}
                 />
               </FileSection>
@@ -1144,7 +1152,7 @@ function VenueFilesPage() {
                   photos={visiblePhotos}
                   masterPhotos={visibleMasterPhotos}
                   isLoading={sectionLoading.photos}
-                  onPreview={setPhotoPreview}
+                  onPreview={photoModal.open}
                 />
               </FileSection>
             )}
@@ -1154,8 +1162,8 @@ function VenueFilesPage() {
 
       {/* Photo preview modal */}
       <Modal
-        opened={photoPreview !== null}
-        onClose={() => setPhotoPreview(null)}
+        opened={photoModal.opened}
+        onClose={photoModal.close}
         size="xl"
         centered
         styles={PREVIEW_MODAL_STYLES}
@@ -1172,8 +1180,8 @@ function VenueFilesPage() {
                 aria-label={t`Delete`}
                 onClick={() => {
                   const id = photoPreview.id;
-                  setPhotoPreview(null);
-                  setDeleteTarget({ id, kind: "asset" });
+                  photoModal.close();
+                  deleteModal.open({ id, kind: "asset" });
                 }}
               >
                 <Trash2 size={14} />
@@ -1221,7 +1229,7 @@ function VenueFilesPage() {
                 onClick={() => {
                   const id = assetPreview.id;
                   setAssetPreview(null);
-                  setDeleteTarget({ id, kind: "asset" });
+                  deleteModal.open({ id, kind: "asset" });
                 }}
               >
                 <Trash2 size={14} />
@@ -1318,9 +1326,9 @@ function VenueFilesPage() {
 
       {/* Source text preview modal */}
       <Modal
-        opened={sourcePreview !== null}
+        opened={sourceModal.opened}
         onClose={() => {
-          setSourcePreview(null);
+          sourceModal.close();
           setSourcePage(null);
         }}
         size="xl"
@@ -1344,9 +1352,9 @@ function VenueFilesPage() {
                 aria-label={t`Delete`}
                 onClick={() => {
                   const id = sourcePreview.id;
-                  setSourcePreview(null);
+                  sourceModal.close();
                   setSourcePage(null);
-                  setDeleteTarget({ id, kind: "source" });
+                  deleteModal.open({ id, kind: "source" });
                 }}
               >
                 <Trash2 size={14} />
@@ -1396,8 +1404,8 @@ function VenueFilesPage() {
 
       {/* Delete confirmation */}
       <Modal
-        opened={deleteTarget !== null}
-        onClose={() => setDeleteTarget(null)}
+        opened={deleteModal.opened}
+        onClose={deleteModal.close}
         size="sm"
         centered
         withCloseButton={false}
@@ -1415,7 +1423,7 @@ function VenueFilesPage() {
             <Trans>This action cannot be undone.</Trans>
           </Text>
           <Group justify="flex-end" gap="sm">
-            <Button variant="subtle" color="gray" onClick={() => setDeleteTarget(null)}>
+            <Button variant="subtle" color="gray" onClick={deleteModal.close}>
               <Trans>Cancel</Trans>
             </Button>
             <Button

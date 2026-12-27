@@ -71,6 +71,7 @@ import {
   SemanticSearchFiltersSummary,
 } from "@/features/venue-semantic-search";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import { useModalState } from "@/shared/lib/use-modal-state";
 import { useAiContextActions } from "@/features/ask-ai";
 import type { ChatEndpoints } from "@/features/ask-ai";
 import classes from "./venues.index.module.css";
@@ -625,10 +626,9 @@ function VenuesPage() {
         ? { sortBy: "name" as const, sortDir: "desc" as const }
         : {};
 
-  const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false);
-  const [deleteOpened, { open: openDelete, close: closeDelete }] = useDisclosure(false);
   const [bulkDeleteOpened, { open: openBulkDelete, close: closeBulkDelete }] = useDisclosure(false);
-  const [selectedVenue, setSelectedVenue] = useState<Venue | null>(null);
+  const editModal = useModalState<Venue>();
+  const deleteModal = useModalState<Venue>();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
   const offset = (page - 1) * PAGE_SIZE;
@@ -700,20 +700,10 @@ function VenuesPage() {
   }, [items, cityFilter]);
 
   const handleEdit = (venue: Venue) => {
-    setSelectedVenue(venue);
-    openEdit();
+    editModal.open(venue);
   };
   const handleDelete = (venue: Venue) => {
-    setSelectedVenue(venue);
-    openDelete();
-  };
-  const handleCloseEdit = () => {
-    closeEdit();
-    setTimeout(() => setSelectedVenue(null), 300);
-  };
-  const handleCloseDelete = () => {
-    closeDelete();
-    setTimeout(() => setSelectedVenue(null), 300);
+    deleteModal.open(venue);
   };
   const handleBulkDeleted = () => {
     setSelectedIds(new Set());
@@ -1075,11 +1065,15 @@ function VenuesPage() {
 
       {canEdit && (
         <>
-          <EditVenueModal venue={selectedVenue} opened={editOpened} onClose={handleCloseEdit} />
+          <EditVenueModal
+            venue={editModal.item}
+            opened={editModal.opened}
+            onClose={editModal.close}
+          />
           <DeleteVenueModal
-            venue={selectedVenue}
-            opened={deleteOpened}
-            onClose={handleCloseDelete}
+            venue={deleteModal.item}
+            opened={deleteModal.opened}
+            onClose={deleteModal.close}
           />
           <BulkDeleteVenuesModal
             ids={[...selectedIds]}

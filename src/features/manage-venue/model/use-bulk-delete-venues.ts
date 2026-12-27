@@ -1,38 +1,26 @@
-import { notifications } from "@mantine/notifications";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { IconCheck, IconX } from "@tabler/icons-react";
-import { createElement } from "react";
+import { t } from "@lingui/core/macro";
 import { catalogApi } from "@/shared/api";
+import { useFormMutation } from "@/shared/lib/use-form-mutation";
 
 interface UseBulkDeleteVenuesOptions {
   onSuccess: () => void;
 }
 
 export function useBulkDeleteVenues({ onSuccess }: UseBulkDeleteVenuesOptions) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
+  return useFormMutation({
     mutationFn: (ids: string[]) => catalogApi.bulkDeleteVenues(ids),
-    onSuccess: (_data, ids) => {
-      notifications.show({
-        title: "Venues deleted",
-        message:
-          ids.length === 1
-            ? "The venue has been deleted."
-            : `${ids.length} venues have been deleted.`,
-        color: "green",
-        icon: createElement(IconCheck, { size: 16 }),
-      });
-      void queryClient.invalidateQueries({ queryKey: ["tenant", "venues"] });
-      onSuccess();
+    invalidateKeys: [["tenant", "venues"]],
+    onSuccess,
+    successNotification: {
+      title: t`Venues deleted`,
+      message: (_data, ids) =>
+        ids.length === 1
+          ? t`The venue has been deleted.`
+          : t`${ids.length} venues have been deleted.`,
     },
-    onError: () => {
-      notifications.show({
-        title: "Delete failed",
-        message: "Could not delete the selected venues. Please try again.",
-        color: "red",
-        icon: createElement(IconX, { size: 16 }),
-      });
+    errorNotification: {
+      title: t`Delete failed`,
+      message: t`Could not delete the selected venues. Please try again.`,
     },
   });
 }

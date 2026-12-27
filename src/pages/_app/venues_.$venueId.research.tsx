@@ -71,6 +71,8 @@ import {
 } from "@/features/manage-venue";
 import { dayjs } from "@/shared/lib/date-utils";
 import { TestSelectors } from "@/shared/lib/test-selectors";
+import { useModalState } from "@/shared/lib/use-modal-state";
+import type { ModalState } from "@/shared/lib/use-modal-state";
 import { useAiContextActions } from "@/features/ask-ai";
 import type { ChatEndpoints } from "@/features/ask-ai";
 import classes from "./venues_.$venueId.research.module.css";
@@ -339,12 +341,13 @@ function PhotosTab({
 }) {
   const { t } = useLingui();
   const queryClient = useQueryClient();
-  const [preview, setPreview] = useState<VenueAssetPublic | null>(null);
+  const photoModal = useModalState<VenueAssetPublic>();
+  const preview = photoModal.item;
 
   const deleteMutation = useMutation({
     mutationFn: (assetId: string) => venueAssetApi.deleteAsset(venueId, assetId),
     onSuccess: () => {
-      setPreview(null);
+      photoModal.close();
       void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] });
       void queryClient.invalidateQueries({ queryKey: ["billing", "usage", "me"] });
       notifications.show({
@@ -388,7 +391,7 @@ function PhotosTab({
   }
   return (
     <Stack gap="md">
-      {photos.length > 0 && <PhotoGrid photos={photos} onPreview={setPreview} />}
+      {photos.length > 0 && <PhotoGrid photos={photos} onPreview={photoModal.open} />}
       {(masterLoading || masterPhotos.length > 0) && (
         <Stack gap="sm">
           {/* Reference photos adopted from the linked master-catalog venue. */}
@@ -398,14 +401,14 @@ function PhotosTab({
               {PHOTO_GRID_SKELETON}
             </SimpleGrid>
           ) : (
-            <PhotoGrid photos={masterPhotos} onPreview={setPreview} />
+            <PhotoGrid photos={masterPhotos} onPreview={photoModal.open} />
           )}
         </Stack>
       )}
 
       <Modal
-        opened={preview !== null}
-        onClose={() => setPreview(null)}
+        opened={photoModal.opened}
+        onClose={photoModal.close}
         size="xl"
         centered
         classNames={{
@@ -812,8 +815,7 @@ function SourcesTab({
   sources,
   isLoading,
   extractingFileName,
-  preview,
-  onPreview,
+  previewModal,
   canDelete,
 }: {
   venueId: string;
@@ -821,18 +823,18 @@ function SourcesTab({
   isLoading: boolean;
   /** File name whose text is still being extracted by the worker, if any. */
   extractingFileName?: string | null;
-  /** Source whose preview modal is open — owned by the page so a citation can open it. */
-  preview: VenueTextContent | null;
-  onPreview: (source: VenueTextContent | null) => void;
+  /** Preview modal state — owned by the page so a citation can open it. */
+  previewModal: ModalState<VenueTextContent>;
   canDelete: boolean;
 }) {
   const { t } = useLingui();
   const queryClient = useQueryClient();
+  const preview = previewModal.item;
 
   const deleteMutation = useMutation({
     mutationFn: (sourceId: string) => catalogApi.deleteVenueTextContent(sourceId),
     onSuccess: () => {
-      onPreview(null);
+      previewModal.close();
       void queryClient.invalidateQueries({ queryKey: ["tenant", "venue", venueId] });
       void queryClient.invalidateQueries({ queryKey: ["billing", "usage", "me"] });
       notifications.show({
@@ -917,7 +919,7 @@ function SourcesTab({
                     size="compact-sm"
                     variant="subtle"
                     leftSection={<Eye size={14} />}
-                    onClick={() => onPreview(source)}
+                    onClick={() => previewModal.open(source)}
                   >
                     <Trans>Preview</Trans>
                   </Button>
@@ -929,8 +931,8 @@ function SourcesTab({
       )}
 
       <Modal
-        opened={preview !== null}
-        onClose={() => onPreview(null)}
+        opened={previewModal.opened}
+        onClose={previewModal.close}
         size="xl"
         centered
         classNames={{
@@ -1160,14 +1162,13 @@ function VenueResearchPage() {
   const canDelete = authorities.includes("TENANT_OWNER") || authorities.includes("ADMIN");
 
   const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false);
-  const [deleteOpened, { open: openDelete, close: closeDelete }] = useDisclosure(false);
-  const [deletedVenue, setDeletedVenue] = useState<Venue | null>(null);
+  const deleteModal = useModalState<Venue>();
   const [rawJsonOpened, { toggle: toggleRawJson }] = useDisclosure(false);
   const [aiEnrichOpened, { open: openAiEnrich, close: closeAiEnrich }] = useDisclosure(false);
   // Controlled tab value so a citation deep link can jump to the Sources tab.
   const [activeTab, setActiveTab] = useState<string | null>("details");
   // Preview modal state lives here so both the Sources tab and a citation can open it.
-  const [previewSource, setPreviewSource] = useState<VenueTextContent | null>(null);
+  const sourceModal = useModalState<VenueTextContent>();
 
   const enrichment = useVenueEnrichment(venueId);
 
@@ -1253,7 +1254,7 @@ function VenueResearchPage() {
     if (!sourceParam || sourcesLoading) return;
     const cited = sources.find((s) => s.id === sourceParam);
     if (cited) {
-      setPreviewSource(cited);
+      sourceModal.open(cited);
       setActiveTab("sources");
     }
     void navigate({
@@ -1262,7 +1263,7 @@ function VenueResearchPage() {
       search: {},
       replace: true,
     });
-  }, [sourceParam, sourcesLoading, sources, navigate, venueId]);
+  }, [sourceParam, sourcesLoading, sources, navigate, venueId, sourceModal.open]);
 
   // Deep link from the venue detail "Full history" link: open the requested tab, then
   // drop the param so subsequent manual tab switches are not overridden.
@@ -1494,8 +1495,7 @@ function VenueResearchPage() {
                     disabled={!venue}
                     data-testid={TestSelectors.VENUE_DETAIL_DELETE_BUTTON}
                     onClick={() => {
-                      setDeletedVenue(venue ?? null);
-                      openDelete();
+                      if (venue) deleteModal.open(venue);
                     }}
                   >
                     <Trans>Delete</Trans>
@@ -1858,8 +1858,7 @@ function VenueResearchPage() {
                       sources={sources}
                       isLoading={sourcesLoading}
                       extractingFileName={extracting?.fileName ?? null}
-                      preview={previewSource}
-                      onPreview={setPreviewSource}
+                      previewModal={sourceModal}
                       canDelete={canDelete}
                     />
                   </Tabs.Panel>
@@ -1881,9 +1880,9 @@ function VenueResearchPage() {
             <EditVenueModal venue={venue ?? null} opened={editOpened} onClose={closeEdit} />
             {canDelete && (
               <DeleteVenueModal
-                venue={deletedVenue}
-                opened={deleteOpened}
-                onClose={closeDelete}
+                venue={deleteModal.item}
+                opened={deleteModal.opened}
+                onClose={deleteModal.close}
                 onDeleted={handleDeleteSuccess}
               />
             )}
