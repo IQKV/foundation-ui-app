@@ -82,7 +82,11 @@ export function SettingsLayout({ children }: SettingsLayoutProps) {
   const currentPath = routerState.location.pathname;
   const { isTenantOwner, isPersonalWorkspace } = useSession();
 
-  const sections = buildSettingsNavSections({ isMultiTenantMode, isTenantOwner, isPersonalWorkspace });
+  const sections = buildSettingsNavSections({
+    isMultiTenantMode,
+    isTenantOwner,
+    isPersonalWorkspace,
+  });
 
   return (
     <div className={classes.root}>
