@@ -1,149 +1,125 @@
-# Project Name
+# Your App Name
 
-<!-- TEMPLATE: Replace the title above. Remove this comment block when done. -->
+A short sentence describing what this product does and who it's for.
 
-<details>
-  <summary><strong>How to use this template (click to expand)</strong></summary>
-
-1. Replace the title with your app name.
-2. Update the short description below.
-3. Add CI/coverage/license badges after the title.
-4. Fill in each section with real content; remove placeholder text.
-5. Delete this guidance block when finished.
-
-</details>
-
-Short description of what this app does and who it is for.
-
-<!-- Badge examples (optional):
-![CI](https://img.shields.io/github/actions/workflow/status/ORG/REPO/ci.yml?label=CI)
-![License](https://img.shields.io/github/license/ORG/REPO)
--->
-
-## About
-
-Describe the purpose of the app, the platform surface it covers, and the primary user roles.
-
-## Feature Status
-
-| Feature | Status | Notes |
-| ------- | ------ | ----- |
-|         |        |       |
-
-## Tech Stack
-
-- React 19 · TypeScript · Vite 8 (SWC)
-- Mantine UI 9 · mantine-datatable · Lucide React
-- TanStack Router · TanStack Query · Zustand
-- Lingui 6 · Axios · Zod · MSW · Framer Motion
-- Vitest · Playwright · OxLint · OxFmt
-
-Architecture follows [Feature-Sliced Design](AGENTS.md).
-
-## Global UI
-
-Two persistent UI elements available on every authenticated route.
-
-### Ask AI (`features/ask-ai`)
-
-Right-side drawer panel backed by the `platform-ai-chat` addon. Sessions managed silently.
-
-- Topbar orange `Ask AI` button (also toggleable from command bar)
-- Pages register suggestion cards and optional endpoint override via `useAiContextActions`
-
-### Command Bar (`features/command-bar`)
-
-Floating bottom-center pill with Ctrl+K spotlight (Go To + Create actions) and Ask AI toggle.
-
-- Pages register spotlight Create actions via `useCommandBarActions`
-- Bar can be hidden per route with `{ hidden: true }`
-
-## Prerequisites
-
-- Node.js `>=24.0.0`
-- pnpm `10.33.2`
-
-## Quick Start
-
-```bash
-git clone https://github.com/IQKV/<repo>.git
-cd <repo>
-
-pnpm install
-
-cp .env.example .env.local
-# Edit .env.local — set VITE_API_SERVER_URL
-
-pnpm dev
-# → http://localhost:5173
-```
-
-## Environment Variables
-
-| Variable              | Default (`.env.example`) | Description                                      |
-| --------------------- | ------------------------ | ------------------------------------------------ |
-| `VITE_API_SERVER_URL` |                          | API base URL (production; dev uses `/api` proxy) |
-| `VITE_LOG_LEVEL`      | `info`                   | Client log level: `silent`, `info`, `debug`      |
-| `VITE_ROLLOUT_MODE`   | `MULTI_TENANT`           | `MULTI_TENANT` or `SINGLE_TENANT`                |
-| `VITE_DEMO_MODE`      | `false`                  | Show demo helpers in auth flows                  |
-
-Copy `.env.example` to `.env.local`. For runtime overrides without a rebuild copy `public/config.js.example` to `public/config.js` and set `window.VITE_*` values.
-
-## Scripts
-
-```bash
-pnpm dev                  # Vite dev server
-pnpm build                # tsc + i18n compile + Vite build
-pnpm type-check           # TypeScript only
-pnpm lint                 # OxLint
-pnpm lint:fix             # OxLint --fix + OxFmt
-pnpm test                 # Vitest
-pnpm test:arch            # FSD architecture tests
-pnpm e2e                  # Playwright
-pnpm messages:extract     # Extract i18n strings
-pnpm messages:compile     # Compile PO catalogs
-```
-
-## Project Structure
-
-```
-src/
-├── app/           # Providers, theme, runtime config
-├── processes/     # Session store, inactivity timer, theme
-├── pages/         # File-based routes (TanStack Router)
-├── widgets/       # Composed UI blocks
-├── features/      # User scenarios and business logic (ask-ai, command-bar, …)
-├── entities/      # Business entities and data models
-├── addons/        # Optional capability addons (platform-ai-chat, …)
-├── shared/        # API clients, UI kit, locales, utilities
-└── architecture.test.ts
-```
-
-## Documentation
-
-- [Architecture](./docs/architecture/README.md)
-- [Deployment](./docs/deployment/README.md)
-- [API notes](./docs/api/README.md)
-- [Agent / FSD guide](./AGENTS.md)
-
-## License
-
-Apache License — see [LICENSE](LICENSE).
-
-## Contributing
-
-See [Contributing Guidelines](.github/CONTRIBUTING.md) and [Code of Conduct](.github/CODE_OF_CONDUCT.md).
+![CI](https://img.shields.io/github/actions/workflow/status/IQKV/YOUR-REPO/ci.yml?label=CI)
+![License](https://img.shields.io/github/license/IQKV/YOUR-REPO)
 
 ---
 
-<details>
-  <summary><strong>Pre-publish checklist (remove before merging)</strong></summary>
+## What this is
 
-- [ ] Title and description updated
-- [ ] Badges added
-- [ ] Feature Status table populated
-- [ ] Environment variables documented
-- [ ] Architecture notes reflect actual stack
-- [ ] Links verified
+<!-- Describe the purpose of this application, the users it serves, and the problem it solves. -->
 
-</details>
+---
+
+## What users can do
+
+### Sign-in & identity
+
+Users sign in with email and password through a two-step flow: credentials are verified
+first, then the user selects which workspace to enter. Single-tenant deployments skip the
+workspace picker entirely. OAuth2 social login (Google, GitHub, Microsoft) and enterprise
+SSO via tenant-configured OIDC are both supported. Users can link and unlink social
+providers from their account at any time.
+
+New users register through self-service sign-up, which creates their account and provisions
+a new tenant organization. The app polls provisioning status and brings the user straight
+into their workspace once it's ready.
+
+Forgotten passwords are recovered by email. Email addresses are verified by a tokenized
+link. Magic link (passwordless) sign-in is available as a feature-flagged option.
+
+### Workspace & team
+
+After sign-in, users land on the workspace dashboard. Workspace owners can invite new
+members by email, see pending invitations, revoke them before they're accepted, and manage
+existing member roles. Owners can also ban or unban members and transfer workspace ownership.
+
+### Account
+
+Every user can view and edit their profile, change their password, and manage connected
+social accounts from the account settings screen.
+
+### Billing
+
+The billing section gives workspace members a view of their current subscription, the
+available plan catalog, and billing contact information. Workspace owners can open the
+billing portal (Stripe or Lemon Squeezy), update billing details, view refund history,
+and inspect webhook logs for integration troubleshooting.
+
+Plan-based feature access is enforced throughout the app: features and quotas are
+controlled by the active subscription entitlements returned from the billing service,
+with no UI code change required when new features are added to a plan.
+
+### Notifications
+
+Users receive in-app notifications delivered over WebSocket. A notification bell in the
+navigation shows the unread count and links to the full notification list.
+
+### Ask AI
+
+A right-side AI assistant drawer is accessible from every authenticated page via the
+topbar button or the Ctrl+K command bar. The assistant is context-aware — each page can
+register its own suggestion cards and route AI calls to a specialised endpoint. Chat
+history is managed silently without any session management visible to the user.
+
+### Command bar
+
+A floating bottom-center pill provides a Ctrl+K spotlight for quick navigation and
+page-level create actions, alongside a toggle for the AI assistant. Pages register their
+own create actions; the bar can be hidden on specific routes entirely.
+
+---
+
+## Feature status
+
+| Feature | Status | Notes |
+|---|---|---|
+| Sign-in with tenant discovery | Done | Two-step credentials → workspace picker |
+| OAuth2 / OIDC social sign-in | Done | Google, GitHub, Microsoft |
+| Enterprise SSO | Done | Tenant-configured OIDC |
+| Self-service sign-up | Done | Creates account + tenant |
+| Forgot / reset password | Done | |
+| Email verification | Done | |
+| Magic link sign-in | Done | Feature-flagged |
+| Accept invitation | Done | New and existing users |
+| Dashboard | Done | |
+| Team management | Done | Invite, roles, ban/unban, transfer ownership |
+| Account settings | Done | Profile, password, connected accounts |
+| Billing & subscriptions | Done | Stripe and Lemon Squeezy |
+| Plan-based feature access | Done | Entitlements API integration |
+| Webhook logs | Done | |
+| Notifications | Done | In-app + WebSocket |
+| Ask AI drawer | Done | Context-aware, per-page endpoints |
+| Command bar | Done | Ctrl+K spotlight + AI toggle |
+| <!-- Next area --> | Planned | |
+
+---
+
+## Deploying this for a new project
+
+This repository is a GitHub template. Click **Use this template**, name your new repo,
+and the first push will automatically clean up template scaffolding and promote this file
+to `README.md`.
+
+After that, the things that need updating for your project:
+
+1. The repo URL in Quick Start (`IQKV/YOUR-REPO` → your repo)
+2. `VITE_API_SERVER_URL` in `.env.local` pointing at your API gateway
+3. `VITE_ROLLOUT_MODE` — `MULTI_TENANT` (default) or `SINGLE_TENANT`
+4. `VITE_PAYMENT_GATEWAY_TYPE` — `STRIPE` (default) or `LEMON_SQUEEZY`
+
+For everything else — setup, scripts, environment variables, architecture — see the
+[developer README](README.boilerplate.md) that the template workflow preserved alongside
+this file.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+## Contributing
+
+[Contributing Guidelines](.github/CONTRIBUTING.md) · [Code of Conduct](.github/CODE_OF_CONDUCT.md)
