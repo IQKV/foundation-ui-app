@@ -74,26 +74,26 @@ own create actions; the bar can be hidden on specific routes entirely.
 
 ## Feature status
 
-| Feature | Status | Notes |
-|---|---|---|
-| Sign-in with tenant discovery | Done | Two-step credentials → workspace picker |
-| OAuth2 / OIDC social sign-in | Done | Google, GitHub, Microsoft |
-| Enterprise SSO | Done | Tenant-configured OIDC |
-| Self-service sign-up | Done | Creates account + tenant |
-| Forgot / reset password | Done | |
-| Email verification | Done | |
-| Magic link sign-in | Done | Feature-flagged |
-| Accept invitation | Done | New and existing users |
-| Dashboard | Done | |
-| Team management | Done | Invite, roles, ban/unban, transfer ownership |
-| Account settings | Done | Profile, password, connected accounts |
-| Billing & subscriptions | Done | Stripe and Lemon Squeezy |
-| Plan-based feature access | Done | Entitlements API integration |
-| Webhook logs | Done | |
-| Notifications | Done | In-app + WebSocket |
-| Ask AI drawer | Done | Context-aware, per-page endpoints |
-| Command bar | Done | Ctrl+K spotlight + AI toggle |
-| <!-- Next area --> | Planned | |
+| Feature                       | Status  | Notes                                        |
+| ----------------------------- | ------- | -------------------------------------------- |
+| Sign-in with tenant discovery | Done    | Two-step credentials → workspace picker      |
+| OAuth2 / OIDC social sign-in  | Done    | Google, GitHub, Microsoft                    |
+| Enterprise SSO                | Done    | Tenant-configured OIDC                       |
+| Self-service sign-up          | Done    | Creates account + tenant                     |
+| Forgot / reset password       | Done    |                                              |
+| Email verification            | Done    |                                              |
+| Magic link sign-in            | Done    | Feature-flagged                              |
+| Accept invitation             | Done    | New and existing users                       |
+| Dashboard                     | Done    |                                              |
+| Team management               | Done    | Invite, roles, ban/unban, transfer ownership |
+| Account settings              | Done    | Profile, password, connected accounts        |
+| Billing & subscriptions       | Done    | Stripe and Lemon Squeezy                     |
+| Plan-based feature access     | Done    | Entitlements API integration                 |
+| Webhook logs                  | Done    |                                              |
+| Notifications                 | Done    | In-app + WebSocket                           |
+| Ask AI drawer                 | Done    | Context-aware, per-page endpoints            |
+| Command bar                   | Done    | Ctrl+K spotlight + AI toggle                 |
+| <!-- Next area -->            | Planned |                                              |
 
 ---
 
