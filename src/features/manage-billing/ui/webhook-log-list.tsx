@@ -151,48 +151,53 @@ export function WebhookLogList() {
                 </Table.Tr>
               </Table.Thead>
               <Table.Tbody>
-                {logs.map((log) => (
-                  <Table.Tr key={log.id} data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW(log.id)}>
-                    <Table.Td data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_EVENT_TYPE(log.id)}>
-                      <Text size="sm" ff="monospace">
-                        {log.eventType}
-                      </Text>
-                    </Table.Td>
-                    <Table.Td data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_RECEIVED_AT(log.id)}>
-                      <Text size="sm">{dayjs(log.receivedAt).format("MMM D, YYYY HH:mm")}</Text>
-                    </Table.Td>
-                    <Table.Td data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_ERROR(log.id)}>
-                      <Group gap="xs" wrap="nowrap">
-                        <Badge
-                          variant="light"
-                          color={getWebhookLogStatusColor(log.status)}
-                          data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_STATUS_BADGE(log.id)}
-                        >
-                          {log.status}
-                        </Badge>
-                        {log.status === "FAILED" && log.errorMessage && (
-                          <Tooltip
-                            label={errorCitation(log.errorMessage)}
-                            multiline
-                            maw={320}
-                            withArrow
+                {logs.map((log) => {
+                  const errorMessage = log.errorMessage;
+                  return (
+                    <Table.Tr key={log.id} data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW(log.id)}>
+                      <Table.Td data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_EVENT_TYPE(log.id)}>
+                        <Text size="sm" ff="monospace">
+                          {log.eventType}
+                        </Text>
+                      </Table.Td>
+                      <Table.Td
+                        data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_RECEIVED_AT(log.id)}
+                      >
+                        <Text size="sm">{dayjs(log.receivedAt).format("MMM D, YYYY HH:mm")}</Text>
+                      </Table.Td>
+                      <Table.Td data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_ERROR(log.id)}>
+                        <Group gap="xs" wrap="nowrap">
+                          <Badge
+                            variant="light"
+                            color={getWebhookLogStatusColor(log.status)}
+                            data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_STATUS_BADGE(log.id)}
                           >
-                            <ActionIcon
-                              variant="subtle"
-                              color="red"
-                              size="sm"
-                              aria-label={t`View error details`}
-                              data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_ERROR_ICON(log.id)}
-                              onClick={() => errorDetails.open(log.errorMessage)}
+                            {log.status}
+                          </Badge>
+                          {log.status === "FAILED" && errorMessage && (
+                            <Tooltip
+                              label={errorCitation(errorMessage)}
+                              multiline
+                              maw={320}
+                              withArrow
                             >
-                              <CircleAlert size={16} />
-                            </ActionIcon>
-                          </Tooltip>
-                        )}
-                      </Group>
-                    </Table.Td>
-                  </Table.Tr>
-                ))}
+                              <ActionIcon
+                                variant="subtle"
+                                color="red"
+                                size="sm"
+                                aria-label={t`View error details`}
+                                data-testid={TestSelectors.WEBHOOK_LOG_LIST_ROW_ERROR_ICON(log.id)}
+                                onClick={() => errorDetails.open(errorMessage)}
+                              >
+                                <CircleAlert size={16} />
+                              </ActionIcon>
+                            </Tooltip>
+                          )}
+                        </Group>
+                      </Table.Td>
+                    </Table.Tr>
+                  );
+                })}
               </Table.Tbody>
             </Table>
 
