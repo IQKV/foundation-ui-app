@@ -3411,7 +3411,7 @@ msgid "Welcome illustration"
 msgstr "Willkommensillustration"
 
 #: src/features/onboarding/ui/onboarding-modal.tsx
-#~ msgid "Welcome to Key Value Platform!"
+#~ msgid "Welcome to iQ Key Value Platform!"
 #~ msgstr "Willkommen bei der Key Value Platform!"
 
 #: src/widgets/dashboard-personal-welcome/ui/dashboard-personal-welcome.tsx
